@@ -17,6 +17,12 @@ const compareWindow = await loadBrowserModule("app-compare-ui.js");
 const quizWindow = await loadBrowserModule("app-quiz-ui.js");
 const compare = compareWindow.GeoRiskCompareUI;
 const quiz = quizWindow.GeoRiskQuizUI;
+assert.equal(compare.benchmarkMean([{ value: 0 }, {}, { value: 40 }, { value: 60 }], item => item.value), 50);
+assert.equal(compare.benchmarkMean([{ value: 0 }, {}], item => item.value), null);
+const comparedCards = compare.buildCountryCards(["A", "B"], {
+  A: { name: "A", general: { population: 120 } }, B: { name: "B", economy: { gdpPerCapita: 500 } }
+}, String, () => "", () => "", key => key, () => "", () => ({ populationAvg: 100, gdpPcAvg: 1000, populationUnit: "hab.", label: "Mundo" }), n => `${n}%`, String);
+assert.ok(comparedCards.includes("+20 hab. (+20%)") && comparedCards.includes("-500 US$ (-50%)") && comparedCards.includes("noData"));
 const runtime = await fs.readFile(path.join(projectRoot, "script.js"), "utf8");
 
 assert.ok(compare.buildComparisonModel, "comparador debe exponer modelo logico");

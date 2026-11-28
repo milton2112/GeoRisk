@@ -98,10 +98,11 @@ const features = [
   {
     key: "timeline_conflicts",
     label: "Timeline y conflictos",
-    files: ["app-timeline-conflicts.js"],
-    moduleTokens: { "app-timeline-conflicts.js": ["GeoRiskTimelineConflicts", "filterTimelineEvents", "groupRepeatedEvents"] },
-    runtimeTokens: ["openTimelineModal", "maybeEnhanceOpenConflictModal"],
-    htmlTokens: ['id="timeline-modal"', 'id="conflict-modal"'],
+    files: ["app-timeline-conflicts.js", "app-history-atlas.js"],
+    moduleTokens: { "app-timeline-conflicts.js": ["GeoRiskTimelineConflicts", "filterTimelineEvents", "groupRepeatedEvents"],
+      "app-history-atlas.js": ["mountHistoryAtlas", "filterAtlasEvents"] },
+    runtimeTokens: ["openTimelineModal", "maybeEnhanceOpenConflictModal", "openHistoricalAtlas"],
+    htmlTokens: ['id="timeline-modal"', 'id="conflict-modal"', 'id="open-history-atlas-button"'],
     testScripts: ["test:conflicts", "test:conflict-audit", "test:startup"],
     dataFiles: ["data/timeline_index.json", "data/conflicts_index.json", "data/conflicts/details_index.json"]
   },

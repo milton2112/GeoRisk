@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-28T21:04:23.532Z",
+  "generatedAt": "2026-11-28T21:32:04.200Z",
   "status": "operativo",
   "startup": {
-    "critical": "878 KB",
-    "criticalBytes": 899381,
+    "critical": "882 KB",
+    "criticalBytes": 903135,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,7 +11,7 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4330650,
+    "appCoreAndEngineBytes": 4334404,
     "deferred": "3.20 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13363359,
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 594537,
-        "human": "581 KB",
+        "bytes": 597705,
+        "human": "584 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -72,7 +72,7 @@
       {
         "path": "style.css",
         "exists": true,
-        "bytes": 84667,
+        "bytes": 85145,
         "human": "83 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -88,7 +88,7 @@
       {
         "path": "index.html",
         "exists": true,
-        "bytes": 32746,
+        "bytes": 32854,
         "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -132,8 +132,8 @@
       {
         "path": "data/timeline_index.json",
         "exists": true,
-        "bytes": 424859,
-        "human": "415 KB"
+        "bytes": 427930,
+        "human": "418 KB"
       },
       {
         "path": "data/conflicts_index.json",
@@ -832,19 +832,19 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 594537,
-      "human": "581 KB"
+      "bytes": 597705,
+      "human": "584 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 488686,
-      "human": "477 KB"
+      "bytes": 490384,
+      "human": "479 KB"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 84667,
+      "bytes": 85145,
       "human": "83 KB"
     },
     {
@@ -856,7 +856,7 @@
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32746,
+      "bytes": 32854,
       "human": "32 KB"
     },
     {
@@ -896,15 +896,15 @@
       "human": "13 KB"
     },
     {
+      "path": "USER_GUIDE.md",
+      "exists": true,
+      "bytes": 10908,
+      "human": "11 KB"
+    },
+    {
       "path": "app-risk-radar-ui.js",
       "exists": true,
       "bytes": 10251,
-      "human": "10 KB"
-    },
-    {
-      "path": "USER_GUIDE.md",
-      "exists": true,
-      "bytes": 9892,
       "human": "10 KB"
     },
     {
@@ -916,8 +916,8 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 8670,
-      "human": "8 KB"
+      "bytes": 9280,
+      "human": "9 KB"
     },
     {
       "path": "package.json",
@@ -981,9 +981,9 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 548,
-    "asyncFunctions": 53,
-    "consoleWarnings": 20,
+    "functions": 549,
+    "asyncFunctions": 54,
+    "consoleWarnings": 21,
     "consoleErrors": 10
   },
   "visualMetrics": {

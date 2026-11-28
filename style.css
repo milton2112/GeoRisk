@@ -2881,6 +2881,19 @@ body[data-app-mode="encyclopedia"] #country-modal #country-panel {
   border-color: rgba(126, 199, 255, 0.24);
 }
 
+.history-atlas-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  gap: 0.6rem;
+}
+.history-atlas-filters label { display: grid; gap: 0.25rem; }
+.history-atlas-filters select,
+.history-atlas-filters input { width: 100%; min-width: 0; }
+#atlas-period-help { grid-column: 1 / -1; }
+.history-atlas-events > li { margin-block: 0.45rem; }
+.history-atlas-events button { white-space: normal; text-align: start; }
+
 #intro-modal-close,
 #product-modal-close {
   position: absolute;

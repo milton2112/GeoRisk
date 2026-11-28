@@ -18,6 +18,7 @@ import "./map-overlay-ready.test.js";
 import "./storage-resilience.test.js";
 import "./deferred-ui-recovery.test.js";
 import "./curation-load-recovery.test.js";
+import "./history-atlas.test.js";
 
 const projectRoot = path.resolve(process.cwd());
 const full = await fs.readJson(path.join(projectRoot, "data", "countries_full.json"));
@@ -55,6 +56,25 @@ const perCountryFiles = (await fs.readdir(perCountryDir)).filter(file => file.en
 const appShellMatch = sw.match(/const APP_SHELL = \[([\s\S]*?)\];/);
 assert.ok(appShellMatch, "service worker debe declarar APP_SHELL");
 const appShellBlock = appShellMatch[1];
+assert.ok(!appShellBlock.includes("timeline_index") && !appShellBlock.includes("app-history-atlas"));
+assert.ok(!indexHtml.includes('src="./app-history-atlas.js'));
+
+{
+  let keyReads = 0;
+  const runtime = { normalizeConflictForDisplay: item => item, sortConflicts: items => items,
+    conflictDedupKey: item => { keyReads++; return item.name; }, getConflictParentName: () => "",
+    CONFLICT_DETAIL_OVERRIDES: {}, getConflictHierarchyState: () => ({}), inferConflictLevel: () => "battle",
+    assignBattlesToCampaigns: (campaigns, battles) => ({ campaigns, battles }) };
+  vm.createContext(runtime);
+  for (const [start, end] of [["function uniqueBy(", "function invalidateCountryDerivedCaches("], ["function buildConflictGroups(", "function matchesConflictFilter("]]) {
+    vm.runInContext(script.slice(script.indexOf(start), script.indexOf(end)), runtime);
+  }
+  const input = [...Array.from({ length: 200 }, (_, i) => ({ name: `Conflict ${i}`, startYear: 1900 })), { name: "Conflict 0", startYear: 2000 }, null];
+  const groups = runtime.buildConflictGroups(input);
+  assert.equal(keyReads, 201, "one key computation per usable row");
+  assert.equal(groups.length, 200);
+  assert.equal(groups[0].startYear, 1900, "retain the first duplicate as before");
+}
 
 assert.equal(Object.keys(index).length, Object.keys(full).length);
 assert.equal(perCountryFiles.length, Object.keys(full).length);

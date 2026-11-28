@@ -145,6 +145,24 @@ assert.equal(semanticHistory.period, "Siglo XXI", "debe reconocer periodos histo
 const semanticConflict = search.parseSemanticFilters("paises de Asia en guerra civil", semanticContext);
 assert.equal(semanticConflict.conflict, "Guerra civil", "debe reconocer conflictos desde aliases diferidos");
 
+const numeric = search.parseSemanticFilters("Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones", semanticContext);
+assert.equal(numeric.continent, "Asia");
+assert.equal(numeric.organization, "", "la palabra «que» no es la sigla UE");
+assert.equal(numeric.numeric.length, 2);
+const betweenFixtures = [
+  [{ general: { population: 20e6 }, economy: { gdp: 400e9 } }, false],
+  [{ general: { population: 25e6 }, economy: { gdp: 400e9 } }, true],
+  [{ general: { population: 25e6 }, economy: { gdp: 500e9 } }, true],
+  [{ general: { population: 25e6 }, economy: { gdp: 501e9 } }, false],
+  [{ general: { population: 25e6 }, economy: { gdp: 0 } }, false]
+];
+for (const [country, expected] of betweenFixtures) assert.equal(search.matchesNumericFilters(country, numeric.numeric), expected);
+const english = search.parseSemanticFilters("countries with GDP per capita less than 25000 and formation year equals 1945");
+assert.equal(search.matchesNumericFilters({ economy: { gdpPerCapita: 20000 }, history: { year: 1945 } }, english.numeric), true);
+assert.equal(search.matchesNumericFilters({ economy: {}, history: { year: 1945 } }, english.numeric), false);
+const decimals = search.parseSemanticFilters("PBI mayor a 1,5 mil millones");
+assert.equal(decimals.numeric[0].min, 1.5e9);
+
 const recoveryContext = vm.createContext({ window: {}, console: { warn() {} } });
 vm.runInContext(source, recoveryContext);
 const recoverSearch = recoveryContext.window.GeoRiskSearch;

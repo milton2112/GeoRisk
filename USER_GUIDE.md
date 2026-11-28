@@ -56,6 +56,14 @@ Usa este modo para:
 
 ## Paneles principales
 
+### Atlas histórico
+
+Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, década o siglo y combiná los filtros de continente, país y tipo de acontecimiento. Por ejemplo, seleccioná el año 1783, Estados Unidos y Conflictos para encontrar la acción del *Alliance* y el *Sybil*. Los años negativos representan fechas a. C. Al abrir un resultado podés navegar a sus fichas, consultar el detalle del conflicto o destacar los países disponibles en el mapa actual. El índice aporta años y referencias de catálogo. La ficha de conflicto muestra las fuentes y precisiones disponibles.
+
+### Consultas numéricas
+
+Podés buscar «Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones» o «PBI per cápita menor que 15000». Las etiquetas debajo del buscador muestran los filtros interpretados. Para corregirlos, editá el texto y ejecutá la búsqueda de nuevo. Las comparaciones `mayor que` y `menor que` son estrictas. `Entre` incluye ambos límites.
+
 ### Capas tematicas
 
 Sirve para:

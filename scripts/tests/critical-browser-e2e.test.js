@@ -2859,6 +2859,7 @@ async function testBackgroundPanels(browser, baseUrl) {
   for (const viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
     const label = viewport === MOBILE_VIEWPORT ? "mobile" : "desktop";
     let rankingAttempts = 0;
+    const atlasRequests = { module: 0, timeline: 0 };
     const startupRequests = { aliases: 0, search: 0, supplemental: 0 };
     let releaseRankings;
     const stalledRankings = new Promise(resolve => { releaseRankings = resolve; });
@@ -2869,6 +2870,8 @@ async function testBackgroundPanels(browser, baseUrl) {
         if (url.includes("/app-conflict-aliases.js?")) startupRequests.aliases++;
         if (url.includes("/app-search.js?")) startupRequests.search++;
         if (url.includes("/data/runtime_supplemental.json?")) startupRequests.supplemental++;
+        if (url.includes("/app-history-atlas.js?")) atlasRequests.module++;
+        if (url.includes("/data/timeline_index.json?")) atlasRequests.timeline++;
       });
       await page.route("**/app-rankings.js*", async route => {
         rankingAttempts++;
@@ -2972,6 +2975,40 @@ async function testBackgroundPanels(browser, baseUrl) {
       }));
       assert.deepEqual(populationGroup, { eligible: true, ranking: false, minimum: "20000000" });
       await closeCountryPanel(page);
+
+      const combined = "Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones";
+      await submitSearch(page, combined);
+      await page.waitForFunction(title => currentPanelState.title === title && !document.getElementById("country-modal").hidden, combined).catch(async error => {
+        console.error("Combined search:", await page.evaluate(query => ({ filters: searchCore.parseSemanticFilters(query, getSearchAliasContext()),
+          panel: currentPanelState.type, input: document.getElementById("map-search-input").value }), combined), test.pageErrors);
+        throw error;
+      });
+      assert.deepEqual(await page.evaluate(() => {
+        const expected = Object.entries(countriesData).filter(([, country]) => country.continent === "Asia" &&
+          country.general?.population > 2e7 && country.economy?.gdp >= 1e11 && country.economy?.gdp <= 5e11).map(([code]) => code).sort();
+        return { count: expected.length, matches: currentPanelState.countries.map(getCountryCodeByObject).sort().join() === expected.join() };
+      }), { count: 9, matches: true }, "both numeric conditions and Asia must hold in the real results");
+      await closeCountryPanel(page);
+
+      assert.deepEqual(atlasRequests, { module: 0, timeline: 0 }, "atlas must stay out of startup and regular search");
+      await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+      await page.locator("#open-history-atlas-button").press("Enter");
+      const atlas = page.locator("#history-atlas");
+      await atlas.locator("[name=period]").fill("1783");
+      await atlas.locator("[name=country]").selectOption("USA");
+      await atlas.locator("[name=category]").selectOption("conflict");
+      await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
+      const florida = atlas.getByRole("button", { name: /Alliance y el Sybil/ });
+      await florida.press("Enter");
+      assert.match(await atlas.locator("article").textContent(), /referencias.*fronteras/);
+      assert.ok(await atlas.getByRole("button", { name: "Reino Unido", exact: true }).isVisible());
+      await atlas.getByRole("button", { name: "Volver a la cronología" }).press("Enter");
+      assert.ok(await florida.evaluate(element => document.activeElement === element));
+      await florida.press("Enter");
+      await atlas.getByRole("button", { name: "Destacar en el mapa actual" }).click();
+      await atlas.waitFor({ state: "detached" });
+      assert.ok(await page.evaluate(() => selectedLayers.some(layer => layer.code === "USA")));
+      assert.deepEqual(atlasRequests, { module: 1, timeline: 1 });
 
       for (const [id, content] of panels) {
         // Native details state must still expose the existing workspace without CSS overrides.

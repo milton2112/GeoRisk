@@ -35,7 +35,7 @@
     <button id="map-search-button" type="button">Buscar</button>
     <button id="save-search-button" type="button" title="Guardar busqueda">&#9733;</button>
     <div id="search-suggestions" hidden></div>
-    <div id="search-query-chips" hidden></div>
+    <div id="search-query-chips" aria-live="polite" hidden></div>
     <div id="search-memory" hidden>
       <div class="search-memory-block">
         <strong id="search-history-title">Recientes</strong>
@@ -233,6 +233,7 @@
           <button id="open-intro-button" type="button">Portada</button>
           <button id="open-health-button" type="button">Salud dataset</button>
           <button id="open-risk-radar-button" type="button">Radar riesgo</button>
+          <button id="open-history-atlas-button" type="button">Atlas histórico</button>
           <button id="open-conflict-audit-button" type="button">Calidad conflictos</button>
           <button id="open-project-audit-button" type="button">Estado proyecto</button>
           <button id="open-performance-button" type="button">Rendimiento</button>

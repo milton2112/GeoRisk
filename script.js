@@ -98,6 +98,7 @@ function createFallbackSearchCache() {
 }
 
 const DEFERRED_UI_MODULES = {
+  historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
   compare: `./app-compare-ui.js?v=${APP_VERSION}`,
   quiz: `./app-quiz-ui.js?v=${APP_VERSION}`,
@@ -1151,6 +1152,42 @@ function closeProductModal() {
   }
   modal.hidden = true;
   syncModalOpenState();
+  document.getElementById("history-atlas")?.remove();
+}
+
+let historicalTimelineRequest;
+
+async function openHistoricalAtlas() {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Historical atlas" : "Atlas histórico",
+    `<div id="history-atlas"><p role="status">${en ? "Loading the timeline…" : "Cargando la cronología…"}</p></div>`);
+  const root = document.getElementById("history-atlas");
+  const isCurrent = () => root?.isConnected && !document.getElementById("product-modal").hidden;
+  try {
+    const loaded = await ensureDeferredUiModule("historyAtlas");
+    if (!isCurrent()) return;
+    if (!loaded) throw new Error("Historical atlas module unavailable");
+    historicalTimelineRequest ||= fetchCountryDataJson(`./data/timeline_index.json?v=${APP_VERSION}`, Array.isArray)
+      .catch(error => { historicalTimelineRequest = null; throw error; });
+    const rows = await historicalTimelineRequest;
+    if (!isCurrent()) return;
+    window.GeoRiskHistoryAtlas.mountHistoryAtlas(root, rows, {
+      countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
+      canHighlight: code => countryLayers.has(code),
+      openCountry: code => { closeProductModal(); void openCountryByCode(code); },
+      highlight: codes => { closeProductModal(); selectCountryGroupLayers(codes.map(code => countriesData[code])); },
+      openConflict: event => {
+        closeProductModal();
+        openConflictModal(registerConflictModal({ name: event.title, startYear: event.year, endYear: event.endYear }));
+      }
+    });
+  } catch (error) {
+    if (!isCurrent()) return;
+    console.warn("No se pudo abrir el atlas histórico:", error);
+    root.innerHTML = `<p role="status">${en ? "The timeline could not load. Check your connection." : "No se pudo cargar la cronología. Revisá la conexión."}</p>
+      <button class="panel-action-button" type="button">${en ? "Retry" : "Reintentar"}</button>`;
+    root.querySelector("button").addEventListener("click", openHistoricalAtlas, { once: true });
+  }
 }
 
 function formatApproxBytes(bytes) {
@@ -5397,15 +5434,7 @@ function assignBattlesToCampaigns(campaigns, battles) {
 }
 
 function buildConflictGroups(conflicts) {
-  const cleanedConflicts = sortConflicts(
-    conflicts
-      .map(normalizeConflictForDisplay)
-      .filter(Boolean)
-      .filter(
-        (conflict, index, list) =>
-          index === list.findIndex(item => conflictDedupKey(item) === conflictDedupKey(conflict))
-      )
-  );
+  const cleanedConflicts = sortConflicts(uniqueBy(conflicts.map(normalizeConflictForDisplay), conflictDedupKey));
 
   const groupedWars = [];
   const standalone = [];
@@ -7164,13 +7193,14 @@ function saveCurrentSearch(query) {
   renderSearchMemory();
 }
 
-function renderSearchQueryChips(filters = null) {
+function renderSearchQueryChips(filters = null, noResults = false) {
   const container = document.getElementById("search-query-chips");
   if (!container) {
     return;
   }
 
   const chips = [];
+  if (noResults) chips.push(currentLanguage === "en" ? "No matches. Edit the query or remove a condition." : "Sin coincidencias. Editá la consulta o quitá una condición.");
   if (filters?.continent) chips.push(translateContinentName(filters.continent));
   if (filters?.religion) chips.push(filters.religion);
   if (filters?.system) chips.push(filters.system.replace(/^__|__$/g, ""));
@@ -7183,7 +7213,14 @@ function renderSearchQueryChips(filters = null) {
   if (filters?.metropole) chips.push(`${currentLanguage === "en" ? "Metropole" : "Metropoli"}: ${filters.metropole}`);
   if (filters?.period) chips.push(filters.period);
   if (filters?.conflict) chips.push(filters.conflict);
-  if (filters?.minPopulation) chips.push(`${currentLanguage === "en" ? "Min" : "Min"} ${compactNumber(filters.minPopulation)}`);
+  if (filters?.minPopulation && !filters.numeric?.some(item => item.metric === "population")) chips.push(`Min ${compactNumber(filters.minPopulation)}`);
+  const metricLabels = currentLanguage === "en"
+    ? { population: "Population", gdp: "GDP (US$)", gdpPerCapita: "GDP per capita (US$)", formation: "Formation year" }
+    : { population: "Población", gdp: "PBI (US$)", gdpPerCapita: "PBI per cápita (US$)", formation: "Año de formación" };
+  for (const item of filters?.numeric || []) {
+    const dateOrNumber = item.metric === "formation" ? formatHistoricalYear : formatNumber;
+    chips.push(`${metricLabels[item.metric]} ${item.op === "between" ? `${dateOrNumber(item.min)}–${dateOrNumber(item.max)}` : `${item.op} ${dateOrNumber(item.min)}`}`);
+  }
 
   if (!chips.length) {
     container.hidden = true;
@@ -10764,6 +10801,7 @@ function setupSavedViewControls() {
   introButton?.addEventListener("click", () => openIntroModal());
   healthButton?.addEventListener("click", () => renderDatasetHealthPanel());
   riskRadarButton?.addEventListener("click", () => renderRiskRadarPanel());
+  document.getElementById("open-history-atlas-button")?.addEventListener("click", openHistoricalAtlas);
   conflictAuditButton?.addEventListener("click", () => renderConflictAuditPanel());
   projectAuditButton?.addEventListener("click", () => renderProjectAuditPanel());
   performanceButton?.addEventListener("click", () => renderPerformancePanel());
@@ -11728,6 +11766,7 @@ function getFilteredCountries(filters = getFilterState()) {
     if (filters.minPopulation && (country.general?.population || 0) < filters.minPopulation) {
       return false;
     }
+    if (filters.numeric?.length && !searchCore.matchesNumericFilters(country, filters.numeric)) return false;
 
     return true;
   });
@@ -12519,13 +12558,13 @@ async function searchMap() {
     document.getElementById("filter-rival-select").value = semanticFilters.rival;
     document.getElementById("filter-population-select").value = semanticFilters.minPopulation ? String(semanticFilters.minPopulation) : "";
     const semanticCountries = getFilteredCountries(semanticFilters).sort((a, b) => a.name.localeCompare(b.name, "es"));
-    renderSelectableCountryGroup(
+    const hasMatches = renderSelectableCountryGroup(
       rawQuery,
       currentLanguage === "en" ? "Semantic search result" : "Resultado semantico",
       semanticCountries
     );
     pushSearchHistory(rawQuery);
-    renderSearchQueryChips(semanticFilters);
+    renderSearchQueryChips(semanticFilters, !hasMatches);
     dismissSearchInput();
     return;
   }
@@ -14786,12 +14825,11 @@ function getCompareSelectionList(filterText = "") {
 
 function getComparisonBenchmark(country) {
   const world = getCountryValues();
-  const continentPeers = world.filter(item => item.continent === country.continent);
-  const peers = compareBenchmarkMode === "continent" ? continentPeers : world;
+  const peers = compareBenchmarkMode === "continent" ? world.filter(item => item.continent === country.continent) : world;
   return {
-    populationAvg: peers.reduce((sum, item) => sum + (item.general?.population || 0), 0) / Math.max(peers.length, 1),
-    gdpPcAvg: peers.reduce((sum, item) => sum + (item.economy?.gdpPerCapita || 0), 0) / Math.max(peers.length, 1),
-    orgAvg: peers.reduce((sum, item) => sum + getCountryOrganizationCount(item), 0) / Math.max(peers.length, 1),
+    populationAvg: compareUi.benchmarkMean(peers, item => item.general?.population),
+    gdpPcAvg: compareUi.benchmarkMean(peers, item => item.economy?.gdpPerCapita),
+    populationUnit: currentLanguage === "en" ? "people" : "hab.",
     label: compareBenchmarkMode === "continent"
       ? (currentLanguage === "en" ? "Continental benchmark" : "Benchmark continental")
       : (currentLanguage === "en" ? "World benchmark" : "Benchmark mundial")
@@ -14955,7 +14993,8 @@ function setupCompareControls() {
       t,
       getCountryBlocLabel,
       getComparisonBenchmark,
-      formatPercentage
+      formatPercentage,
+      formatNumber
     );
     const timelineSummary = buildCompareTimelineSummary(compareSelection);
 
@@ -14967,6 +15006,7 @@ function setupCompareControls() {
       </div>
       <div class="compare-radar-wrap">${buildCompareRadarSVG(radarEntries)}</div>
       <div class="compare-country-cards">${cards}</div>
+      <p class="compare-note">${currentLanguage === "en" ? "Benchmark means use countries with data. Observation dates may differ." : "Los promedios de referencia solo incluyen países con datos. Las fechas de observación pueden diferir."}</p>
       ${timelineSummary}
     `;
 

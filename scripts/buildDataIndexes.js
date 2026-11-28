@@ -158,8 +158,8 @@ function getTimelineEvents(country = {}, code = "") {
     base.push({
       country: code,
       year,
-      type: event.type || "evento",
-      title: event.title || event.name || event.description || "Evento historico",
+      type: event.type || event.category || "evento",
+      title: event.title || event.name || event.description || event.text || "Evento historico",
       source: "history.events"
     });
   });

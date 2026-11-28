@@ -21,12 +21,29 @@
     `;
   }
 
-  function buildCountryCards(compareSelection, countriesData, escapeHtml, renderFlagVisual, translateContinentName, t, getCountryBlocLabel, getComparisonBenchmark, formatPercentage) {
+  function benchmarkMean(peers, getValue) {
+    let sum = 0;
+    let count = 0;
+    for (const peer of peers) {
+      const value = getValue(peer);
+      if (Number.isFinite(value) && value > 0) {
+        sum += value;
+        count++;
+      }
+    }
+    return count ? sum / count : null;
+  }
+
+  function buildCountryCards(compareSelection, countriesData, escapeHtml, renderFlagVisual, translateContinentName, t, getCountryBlocLabel, getComparisonBenchmark, formatPercentage, formatNumber) {
+    const renderGap = (value, reference, unit) => {
+      if (!Number.isFinite(value) || value <= 0 || !Number.isFinite(reference) || reference <= 0) return escapeHtml(t("noData"));
+      const delta = value - reference;
+      const sign = delta > 0 ? "+" : "";
+      return escapeHtml(`${sign}${formatNumber(Math.round(delta))} ${unit} (${sign}${formatPercentage(delta / reference * 100)})`);
+    };
     return compareSelection.map(code => {
       const country = countriesData[code];
       const benchmark = getComparisonBenchmark(country);
-      const populationDelta = benchmark.populationAvg ? (((country.general?.population || 0) - benchmark.populationAvg) / benchmark.populationAvg) * 100 : 0;
-      const gdpDelta = benchmark.gdpPcAvg ? (((country.economy?.gdpPerCapita || 0) - benchmark.gdpPcAvg) / benchmark.gdpPcAvg) * 100 : 0;
       return `
         <div class="compare-country-card">
           <div class="compare-country-flag">${renderFlagVisual(code, country.name, "compare-country-flag-badge")}</div>
@@ -35,14 +52,15 @@
           <div class="compare-country-meta">${escapeHtml(translateContinentName(country.continent))}</div>
           <div class="compare-country-meta">${escapeHtml(country.politics?.system || t("noData"))}</div>
           <div class="compare-country-meta">${escapeHtml(getCountryBlocLabel(country))}</div>
+          <div class="compare-country-meta">${escapeHtml(benchmark.label)}</div>
           <div class="compare-benchmark-grid">
             <div class="compare-benchmark-card">
               <strong>${t("comparePopulation")}</strong>
-              <span>${formatPercentage(populationDelta)}</span>
+              <span>${renderGap(country.general?.population, benchmark.populationAvg, benchmark.populationUnit)}</span>
             </div>
             <div class="compare-benchmark-card">
               <strong>${t("compareGdpPerCapita")}</strong>
-              <span>${formatPercentage(gdpDelta)}</span>
+              <span>${renderGap(country.economy?.gdpPerCapita, benchmark.gdpPcAvg, "US$")}</span>
             </div>
           </div>
         </div>
@@ -170,6 +188,7 @@
     buildCompareChips,
     buildLightCards,
     buildCountryCards,
+    benchmarkMean,
     buildComparisonModel,
     buildProfessionalSections,
     getPresetCountries

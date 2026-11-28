@@ -13,11 +13,14 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 
 | Trabajo | Valor y prioridad | Complejidad y requisitos | Costo o riesgo por comprobar |
 | --- | --- | --- | --- |
-| Reproducir disponibilidad del overlay con el entorno de CI | Alto, primero para cerrar estabilidad | Media. SHA, Chromium, GPU y entradas equivalentes | Mantener calidad y plazos. Separar evidencias de Windows y Linux. |
+| Reducir la dependencia de workers remotos de Cesium | Alto para estabilidad | Media/alta. El bloqueo de workers reproduce el timeout en Windows. Evaluar empaquetado local mínimo y repetir en Chromium Linux | Conservar licencias, huellas, geometría y plazos. Medir bytes, startup, caché y recuperación sin red antes de integrar. |
 | Resolver Batalla de Vinh y Operación Batalla por la Restauración de la Dignidad | Alto para trazabilidad | Media. Fechas y fuentes que acrediten identidad y jerarquía | Mantener entradas provisionales si la evidencia es insuficiente. Preservar originales, aliases y regeneraciones. |
 | Medir y dividir la vista Militar de USA si hay beneficio | Alto para consultas en equipos modestos | Media. Capturar bytes, preparación y DOM y comparar una apertura equivalente | Más fragmentos implican red adicional y estados de recuperación. Verificar navegación, exportación y offline. |
 | Consulta de fichas sin motor | Alto para disponibilidad offline | Media/alta. Prototipo con el índice actual y un punto de entrada accesible | Conservar mapa como vista principal y el precaché dentro del presupuesto. Evitar poblar dos árboles de UI al arranque. |
-| Atlas temporal y observatorio explicable | Alto, después de estabilizar los contratos de datos | Alta. Años, unidades, fuentes, incertidumbre y cobertura. Usar índices existentes | Evitar aplicar fronteras actuales al pasado o presentar proxies como predicciones. Cargar cada vista al abrirla. |
+| Ampliar el atlas temporal y el observatorio explicable | Alto, sobre el atlas global del ciclo 2 | Alta. Agregar comparación de períodos, más detalle con fuentes y cobertura de metadatos | Evitar aplicar fronteras actuales al pasado o presentar proxies como predicciones. Cargar cada vista al abrirla. |
+| Perfeccionar búsqueda y comparación | Alto para análisis de indicadores | Media. Filtros numéricos editables por separado, tolerancia ortográfica y CSV con procedencia por indicador | Validar unidades, fecha de observación y contratos de datos antes de exportar. |
+
+En el ciclo 2 se midieron las tres fichas prioritarias. El mayor costo observado fue el procesamiento de conflictos y se redujo sin dividir archivos. Si Militar de EE. UU. sigue siendo lento en equipos modestos, perfilar la normalización y la preparación del árbol antes de reconsiderar la fragmentación.
 
 ## Cambios de tandas anteriores
 
