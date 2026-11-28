@@ -1,6 +1,12 @@
 # GeoRisk Roadmap
 
-Las prioridades de ejecución, mediciones y dependencias se mantienen en [BACKLOG.md](BACKLOG.md). Este documento conserva las líneas de evolución del producto.
+La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) define la visión. El [registro de progreso](DEVELOPMENT_PROGRESS.md) muestra lo implementado y su evidencia. Las tareas, prioridades y dependencias operativas tienen un único registro en [BACKLOG.md](BACKLOG.md).
+
+## Punto de partida del ciclo 3
+
+Los ciclos 1 y 2 dejaron operativa la primera versión del Atlas histórico global, búsqueda con condiciones numéricas y un comparador con brechas de población y PBI per cápita. Se redujo el tiempo observado de apertura de Militar en las fichas de EE. UU. y Reino Unido. El gate local del ciclo 2 pasó con una observación por una tarea larga en móvil emulado. El diagnóstico reprodujo en Windows el bloqueo al perder acceso a los workers remotos de Cesium. La causa en Linux sigue abierta.
+
+La secuencia es estabilizar el arranque y medir la disponibilidad sin red, fortalecer los contratos de procedencia, y ampliar atlas, comparador y observatorio sobre esa base. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada. Las líneas siguientes conservan el alcance de evolución, con su estado detallado en la matriz.
 
 ## Prioridad alta
 
@@ -20,7 +26,7 @@ Las prioridades de ejecución, mediciones y dependencias se mantienen en [BACKLO
 
 ## Mapa y rendimiento
 
-- Calidad adaptativa por FPS.
+- Validar y refinar la calidad adaptativa por FPS que ya ofrece el mapa.
 - Diferenciar todavia mas el render 2D y 3D.
 - Mejorar transiciones, hover y click por dispositivo.
 - Ajustar fronteras, etiquetas y capas tematicas.
@@ -29,9 +35,9 @@ Las prioridades de ejecución, mediciones y dependencias se mantienen en [BACKLO
 
 - Pulido final de paneles, hubs y modales.
 - Exportacion mas profesional.
-- Modo docente/presentacion.
+- Ampliar los modos docente y de presentación existentes.
 - Busqueda semantica mas natural.
-- Vistas guardadas y atajos mas ricos.
+- Ampliar las vistas guardadas y atajos existentes.
 
 ## Arquitectura
 
