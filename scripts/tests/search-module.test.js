@@ -73,6 +73,13 @@ const naturalOrganizations = search.parseNaturalQuery("paises con mas organizaci
 });
 assert.equal(naturalOrganizations.metric, "organizations", "debe resolver rankings de organizaciones sin fallback duplicado");
 
+for (const query of ["países con mayor PBI per cápita", "countries by GDP per capita"]) {
+  assert.equal(search.parseNaturalQuery(query).metric, "gdpPerCapita");
+}
+assert.equal(search.parseNaturalQuery("países con mayor PBI").metric, "gdp");
+assert.equal(search.parseNaturalQuery("países con más guerras activas").metric, "activeConflicts");
+assert.equal(search.parseNaturalQuery("países con más guerras").metric, "conflicts");
+
 const aliasContext = {
   countries: new Map([["argentina", "ARG"]]),
   countryNames: { ARG: { name: "Argentina" } },
@@ -116,6 +123,13 @@ assert.equal(semanticReligion.continent, "Asia", "filtros semanticos deben resol
 assert.equal(semanticReligion.religion, "Islam", "filtros semanticos deben resolver religion");
 assert.equal(semanticReligion.minPopulation, 50000000, "filtros semanticos deben resolver poblacion minima");
 
+for (const query of ["Países de Asia con más de 20 millones de población", "Countries in Asia with a population of more than 20 million"]) {
+  assert.equal(search.parseNaturalQuery(query, semanticContext), null, "el umbral explícito debe conservarse en lugar de activar un ranking de población");
+  const filters = search.parseSemanticFilters(query, semanticContext);
+  assert.equal(filters.continent, "Asia");
+  assert.equal(filters.minPopulation, 20000000);
+}
+
 const semanticContinentOnly = search.parseSemanticFilters("paises de Asia", semanticContext);
 assert.equal(semanticContinentOnly.continent, "Asia", "una consulta simple por continente debe abrir el grupo de paises");
 
@@ -130,6 +144,21 @@ assert.equal(semanticHistory.period, "Siglo XXI", "debe reconocer periodos histo
 
 const semanticConflict = search.parseSemanticFilters("paises de Asia en guerra civil", semanticContext);
 assert.equal(semanticConflict.conflict, "Guerra civil", "debe reconocer conflictos desde aliases diferidos");
+
+const recoveryContext = vm.createContext({ window: {}, console: { warn() {} } });
+vm.runInContext(source, recoveryContext);
+const recoverSearch = recoveryContext.window.GeoRiskSearch;
+let conflictRequests = 0;
+const recovery = { fetchResourceCached: async () => {
+  if (++conflictRequests === 1) throw new Error("sin conexión");
+  return [{ name: "Guerra de las Malvinas" }];
+} };
+const lookup = () => recoverSearch.findPublicConflictIndexEntry("Guerra de las Malvinas", recovery);
+assert.deepEqual(await Promise.all([lookup(), lookup()]), [null, null]);
+assert.equal(conflictRequests, 1, "las consultas simultáneas comparten el intento fallido");
+assert.equal((await lookup()).name, "Guerra de las Malvinas", "la siguiente búsqueda explícita puede recuperar el índice");
+assert.equal((await lookup()).name, "Guerra de las Malvinas");
+assert.equal(conflictRequests, 2, "el éxito se reutiliza sin otra descarga");
 
 const publicConflict = await search.findPublicConflictIndexEntry("Guerra de las Malvinas", {
   appVersion: "test",

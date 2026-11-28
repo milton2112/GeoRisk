@@ -122,6 +122,7 @@ Use this flow:
 
 ## Module Dependency Rules
 
+- `app-search.js` distingue filtros de población explícitos de rankings y conserva la recuperación del índice de conflictos en la siguiente acción del usuario. Una descarga en curso se comparte. El filtrado semántico usa las facetas interpretadas incluso cuando no hay coincidencias. Para el ranking por consulta, `script.js` calcula los puntajes después de filtrar, una vez por candidato, y usa un conjunto temporal para la membresía cuando se solicita una organización.
 - Apply `GREEN_CODING.md` to resource decisions. Geometry is prepared only for the requested mode; Save-Data keeps simplified borders. FPS polling is limited to visible camera motion within the startup window; the render-recovery watchdog is visibility-bound and disposed on terminal failure.
 - The orchestrator owns one page-lifetime reduced-motion media query/listener. It disables animated camera focus/morphs and suppresses persisted auto-rotation on startup without overwriting the stored choice; explicit rotation remains opt-in. A live change completes pending flights/morphs and stops rotation without polling.
 - Pure modules should not fetch data or touch global DOM.

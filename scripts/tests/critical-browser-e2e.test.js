@@ -2960,6 +2960,19 @@ async function testBackgroundPanels(browser, baseUrl) {
       assert.equal(startupRequests.search, 1, "advanced search imports once on actual use");
       assert.equal(startupRequests.aliases, 0, "category searches do not need heavy conflict aliases");
 
+      const populationQuery = "Países de Asia con más de 20 millones de población";
+      await submitSearch(page, populationQuery);
+      await page.waitForFunction(title => currentPanelState.type === "group" && currentPanelState.title === title &&
+        !document.getElementById("country-modal").hidden, populationQuery);
+      const populationGroup = await page.evaluate(() => ({
+        eligible: currentPanelState.countries.length > 0 && currentPanelState.countries.every(country =>
+          country.continent === "Asia" && country.general.population >= 20000000),
+        ranking: currentPanelState.descriptor === "Consulta natural de ranking",
+        minimum: document.getElementById("filter-population-select").value
+      }));
+      assert.deepEqual(populationGroup, { eligible: true, ranking: false, minimum: "20000000" });
+      await closeCountryPanel(page);
+
       for (const [id, content] of panels) {
         // Native details state must still expose the existing workspace without CSS overrides.
         await page.locator(`#${id}`).evaluate(element => { element.open = true; });

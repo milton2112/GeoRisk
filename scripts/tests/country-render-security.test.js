@@ -47,6 +47,23 @@ assertText(context.renderLanguages({ languages: [payload] }), "languages");
 assertText(context.renderCities({ cities: [{ name: payload }] }), "cities");
 assertText(context.renderRivals([{ name: payload, type: "actual" }]), "rivals");
 
+const searchPanel = { innerHTML: "" };
+Object.assign(context, {
+  countryPanelRenderToken: 0,
+  currentPanelState: {},
+  document: { getElementById: () => searchPanel },
+  renderNewsHub() {}, renderThemeSummary() {}, openCountryModal() {}, closeCountryModal() {},
+  buildAggregateTimeline: () => [], renderCountryActionList: () => "", renderTimelineCollection: () => ""
+});
+for (const [start, end] of [["function renderEmpty(", "function getRenderProfileLabel("], ["function renderGroupSelection(", "function buildTimeline("]]) {
+  vm.runInContext(source.slice(source.indexOf(start), source.indexOf(end)), context);
+}
+context.renderEmpty(literal);
+assert.ok(searchPanel.innerHTML.includes(`<h2>${context.escapeHtml(literal)}</h2>`), "empty search heading preserves literal text");
+context.renderGroupSelection(literal, literal, []);
+assert.ok(searchPanel.innerHTML.includes(`<h2>${context.escapeHtml(literal)}</h2>`), "search results heading preserves literal text");
+assert.ok(searchPanel.innerHTML.includes(`<b>${context.escapeHtml(literal)}:</b>`), "search results descriptor preserves literal text");
+
 const capital = context.renderCapitalProfiles({ capitals: [{ name: literal, role: literal, population: 1234 }] });
 assert.ok(capital.includes(context.escapeHtml(literal)), "capital names and roles must be escaped exactly once");
 assert.ok(!capital.includes("&amp;amp;"), "capital names must not show HTML entities");

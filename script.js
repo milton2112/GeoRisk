@@ -6891,7 +6891,7 @@ function renderEmpty(name) {
   countryPanelRenderToken += 1;
   currentPanelState = { type: "empty", name };
   document.getElementById("country-panel").innerHTML = `
-    <h2>${name}</h2>
+    <h2>${escapeHtml(name)}</h2>
     <div class="empty-state-card">
       <strong>${currentLanguage === "en" ? "Profile not curated yet" : "Ficha todavia no curada"}</strong>
       <p>${currentLanguage === "en"
@@ -9356,7 +9356,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
   const totalConflicts = countries.reduce((sum, country) => sum + getCountryConflictCount(country), 0);
   const aggregateTimeline = buildAggregateTimeline(countries, title);
   document.getElementById("country-panel").innerHTML = `
-    <h2>${title}</h2>
+    <h2>${escapeHtml(title)}</h2>
     <div class="country-overview-grid relation-overview-grid">
       <div class="overview-card">
         <span class="overview-label">${currentLanguage === "en" ? "Population" : "Poblacion"}</span>
@@ -9377,7 +9377,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     </div>
     <p><b>${currentLanguage === "en" ? "Shown total population" : "Poblacion total mostrada"}:</b> ${formatNumber(totalPopulation)}</p>
     <p><b>${currentLanguage === "en" ? "Countries and territories found" : "Paises y territorios encontrados"}:</b> ${countries.length}</p>
-    <p><b>${descriptor}:</b></p>
+    <p><b>${escapeHtml(descriptor)}:</b></p>
     ${conflictModalKey ? `<div class="panel-actions-row group-selection-action"><button type="button" class="panel-action-button" data-conflict-key="${escapeHtml(conflictModalKey)}">${currentLanguage === "en" ? "Open conflict profile" : "Abrir ficha del conflicto"}</button></div>` : ""}
     ${renderCountryActionList(countries, country => country.continent ? translateContinentName(country.continent) : "")}
     <p><b>${currentLanguage === "en" ? "Shared timeline" : "Timeline compartido"}:</b></p>
@@ -12264,19 +12264,22 @@ function getCountryMetricValue(country, metric) {
 
 function getCountriesForNaturalRanking(naturalQuery) {
   const filters = naturalQuery?.filters || {};
+  const organizationMembers = filters.organization ? new Set(getCountriesByOrganization(filters.organization)) : null;
   return getCountryValues()
     .filter(country => {
       if (filters.continent && country.continent !== filters.continent) return false;
       if (filters.religion && !isReligionMajorityInCountry(country, filters.religion)) return false;
       if (filters.system && normalizePoliticalSystemCategory(country.politics?.system) !== normalizePoliticalSystemCategory(filters.system)) return false;
-      if (filters.organization && !getCountriesByOrganization(filters.organization).includes(country)) return false;
+      if (organizationMembers && !organizationMembers.has(country)) return false;
       if (filters.bloc && !getCountryBlocs(country).some(bloc => normalizeText(bloc) === normalizeText(filters.bloc))) return false;
       if (filters.rival && !(country.politics?.rivals || []).some(rival => normalizeCategoryLabel(rival?.name || rival) === filters.rival)) return false;
       return true;
     })
-    .filter(country => getCountryMetricValue(country, naturalQuery.metric) > 0)
-    .sort((a, b) => getCountryMetricValue(b, naturalQuery.metric) - getCountryMetricValue(a, naturalQuery.metric))
-    .slice(0, 15);
+    .map(country => ({ country, score: getCountryMetricValue(country, naturalQuery.metric) }))
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 15)
+    .map(item => item.country);
 }
 
 function renderNaturalRankingSearch(rawQuery, naturalQuery) {
@@ -12516,17 +12519,11 @@ async function searchMap() {
     document.getElementById("filter-rival-select").value = semanticFilters.rival;
     document.getElementById("filter-population-select").value = semanticFilters.minPopulation ? String(semanticFilters.minPopulation) : "";
     const semanticCountries = getFilteredCountries(semanticFilters).sort((a, b) => a.name.localeCompare(b.name, "es"));
-    if (renderSelectableCountryGroup(
+    renderSelectableCountryGroup(
       rawQuery,
       currentLanguage === "en" ? "Semantic search result" : "Resultado semantico",
       semanticCountries
-    )) {
-      pushSearchHistory(rawQuery);
-      renderSearchQueryChips(semanticFilters);
-      dismissSearchInput();
-      return;
-    }
-    applyFilters();
+    );
     pushSearchHistory(rawQuery);
     renderSearchQueryChips(semanticFilters);
     dismissSearchInput();

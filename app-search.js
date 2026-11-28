@@ -34,16 +34,23 @@
     ["rival", "rivals"]
   ];
   const METRIC_ALIASES = [
-    { metric: "conflicts", pattern: /(mas conflictos|more conflicts|conflictivos|guerras|wars)/ },
     { metric: "activeConflicts", pattern: /(conflictos activos|active conflicts|guerras activas)/ },
+    { metric: "conflicts", pattern: /(mas conflictos|more conflicts|conflictivos|guerras|wars)/ },
     { metric: "organizations", pattern: /(mas organizaciones|more organizations|organizaciones|organizations)/ },
     { metric: "population", pattern: /(mas poblacion|mayor poblacion|population|poblacion)/ },
-    { metric: "gdp", pattern: /(mayor pbi|mayor pib|gdp|economia mas grande)/ },
     { metric: "gdpPerCapita", pattern: /(pbi per capita|pib per capita|gdp per capita|riqueza per capita)/ },
+    { metric: "gdp", pattern: /(mayor pbi|mayor pib|gdp|economia mas grande)/ },
     { metric: "military", pattern: /(presion militar|militares|personal militar|military pressure|military)/ },
     { metric: "fragility", pattern: /(fragilidad|fragiles|fragile|fragility|riesgo)/ },
     { metric: "diplomacy", pattern: /(diplomatico|diplomacia|diplomatic|diplomacy)/ },
     { metric: "dataQuality", pattern: /(calidad de datos|data quality|mejor curados|curaduria)/ }
+  ];
+  const POPULATION_FILTERS = [
+    { pattern: /\b(?:mas de 100 millones|more than 100 million)\b/, value: 100000000 },
+    { pattern: /\b(?:mas de 50 millones|more than 50 million)\b/, value: 50000000 },
+    { pattern: /\b(?:mas de 20 millones|more than 20 million)\b/, value: 20000000 },
+    { pattern: /\b(?:mas de 10 millones|more than 10 million)\b/, value: 10000000 },
+    { pattern: /\b(?:mas de 1 millon|more than 1 million)\b/, value: 1000000 }
   ];
   let publicConflictIndexPromise = null;
 
@@ -212,6 +219,7 @@
           searchKeys: getPublicConflictSearchKeys(entry?.name, translateConflictName)
         })))
         .catch(error => {
+          publicConflictIndexPromise = null;
           console.warn("No se pudo cargar el indice publico de conflictos:", error);
           return [];
         });
@@ -228,7 +236,7 @@
   function parseNaturalQuery(rawQuery = "", context = {}) {
     const normalized = normalizeText(rawQuery);
     const metricMatch = METRIC_ALIASES.find(item => item.pattern.test(normalized));
-    if (!metricMatch) return null;
+    if (!metricMatch || (metricMatch.metric === "population" && POPULATION_FILTERS.some(item => item.pattern.test(normalized)))) return null;
     const filters = {
       continent: findAliasValue(normalized, [{ entries: context.continents || [] }]),
       religion: findAliasValue(normalized, [{ entries: context.religions || [] }]),
@@ -357,14 +365,7 @@
       filters.religion = "Hinduismo";
     }
 
-    const populationMatchers = [
-      { pattern: /mas de 100 millones|more than 100 million/, value: 100000000 },
-      { pattern: /mas de 50 millones|more than 50 million/, value: 50000000 },
-      { pattern: /mas de 20 millones|more than 20 million/, value: 20000000 },
-      { pattern: /mas de 10 millones|more than 10 million/, value: 10000000 },
-      { pattern: /mas de 1 millon|more than 1 million/, value: 1000000 }
-    ];
-    const populationMatch = populationMatchers.find(item => item.pattern.test(normalized));
+    const populationMatch = POPULATION_FILTERS.find(item => item.pattern.test(normalized));
     if (populationMatch) {
       filters.minPopulation = populationMatch.value;
     }

@@ -77,7 +77,7 @@ La app mantiene indices publicos compactos para arranque y busqueda:
 - `data/country_weights.json`
 - `data/conflicts/details_index.json`
 
-Los datos internos, reportes de auditoria y datasets completos quedan marcados en `data/data_manifest.json` para excluirlos de un build de produccion cuando exista pipeline formal.
+`npm run build:prod` genera `dist/public` con la lista de archivos de `scripts/lib/public-assets.js`. Excluye los datos internos, los reportes de auditoría y los datasets completos. El workflow de GitHub Actions valida esa salida y la publica en Pages desde `main` cuando pasa el gate.
 
 ## Próximos pasos recomendados
 

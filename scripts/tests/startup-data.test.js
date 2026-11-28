@@ -92,6 +92,16 @@ let largestCountryShard = 0;
 for (const file of perCountryFiles) {
   const countryShardPath = path.join(perCountryDir, file);
   const countryShard = await fs.readJson(countryShardPath);
+  const code = path.basename(file, ".json");
+  const military = countryShard.military;
+  const aggregateCount = full[code]?.military?.conflicts?.length ?? 0;
+  const fullList = military?.conflictsComplete === false
+    ? await fs.readJson(path.join(perCountryConflictsDir, file))
+    : (military?.conflicts ?? []);
+  assert.equal(countryShard.metadata?.provenance?.code, code, `${code} debe conservar el código de procedencia`);
+  assert.equal(index[code]?.military?.conflictCount, aggregateCount, `${code} debe publicar la cuenta del agregado en el índice inicial`);
+  assert.equal(military?.conflictCount, aggregateCount, `${code} debe anunciar la misma cuenta en la ficha`);
+  assert.equal(fullList.length, aggregateCount, `${code} debe entregar la lista completa en la ficha o su fragmento`);
   largestCountryShard = Math.max(largestCountryShard, (await fs.stat(countryShardPath)).size);
   assert.ok(!Object.hasOwn(countryShard, "conflicts"), `${file} no debe duplicar conflictos en raiz`);
   for (const conflict of countryShard.military?.conflicts || []) {

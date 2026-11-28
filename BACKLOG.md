@@ -2,17 +2,24 @@
 
 Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las auditorias locales, pruebas de release, reportes de datos y problemas visibles reportados durante uso real.
 
-## Estado auditado
+## Estado auditado el 28 de noviembre de 2026
 
-- Estado general: operativo, sin issues criticos en `reports/project-audit.json`.
-- Arranque critico: 977 KB, bajo el limite de 1 MB pero todavia cerca del umbral.
-- `script.js`: 692.317 bytes, bajo el limite de 700 KB pero muy cerca del umbral.
-- `countries_index.json`: 168 KB, bajo el limite de 240 KB.
-- Auditoria de conflictos: 2002 conflictos escaneados, 0 alertas.
-- Consistencia semantica de conflictos: 0 cerrados marcados activos, 0 `ongoing:false` con `active:true`, 0 rangos de fecha invalidos, 0 acciones historicas abiertas, 0 textos narrativos `"null"`, 0 regiones sospechosas detectadas.
-- Fichas grandes detectadas: USA, GBR y FRA superan el umbral de peso por volumen de conflictos, organizaciones y rivalidades.
+- `reports/project-audit.json` pasó sus controles estáticos. `reports/feature-health.json` confirmó los contratos de 10/10 áreas. El estado del gate se verifica por separado para la revisión exacta.
+- El núcleo local pasa el presupuesto de 1 MiB. `script.js` ocupa 594.537 de 700.000 bytes y `countries_index.json` 144.226 de 240.000. Usar `reports/startup-assets.json` para separar núcleo, motor y recursos diferidos.
+- La auditoría del 26 de noviembre registra 1.999 conflictos, 0 alertas estructurales, 2 jerarquías provisionales y 70 registros sin fecha. La auditoría del proyecto revisó 4.231 apariciones de conflictos de países o detalles sin activar sus alertas de consistencia semántica. Son conteos con alcances distintos.
+- Las fichas iniciales de USA, GBR y FRA ocupan 24.266, 25.037 y 21.334 bytes. Los archivos bajo demanda de Militar ocupan 218.216, 81.276 y 51.921 bytes. Medir la primera apertura de Militar antes de decidir cómo dividir la lista.
 
-## Hecho en la tanda actual
+## Próximos bloques priorizados
+
+| Trabajo | Valor y prioridad | Complejidad y requisitos | Costo o riesgo por comprobar |
+| --- | --- | --- | --- |
+| Reproducir disponibilidad del overlay con el entorno de CI | Alto, primero para cerrar estabilidad | Media. SHA, Chromium, GPU y entradas equivalentes | Mantener calidad y plazos. Separar evidencias de Windows y Linux. |
+| Resolver Batalla de Vinh y Operación Batalla por la Restauración de la Dignidad | Alto para trazabilidad | Media. Fechas y fuentes que acrediten identidad y jerarquía | Mantener entradas provisionales si la evidencia es insuficiente. Preservar originales, aliases y regeneraciones. |
+| Medir y dividir la vista Militar de USA si hay beneficio | Alto para consultas en equipos modestos | Media. Capturar bytes, preparación y DOM y comparar una apertura equivalente | Más fragmentos implican red adicional y estados de recuperación. Verificar navegación, exportación y offline. |
+| Consulta de fichas sin motor | Alto para disponibilidad offline | Media/alta. Prototipo con el índice actual y un punto de entrada accesible | Conservar mapa como vista principal y el precaché dentro del presupuesto. Evitar poblar dos árboles de UI al arranque. |
+| Atlas temporal y observatorio explicable | Alto, después de estabilizar los contratos de datos | Alta. Años, unidades, fuentes, incertidumbre y cobertura. Usar índices existentes | Evitar aplicar fronteras actuales al pasado o presentar proxies como predicciones. Cargar cada vista al abrirla. |
+
+## Cambios de tandas anteriores
 
 - Audita funciones visibles, contratos `data-*`, helpers sin uso y sintaxis JS de modulos raiz/scripts.
 - Elimina el instalador duplicado de teclado en `app-ui-polish.js` y conserva la contencion de foco en el runtime principal.
@@ -26,10 +33,10 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 ## Prioridad critica
 
 - Mantener el arranque critico por debajo de 1 MB en cada release.
-- Bajar `script.js`, que sigue cerca del limite de 700 KB.
+- Reducir el acoplamiento de `script.js` donde exista un límite de dominio comprobado.
 - Mantener `countries_index.json` por debajo de 240 KB y revisar cada crecimiento.
 - Evitar que `countries_full.json` y `conflict_details.generated.json` entren al arranque o al precache inicial.
-- Dividir fichas grandes por seccion, empezando por USA, GBR y FRA.
+- Medir las secciones de las fichas grandes y profundizar la fragmentación existente si se comprueba beneficio.
 - Seguir midiendo congelamientos de inicio con long tasks y FPS real en PC y celular.
 - Verificar interacciones criticas: click de pais, rankings que marcan paises, busqueda y ficha.
 - Mantener en 0 la nueva consistencia semantica de conflictos: cerrados activos, `ongoing:false` activo, rangos invalidos, acciones historicas abiertas, textos `"null"` y regiones sospechosas.
@@ -81,7 +88,7 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 - Mejorar ranking de resultados y cache de busquedas recientes.
 - Revisar rankings de riesgo, calidad de datos, conflictos activos, presion militar, fragilidad y diplomacia.
 - Explicar scores con fuentes/componentes y separar metricas reales de proxies.
-- Permitir comparaciones de mas de dos paises con secciones historicas, economicas, militares y diplomaticas.
+- Profundizar las dimensiones históricas, económicas, militares y diplomáticas del comparador actual de hasta cinco países.
 
 ## Timeline y ficha pais
 
@@ -99,7 +106,7 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 - Mejorar fallback offline, cache temporal, filtros por tema y estado vacio.
 - Evitar consultas externas demasiado amplias.
 - Generar banco de preguntas desde datos confiables y evitar preguntas con campos faltantes.
-- Agregar dificultad, feedback explicativo, practica, examen y revision de errores.
+- Profundizar el feedback y agregar revisión de errores sobre los modos de práctica y examen y las dificultades actuales.
 
 ## Testing y release
 

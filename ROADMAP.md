@@ -1,5 +1,7 @@
 # GeoRisk Roadmap
 
+Las prioridades de ejecución, mediciones y dependencias se mantienen en [BACKLOG.md](BACKLOG.md). Este documento conserva las líneas de evolución del producto.
+
 ## Prioridad alta
 
 - Seguir profundizando conflictos y batallas con mas detalle enciclopedico.
