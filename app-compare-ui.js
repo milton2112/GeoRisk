@@ -174,6 +174,43 @@
     `;
   }
 
+  function buildComparisonCsv(codes, countries, getBenchmark, language) {
+    const en = language === "en";
+    const label = (es, english) => en ? english : es;
+    const rows = [en
+      ? ["Country", "Indicator", "Value", "Unit", "Observation date", "Section sources", "Section quality", "Estimate status", "Reference", "Reference value", "Absolute gap", "Percentage gap"]
+      : ["País", "Indicador", "Valor", "Unidad", "Fecha de observación", "Fuentes de la sección", "Calidad de la sección", "Estado de estimación", "Referencia", "Valor de referencia", "Diferencia absoluta", "Diferencia porcentual"]];
+    const positive = value => typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
+    const unknown = label("Desconocido", "Unknown");
+    for (const code of codes) {
+      const country = countries[code];
+      if (!country) continue;
+      const reference = getBenchmark(country);
+      const quality = country.metadata?.quality;
+      for (const [section, field, name, unit, mean] of [
+        ["general", "population", label("Población", "Population"), label("personas", "people"), reference.populationAvg],
+        ["economy", "gdpPerCapita", label("PBI per cápita", "GDP per capita"), label("US$ corrientes por persona", "current US$ per person"), reference.gdpPcAvg]
+      ]) {
+        const value = positive(country[section]?.[field]);
+        const average = positive(mean);
+        const gap = value !== null && average !== null ? value - average : null;
+        const key = `${section}.${field}`;
+        const status = value === null ? unknown : quality?.estimatedFields?.includes(key) ? label("Estimado", "Estimated")
+          : quality?.confirmedFields?.includes(key) ? label("Confirmado en la ficha", "Confirmed in profile") : unknown;
+        rows.push([country.name, name, value, unit, null, country.metadata?.sources?.[section]?.join(" | ") || unknown,
+          quality?.sectionStatus?.[section] || unknown, status, reference.label, average, gap, gap === null ? null : gap / average * 100]);
+      }
+    }
+    function cell(value) {
+      if (value === null || value === undefined) return "";
+      if (typeof value === "number" && Number.isFinite(value)) return String(value);
+      let text = String(value);
+      if (/^[\s\u200b\ufeff]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    }
+    return rows.map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
   function getPresetCountries(preset, countriesData) {
     const presets = {
       south_america: ["ARG", "BRA", "CHL", "URY", "PRY"],
@@ -189,6 +226,7 @@
     buildLightCards,
     buildCountryCards,
     benchmarkMean,
+    buildComparisonCsv,
     buildComparisonModel,
     buildProfessionalSections,
     getPresetCountries

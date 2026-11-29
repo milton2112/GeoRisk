@@ -8,6 +8,7 @@ import { replaceKnockoutGlobalLookup } from "./lib/cesium-csp.js";
 import { enableCesiumTextReadback } from "./lib/cesium-text-readback.js";
 import { skipHiddenCesiumBillboards } from "./lib/cesium-hidden-billboards.js";
 import { deferCesiumResolutionResize } from "./lib/cesium-resolution-resize.js";
+import { collectCesiumWorkers, useLocalCesiumWorkers } from "./lib/cesium-workers.js";
 
 const root = process.cwd();
 const outputDirectory = "vendor/cesium";
@@ -29,6 +30,7 @@ const result = await build({
         source = replaceKnockoutGlobalLookup(source, file);
         source = enableCesiumTextReadback(source, file);
         source = skipHiddenCesiumBillboards(source, file);
+        source = useLocalCesiumWorkers(source, file);
         return { contents: deferCesiumResolutionResize(source, file), loader: "js" };
       });
     }
@@ -81,17 +83,16 @@ packages.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 const licenses = packages.map(pkg => `===== ${pkg.name}@${pkg.version} (${pkg.license}) =====\n\n${pkg.notices.join("\n\n")}`).join("\n\n") + "\n";
 const engine = result.outputFiles.find(file => file.path.endsWith("engine.js"))?.contents;
 if (!engine) throw new Error("Map engine build did not produce engine.js");
+const workerFiles = await collectCesiumWorkers();
+const engineFiles = [[outputPath, engine], [`${outputDirectory}/LICENSES.txt`, Buffer.from(licenses)], ...workerFiles];
 const manifest = {
   cesiumVersion: "1.127", enginePath: outputPath,
   exports: result.metafile.outputs[outputPath].exports.slice().sort(),
   packages: packages.map(({ name, version, license }) => ({ name, version, license })),
-  artifacts: [
-    { path: outputPath, bytes: engine.length, sha256: hash(engine) },
-    { path: `${outputDirectory}/LICENSES.txt`, bytes: Buffer.byteLength(licenses), sha256: hash(licenses) }
-  ]
+  artifacts: engineFiles.map(([file, contents]) => ({ path: file, bytes: contents.length, sha256: hash(contents) }))
 };
 const files = [
-  [outputPath, engine], [`${outputDirectory}/LICENSES.txt`, Buffer.from(licenses)],
+  ...engineFiles,
   [`${outputDirectory}/manifest.json`, Buffer.from(JSON.stringify(manifest, null, 2) + "\n")]
 ];
 for (const [file, contents] of files) {

@@ -3532,6 +3532,21 @@ async function testSecureExports(browser, baseUrl) {
       assert.equal(requests.some(url => /cdn.*(?:jspdf|html2canvas)/.test(url)), false);
       assert.equal(requests.filter(url => /vendor\/exports\/html2canvas.*\.js$/.test(url)).length, 1);
       assert.equal(downloads.length, 2, "only the explicitly retried PNG and PDF produce downloads");
+      await page.evaluate(async () => {
+        await ensureDeferredUiModule("compare");
+        compareSelection = ["ARG", "BRA"];
+        renderComparePanel();
+        openCompareModal();
+      });
+      const csvDownload = page.waitForEvent("download", { timeout: APP_TIMEOUT_MS });
+      await page.locator('#compare-modal [data-export-format="csv"]').click();
+      const csv = await csvDownload;
+      const csvBytes = await fs.readFile(await csv.path());
+      assert.deepEqual([...csvBytes.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
+      assert.match(csvBytes.toString("utf8"), /"Argentina","Población"/);
+      assert.match(csvBytes.toString("utf8"), /"Brasil","PBI per cápita"/);
+      assert.equal(csvBytes.toString("utf8").trim().split("\r\n").length, 5);
+      assert.match(csv.suggestedFilename(), /\.csv$/);
       assertHealthyPage(test.pageErrors, label + " verified exports");
     } finally {
       releaseModule();
@@ -4154,7 +4169,13 @@ async function testPagesBuild(browser) {
   try {
     for (const viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
       const failures = [];
+      const requests = new Set();
       const test = await createTestPage(browser, base, viewport, async page => {
+        await page.route("https://cesium.com/**/Workers/**", route => route.abort("namenotresolved"));
+        if (viewport === MOBILE_VIEWPORT) await page.addInitScript(() => {
+          Object.defineProperty(navigator, "connection", { configurable: true, value: { saveData: true } });
+        });
+        page.on("request", request => requests.add(new URL(request.url()).pathname));
         page.on("response", response => {
           if (response.url().startsWith(base) && response.status() >= 400) failures.push(response.url());
         });
@@ -4165,6 +4186,18 @@ async function testPagesBuild(browser) {
         await waitForCountryPanel(test.page, "Argentina");
         await test.page.waitForFunction(() => countriesData.ARG.metadata.isIndex !== true);
         assert.deepEqual(await test.page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
+        assert.ok(requests.has("/GeoRisk/vendor/cesium/Workers/createGeometry.js"));
+        assert.ok(![...requests].some(request => request.includes("/countries/series/") || request.endsWith("/app-country-series.js")));
+        await test.page.evaluate(() => activateCountrySection("country-section-economy"));
+        await test.page.locator("[data-load-country-series]").click();
+        await test.page.locator("[data-series-indicator]").selectOption("2");
+        await test.page.locator("[data-series-range]").selectOption("10");
+        await test.page.locator("[data-series-results] summary").click();
+        assert.equal(await test.page.locator("[data-series-results] tbody tr").count(), 10);
+        assert.equal(await test.page.locator("[data-series-results] a").getAttribute("href"), "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD");
+        assert.equal(await test.page.locator("[data-series-results] a").evaluate(link => getComputedStyle(link).color), "rgb(140, 222, 243)");
+        assert.equal(await test.page.locator("[data-series-results]").evaluate(panel => panel.scrollWidth <= panel.clientWidth + 1), true);
+        assert.ok(requests.has("/GeoRisk/data/countries/series/ARG.json"));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
         assertHealthyPage(test.pageErrors, "Pages build");
         await test.page.screenshot({ path: `tmp/pages-${viewport.width}.png` });

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-05T13:36:08.151Z",
+  "generatedAt": "2026-11-28T22:12:19.045Z",
   "productionPublic": {
     "description": "Datos livianos aptos para produccion y cache inicial/bajo demanda.",
     "files": [
@@ -13,7 +13,8 @@
       "data/geo_aliases.json",
       "data/world_countries_simplified.geo.json",
       "data/countries/*.json",
-      "data/countries/conflicts/*.json"
+      "data/countries/conflicts/*.json",
+      "data/countries/series/*.json"
     ]
   },
   "internalTechnical": {

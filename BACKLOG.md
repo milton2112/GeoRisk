@@ -4,18 +4,18 @@ El backlog es el registro operativo de tareas abiertas. La visión está en la [
 
 ## Tareas
 
-**P0** abre el ciclo 3. **P1** corresponde a trabajo cercano o independiente. **P2** corresponde a expansión posterior o condicionada. Los identificadores de esta tabla se usan en la matriz. Al cerrar una tarea, registrar la revisión y la evidencia en el progreso.
+**P0** abre el ciclo 4. **P1** corresponde a trabajo cercano o independiente. **P2** corresponde a expansión posterior o condicionada. Los identificadores de esta tabla se usan en la matriz. Al cerrar una tarea, registrar la revisión y la evidencia en el progreso.
 
 | ID | Prioridad | Tarea | Dependencias y criterio de avance |
 | --- | --- | --- | --- |
-| MAP-01 | P0 | Evaluar servir localmente los workers imprescindibles de Cesium y comprobar la recuperación cuando falla su CDN. | Partir del control de Windows del ciclo 2. Probar Chromium Linux con revisión y entorno registrados. Verificar licencias, hashes, geometría, CSP, Page scope, costo de red/almacenamiento y plazos. Medir móvil emulado y revisar la tarea larga observada. |
+| MAP-01 | P0 | Validar el subconjunto local de workers en Chromium Linux y medir la transferencia en un entorno de despliegue comparable. | Partir de la prueba Windows con CDN bloqueado del ciclo 3. Comparar compresión y caché equivalentes, preservar geometría, integridad, CSP, subruta y plazos. Usar trazas atribuibles para tareas largas recurrentes. |
 | MAP-02 | P1 | Evaluar acceso liviano a fichas cuando no arranca el mapa. | Indagar junto con MAP-01 qué recursos siguen siendo necesarios. Usar el índice existente y conservar teclado, aviso y experiencia offline parcial dentro del presupuesto. |
 | PERF-01 | P1 | Medir normalización y preparación de Militar en equipos modestos. | Reutilizar el antes/después del ciclo 2 y priorizar EE. UU. Dividir datos, virtualizar o extraer código del orquestador solo si una medición equivalente lo justifica. |
-| DATA-01 | P1 | Consolidar procedencia y cobertura de indicadores y fichas. | Inventariar unidad, período, fuente, licencia, valor faltante y estimación. Corregir por lotes reproducibles. Incluye capitales, idiomas, símbolos, religión, economía, demografía, instituciones, defensa y relaciones. Evaluar un resumen público acotado de calidad con los informes internos fuera del sitio. |
+| DATA-01 | P1 | Ampliar y consolidar procedencia en las fichas y series. | Partir de la auditoría de 183 perfiles y de las tres series locales. Agregar inflación, crecimiento real y esperanza de vida cuando haya datos anuales verificables. Cubrir indicadores restantes e investigar un resumen público acotado con los informes internos fuera del sitio. |
 | CONFLICT-01 | P1 | Investigar Batalla de Vinh, Operación Batalla por la Restauración de la Dignidad y los registros sin fecha. | Confirmar identidad y datos con fuentes suficientes. Mantener aliases, originales y casos ambiguos. Regenerar perfiles, cronología, índices y detalle sin mezclar episodios con guerras. |
 | ATLAS-01 | P1 | Comparar períodos y ampliar los tipos, contexto y fuentes del Atlas histórico. | Reusar cronología y detalle. DATA-01 y CONFLICT-01 aportan evidencia para nuevos tipos o enlaces. Incorporar geometrías históricas solo con fuente y licencia apropiadas. |
 | SEARCH-01 | P1 | Mejorar interpretación y corrección de consultas. | Reusar el buscador local. Agregar edición de condiciones, tolerancia ortográfica, sinónimos, intervalos históricos y mejor relevancia. Comprobar resultados esperados con datos reales. |
-| COMPARE-01 | P1 | Extender comparador y evaluar CSV con metadatos. | DATA-01 para unidades, fechas, fuentes y compatibilidad. Reusar gráficos y benchmarks. Mostrar ausencias y advertencias, y medir el costo antes de ampliar exportación. |
+| COMPARE-01 | P1 | Ampliar el CSV y el comparador a otros indicadores cuando su procedencia lo permita. | Ya incluye población y PBI per cápita. DATA-01 para fechas de observación y fuentes a nivel de indicador. Mantener distinción entre ausencias, estimaciones y valores confirmados. |
 | UX-01 | P1 | Refinar accesibilidad, navegación y estados en vistas prioritarias. | Verificar teclado, contrastes y móvil con los flujos del atlas y los paneles existentes. Priorizar estados de carga/error y la advertencia offline. Evaluar tema claro/oscuro con mediciones. |
 | RISK-01 | P2 | Evolucionar el radar a un observatorio con metodología rastreable. | DATA-01 para cobertura y referencia temporal. Separar poder, estabilidad, vulnerabilidad y riesgo. Exponer fórmulas, ponderaciones, fuentes, incertidumbre y sensibilidad. |
 | REL-01 | P2 | Diseñar la red interactiva sobre las relaciones ya consultables. | DATA-01 para procedencia por vínculo. Probar valores y filtros acotados antes de incorporar nodos, aristas o comparaciones bilaterales adicionales. |
@@ -26,7 +26,7 @@ El backlog es el registro operativo de tareas abiertas. La visión está en la [
 | INFRA-01 | P2 | Evaluar API, búsqueda externa, sincronización o cuentas si hay un caso comprobado. | Medir límites reales de la versión estática y estimar costos operativos, seguridad, privacidad y migración offline antes de decidir. |
 | QA-01 | P0 | Mantener evidencia de la revisión exacta y ejecutar el protocolo de cierre. | Durante la edición usar pruebas pertinentes. En cierre correr el gate completo y conservar huella, entornos y fallos. Para publicar, seguir la política de PR y verificar el gate remoto correspondiente. |
 
-El primer bloque del ciclo 3 es `MAP-01` con `QA-01`. `CONFLICT-01` puede avanzar en paralelo si aparecen fuentes verificables. `PERF-01` requiere priorización según mediciones nuevas. Los resultados previos y presupuestos están en [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+El primer bloque del ciclo 4 es `MAP-01` con `QA-01`. `ATLAS-01` y `SEARCH-01` son candidatos funcionales independientes. `CONFLICT-01` requiere fuentes verificables y `PERF-01` se prioriza con mediciones nuevas. Los resultados previos y presupuestos están en [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
 <details>
 <summary>Archivo histórico anterior a la consolidación del ciclo 2</summary>

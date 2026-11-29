@@ -98,6 +98,7 @@ function createFallbackSearchCache() {
 }
 
 const DEFERRED_UI_MODULES = {
+  countrySeries: `./app-country-series.js?v=${APP_VERSION}`,
   historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
   compare: `./app-compare-ui.js?v=${APP_VERSION}`,
@@ -6553,6 +6554,29 @@ function dismissSearchInput() {
   }
 }
 
+async function showCountrySeries(button, code) {
+  const root = button.closest("[data-country-series]");
+  const status = root.querySelector("[data-country-series-status]");
+  const en = currentLanguage === "en";
+  const isCurrent = () => root.isConnected && currentPanelState.type === "country" && currentPanelState.code === code &&
+    document.getElementById("country-modal")?.hidden === false;
+  button.disabled = true;
+  status.textContent = en ? "Loading indicator history…" : "Cargando series históricas…";
+  try {
+    if (!await ensureDeferredUiModule("countrySeries")) throw new Error("Country series module unavailable");
+    if (!isCurrent()) return;
+    const series = window.GeoRiskCountrySeries;
+    const payload = await fetchCountryDataJson(`./data/countries/series/${encodeURIComponent(code)}.json?v=${APP_VERSION}`,
+      data => series.isCountrySeries(data, code));
+    if (isCurrent()) series.mountCountrySeries(root, payload, currentLanguage, escapeHtml);
+  } catch (error) {
+    if (!isCurrent()) return;
+    console.warn("No se pudieron cargar las series históricas:", error);
+    status.textContent = en ? "Could not load the series. Try again." : "No se pudo cargar la serie. Volvé a intentar.";
+    button.disabled = false;
+  }
+}
+
 async function renderCountry(country, fallbackName) {
   const renderToken = ++countryPanelRenderToken;
   const loadedModules = await Promise.all([
@@ -6771,6 +6795,7 @@ async function renderCountry(country, fallbackName) {
   countryPanelUi.replaceProfileContent(panel, profileHtml, {
     preserveNavigationFocus: preserveConflictState && document.getElementById("country-modal")?.hidden === false
   });
+  panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
 
   renderNewsHub(countryCode);
 
@@ -13992,7 +14017,13 @@ function setupSearchEvents() {
     if (exportTrigger) {
       const target = document.getElementById(exportTrigger.dataset.exportTarget);
       if (target) {
-        if (exportTrigger.dataset.exportFormat === "pdf") {
+        if (exportTrigger.dataset.exportFormat === "csv") {
+          const language = currentLanguage;
+          const csv = compareUi.buildComparisonCsv(compareSelection, countriesData, getComparisonBenchmark, language);
+          if (await ensureDeferredUiModule("exportShare") && exportTrigger.isConnected && !compareModal.hidden) {
+            exportShareUi.exportCsv(csv, "georisk-comparacion", { language });
+          }
+        } else if (exportTrigger.dataset.exportFormat === "pdf") {
           await exportNodeAsPdf(target, `${exportTrigger.dataset.exportTarget}.pdf`);
         } else {
           await exportNodeAsImage(target, `${exportTrigger.dataset.exportTarget}.png`);
@@ -15002,6 +15033,7 @@ function setupCompareControls() {
       <div class="compare-toolbar">
         <button type="button" class="panel-action-button" data-export-target="compare-results" data-export-format="png">${currentLanguage === "en" ? "Export image" : "Exportar imagen"}</button>
         <button type="button" class="panel-action-button" data-export-target="compare-results" data-export-format="pdf">${currentLanguage === "en" ? "Export PDF" : "Exportar PDF"}</button>
+        <button type="button" class="panel-action-button" data-export-target="compare-results" data-export-format="csv">${currentLanguage === "en" ? "Download CSV" : "Descargar CSV"}</button>
         <button type="button" class="panel-action-button" data-share-target="compare-results">${currentLanguage === "en" ? "Share" : "Compartir"}</button>
       </div>
       <div class="compare-radar-wrap">${buildCompareRadarSVG(radarEntries)}</div>

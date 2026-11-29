@@ -10,6 +10,7 @@ export const PUBLIC_FILES = [
   "app-theme.js",
   "app-text.js",
   "app-country-panel.js",
+  "app-country-series.js",
   "app-timeline-conflicts.js",
   "app-history-atlas.js",
   "app-search.js",
@@ -59,4 +60,4 @@ export const PUBLIC_FILES = [
   "data/world_countries_simplified.geo.json"
 ];
 
-export const PUBLIC_DIRS = ["assets", "data/countries", "data/conflicts"];
+export const PUBLIC_DIRS = ["assets", "data/countries", "data/conflicts", "vendor/cesium/Workers"];

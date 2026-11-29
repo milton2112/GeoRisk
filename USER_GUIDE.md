@@ -165,6 +165,8 @@ Se cierra:
 
 ## Ficha del pais: como leerla mejor
 
+En **Economía → Ver series históricas** podés consultar población total, PBI nominal y PBI per cápita del Banco Mundial. Elegí todo el período disponible o los últimos 10 o 20 años y abrí la tabla para leer cada valor con teclado o lector de pantalla. La fecha que acompaña a la fuente corresponde a la actualización del archivo. Cada fila usa su propio año. Los huecos quedan visibles y los archivos no distinguen estimaciones por observación. [Población](https://data.worldbank.org/indicator/SP.POP.TOTL) · [PBI nominal](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) · [PBI per cápita](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ### Simbolos
 
 La ficha muestra bandera y escudo con dos tipos de cobertura:
@@ -212,6 +214,8 @@ Sirven para conservar configuraciones utiles que quieras reabrir rapido.
 La app evita duplicados exactos para que la lista no se llene de copias del mismo estado.
 
 ## Exportacion
+
+En el modal de comparación, **Descargar CSV** exporta población y PBI per cápita con unidades, fuentes y calidad de la sección, estado conocido de estimación, referencia y brechas. Usa UTF-8 con BOM y separador coma. Los valores y fechas de observación desconocidos quedan vacíos. La fecha de actualización de la ficha o del archivo de series no se usa como fecha de observación.
 
 Actualmente podes exportar:
 

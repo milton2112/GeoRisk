@@ -1,0 +1,6430 @@
+{
+  "profilesAudited": 183,
+  "indicatorCoverage": {
+    "SP.POP.TOTL": 175,
+    "NY.GDP.MKTP.CD": 174,
+    "NY.GDP.PCAP.CD": 174
+  },
+  "fieldSummary": {
+    "general.officialName": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.capital": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.geography.areaKm2": {
+      "missing": 183,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.cities": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.subdivisions": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.languages": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.currency": {
+      "missing": 183,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.symbols": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "history.year": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.population": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 8,
+      "withoutSectionSource": 0
+    },
+    "economy.gdp": {
+      "missing": 9,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "economy.gdpPerCapita": {
+      "missing": 9,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "economy.inflation": {
+      "missing": 1,
+      "zero": 0,
+      "estimated": 16,
+      "withoutSectionSource": 0
+    },
+    "economy.exports": {
+      "missing": 180,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "economy.industries": {
+      "missing": 180,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "politics.system": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "general.stateStructure": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    },
+    "politics.organizations": {
+      "missing": 7,
+      "zero": 0,
+      "estimated": 6,
+      "withoutSectionSource": 0
+    },
+    "politics.relations": {
+      "missing": 0,
+      "zero": 0,
+      "estimated": 0,
+      "withoutSectionSource": 0
+    }
+  },
+  "indicatorComparison": {
+    "definition": "Latest shared WDI year with GDP/population more than 2% away from reported GDP per capita; review only.",
+    "differences": {
+      "CYP": {
+        "year": 2024,
+        "relativeDifference": 0.2835692682731297
+      },
+      "TZA": {
+        "year": 2024,
+        "relativeDifference": 0.03093715019411053
+      },
+      "UKR": {
+        "year": 2024,
+        "relativeDifference": 0.06520755072838566
+      }
+    }
+  },
+  "fieldStatusDefinition": "Presence, zero and explicit estimates are separate flags; section source does not establish field-level provenance. Series years and WDI release dates are separate.",
+  "profiles": {
+    "-99": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "AFG": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 2000,
+          "lastYear": 2023,
+          "observations": 24,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 2000,
+          "lastYear": 2023,
+          "observations": 24,
+          "gaps": 0
+        }
+      }
+    },
+    "AGO": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "ALB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "AND": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "ARE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "ARG": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ARM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "ATA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.inflation"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "politics.organizations"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "ATF": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "AUS": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "AUT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "AZE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "BDI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BEL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BEN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BFA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BGD": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BGR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "BHR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "BHS": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "politics.organizations"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BIH": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "BLR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "BLZ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "politics.organizations"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BMU": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BOL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BRA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "BRN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        }
+      }
+    },
+    "BTN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2023,
+          "observations": 54,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2023,
+          "observations": 54,
+          "gaps": 0
+        }
+      }
+    },
+    "BWA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CAF": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CAN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CHE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CHL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CHN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CIV": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CMR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "COD": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "COG": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "COL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "COM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "CRI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "CS-KM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "CUB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2020,
+          "observations": 51,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2020,
+          "observations": 51,
+          "gaps": 0
+        }
+      }
+    },
+    "CYP": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1975,
+          "lastYear": 2024,
+          "observations": 50,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1975,
+          "lastYear": 2024,
+          "observations": 50,
+          "gaps": 0
+        }
+      }
+    },
+    "CZE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "DEU": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "DJI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1985,
+          "lastYear": 2024,
+          "observations": 39,
+          "gaps": 1
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1985,
+          "lastYear": 2024,
+          "observations": 39,
+          "gaps": 1
+        }
+      }
+    },
+    "DNK": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "DOM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "DZA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ECU": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "EGY": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ERI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1992,
+          "lastYear": 2011,
+          "observations": 20,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1992,
+          "lastYear": 2011,
+          "observations": 20,
+          "gaps": 0
+        }
+      }
+    },
+    "ESH": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation",
+        "politics.organizations"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "ESP": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "EST": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1993,
+          "lastYear": 2024,
+          "observations": 32,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1993,
+          "lastYear": 2024,
+          "observations": 32,
+          "gaps": 0
+        }
+      }
+    },
+    "ETH": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "FIN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "FJI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "FLK": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "FRA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "GAB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "GBR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "GEO": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        }
+      }
+    },
+    "GHA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "GIN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "GMB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1966,
+          "lastYear": 2024,
+          "observations": 59,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1966,
+          "lastYear": 2024,
+          "observations": 59,
+          "gaps": 0
+        }
+      }
+    },
+    "GNB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "GNQ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1962,
+          "lastYear": 2024,
+          "observations": 61,
+          "gaps": 2
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1962,
+          "lastYear": 2024,
+          "observations": 61,
+          "gaps": 2
+        }
+      }
+    },
+    "GRC": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "GRL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2023,
+          "observations": 54,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2023,
+          "observations": 54,
+          "gaps": 0
+        }
+      }
+    },
+    "GTM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "GUF": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "GUY": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "HND": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "HRV": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "HTI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "HUN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1968,
+          "lastYear": 2024,
+          "observations": 57,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1968,
+          "lastYear": 2024,
+          "observations": 57,
+          "gaps": 0
+        }
+      }
+    },
+    "IDN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1967,
+          "lastYear": 2024,
+          "observations": 58,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1967,
+          "lastYear": 2024,
+          "observations": 58,
+          "gaps": 0
+        }
+      }
+    },
+    "IND": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "IRL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "IRN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "IRQ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ISL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ISR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ITA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "JAM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "JOR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        }
+      }
+    },
+    "JPN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "KAZ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "KEN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "KGZ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "KHM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1975,
+          "lastYear": 2024,
+          "observations": 50,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1975,
+          "lastYear": 2024,
+          "observations": 50,
+          "gaps": 0
+        }
+      }
+    },
+    "KOR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "KWT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1962,
+          "lastYear": 2024,
+          "observations": 63,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1962,
+          "lastYear": 2024,
+          "observations": 63,
+          "gaps": 0
+        }
+      }
+    },
+    "LAO": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1984,
+          "lastYear": 2024,
+          "observations": 41,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1984,
+          "lastYear": 2024,
+          "observations": 41,
+          "gaps": 0
+        }
+      }
+    },
+    "LBN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1988,
+          "lastYear": 2023,
+          "observations": 36,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1988,
+          "lastYear": 2023,
+          "observations": 36,
+          "gaps": 0
+        }
+      }
+    },
+    "LBR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "LBY": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "LKA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "LSO": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "LTU": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1995,
+          "lastYear": 2024,
+          "observations": 30,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1995,
+          "lastYear": 2024,
+          "observations": 30,
+          "gaps": 0
+        }
+      }
+    },
+    "LUX": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "LVA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1995,
+          "lastYear": 2024,
+          "observations": 30,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1995,
+          "lastYear": 2024,
+          "observations": 30,
+          "gaps": 0
+        }
+      }
+    },
+    "MAR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "MDA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "MDG": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "MEX": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "MKD": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "MLI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1967,
+          "lastYear": 2024,
+          "observations": 58,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1967,
+          "lastYear": 2024,
+          "observations": 58,
+          "gaps": 0
+        }
+      }
+    },
+    "MLT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "MMR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "MNE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1997,
+          "lastYear": 2024,
+          "observations": 28,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1997,
+          "lastYear": 2024,
+          "observations": 28,
+          "gaps": 0
+        }
+      }
+    },
+    "MNG": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "MOZ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1991,
+          "lastYear": 2024,
+          "observations": 34,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1991,
+          "lastYear": 2024,
+          "observations": 34,
+          "gaps": 0
+        }
+      }
+    },
+    "MRT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1961,
+          "lastYear": 2024,
+          "observations": 64,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1961,
+          "lastYear": 2024,
+          "observations": 64,
+          "gaps": 0
+        }
+      }
+    },
+    "MWI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "MYS": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NAM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1980,
+          "lastYear": 2024,
+          "observations": 45,
+          "gaps": 0
+        }
+      }
+    },
+    "NCL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        }
+      }
+    },
+    "NER": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NGA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NIC": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NLD": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NOR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NPL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "NZL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "OMN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PAK": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PAN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PER": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PHL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PNG": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "politics.organizations"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "POL": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "PRI": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries",
+        "politics.organizations"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PRK": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PRT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PRY": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "PSE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "politics.organizations"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1994,
+          "lastYear": 2024,
+          "observations": 31,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1994,
+          "lastYear": 2024,
+          "observations": 31,
+          "gaps": 0
+        }
+      }
+    },
+    "QAT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1970,
+          "lastYear": 2024,
+          "observations": 55,
+          "gaps": 0
+        }
+      }
+    },
+    "ROU": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        }
+      }
+    },
+    "RUS": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1988,
+          "lastYear": 2024,
+          "observations": 37,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1988,
+          "lastYear": 2024,
+          "observations": 37,
+          "gaps": 0
+        }
+      }
+    },
+    "RWA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SAU": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SDN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SEN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SGP": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SLB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1967,
+          "lastYear": 2024,
+          "observations": 57,
+          "gaps": 1
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1967,
+          "lastYear": 2024,
+          "observations": 57,
+          "gaps": 1
+        }
+      }
+    },
+    "SLE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SLV": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1965,
+          "lastYear": 2024,
+          "observations": 60,
+          "gaps": 0
+        }
+      }
+    },
+    "SOM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SRB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1995,
+          "lastYear": 2024,
+          "observations": 30,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1995,
+          "lastYear": 2024,
+          "observations": 30,
+          "gaps": 0
+        }
+      }
+    },
+    "SSD": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 2008,
+          "lastYear": 2015,
+          "observations": 8,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 2008,
+          "lastYear": 2015,
+          "observations": 8,
+          "gaps": 0
+        }
+      }
+    },
+    "SUR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SVK": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "SVN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "SWE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SWZ": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "SYR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2022,
+          "observations": 63,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2022,
+          "observations": 63,
+          "gaps": 0
+        }
+      }
+    },
+    "TCD": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "TGO": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "THA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "TJK": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "TKM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        }
+      }
+    },
+    "TLS": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
+        }
+      }
+    },
+    "TTO": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "TUN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1961,
+          "lastYear": 2024,
+          "observations": 64,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1961,
+          "lastYear": 2024,
+          "observations": 64,
+          "gaps": 0
+        }
+      }
+    },
+    "TUR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "TWN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.gdp",
+        "economy.gdpPerCapita",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [
+        "general.population",
+        "economy.inflation"
+      ],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {}
+    },
+    "TZA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "UGA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "UKR": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        }
+      }
+    },
+    "URY": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "USA": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "UZB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1987,
+          "lastYear": 2024,
+          "observations": 38,
+          "gaps": 0
+        }
+      }
+    },
+    "VEN": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "VNM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1985,
+          "lastYear": 2024,
+          "observations": 40,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1985,
+          "lastYear": 2024,
+          "observations": 40,
+          "gaps": 0
+        }
+      }
+    },
+    "VUT": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1979,
+          "lastYear": 2024,
+          "observations": 46,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1979,
+          "lastYear": 2024,
+          "observations": 46,
+          "gaps": 0
+        }
+      }
+    },
+    "YEM": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2018,
+          "observations": 29,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1990,
+          "lastYear": 2018,
+          "observations": 29,
+          "gaps": 0
+        }
+      }
+    },
+    "ZAF": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ZMB": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    },
+    "ZWE": {
+      "missing": [
+        "general.geography.areaKm2",
+        "general.currency",
+        "economy.exports",
+        "economy.industries"
+      ],
+      "zero": [],
+      "estimated": [],
+      "withoutSectionSource": [],
+      "profileUpdated": "2026-04-11",
+      "series": {
+        "SP.POP.TOTL": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.MKTP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "NY.GDP.PCAP.CD": {
+          "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        }
+      }
+    }
+  }
+}

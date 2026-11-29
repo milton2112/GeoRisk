@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-28T21:32:04.200Z",
+  "generatedAt": "2026-11-29T23:31:20.270Z",
   "status": "operativo",
   "startup": {
-    "critical": "882 KB",
-    "criticalBytes": 903135,
+    "critical": "885 KB",
+    "criticalBytes": 906067,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
-      "bytes": 3431269,
+      "bytes": 3431444,
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4334404,
-    "deferred": "3.20 MB",
+    "appCoreAndEngineBytes": 4337511,
+    "deferred": "3.62 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13363359,
       "countriesFullHuman": "12.74 MB",
@@ -24,7 +24,7 @@
       {
         "path": "vendor/cesium/engine.js",
         "exists": true,
-        "bytes": 3431269,
+        "bytes": 3431444,
         "human": "3.27 MB",
         "startupCritical": false,
         "category": "startup-map-engine"
@@ -40,10 +40,18 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 597705,
-        "human": "584 KB",
+        "bytes": 599804,
+        "human": "586 KB",
         "startupCritical": true,
         "category": "startup-app-core"
+      },
+      {
+        "path": "data/timeline_index.json",
+        "exists": true,
+        "bytes": 427930,
+        "human": "418 KB",
+        "startupCritical": false,
+        "category": "deferred-or-auxiliary"
       },
       {
         "path": "data/world_countries.geo.json",
@@ -72,16 +80,16 @@
       {
         "path": "style.css",
         "exists": true,
-        "bytes": 85145,
-        "human": "83 KB",
+        "bytes": 85978,
+        "human": "84 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
       {
         "path": "app-country-panel.js",
         "exists": true,
-        "bytes": 47567,
-        "human": "46 KB",
+        "bytes": 47815,
+        "human": "47 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
@@ -106,14 +114,6 @@
         "exists": true,
         "bytes": 31661,
         "human": "31 KB",
-        "startupCritical": false,
-        "category": "deferred-or-auxiliary"
-      },
-      {
-        "path": "app-text.js",
-        "exists": true,
-        "bytes": 23735,
-        "human": "23 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       }
@@ -799,7 +799,8 @@
         "data/geo_aliases.json",
         "data/world_countries_simplified.geo.json",
         "data/countries/*.json",
-        "data/countries/conflicts/*.json"
+        "data/countries/conflicts/*.json",
+        "data/countries/series/*.json"
       ],
       "prodExcludes": [
         "reports/*.json",
@@ -832,20 +833,20 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 597705,
-      "human": "584 KB"
+      "bytes": 599804,
+      "human": "586 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 490384,
-      "human": "479 KB"
+      "bytes": 492035,
+      "human": "481 KB"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 85145,
-      "human": "83 KB"
+      "bytes": 85978,
+      "human": "84 KB"
     },
     {
       "path": "TECHNICAL.md",
@@ -898,8 +899,14 @@
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 10908,
-      "human": "11 KB"
+      "bytes": 12038,
+      "human": "12 KB"
+    },
+    {
+      "path": "app-compare-ui.js",
+      "exists": true,
+      "bytes": 11804,
+      "human": "12 KB"
     },
     {
       "path": "app-risk-radar-ui.js",
@@ -911,12 +918,6 @@
       "path": "app-conflict-audit-ui.js",
       "exists": true,
       "bytes": 9392,
-      "human": "9 KB"
-    },
-    {
-      "path": "app-compare-ui.js",
-      "exists": true,
-      "bytes": 9280,
       "human": "9 KB"
     },
     {
@@ -981,9 +982,9 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 549,
-    "asyncFunctions": 54,
-    "consoleWarnings": 21,
+    "functions": 550,
+    "asyncFunctions": 55,
+    "consoleWarnings": 22,
     "consoleErrors": 10
   },
   "visualMetrics": {

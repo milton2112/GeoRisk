@@ -31,6 +31,7 @@ const RUNTIME_CACHEABLE_PATHS = [
   "/data/countries/",
   "/data/runtime_supplemental.json",
   "/data/timeline_index.json",
+  "/vendor/cesium/Workers/",
   "/data/world_countries_simplified.geo.json",
   "/assets/flags/",
   "/assets/coats/",

@@ -19,6 +19,7 @@ import "./storage-resilience.test.js";
 import "./deferred-ui-recovery.test.js";
 import "./curation-load-recovery.test.js";
 import "./history-atlas.test.js";
+import "./country-series.test.js";
 
 const projectRoot = path.resolve(process.cwd());
 const full = await fs.readJson(path.join(projectRoot, "data", "countries_full.json"));
@@ -58,6 +59,7 @@ assert.ok(appShellMatch, "service worker debe declarar APP_SHELL");
 const appShellBlock = appShellMatch[1];
 assert.ok(!appShellBlock.includes("timeline_index") && !appShellBlock.includes("app-history-atlas"));
 assert.ok(!indexHtml.includes('src="./app-history-atlas.js'));
+assert.ok(!appShellBlock.includes("/series/") && !appShellBlock.includes("app-country-series") && !indexHtml.includes('src="./app-country-series.js'));
 
 {
   let keyReads = 0;

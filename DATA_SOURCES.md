@@ -32,6 +32,8 @@
 
 ## Integraciones y criterios
 
+- Series del ciclo 3: se reutilizan los CSV locales de World Development Indicators `population.csv`, `worldbank_gdp.csv` y `gdp_per_capita.csv`, con fecha de fuente 2026-02-24. Se filtran códigos presentes en GeoRisk y se conserva cada par año/valor válido. Solo se reorganizan los datos por perfil. Los indicadores de PBI usan dólares corrientes, con unidad por persona para PBI per cápita. Estos archivos no aportan una distinción anual fiable de observado frente a estimado. `reports/country-series-coverage.json` mide cobertura y procedencia por sección para mantenimiento interno. [SP.POP.TOTL](https://data.worldbank.org/indicator/SP.POP.TOTL) · [NY.GDP.MKTP.CD](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) · [NY.GDP.PCAP.CD](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 - Inflacion: prioriza serie local consolidada con base del Banco Mundial.
 - Historia, politica, religion y conflictos: mezcla de base local mas curaduria manual del proyecto.
 - Simbolos: assets locales en `assets/flags` y `assets/coats` con fallback visual cuando falta SVG real.

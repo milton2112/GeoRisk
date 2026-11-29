@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T21:34:18.436Z",
+  "generatedAt": "2026-11-29T23:33:39.805Z",
   "packageVersion": "1.6.303",
   "status": "observacion",
   "summary": {
@@ -7,8 +7,8 @@
     "bySeverity": {
       "media": 2
     },
-    "startupBytes": 903135,
-    "scriptBytes": 597705,
+    "startupBytes": 906067,
+    "scriptBytes": 599804,
     "countriesIndexBytes": 144226,
     "conflictAuditIssues": 0,
     "dataCounts": {
@@ -48,7 +48,7 @@
       "severity": "media",
       "area": "performance",
       "title": "Rendimiento real por revisar",
-      "detail": "mobile-emulated: 1 tareas >200 ms; maxima 284 ms.",
+      "detail": "desktop: 4 tareas >200 ms; maxima 352 ms.",
       "command": "npm run performance:snapshot -- --fresh"
     },
     {
@@ -61,6 +61,10 @@
   ],
   "observedContracts": {
     "deferredModules": [
+      {
+        "key": "countrySeries",
+        "file": "app-country-series.js"
+      },
       {
         "key": "historyAtlas",
         "file": "app-history-atlas.js"

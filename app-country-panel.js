@@ -552,6 +552,7 @@ function renderProfile(options = {}) {
           <p><b>${escapeHtml(translate("gdp"))}:</b> ${escapeHtml(economy.gdp ? `US$ ${formatNumber(Math.round(economy.gdp))}` : noData)}</p>
           <p><b>${escapeHtml(translate("gdpPerCapita"))}:</b> ${escapeHtml(economy.gdpPerCapita ? `US$ ${formatNumber(Math.round(economy.gdpPerCapita))}` : noData)}</p>
           <p><b>${escapeHtml(translate("inflation"))}:</b> ${escapeHtml(call("formatInflation", economy.inflation))}</p>
+          <div data-country-series><button type="button" class="panel-action-button" data-load-country-series>${language === "en" ? "Load indicator history" : "Ver series históricas"}</button><p role="status" data-country-series-status></p></div>
           <p><b>${language === "en" ? "Economic snapshot" : "Pulso economico"}:</b></p>
           ${call("renderEconomyMiniMetrics", country)}
           <p><b>${language === "en" ? "Exports" : "Exportaciones"}:</b></p>

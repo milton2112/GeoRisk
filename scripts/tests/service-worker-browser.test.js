@@ -99,8 +99,11 @@ async function checkOfflineCache(browser, origin, basePath) {
     const runtimePaths = [
       "app-country-panel.js?v=offline-test",
       "app-history-atlas.js?v=offline-test",
+      "app-country-series.js?v=offline-test",
       "style-polish.css?v=offline-test",
       "data/countries/ARG.json?v=offline-test",
+      "data/countries/series/ARG.json?v=offline-test",
+      "vendor/cesium/Workers/createGeometry.js",
       "data/runtime_supplemental.json?v=offline-test",
       "data/timeline_index.json?v=offline-test",
       "data/world_countries_simplified.geo.json?v=offline-test",
@@ -145,7 +148,7 @@ async function checkOfflineCache(browser, origin, basePath) {
       assert.equal((await readResource(page, origin + "/outside-app/data/countries/ARG.json")).status, 200);
     }
     inventory = await cacheInventory(page);
-    assert.ok(!Object.values(inventory).flat().some(url => /countries_full|conflict_details\.generated|conflict_dyadic_summary|vendor\/cesium|NOT_A_COUNTRY|outside-app/.test(url)), "motor, datos pesados, errores y rutas ajenas no deben cachearse");
+    assert.ok(!Object.values(inventory).flat().some(url => /countries_full|conflict_details\.generated|conflict_dyadic_summary|vendor\/cesium\/engine\.js|NOT_A_COUNTRY|outside-app/.test(url)), "motor, datos pesados, errores y rutas ajenas no deben cachearse");
 
     // Simulate full storage without filling the user's disk.
     await worker.evaluate(() => {
