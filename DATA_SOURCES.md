@@ -38,6 +38,7 @@
 - Historia, politica, religion y conflictos: mezcla de base local mas curaduria manual del proyecto.
 - Simbolos: assets locales en `assets/flags` y `assets/coats` con fallback visual cuando falta SVG real.
 - El explorador de relaciones usa `politics.organizations`, `politics.rivals`, `politics.relations` y los vínculos territoriales del runtime. La ficha expone el linaje de las secciones Política y Relaciones. Fechas de ingreso o salida solo cuando están en el registro. La evidencia disponible es mayormente por sección y sigue pendiente la comprobación por vínculo de la vigencia, el alcance y las alianzas formales.
+- Caso de curaduría para `REL-01`: el override de Argentina en `scripts/buildDataset.js` incluye BRICS en `blocs`. La presidencia brasileña documenta una invitación cursada en 2023 que Argentina declinó. Al curar, trasladar el dato al contexto de invitaciones y distinguirlo de una membresía vigente. Regenerar y probar las vistas derivadas con la misma fuente. [Preguntas frecuentes de la presidencia brasileña de BRICS](https://brics.br/en/about-the-brics/frequently-asked-questions-about-the-brics)
 
 ### Discrepancias WDI de 2024
 

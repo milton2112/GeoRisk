@@ -376,5 +376,33 @@
       "selfMs": 373.54500000000013
     },
     "interpretation": "The minified dye function calls canvas.getContext to initialize WebGL. This is a named hotspot in the sampled run; the top trace task itself has no attributed Script URL. The other bounded diagnostic exceeded its retention limit and was kept as a partial trace. Neither sample identifies the historical 352 or 284 ms task."
+  },
+  "mobileTrace": {
+    "browser": "158.0.8127.89",
+    "method": "Diagnostic trace and CPU sampling; timings include instrumentation overhead, not the release benchmark. afterReadyMs is relative to the map-ready mark. Overrides replace only their selected resource or the explicitly requested native canvas AA setting. DOM/WebGL details add observation and wrappers only when requested; active-map repeats the release camera movement for up to six seconds.",
+    "observeAfterReadyMs": 1500,
+    "longestObservedTask": {
+      "name": "RunTask",
+      "durationMs": 166.187,
+      "afterReadyMs": -2622.428,
+      "url": "",
+      "line": null,
+      "functionName": null
+    },
+    "engineEvaluation": {
+      "name": "v8.evaluateModule",
+      "durationMs": 160.586,
+      "afterReadyMs": -2618.798,
+      "url": "/vendor/cesium/engine.js?v=2026-10-09-release-4",
+      "line": 1,
+      "functionName": null
+    },
+    "largestNamedSample": {
+      "name": "ji.resize",
+      "url": "/vendor/cesium/engine.js?v=2026-10-09-release-4",
+      "line": 15385,
+      "selfMs": 156.0559999999999
+    },
+    "interpretation": "The 284 ms historical task did not recur in this sample. The current trace and sampled resize cost do not identify that earlier task."
   }
 }
