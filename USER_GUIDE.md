@@ -156,7 +156,7 @@ Se cierra:
 
 ### Comparador
 
-- permite elegir hasta 3 paises;
+- permite elegir hasta cinco países;
 - abre una comparacion mas profunda en modal;
 - incluye lectura temporal y conflictiva;
 - se puede exportar.
@@ -310,7 +310,7 @@ Limitaciones:
 - `conflict_details.generated.json` no se guarda en CacheStorage;
 - fichas profundas no visitadas antes pueden necesitar internet;
 - detalles enriquecidos de conflictos y noticias en vivo dependen de internet;
-- el motor Cesium local no se guarda en el cache offline de GeoRisk y sus recursos auxiliares siguen siendo externos: una recarga sin internet puede impedir iniciar el mapa y sus controles, aunque el HTML local abra. No se garantiza el arranque completo offline;
+- los workers cartográficos locales se pueden guardar al utilizarlos. El motor Cesium depende de la red o de la caché HTTP del navegador, y algunos recursos auxiliares y de imágenes siguen siendo externos. Una recarga sin conexión puede abrir el shell y dejar el mapa indisponible;
 - imagenes, tiles y scripts remotos de terceros pueden requerir conectividad, incluso despues de una visita si el navegador los elimino de su cache.
 
 Cuando hay una actualizacion descargada, aparece `Actualizacion lista`: `Actualizar` recarga la pagina y `Mas tarde` conserva la vista actual. Tambien puede aplicarse al cerrar todas las pestañas del sitio y volver a abrirlo. La primera instalacion del cache no recarga la app. Si falla una descarga esencial, la version nueva no se activa y se conserva el cache anterior. `Limpiar cache offline` retira el registro de esta app; recarga con internet para reconstruirlo.
