@@ -2990,6 +2990,7 @@ async function testBackgroundPanels(browser, baseUrl) {
       }), { count: 9, matches: true }, "both numeric conditions and Asia must hold in the real results");
       const editor = page.locator("[data-numeric-editor]");
       await editor.locator("summary").press("Enter");
+      assert.ok(await editor.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
       const conditions = editor.locator("[data-numeric-row]");
       const populationCondition = conditions.filter({ has: page.locator('[name=metric] option[value=population]:checked') });
       const gdpCondition = conditions.filter({ has: page.locator('[name=metric] option[value=gdp]:checked') });
@@ -3022,6 +3023,7 @@ async function testBackgroundPanels(browser, baseUrl) {
       await atlas.locator("[name=route]").selectOption("independence");
       await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
       assert.equal(await atlas.locator(".history-atlas-events li").count(), 3);
+      assert.ok(await atlas.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
       await atlas.getByRole("button", { name: "Declaración de Independencia" }).press("Enter");
       await atlas.getByRole("button", { name: "Acontecimiento anterior" }).press("Enter");
       assert.match(await atlas.locator("article h3").textContent(), /Bunker Hill/);
