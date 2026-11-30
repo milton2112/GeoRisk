@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-30T00:21:16.319Z",
-  "packageVersion": "1.6.303",
+  "generatedAt": "2026-11-30T14:36:21.511Z",
+  "packageVersion": "1.7.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 1,
+    "totalFindings": 4,
     "bySeverity": {
-      "media": 1
+      "media": 4
     },
     "startupBytes": 898380,
     "scriptBytes": 592167,
@@ -33,12 +33,48 @@
   },
   "topActions": [
     {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
     }
   ],
   "findings": [
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "desktop: 1 tareas >200 ms; maxima 518 ms.",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "mobile-emulated: 2 tareas >200 ms; maxima 233 ms.",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "mobile-emulated: render activo 13.5 FPS, umbral 17.6 (objetivo 22).",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
     {
       "severity": "media",
       "area": "datos",

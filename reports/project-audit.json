@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T00:18:59.300Z",
+  "generatedAt": "2026-11-30T14:34:03.480Z",
   "status": "operativo",
   "startup": {
     "critical": "877 KB",
@@ -839,8 +839,8 @@
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 493511,
-      "human": "482 KB"
+      "bytes": 494088,
+      "human": "483 KB"
     },
     {
       "path": "style.css",
@@ -851,8 +851,8 @@
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 41255,
-      "human": "40 KB"
+      "bytes": 42817,
+      "human": "42 KB"
     },
     {
       "path": "index.html",
@@ -899,7 +899,7 @@
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 12997,
+      "bytes": 13025,
       "human": "13 KB"
     },
     {
@@ -923,7 +923,7 @@
     {
       "path": "package.json",
       "exists": true,
-      "bytes": 6911,
+      "bytes": 6909,
       "human": "7 KB"
     },
     {
