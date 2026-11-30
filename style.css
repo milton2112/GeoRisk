@@ -2881,6 +2881,29 @@ body[data-app-mode="encyclopedia"] #country-modal #country-panel {
   border-color: rgba(126, 199, 255, 0.24);
 }
 
+.history-atlas-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: end;
+  gap: 0.6rem;
+}
+.history-atlas-filters label { display: grid; gap: 0.25rem; }
+.history-atlas-filters select,
+.history-atlas-filters input { width: 100%; min-width: 0; }
+#atlas-period-help { grid-column: 1 / -1; }
+.history-atlas-events > li { margin-block: 0.45rem; }
+.history-atlas-events button { white-space: normal; text-align: start; }
+
+.country-series-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block: 0.5rem; }
+.country-series-controls label { display: grid; gap: 0.25rem; }
+.country-series-chart { display: flex; align-items: end; gap: 1px; height: 7rem; border-bottom: 1px solid currentColor; }
+.country-series-chart > span { flex: 1 1 0; height: var(--series-height); background: #66c8e6; }
+[data-series-results] a { color: #8cdef3; overflow-wrap: anywhere; }
+[data-series-results] table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+[data-series-results] caption { text-align: start; padding-block: 0.35rem; }
+[data-series-results] th, [data-series-results] td { padding: 0.2rem 0.4rem; text-align: start; }
+[data-series-results] td:last-child, [data-series-results] thead th:last-child { text-align: end; }
+
 #intro-modal-close,
 #product-modal-close {
   position: absolute;

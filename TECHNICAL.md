@@ -175,7 +175,7 @@ La estrategia actual combina:
 - supresion temporal de hover cuando la escena cae;
 - limpieza de labels si el rendimiento lo necesita.
 
-El modo offline guarda el shell local y recursos visitados, pero no garantiza el arranque completo: el motor Cesium local no se guarda en CacheStorage y sigue requiriendo red o cache HTTP del navegador; sus workers, CSS e imagenes siguen siendo externos. Sin motor, mapa y controles pueden no inicializarse. Tampoco garantiza datos profundos no visitados ni noticias en vivo.
+El modo offline guarda el shell local y recursos visitados. El navegador necesita red o caché HTTP para el motor Cesium, que queda fuera de CacheStorage. Los workers cartográficos locales pueden entrar en la caché de runtime al solicitarse, con un límite compartido de 80 entradas. Algunos assets, CSS e imágenes dependen de servicios externos. El arranque completo, los recursos profundos sin visita previa y las noticias en vivo requieren que sus recursos estén disponibles.
 
 ## Dataset metadata
 
@@ -201,6 +201,8 @@ La exportacion actual usa:
 - `jsPDF@4.2.1` local para PDF, sin usar el overload HTML de output;
 - nombres de archivo contextuales con fecha, tema y modo.
 
+El CSV del comparador genera texto UTF-8 con BOM y descarga mediante una URL de objeto temporal. Incluye población, PBI per cápita, brechas y procedencia. Los valores y fechas sin evidencia quedan vacíos. Las celdas textuales con prefijos de fórmula se neutralizan antes del escapado. Esta ruta prescinde de las bibliotecas PNG/PDF.
+
 Se exportan:
 
 - ficha del pais
@@ -210,7 +212,7 @@ Se exportan:
 ## Offline
 
 - `sw.js` cachea shell, dataset local, docs y assets principales.
-- El shell local se prueba offline por separado del motor remoto; esto no equivale a probar un mapa completamente offline.
+- Las pruebas offline del shell y la caché de runtime se ejecutan aparte del arranque completo del mapa.
 - `registerServiceWorker` no enumera ni desregistra aplicaciones ajenas ni recarga ante la primera activacion. `register` comprueba la actualizacion sin una segunda llamada redundante a `update`.
 - Un worker nuevo espera confirmacion en el aviso de actualizacion; `SKIP_WAITING` se envia solo al pulsar `Actualizar`. `controllerchange` recarga solo la pestaña que lo solicito. Al cerrar todos los clientes, el navegador puede activar la version en espera normalmente.
 - El fallo de un recurso esencial rechaza `install` antes de limpiar caches anteriores en `activate`. Los registros se identifican por scope exacto y ruta de `sw.js` al limpiar; los nombres de CacheStorage aun usan el prefijo compartido `geo-risk-*` por origen.
@@ -293,13 +295,20 @@ Se versionan el JS, las licencias completas suministradas por las dependencias y
 
 El motor pasa de 4.023.157 a 3.428.390 bytes sin comprimir (14,8 % menos). El limite historico de 1 MiB sigue correspondiendo solo al nucleo local de app; nunca incluyo el SDK remoto. Ahora `startup-assets.json` y `performance-snapshot.json` informan tambien `mapEngine` (presupuesto 3.500.000 bytes) y `appCoreAndEngine` (4.500.000 bytes). El nucleo mas motor ocupa aproximadamente 4,09 MiB, sin contar CSS/imagenes/workers externos ni peticiones de datos/geometria. No se presenta como un arranque total menor a 1 MB.
 
-La estructura modular y el build se apoyan en la [documentacion de Cesium](https://cesium.com/blog/2022/12/07/modular-structure-in-cesiumjs/) y su [construccion oficial 1.127](https://github.com/CesiumGS/cesium/blob/1.127/scripts/build.js). `CESIUM_BASE_URL` sigue fijado al CDN 1.127 para workers y assets: este cambio no promete un mapa completo sin conexion.
+La estructura modular y el build se apoyan en Cesium 1.127. El build verifica el catálogo, el SHA-256 y las licencias de los 45 archivos del subconjunto local de workers. Las fábricas de geometría y chunks se sirven junto al motor y bajo la misma subruta de Pages. `CESIUM_BASE_URL` permanece fijado al CDN 1.127 para los recursos fuera del subconjunto local. [Estructura modular de Cesium](https://cesium.com/blog/2022/12/07/modular-structure-in-cesiumjs/) · [Build oficial de Cesium 1.127](https://github.com/CesiumGS/cesium/blob/1.127/scripts/build.js).
 
 Para repetir la comparacion, conservar localmente el [ESM oficial 1.127](https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/index.js), ejecutar `npm run build:prod` y `node scripts/benchmarkMapEngine.js --baseline=<archivo>`. El script verifica el hash del original y del candidato en el build, alterna seis muestras ABBAAB con ambas respuestas locales y escribe `reports/startup-engine-benchmark.json`. Solo reemplaza el motor: no compara releases completas. La mediana de la mayor evaluacion de modulo antes de disponibilidad bajo CPU x4 paso de 439,8 a 111,0 ms en Chrome 153, movil emulado. Son trazas instrumentadas sin muestreo de CPU, no mediciones en telefono real ni una reduccion equivalente del tiempo total de arranque. El snapshot separado de 60 segundos conserva las tareas largas y FPS reales observados, incluidas las advertencias que queden.
 
 La puerta de release permite `--reuse-browser`: reutiliza una muestra completa durante un máximo de seis horas únicamente si coinciden hashes del build, versión, código del medidor y entorno del equipo. Conserva la fecha original e informa explícitamente la reutilización. `--fresh` fuerza una medición nueva; el comando sin opciones también mide de nuevo.
 
 `npm run build:indexes` genera `data/runtime_supplemental.json` a partir del dataset curado y del CSV poblacional interno. El cliente descarga ese suplemento diferido, no `data/raw/**`. Conserva el intervalo de años de cada variación poblacional y omite las tasas anuales cuando faltan observaciones consecutivas. El service worker lo almacena solo tras consultarlo, fuera de `APP_SHELL`.
+
+### Consultas y vistas de GeoRisk 1.7.0
+
+- El buscador combina facetas y condiciones numéricas sobre los índices locales. Los rankings por consulta calculan un puntaje por candidato y reutilizan la membresía cuando se solicita un filtro de organización.
+- El Atlas comparte el índice entre exploración y comparación. Un acontecimiento pertenece a cada intervalo inclusivo que intersecta. El mapa usa fronteras actuales. La vista pagina 20 resultados por vez.
+- Economía carga el fragmento WDI al pedir las series. Relaciones reutiliza las fichas de país y compara organizaciones por nombre normalizado. La procedencia se comunica a nivel de sección cuando faltan referencias por vínculo.
+- El Observatorio explica cinco componentes del radar y exige cobertura de todos para calcular el total. El índice geopolítico de la capa temática conserva un método propio. Las entradas tienen cobertura y períodos heterogéneos.
 
 ## Seguridad de publicacion
 

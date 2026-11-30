@@ -21,12 +21,29 @@
     `;
   }
 
-  function buildCountryCards(compareSelection, countriesData, escapeHtml, renderFlagVisual, translateContinentName, t, getCountryBlocLabel, getComparisonBenchmark, formatPercentage) {
+  function benchmarkMean(peers, getValue) {
+    let sum = 0;
+    let count = 0;
+    for (const peer of peers) {
+      const value = getValue(peer);
+      if (Number.isFinite(value) && value > 0) {
+        sum += value;
+        count++;
+      }
+    }
+    return count ? sum / count : null;
+  }
+
+  function buildCountryCards(compareSelection, countriesData, escapeHtml, renderFlagVisual, translateContinentName, t, getCountryBlocLabel, getComparisonBenchmark, formatPercentage, formatNumber) {
+    const renderGap = (value, reference, unit) => {
+      if (!Number.isFinite(value) || value <= 0 || !Number.isFinite(reference) || reference <= 0) return escapeHtml(t("noData"));
+      const delta = value - reference;
+      const sign = delta > 0 ? "+" : "";
+      return escapeHtml(`${sign}${formatNumber(Math.round(delta))} ${unit} (${sign}${formatPercentage(delta / reference * 100)})`);
+    };
     return compareSelection.map(code => {
       const country = countriesData[code];
       const benchmark = getComparisonBenchmark(country);
-      const populationDelta = benchmark.populationAvg ? (((country.general?.population || 0) - benchmark.populationAvg) / benchmark.populationAvg) * 100 : 0;
-      const gdpDelta = benchmark.gdpPcAvg ? (((country.economy?.gdpPerCapita || 0) - benchmark.gdpPcAvg) / benchmark.gdpPcAvg) * 100 : 0;
       return `
         <div class="compare-country-card">
           <div class="compare-country-flag">${renderFlagVisual(code, country.name, "compare-country-flag-badge")}</div>
@@ -35,14 +52,15 @@
           <div class="compare-country-meta">${escapeHtml(translateContinentName(country.continent))}</div>
           <div class="compare-country-meta">${escapeHtml(country.politics?.system || t("noData"))}</div>
           <div class="compare-country-meta">${escapeHtml(getCountryBlocLabel(country))}</div>
+          <div class="compare-country-meta">${escapeHtml(benchmark.label)}</div>
           <div class="compare-benchmark-grid">
             <div class="compare-benchmark-card">
               <strong>${t("comparePopulation")}</strong>
-              <span>${formatPercentage(populationDelta)}</span>
+              <span>${renderGap(country.general?.population, benchmark.populationAvg, benchmark.populationUnit)}</span>
             </div>
             <div class="compare-benchmark-card">
               <strong>${t("compareGdpPerCapita")}</strong>
-              <span>${formatPercentage(gdpDelta)}</span>
+              <span>${renderGap(country.economy?.gdpPerCapita, benchmark.gdpPcAvg, "US$")}</span>
             </div>
           </div>
         </div>
@@ -156,6 +174,43 @@
     `;
   }
 
+  function buildComparisonCsv(codes, countries, getBenchmark, language) {
+    const en = language === "en";
+    const label = (es, english) => en ? english : es;
+    const rows = [en
+      ? ["Country", "Indicator", "Value", "Unit", "Observation date", "Section sources", "Section quality", "Estimate status", "Reference", "Reference value", "Absolute gap", "Percentage gap"]
+      : ["País", "Indicador", "Valor", "Unidad", "Fecha de observación", "Fuentes de la sección", "Calidad de la sección", "Estado de estimación", "Referencia", "Valor de referencia", "Diferencia absoluta", "Diferencia porcentual"]];
+    const positive = value => typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null;
+    const unknown = label("Desconocido", "Unknown");
+    for (const code of codes) {
+      const country = countries[code];
+      if (!country) continue;
+      const reference = getBenchmark(country);
+      const quality = country.metadata?.quality;
+      for (const [section, field, name, unit, mean] of [
+        ["general", "population", label("Población", "Population"), label("personas", "people"), reference.populationAvg],
+        ["economy", "gdpPerCapita", label("PBI per cápita", "GDP per capita"), label("US$ corrientes por persona", "current US$ per person"), reference.gdpPcAvg]
+      ]) {
+        const value = positive(country[section]?.[field]);
+        const average = positive(mean);
+        const gap = value !== null && average !== null ? value - average : null;
+        const key = `${section}.${field}`;
+        const status = value === null ? unknown : quality?.estimatedFields?.includes(key) ? label("Estimado", "Estimated")
+          : quality?.confirmedFields?.includes(key) ? label("Confirmado en la ficha", "Confirmed in profile") : unknown;
+        rows.push([country.name, name, value, unit, null, country.metadata?.sources?.[section]?.join(" | ") || unknown,
+          quality?.sectionStatus?.[section] || unknown, status, reference.label, average, gap, gap === null ? null : gap / average * 100]);
+      }
+    }
+    function cell(value) {
+      if (value === null || value === undefined) return "";
+      if (typeof value === "number" && Number.isFinite(value)) return String(value);
+      let text = String(value);
+      if (/^[\s\u200b\ufeff]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(text)) text = `'${text}`;
+      return `"${text.replace(/"/g, '""')}"`;
+    }
+    return rows.map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
+  }
+
   function getPresetCountries(preset, countriesData) {
     const presets = {
       south_america: ["ARG", "BRA", "CHL", "URY", "PRY"],
@@ -170,6 +225,8 @@
     buildCompareChips,
     buildLightCards,
     buildCountryCards,
+    benchmarkMean,
+    buildComparisonCsv,
     buildComparisonModel,
     buildProfessionalSections,
     getPresetCountries

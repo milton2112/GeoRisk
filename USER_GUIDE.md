@@ -56,6 +56,24 @@ Usa este modo para:
 
 ## Paneles principales
 
+### Atlas histórico
+
+Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, década, siglo o rango y combiná los filtros de continente, país y tipo de acontecimiento. Para comparar, activá **Comparar dos períodos** y completá A y B. Cada registro se incluye en todos los períodos que intersecta. Consultá los resultados solo de A, solo de B o de ambos. Los conteos muestran la cobertura del catálogo para la consulta.
+
+Para encontrar la acción del *Alliance* y el *Sybil*, seleccioná 1783, Estados Unidos y Conflictos. Los años negativos representan fechas a. C. Desde el detalle podés abrir las fichas relacionadas, consultar fuentes o destacar países en el mapa con referencias geográficas actuales.
+
+### Relaciones internacionales
+
+Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categoría, desplegá registros y abrí un país vinculado en el mapa. Consultá **Organizaciones en común con** para comparar las fichas. La coincidencia se obtiene de los nombres catalogados. Las fechas aparecen cuando el registro las incluye. **Ver procedencia de la ficha** lleva a los orígenes de datos por sección.
+
+### Observatorio geopolítico
+
+Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. El desglose del radar detalla sus fórmulas, pesos y cobertura. La puntuación compuesta requiere las cinco entradas calculables. Las capas del radar usan gris para entradas insuficientes.
+
+### Consultas numéricas
+
+Podés buscar «Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones» o «PBI per cápita menor que 15000». Las etiquetas debajo del buscador muestran los filtros interpretados. Para corregirlos, editá el texto y ejecutá la búsqueda de nuevo. Las comparaciones `mayor que` y `menor que` son estrictas. `Entre` incluye ambos límites.
+
 ### Capas tematicas
 
 Sirve para:
@@ -138,7 +156,7 @@ Se cierra:
 
 ### Comparador
 
-- permite elegir hasta 3 paises;
+- permite elegir hasta cinco países;
 - abre una comparacion mas profunda en modal;
 - incluye lectura temporal y conflictiva;
 - se puede exportar.
@@ -156,6 +174,8 @@ Se cierra:
 - intenta mostrar una vista previa del titular destacado.
 
 ## Ficha del pais: como leerla mejor
+
+En **Economía → Ver series históricas** podés consultar población total, PBI nominal y PBI per cápita del Banco Mundial. Elegí todo el período disponible o los últimos 10 o 20 años y abrí la tabla para leer cada valor con teclado o lector de pantalla. La fecha que acompaña a la fuente corresponde a la actualización del archivo. Cada fila usa su propio año. Los huecos quedan visibles y los archivos no distinguen estimaciones por observación. [Población](https://data.worldbank.org/indicator/SP.POP.TOTL) · [PBI nominal](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) · [PBI per cápita](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Simbolos
 
@@ -204,6 +224,8 @@ Sirven para conservar configuraciones utiles que quieras reabrir rapido.
 La app evita duplicados exactos para que la lista no se llene de copias del mismo estado.
 
 ## Exportacion
+
+En el modal de comparación, **Descargar CSV** exporta población y PBI per cápita con unidades, fuentes y calidad de la sección, estado conocido de estimación, referencia y brechas. Usa UTF-8 con BOM y separador coma. Los valores y fechas de observación desconocidos quedan vacíos. La fecha de actualización de la ficha o del archivo de series no se usa como fecha de observación.
 
 Actualmente podes exportar:
 
@@ -288,7 +310,7 @@ Limitaciones:
 - `conflict_details.generated.json` no se guarda en CacheStorage;
 - fichas profundas no visitadas antes pueden necesitar internet;
 - detalles enriquecidos de conflictos y noticias en vivo dependen de internet;
-- el motor Cesium local no se guarda en el cache offline de GeoRisk y sus recursos auxiliares siguen siendo externos: una recarga sin internet puede impedir iniciar el mapa y sus controles, aunque el HTML local abra. No se garantiza el arranque completo offline;
+- los workers cartográficos locales se pueden guardar al utilizarlos. El motor Cesium depende de la red o de la caché HTTP del navegador, y algunos recursos auxiliares y de imágenes siguen siendo externos. Una recarga sin conexión puede abrir el shell y dejar el mapa indisponible;
 - imagenes, tiles y scripts remotos de terceros pueden requerir conectividad, incluso despues de una visita si el navegador los elimino de su cache.
 
 Cuando hay una actualizacion descargada, aparece `Actualizacion lista`: `Actualizar` recarga la pagina y `Mas tarde` conserva la vista actual. Tambien puede aplicarse al cerrar todas las pestañas del sitio y volver a abrirlo. La primera instalacion del cache no recarga la app. Si falla una descarga esencial, la version nueva no se activa y se conserva el cache anterior. `Limpiar cache offline` retira el registro de esta app; recarga con internet para reconstruirlo.

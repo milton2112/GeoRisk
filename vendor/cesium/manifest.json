@@ -132,13 +132,238 @@
   "artifacts": [
     {
       "path": "vendor/cesium/engine.js",
-      "bytes": 3431269,
-      "sha256": "687c59491af8831d9c8712b6195ffe81e339a69a60c5476572757af71feb7eec"
+      "bytes": 3431444,
+      "sha256": "14fd68101fb15cfc57cdf7622487e0ee34e0e5dbe99046def743f7113c5bf5aa"
     },
     {
       "path": "vendor/cesium/LICENSES.txt",
       "bytes": 97874,
       "sha256": "8a64aac9d9fb3d78ccc9849e3b0c8f9337edabfadb90151cb6375d7edb59bb11"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-25TOENEE.js",
+      "bytes": 39522,
+      "sha256": "7f1444e4ae682f0980914e667a5abefe17ed559e8469ed12b46e24e909a67821"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-2AVIUB5H.js",
+      "bytes": 4770,
+      "sha256": "e923f8f250277a927b4f7a399a26b9d40dece7d34cd15250f8ff96bd9c749048"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-3JZGPJMZ.js",
+      "bytes": 5535,
+      "sha256": "0d1ab2cad0c514c39c4b3fca75b366d98f92ebe4c68b82a040ee29c958a69b5c"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-3LZF23RY.js",
+      "bytes": 16827,
+      "sha256": "893cf7aacc49bfcf9e33ef3a9ae30426ee799667760ab29d8cb72a26820ba363"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-5S2B46UQ.js",
+      "bytes": 17089,
+      "sha256": "79fae367fee39f5e96082b7d061349c23d80dcc284b9f854e454a10c7111a993"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-67ONR44K.js",
+      "bytes": 5559,
+      "sha256": "5041d83b7238e0aad910088b8001a323da055c9f277116efc39b49c99c2e6803"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-6EV4VOET.js",
+      "bytes": 30744,
+      "sha256": "043aa384e231919ed8e373d8a714a8e3dae32bddb67f79b585e1c0f4975916f9"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-7ITUZTFH.js",
+      "bytes": 2897,
+      "sha256": "a9af22545c7fcffcb0389d1b09fc91902c82a70392a4b3f64c66ff5c3e02f242"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-ARVZCY6X.js",
+      "bytes": 13474,
+      "sha256": "f926d08fa371b850c57bbdddae7af64e03f898e580f93500401240c1feb2115c"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-B2Y4ZS6X.js",
+      "bytes": 8504,
+      "sha256": "f368fdb69d7d489b174eea2e5bcc72bedaf19da33bbc0c13a98c52c591fc0994"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-BD2TPFGC.js",
+      "bytes": 1835,
+      "sha256": "369b3be356bc34bde17ffb38a71e4edea3ba03922de5fa5e8a1da29a0fbe964b"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-CHX2K5AC.js",
+      "bytes": 31829,
+      "sha256": "5fbd21869c986207fce78469120515bf38c9ed3ca2b01cd590eb4572e2d6a447"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-CJGVEABL.js",
+      "bytes": 26466,
+      "sha256": "e05d660d17299f0013af519578e366936b03512577e02f49ad7d9c23fa831fef"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-DYJHEP3B.js",
+      "bytes": 9004,
+      "sha256": "458fde84e745d06e8bf9b523e70413a0657d810719689b50eab3af63bbbbedd3"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-EZNAJPP5.js",
+      "bytes": 16659,
+      "sha256": "4bb92a0ff01b9d794f8f498201dd0c8ec063f9b8856725fc4a36ae8ceea3bc25"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-F7ZI463G.js",
+      "bytes": 90688,
+      "sha256": "00079b0cc8280d32b028090e80afd4cdcd5ff6b5d21e5b8ac692124d0ef7e137"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-FMZ5CX6V.js",
+      "bytes": 1315,
+      "sha256": "82a60a1cbc791e840e1a347a0102150a99f7d8949e94e3dea865ffaa64ea259b"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-FRAWHNSR.js",
+      "bytes": 2892,
+      "sha256": "cb55af61f23362711720cd8d3513e34f02e50778966f5a7bc5ab15ce2c08a690"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-GGV2XJHE.js",
+      "bytes": 7054,
+      "sha256": "5b8730829c739f2fb3fea09819f8fd257526db647f6451fbc347abe7e0e93e07"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-GK4QU6QI.js",
+      "bytes": 1567,
+      "sha256": "7c8892b05934ea7186be6b2f3ffe87e4b350390e2b8096e0d740a4dee88fda08"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-HYPB7FAV.js",
+      "bytes": 27731,
+      "sha256": "652c589122fdf5ea6069618601633c0c2b256d06b7f98df53b982322cd178cdb"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-IGINOLDX.js",
+      "bytes": 3689,
+      "sha256": "a92c0dfa9ebe7986a2e7371a2244980fd0119b46f8a5722ce9b0eade309819a3"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-JZAMRL5I.js",
+      "bytes": 26466,
+      "sha256": "8b6b99136650572f57604572710681b11aa717c1075e869ab3a9a26d4ad0ff36"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-K5G2WELR.js",
+      "bytes": 10806,
+      "sha256": "24adadd4cd3f6ea096b1b1e6cef9ea6881ce8c14c656bc4df38429c2d5b9ffa1"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-L5SO4Y5V.js",
+      "bytes": 1094,
+      "sha256": "09744c74e7f6658044b6b15ea6e9db6e6a913e58c594b53e054ab88dbf67a143"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-LCMJQVIF.js",
+      "bytes": 14006,
+      "sha256": "132d6f446ba4df2c9a352f7d16500632edc754e38d05c2111db844848e9b93ea"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-NAGMYRDW.js",
+      "bytes": 33738,
+      "sha256": "927178114ec46d4e2e5501affdbe8908b2950b7e2ef8fa6f1718964e8d51c265"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-PUTA3AE2.js",
+      "bytes": 3120,
+      "sha256": "160e18126f08bc1277f189c968435fa51cccefb1bbdb7c323c2b772843c91eb1"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-QZKN2RXM.js",
+      "bytes": 1115,
+      "sha256": "d6f7c01d88ffae5c4e87efbf27159fc4a58a6622968a44ed7a2eba2b566cf184"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-SLIA3GQP.js",
+      "bytes": 34454,
+      "sha256": "4e5753e1bf9650d952bac8a4f6fff91c760641cdf321509d6c89f98b6f9f6508"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-TU6ZXHVU.js",
+      "bytes": 95053,
+      "sha256": "2ec2882f09f66b95c1068c0c48f394bf2ba25a74b644894aaa937a76d8d25584"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-VJ2PDF64.js",
+      "bytes": 12438,
+      "sha256": "f8903650748a99f916329babfd9fed4a99a1e94183afad35d31f5f17e8613f81"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-VMVPONIV.js",
+      "bytes": 4487,
+      "sha256": "1657f2707ad56def011dab37abfdc213a70be929925fcb37610e70c584aa6b2f"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-XDHM4G3P.js",
+      "bytes": 354481,
+      "sha256": "18ab0bbe05a1c2d98ba00a1cffc1a5a49708013d8b42d9bccb3ad85423e8f63f"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-XED3RXKO.js",
+      "bytes": 1369,
+      "sha256": "025df4c2d9a8fa5e505728c7f9c56714593e6958fe7afeb8a81941b57d52cd1c"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-YNYCGTQH.js",
+      "bytes": 2898,
+      "sha256": "4a443c45b58c9e56048657d0fc7316fc1b9bc68ef141d63b41418bddf9fa5e9b"
+    },
+    {
+      "path": "vendor/cesium/Workers/chunk-Z4SI54EB.js",
+      "bytes": 4103,
+      "sha256": "2aed246123240316c74c10b5afafbe13ceee1e339b4ad661566f40391ae8a822"
+    },
+    {
+      "path": "vendor/cesium/Workers/combineGeometry.js",
+      "bytes": 2086,
+      "sha256": "50b879f0b7a6a340cafd918c24f39f472889860d9bd5fa8a3e1585c70bc2bc38"
+    },
+    {
+      "path": "vendor/cesium/Workers/createGeometry.js",
+      "bytes": 7760,
+      "sha256": "aaac7a2c099cad3450937008a30332352257d44536ee78ee9cbb5986ff16dd58"
+    },
+    {
+      "path": "vendor/cesium/Workers/createGroundPolylineGeometry.js",
+      "bytes": 56955,
+      "sha256": "c81b3b1b40f07c8607140c9d4506bd2aa36dad5c9e3b2b3a166b82cb1e1ee493"
+    },
+    {
+      "path": "vendor/cesium/Workers/createPolygonGeometry.js",
+      "bytes": 50462,
+      "sha256": "f105695b940fa6ea616ebf447deae56e39b6fe7e0096bed43b337091b3240bbe"
+    },
+    {
+      "path": "vendor/cesium/Workers/createPolygonOutlineGeometry.js",
+      "bytes": 19142,
+      "sha256": "aa9ec6461a624ea5567f214cf22a4254cba140b2c19c61086ed2f160a3fe59cb"
+    },
+    {
+      "path": "vendor/cesium/Workers/createPolylineGeometry.js",
+      "bytes": 17466,
+      "sha256": "a9da0e3a61965418216ebd40311e8d8c8e27ac40d907328e22b0d1ad12486ff9"
+    },
+    {
+      "path": "vendor/cesium/Workers/createVerticesFromHeightmap.js",
+      "bytes": 92709,
+      "sha256": "f52ea159362f3a9e0aede61f58d6efcd6febc850314cbf1830bdf1a05c2a0587"
+    },
+    {
+      "path": "vendor/cesium/Workers/transferTypedArrayTest.js",
+      "bytes": 1169,
+      "sha256": "e574686057251842e476393d36948d110b12c4a9181ffab4bfa06c26c7240be0"
     }
   ]
 }

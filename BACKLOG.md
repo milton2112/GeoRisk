@@ -1,18 +1,61 @@
-# GeoRisk Backlog Completo
+# GeoRisk · backlog
+
+El backlog es el registro operativo de tareas abiertas. La visión está en la [directiva maestra](DEVELOPMENT_MASTER_PLAN.md), el orden general en la [hoja de ruta](ROADMAP.md) y el estado de cada objetivo en el [registro de progreso](DEVELOPMENT_PROGRESS.md#matriz-de-seguimiento).
+
+## Tareas
+
+**P0** corresponde a validación técnica prioritaria. **P1** corresponde a trabajo cercano o independiente. **P2** corresponde a expansión posterior o condicionada. Los identificadores de esta tabla se usan en la matriz. Al cerrar una tarea, registrar la revisión y la evidencia en el progreso.
+
+| ID | Prioridad | Tarea | Dependencias y criterio de avance |
+| --- | --- | --- | --- |
+| MAP-01 | P0 | Validar los workers en Chromium Linux y medir costo de despliegue. | El espejo local ya comparó gzip/caché en Windows. Quedan transferencia real, almacenamiento efectivo, diagnóstico de tareas históricas de 352/284 ms y control Linux. Preservar CSP, subruta, geometrías y plazos. |
+| MAP-02 | P1 | Evaluar acceso liviano a fichas cuando no arranca el mapa. | Indagar junto con MAP-01 qué recursos siguen siendo necesarios. Usar el índice existente y conservar teclado, aviso y experiencia offline parcial dentro del presupuesto. |
+| PERF-01 | P1 | Medir normalización y preparación de Militar en equipos modestos. | Reutilizar el antes/después del ciclo 2 y priorizar EE. UU. Dividir datos, virtualizar o extraer código del orquestador solo si una medición equivalente lo justifica. |
+| DATA-01 | P1 | Ampliar procedencia y reproducibilidad de fichas y series. | Reconciliar el replay crudo con la base curada. Las tres diferencias WDI de 2024 requieren notas del proveedor. Evaluar inflación, crecimiento real, esperanza de vida, desempleo, urbanización y gasto militar agregado sujeto a licencia y fechas. Preparar un resumen público acotado con los informes internos fuera del sitio. |
+| CONFLICT-01 | P1 | Investigar Batalla de Vinh, Operación Batalla por la Restauración de la Dignidad y los registros sin fecha. | Confirmar identidad y datos con fuentes suficientes. Mantener aliases, originales y casos ambiguos. Regenerar perfiles, cronología, índices y detalle sin mezclar episodios con guerras. |
+| ATLAS-01 | P1 | Ampliar tipos, contexto y fuentes del Atlas histórico. | Ya cuenta con comparación de períodos y cobertura de registros. DATA-01 y CONFLICT-01 aportan evidencia para nuevos tipos o enlaces. Incorporar geometrías históricas solo con fuente y licencia apropiadas. |
+| SEARCH-01 | P1 | Mejorar interpretación y corrección de consultas. | Reusar el buscador local. Agregar edición de condiciones, tolerancia ortográfica, sinónimos, intervalos históricos y mejor relevancia. Comprobar resultados esperados con datos reales. |
+| COMPARE-01 | P1 | Integrar la vista bilateral en el comparador y evaluar el uso de series históricas y CSV ampliado. | Ya incluye población y PBI per cápita. Reusar REL-01 para coincidencias, separar acuerdos y comercio de estadísticas, y usar DATA-01 para fechas, unidades y fuentes. |
+| UX-01 | P1 | Refinar accesibilidad, navegación y estados en vistas prioritarias. | Verificar teclado, contrastes y móvil con los flujos del atlas y los paneles existentes. Priorizar estados de carga/error y la advertencia offline. Evaluar tema claro/oscuro con mediciones. |
+| RISK-01 | P1 | Ampliar el observatorio y homologar indicadores y rankings. | El radar ya explica método e insumos. DATA-01 para cobertura comparable, períodos, indicadores institucionales y otras dimensiones. Agregar sensibilidad y restablecimiento cuando haya entradas homogéneas. |
+| REL-01 | P1 | Incorporar vínculos con evidencia, alcance y vigencia verificables. | El explorador ya ofrece filtros y coincidencias institucionales. DATA-01 para acuerdos, alianzas formales y comercio bilateral. Evaluar un grafo acotado cuando el volumen y la evidencia lo justifiquen. |
+| NEWS-01 | P2 | Profundizar el centro de noticias en el flujo GDELT existente. | Revisar límites, deduplicación, antigüedad, filtros temporales y agrupaciones. Fuentes nuevas requieren licencia, acceso y verificación. |
+| EDU-01 | P2 | Ampliar los recorridos docentes y la revisión del quiz. | Reusar datos y vistas existentes. ATLAS-01 habilita ejercicios temporales. Evaluar configuraciones locales, materiales imprimibles y pantalla completa. |
+| LOCAL-01 | P2 | Ampliar personalización e investigación local. | Reusar vistas, notas y favoritos. Definir colecciones, escenarios, importación/exportación, enlaces y controles de borrado y privacidad. |
+| DATA-02 | P2 | Evaluar una ingesta separada de UCDP GED. | Revisar licencia, procedencia y tamaño. Mantener separados eventos y conflictos canónicos. |
+| INFRA-01 | P2 | Evaluar API, búsqueda externa, sincronización o cuentas si hay un caso comprobado. | Medir límites reales de la versión estática y estimar costos operativos, seguridad, privacidad y migración offline antes de decidir. |
+| QA-01 | P0 | Mantener evidencia de la revisión exacta y ejecutar el protocolo de cierre. | Durante la edición usar pruebas pertinentes. En cierre correr el gate completo y conservar huella, entornos y fallos. Para publicar, seguir la política de PR y verificar el gate remoto correspondiente. |
+
+Para el ciclo 5, `MAP-01` y `QA-01` conservan prioridad. `SEARCH-01` puede avanzar sin datos nuevos y `DATA-01` desbloquea la mayor parte de las comparaciones bilaterales y la ampliación del observatorio. Los resultados y presupuestos están en [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+
+<details>
+<summary>Archivo histórico anterior a la consolidación del ciclo 2</summary>
+
+Las entradas siguientes se conservan como antecedente. Los estados vigentes y el trabajo pendiente se consultan en la tabla de tareas y en la matriz. La versión anterior también está en `78012381:BACKLOG.md`.
 
 Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las auditorias locales, pruebas de release, reportes de datos y problemas visibles reportados durante uso real.
 
-## Estado auditado
+## Estado auditado el 28 de noviembre de 2026
 
-- Estado general: operativo, sin issues criticos en `reports/project-audit.json`.
-- Arranque critico: 977 KB, bajo el limite de 1 MB pero todavia cerca del umbral.
-- `script.js`: 692.317 bytes, bajo el limite de 700 KB pero muy cerca del umbral.
-- `countries_index.json`: 168 KB, bajo el limite de 240 KB.
-- Auditoria de conflictos: 2002 conflictos escaneados, 0 alertas.
-- Consistencia semantica de conflictos: 0 cerrados marcados activos, 0 `ongoing:false` con `active:true`, 0 rangos de fecha invalidos, 0 acciones historicas abiertas, 0 textos narrativos `"null"`, 0 regiones sospechosas detectadas.
-- Fichas grandes detectadas: USA, GBR y FRA superan el umbral de peso por volumen de conflictos, organizaciones y rivalidades.
+- `reports/project-audit.json` pasó sus controles estáticos. `reports/feature-health.json` confirmó los contratos de 10/10 áreas. El estado del gate se verifica por separado para la revisión exacta.
+- El núcleo local pasa el presupuesto de 1 MiB. `script.js` ocupa 594.537 de 700.000 bytes y `countries_index.json` 144.226 de 240.000. Usar `reports/startup-assets.json` para separar núcleo, motor y recursos diferidos.
+- La auditoría del 26 de noviembre registra 1.999 conflictos, 0 alertas estructurales, 2 jerarquías provisionales y 70 registros sin fecha. La auditoría del proyecto revisó 4.231 apariciones de conflictos de países o detalles sin activar sus alertas de consistencia semántica. Son conteos con alcances distintos.
+- Las fichas iniciales de USA, GBR y FRA ocupan 24.266, 25.037 y 21.334 bytes. Los archivos bajo demanda de Militar ocupan 218.216, 81.276 y 51.921 bytes. Medir la primera apertura de Militar antes de decidir cómo dividir la lista.
 
-## Hecho en la tanda actual
+## Próximos bloques priorizados
+
+| Trabajo | Valor y prioridad | Complejidad y requisitos | Costo o riesgo por comprobar |
+| --- | --- | --- | --- |
+| Reducir la dependencia de workers remotos de Cesium | Alto para estabilidad | Media/alta. El bloqueo de workers reproduce el timeout en Windows. Evaluar empaquetado local mínimo y repetir en Chromium Linux | Conservar licencias, huellas, geometría y plazos. Medir bytes, startup, caché y recuperación sin red antes de integrar. |
+| Resolver Batalla de Vinh y Operación Batalla por la Restauración de la Dignidad | Alto para trazabilidad | Media. Fechas y fuentes que acrediten identidad y jerarquía | Mantener entradas provisionales si la evidencia es insuficiente. Preservar originales, aliases y regeneraciones. |
+| Medir y dividir la vista Militar de USA si hay beneficio | Alto para consultas en equipos modestos | Media. Capturar bytes, preparación y DOM y comparar una apertura equivalente | Más fragmentos implican red adicional y estados de recuperación. Verificar navegación, exportación y offline. |
+| Consulta de fichas sin motor | Alto para disponibilidad offline | Media/alta. Prototipo con el índice actual y un punto de entrada accesible | Conservar mapa como vista principal y el precaché dentro del presupuesto. Evitar poblar dos árboles de UI al arranque. |
+| Ampliar el atlas temporal y el observatorio explicable | Alto, sobre el atlas global del ciclo 2 | Alta. Agregar comparación de períodos, más detalle con fuentes y cobertura de metadatos | Evitar aplicar fronteras actuales al pasado o presentar proxies como predicciones. Cargar cada vista al abrirla. |
+| Perfeccionar búsqueda y comparación | Alto para análisis de indicadores | Media. Filtros numéricos editables por separado, tolerancia ortográfica y CSV con procedencia por indicador | Validar unidades, fecha de observación y contratos de datos antes de exportar. |
+
+En el ciclo 2 se midieron las tres fichas prioritarias. El mayor costo observado fue el procesamiento de conflictos y se redujo sin dividir archivos. Si Militar de EE. UU. sigue siendo lento en equipos modestos, perfilar la normalización y la preparación del árbol antes de reconsiderar la fragmentación.
+
+## Cambios de tandas anteriores
 
 - Audita funciones visibles, contratos `data-*`, helpers sin uso y sintaxis JS de modulos raiz/scripts.
 - Elimina el instalador duplicado de teclado en `app-ui-polish.js` y conserva la contencion de foco en el runtime principal.
@@ -26,10 +69,10 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 ## Prioridad critica
 
 - Mantener el arranque critico por debajo de 1 MB en cada release.
-- Bajar `script.js`, que sigue cerca del limite de 700 KB.
+- Reducir el acoplamiento de `script.js` donde exista un límite de dominio comprobado.
 - Mantener `countries_index.json` por debajo de 240 KB y revisar cada crecimiento.
 - Evitar que `countries_full.json` y `conflict_details.generated.json` entren al arranque o al precache inicial.
-- Dividir fichas grandes por seccion, empezando por USA, GBR y FRA.
+- Medir las secciones de las fichas grandes y profundizar la fragmentación existente si se comprueba beneficio.
 - Seguir midiendo congelamientos de inicio con long tasks y FPS real en PC y celular.
 - Verificar interacciones criticas: click de pais, rankings que marcan paises, busqueda y ficha.
 - Mantener en 0 la nueva consistencia semantica de conflictos: cerrados activos, `ongoing:false` activo, rangos invalidos, acciones historicas abiertas, textos `"null"` y regiones sospechosas.
@@ -81,7 +124,7 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 - Mejorar ranking de resultados y cache de busquedas recientes.
 - Revisar rankings de riesgo, calidad de datos, conflictos activos, presion militar, fragilidad y diplomacia.
 - Explicar scores con fuentes/componentes y separar metricas reales de proxies.
-- Permitir comparaciones de mas de dos paises con secciones historicas, economicas, militares y diplomaticas.
+- Profundizar las dimensiones históricas, económicas, militares y diplomáticas del comparador actual de hasta cinco países.
 
 ## Timeline y ficha pais
 
@@ -99,7 +142,7 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 - Mejorar fallback offline, cache temporal, filtros por tema y estado vacio.
 - Evitar consultas externas demasiado amplias.
 - Generar banco de preguntas desde datos confiables y evitar preguntas con campos faltantes.
-- Agregar dificultad, feedback explicativo, practica, examen y revision de errores.
+- Profundizar el feedback y agregar revisión de errores sobre los modos de práctica y examen y las dificultades actuales.
 
 ## Testing y release
 
@@ -110,3 +153,5 @@ Esta lista se mantiene como tablero vivo del proyecto. La prioridad sale de las 
 - Mantener `reports/project-audit.json` como fuente principal de la lista de pendientes.
 - Documentar cada version en `CHANGELOG.md`.
 - Etiquetar releases semanticos y subir tags.
+
+</details>

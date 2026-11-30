@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-20T17:18:23.904Z",
-  "lockSha256": "5c010ce7c6c872528965ac56fc39e1c06778b43720af74eab9daa365a5fc47f1",
+  "generatedAt": "2026-11-30T14:30:58.542Z",
+  "lockSha256": "0a66219b280224082e72af30471a01d592dee69067b27719164ce8dce96e1e8d",
   "includes": [
     "production",
     "development",

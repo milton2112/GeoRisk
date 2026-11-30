@@ -87,7 +87,7 @@ const mapInteractionCore = window.GeoRiskMapInteractions || {};
 const globeQuality = mapInteractionCore.createGlobeQualityController();
 const appStore = window.GeoRiskStore?.store || null;
 let uiPolish = window.GeoRiskUiPolish || {};
-const APP_VERSION = "2026-10-09-release-4";
+const APP_VERSION = "2026-11-30-release-1";
 window.GeoRiskAppVersion = APP_VERSION;
 function createFallbackCache() {
   return { isFallback: true, get(key, revision, build) { return build(); }, invalidate() {}, size() { return 0; } };
@@ -98,6 +98,8 @@ function createFallbackSearchCache() {
 }
 
 const DEFERRED_UI_MODULES = {
+  countrySeries: `./app-country-series.js?v=${APP_VERSION}`,
+  historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
   compare: `./app-compare-ui.js?v=${APP_VERSION}`,
   quiz: `./app-quiz-ui.js?v=${APP_VERSION}`,
@@ -575,12 +577,12 @@ Object.assign(THEME_STYLES, {
     { min: 0, color: "#efe2ff", label: "Influencia baja" }
   ],
   riskRadar: [
-    { min: 80, color: "#6a040f", label: "Riesgo critico" },
-    { min: 65, color: "#9d0208", label: "Riesgo muy alto" },
-    { min: 50, color: "#dc2f02", label: "Riesgo alto" },
-    { min: 35, color: "#f48c06", label: "Riesgo medio" },
-    { min: 20, color: "#ffba08", label: "Riesgo bajo" },
-    { min: 0, color: "#d9ed92", label: "Riesgo contenido" }
+    { min: 80, color: "#6a040f", label: "Proxy ≥ 80" },
+    { min: 65, color: "#9d0208", label: "Proxy 65–79" },
+    { min: 50, color: "#dc2f02", label: "Proxy 50–64" },
+    { min: 35, color: "#f48c06", label: "Proxy 35–49" },
+    { min: 20, color: "#ffba08", label: "Proxy 20–34" },
+    { min: 0, color: "#d9ed92", label: "Proxy < 20" }
   ],
   riskDimension: [
     { min: 80, color: "#7f1d1d", label: "Muy alto" },
@@ -605,7 +607,6 @@ const THEME_PROXY_KEYS = new Set([
   "riskMilitary",
   "riskEconomic",
   "riskDiplomatic",
-  "riskInternal",
   "riskTerritorial"
 ]);
 
@@ -1151,6 +1152,42 @@ function closeProductModal() {
   }
   modal.hidden = true;
   syncModalOpenState();
+  document.getElementById("history-atlas")?.remove();
+}
+
+let historicalTimelineRequest;
+
+async function openHistoricalAtlas() {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Historical atlas" : "Atlas histórico",
+    `<div id="history-atlas"><p role="status">${en ? "Loading the timeline…" : "Cargando la cronología…"}</p></div>`);
+  const root = document.getElementById("history-atlas");
+  const isCurrent = () => root?.isConnected && !document.getElementById("product-modal").hidden;
+  try {
+    const loaded = await ensureDeferredUiModule("historyAtlas");
+    if (!isCurrent()) return;
+    if (!loaded) throw new Error("Historical atlas module unavailable");
+    historicalTimelineRequest ||= fetchCountryDataJson(`./data/timeline_index.json?v=${APP_VERSION}`, Array.isArray)
+      .catch(error => { historicalTimelineRequest = null; throw error; });
+    const rows = await historicalTimelineRequest;
+    if (!isCurrent()) return;
+    window.GeoRiskHistoryAtlas.mountHistoryAtlas(root, rows, {
+      countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
+      canHighlight: code => countryLayers.has(code),
+      openCountry: code => { closeProductModal(); void openCountryByCode(code); },
+      highlight: codes => { closeProductModal(); selectCountryGroupLayers(codes.map(code => countriesData[code])); },
+      openConflict: event => {
+        closeProductModal();
+        openConflictModal(registerConflictModal({ name: event.title, startYear: event.year, endYear: event.endYear }));
+      }
+    });
+  } catch (error) {
+    if (!isCurrent()) return;
+    console.warn("No se pudo abrir el atlas histórico:", error);
+    root.innerHTML = `<p role="status">${en ? "The timeline could not load. Check your connection." : "No se pudo cargar la cronología. Revisá la conexión."}</p>
+      <button class="panel-action-button" type="button">${en ? "Retry" : "Reintentar"}</button>`;
+    root.querySelector("button").addEventListener("click", openHistoricalAtlas, { once: true });
+  }
 }
 
 function formatApproxBytes(bytes) {
@@ -5397,15 +5434,7 @@ function assignBattlesToCampaigns(campaigns, battles) {
 }
 
 function buildConflictGroups(conflicts) {
-  const cleanedConflicts = sortConflicts(
-    conflicts
-      .map(normalizeConflictForDisplay)
-      .filter(Boolean)
-      .filter(
-        (conflict, index, list) =>
-          index === list.findIndex(item => conflictDedupKey(item) === conflictDedupKey(conflict))
-      )
-  );
+  const cleanedConflicts = sortConflicts(uniqueBy(conflicts.map(normalizeConflictForDisplay), conflictDedupKey));
 
   const groupedWars = [];
   const standalone = [];
@@ -6524,6 +6553,29 @@ function dismissSearchInput() {
   }
 }
 
+async function showCountrySeries(button, code) {
+  const root = button.closest("[data-country-series]");
+  const status = root.querySelector("[data-country-series-status]");
+  const en = currentLanguage === "en";
+  const isCurrent = () => root.isConnected && currentPanelState.type === "country" && currentPanelState.code === code &&
+    document.getElementById("country-modal")?.hidden === false;
+  button.disabled = true;
+  status.textContent = en ? "Loading indicator history…" : "Cargando series históricas…";
+  try {
+    if (!await ensureDeferredUiModule("countrySeries")) throw new Error("Country series module unavailable");
+    if (!isCurrent()) return;
+    const series = window.GeoRiskCountrySeries;
+    const payload = await fetchCountryDataJson(`./data/countries/series/${encodeURIComponent(code)}.json?v=${APP_VERSION}`,
+      data => series.isCountrySeries(data, code));
+    if (isCurrent()) series.mountCountrySeries(root, payload, currentLanguage, escapeHtml);
+  } catch (error) {
+    if (!isCurrent()) return;
+    console.warn("No se pudieron cargar las series históricas:", error);
+    status.textContent = en ? "Could not load the series. Try again." : "No se pudo cargar la serie. Volvé a intentar.";
+    button.disabled = false;
+  }
+}
+
 async function renderCountry(country, fallbackName) {
   const renderToken = ++countryPanelRenderToken;
   const loadedModules = await Promise.all([
@@ -6625,10 +6677,6 @@ async function renderCountry(country, fallbackName) {
       ? (currentPanelState.countryViewMode || "full")
       : "full";
   currentPanelState = { type: "country", code: countryCode, fallbackName, timelineFilter, timelineCentury, timelineIntensity, timelineRelevance, timelineMode, conflictFilter, conflictRegion, conflictOutcome, conflictSide, conflictVisibleLimit, conflictChildLimits, countryViewMode, countryLoadedSections, countryActiveSection };
-  const relatedTerritories = getLinkedCodes(countryCode)
-    .filter(code => code !== countryCode)
-    .map(code => countriesData[code]?.name)
-    .filter(Boolean);
   const conflictsSinceFormation = getConflictsSinceFormation(country);
   const shouldRenderMilitaryDetail =
     countryLoadedSections.includes("country-section-military")
@@ -6701,7 +6749,6 @@ async function renderCountry(country, fallbackName) {
     conflicts: conflictsSinceFormation,
     conflictGroups,
     shouldRenderMilitaryDetail,
-    relatedTerritories,
     savedNotes,
     sectionQualityItems,
     organizationCount: getCountryOrganizationCount(country),
@@ -6730,10 +6777,7 @@ async function renderCountry(country, fallbackName) {
       renderConflicts,
       renderOrganizations,
       renderRivals,
-      renderRelationsSummary,
       renderRelationNetwork,
-      uniqueNormalizedList,
-      getOrganizationDisplayName,
       renderReligionMiniMetrics,
       renderReligion
     }
@@ -6741,6 +6785,19 @@ async function renderCountry(country, fallbackName) {
 
   countryPanelUi.replaceProfileContent(panel, profileHtml, {
     preserveNavigationFocus: preserveConflictState && document.getElementById("country-modal")?.hidden === false
+  });
+  panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
+
+  countryPanelUi.bindRelationExplorer?.(panel, {
+    language: currentLanguage,
+    country,
+    loadPeer: loadCountryDetail,
+    openCountry: async code => {
+      if (await openCountryByCode(code, countriesData[code]?.name)) {
+        if (currentPanelState.code === code) await activateCountrySection("country-section-relations");
+      }
+    },
+    normalizeText
   });
 
   renderNewsHub(countryCode);
@@ -6891,7 +6948,7 @@ function renderEmpty(name) {
   countryPanelRenderToken += 1;
   currentPanelState = { type: "empty", name };
   document.getElementById("country-panel").innerHTML = `
-    <h2>${name}</h2>
+    <h2>${escapeHtml(name)}</h2>
     <div class="empty-state-card">
       <strong>${currentLanguage === "en" ? "Profile not curated yet" : "Ficha todavia no curada"}</strong>
       <p>${currentLanguage === "en"
@@ -7164,13 +7221,14 @@ function saveCurrentSearch(query) {
   renderSearchMemory();
 }
 
-function renderSearchQueryChips(filters = null) {
+function renderSearchQueryChips(filters = null, noResults = false) {
   const container = document.getElementById("search-query-chips");
   if (!container) {
     return;
   }
 
   const chips = [];
+  if (noResults) chips.push(currentLanguage === "en" ? "No matches. Edit the query or remove a condition." : "Sin coincidencias. Editá la consulta o quitá una condición.");
   if (filters?.continent) chips.push(translateContinentName(filters.continent));
   if (filters?.religion) chips.push(filters.religion);
   if (filters?.system) chips.push(filters.system.replace(/^__|__$/g, ""));
@@ -7183,7 +7241,14 @@ function renderSearchQueryChips(filters = null) {
   if (filters?.metropole) chips.push(`${currentLanguage === "en" ? "Metropole" : "Metropoli"}: ${filters.metropole}`);
   if (filters?.period) chips.push(filters.period);
   if (filters?.conflict) chips.push(filters.conflict);
-  if (filters?.minPopulation) chips.push(`${currentLanguage === "en" ? "Min" : "Min"} ${compactNumber(filters.minPopulation)}`);
+  if (filters?.minPopulation && !filters.numeric?.some(item => item.metric === "population")) chips.push(`Min ${compactNumber(filters.minPopulation)}`);
+  const metricLabels = currentLanguage === "en"
+    ? { population: "Population", gdp: "GDP (US$)", gdpPerCapita: "GDP per capita (US$)", formation: "Formation year" }
+    : { population: "Población", gdp: "PBI (US$)", gdpPerCapita: "PBI per cápita (US$)", formation: "Año de formación" };
+  for (const item of filters?.numeric || []) {
+    const dateOrNumber = item.metric === "formation" ? formatHistoricalYear : formatNumber;
+    chips.push(`${metricLabels[item.metric]} ${item.op === "between" ? `${dateOrNumber(item.min)}–${dateOrNumber(item.max)}` : `${item.op} ${dateOrNumber(item.min)}`}`);
+  }
 
   if (!chips.length) {
     container.hidden = true;
@@ -7732,38 +7797,35 @@ function getCountryGeopoliticalIndex(country) {
   return clampThemeValue(score, 0, 100);
 }
 
-function getCountryRiskRadarComponents(country) {
-  const conflictExposure = Math.min(100, getCountryWarParticipationCount(country) * 6 + getCountryConflictCount(country) * 8);
-  const militaryPressure = Math.min(100, Math.log10(getCountryMilitaryActive(country) + 1) * 13);
-  const rivalryPressure = Math.min(100, getCountryRivalCount(country) * 18 + (country?.politics?.relations?.disputedTerritories || []).length * 18);
-  const economicStress = Math.min(100,
-    Math.max(0, Number(country?.economy?.inflation) || 0) * 2.2
-    + (country?.economy?.gdpPerCapita ? Math.max(0, 28000 - Number(country.economy.gdpPerCapita)) / 700 : 18)
-  );
-  const governanceStress = Math.min(100,
-    /transicion|interino|junta|militar|autoritar|teocr/i.test(String(country?.politics?.system || "")) ? 55 : 24
-  );
-  const diplomaticBuffer = Math.min(35, getCountryOrganizationCount(country) * 0.7 + getCountryDiplomaticReach(country) * 0.35);
-  const risk = clampThemeValue(
-    conflictExposure * 0.28
-      + militaryPressure * 0.18
-      + rivalryPressure * 0.2
-      + economicStress * 0.18
-      + governanceStress * 0.12
-      - diplomaticBuffer * 0.35,
-    0,
-    100
-  );
+const RISK_NO_DATA_COLOR = "#9ca3af";
+const radarThemes = new Set(["riskRadar", "riskMilitary", "riskEconomic", "riskDiplomatic", "riskTerritorial"]);
 
-  return {
-    risk,
-    conflictExposure,
-    militaryPressure,
-    rivalryPressure,
-    economicStress,
-    governanceStress,
-    diplomaticBuffer
-  };
+function getCountryRiskRadarComponents(country) {
+  const military = country?.military || {};
+  const economy = country?.economy || {};
+  const relations = country?.politics?.relations || {};
+  const isDetailed = !country?.metadata?.isIndex;
+  const estimated = country?.metadata?.quality?.estimatedFields || [];
+  const usable = (value, path) => Number.isFinite(value) && !estimated.includes(path);
+  const conflictExposure = Number.isFinite(military.conflictCount)
+    ? Math.min(100, military.conflictCount * 14) : null;
+  const militaryPressure = usable(military.active, "military.active") && military.active >= 0
+    ? Math.min(100, Math.log10(military.active + 1) * 13) : null;
+  const rivalryPressure = isDetailed && Array.isArray(relations.currentRivals) && Array.isArray(relations.disputedTerritories)
+    ? Math.min(100, (getCountryRivalCount(country) + relations.disputedTerritories.length) * 18) : null;
+  const economicStress = usable(economy.inflation, "economy.inflation") && usable(economy.gdpPerCapita, "economy.gdpPerCapita") && economy.gdpPerCapita > 0
+    ? Math.min(100, Math.max(0, economy.inflation) * 2.2 + Math.max(0, 28000 - economy.gdpPerCapita) / 700) : null;
+  const diplomaticBuffer = isDetailed && Array.isArray(country?.politics?.organizations) && Array.isArray(relations.blocs)
+    ? Math.min(35, getCountryOrganizationCount(country) * 0.7 + getCountryDiplomaticReach(country) * 0.35) : null;
+  const coverage = [conflictExposure, militaryPressure, rivalryPressure, economicStress, diplomaticBuffer]
+    .filter(Number.isFinite).length;
+  const risk = coverage === 5
+    ? clampThemeValue(
+        conflictExposure * 0.28 + militaryPressure * 0.18 + rivalryPressure * 0.2
+        + economicStress * 0.18 - diplomaticBuffer * 0.35, 0, 100)
+    : null;
+
+  return { risk, conflictExposure, militaryPressure, rivalryPressure, economicStress, diplomaticBuffer, coverage };
 }
 
 function getCountryRiskRadar(country) {
@@ -7772,14 +7834,12 @@ function getCountryRiskRadar(country) {
 
 function getCountryRiskDimension(country, dimension) {
   const components = getCountryRiskRadarComponents(country);
-  const map = {
+  return {
     riskMilitary: components.militaryPressure,
     riskEconomic: components.economicStress,
-    riskDiplomatic: Math.max(0, 100 - components.diplomaticBuffer * 2.35),
-    riskInternal: components.governanceStress,
+    riskDiplomatic: components.diplomaticBuffer === null ? null : 100 - components.diplomaticBuffer * 2.35,
     riskTerritorial: components.rivalryPressure
-  };
-  return clampThemeValue(map[dimension] ?? components.risk, 0, 100);
+  }[dimension];
 }
 
 function getCountryBlocLabel(country) {
@@ -8033,12 +8093,14 @@ function buildCountryThemeStyle(code) {
   }
 
   if (currentTheme === "riskRadar") {
-    const fillColor = getBucketThemeInfo(getCountryRiskRadar(country), THEME_STYLES.riskRadar).color;
+    const value = getCountryRiskRadar(country);
+    const fillColor = value === null ? RISK_NO_DATA_COLOR : getBucketThemeInfo(value, THEME_STYLES.riskRadar).color;
     return adapt({ ...DEFAULT_STYLE, color: "#6a040f", fillColor, fillOpacity: 0.88 });
   }
 
-  if (["riskMilitary", "riskEconomic", "riskDiplomatic", "riskInternal", "riskTerritorial"].includes(currentTheme)) {
-    const fillColor = getBucketThemeInfo(getCountryRiskDimension(country, currentTheme), THEME_STYLES.riskDimension).color;
+  if (["riskMilitary", "riskEconomic", "riskDiplomatic", "riskTerritorial"].includes(currentTheme)) {
+    const value = getCountryRiskDimension(country, currentTheme);
+    const fillColor = value === null ? RISK_NO_DATA_COLOR : getBucketThemeInfo(value, THEME_STYLES.riskDimension).color;
     return adapt({ ...DEFAULT_STYLE, color: "#7f1d1d", fillColor, fillOpacity: 0.87 });
   }
 
@@ -8299,15 +8361,15 @@ function renderThemeLegend() {
       color: item.color
     }));
   } else if (currentTheme === "riskRadar") {
-    items = THEME_STYLES.riskRadar.map(item => ({
+    items = [...THEME_STYLES.riskRadar.map(item => ({
       label: item.label,
       color: item.color
-    }));
-  } else if (["riskMilitary", "riskEconomic", "riskDiplomatic", "riskInternal", "riskTerritorial"].includes(currentTheme)) {
-    items = THEME_STYLES.riskDimension.map(item => ({
+    })), { label: t("noData"), color: RISK_NO_DATA_COLOR }];
+  } else if (["riskMilitary", "riskEconomic", "riskDiplomatic", "riskTerritorial"].includes(currentTheme)) {
+    items = [...THEME_STYLES.riskDimension.map(item => ({
       label: item.label,
       color: item.color
-    }));
+    })), { label: t("noData"), color: RISK_NO_DATA_COLOR }];
   } else if (currentTheme === "qualityScore") {
     items = THEME_STYLES.qualityScore.map(item => ({
       label: item.label,
@@ -8449,15 +8511,15 @@ function getThemeMetricConfig(theme = currentTheme) {
     riskRadar: {
       title: currentLanguage === "en" ? "Multi-variable risk radar" : "Radar de riesgo multiparametrico",
       description: currentLanguage === "en"
-        ? "Explainable proxy combining conflict exposure, military pressure, rivals, economic stress, governance and diplomatic buffers."
-        : "Proxy explicable que combina exposicion a conflictos, presion militar, rivales, estres economico, gobernanza y amortiguadores diplomaticos.",
+        ? "Explainable proxy combining conflict exposure, military pressure, rivals, economic stress and recorded diplomatic ties."
+        : "Proxy explicable que combina exposicion a conflictos, presion militar, rivales, estrés económico y vínculos diplomáticos registrados.",
       formatter: value => `${formatNumber(Math.round((value || 0) * 10) / 10)} / 100`,
       getter: country => getCountryRiskRadar(country),
       estimated: true
     },
     riskMilitary: {
       title: currentLanguage === "en" ? "Military risk" : "Riesgo militar",
-      description: currentLanguage === "en" ? "Military pressure proxy from active personnel and conflict exposure." : "Proxy de presion militar desde personal activo y exposicion conflictiva.",
+      description: currentLanguage === "en" ? "Proxy calculated from recorded active personnel." : "Proxy calculado a partir del personal activo registrado.",
       formatter: value => `${formatNumber(Math.round(value || 0))} / 100`,
       getter: country => getCountryRiskDimension(country, "riskMilitary"),
       estimated: true
@@ -8474,13 +8536,6 @@ function getThemeMetricConfig(theme = currentTheme) {
       description: currentLanguage === "en" ? "Inverse diplomatic buffer from organizations, blocs and relationships." : "Amortiguador diplomatico inverso a partir de organizaciones, bloques y relaciones.",
       formatter: value => `${formatNumber(Math.round(value || 0))} / 100`,
       getter: country => getCountryRiskDimension(country, "riskDiplomatic"),
-      estimated: true
-    },
-    riskInternal: {
-      title: currentLanguage === "en" ? "Internal risk" : "Riesgo interno",
-      description: currentLanguage === "en" ? "Governance stress proxy from political system and institutional flags." : "Proxy de estres de gobernanza desde sistema politico y senales institucionales.",
-      formatter: value => `${formatNumber(Math.round(value || 0))} / 100`,
-      getter: country => getCountryRiskDimension(country, "riskInternal"),
       estimated: true
     },
     riskTerritorial: {
@@ -8533,6 +8588,18 @@ function renderThemeSummary() {
     container.hidden = true;
     container.innerHTML = "";
     lastThemeSummarySignature = "";
+    return;
+  }
+
+  if (radarThemes.has(currentTheme)) {
+    const signature = `${currentTheme}:${currentLanguage}`;
+    if (!container.hidden && lastThemeSummarySignature === signature) return;
+    lastThemeSummarySignature = signature;
+    container.hidden = false;
+    container.innerHTML = `<p class="theme-summary-title">${escapeHtml(metric.title)}</p>
+      <p class="theme-summary-description">${escapeHtml(metric.description)} ${currentLanguage === "en"
+        ? "Coverage depends on the available profile fields. Open the observatory to inspect the formula and inputs."
+        : "La cobertura depende de los campos disponibles en cada ficha. Consultá la fórmula y los insumos en el observatorio."}</p>`;
     return;
   }
 
@@ -9184,7 +9251,7 @@ const THEME_PICKER_GROUPS = [
   { key: "base", es: "Base", en: "Base", items: ["default", "continent", "religion", "politics", "formationYear", "historyType"] },
   { key: "people", es: "Poblacion y sociedad", en: "People and society", items: ["population", "density", "urbanization", "lifeExpectancy", "populationGrowth", "religionBranch", "religionDiversity", "languageDiversity"] },
   { key: "economy", es: "Economia", en: "Economy", items: ["gdp", "gdpPerCapita", "gdpPpp", "inflation", "inflationHistory", "unemployment", "debt", "exportBreadth", "exportVolume", "industryBreadth", "capitalShare", "naturalResources"] },
-  { key: "risk", es: "Riesgo y relaciones", en: "Risk and relations", items: ["geopoliticalIndex", "riskRadar", "riskMilitary", "riskEconomic", "riskDiplomatic", "riskInternal", "riskTerritorial", "qualityScore", "diplomaticReach", "exMetropole", "bloc", "conflicts", "organizations", "rivals", "militaryActive", "militarySpending"] }
+  { key: "risk", es: "Riesgo y relaciones", en: "Risk and relations", items: ["geopoliticalIndex", "riskRadar", "riskMilitary", "riskEconomic", "riskDiplomatic", "riskTerritorial", "qualityScore", "diplomaticReach", "exMetropole", "bloc", "conflicts", "organizations", "rivals", "militaryActive", "militarySpending"] }
 ];
 
 const THEME_PICKER_HINTS = {
@@ -9219,7 +9286,6 @@ const THEME_PICKER_HINTS = {
   riskMilitary: ["Militar", "Military"],
   riskEconomic: ["Economico", "Economic"],
   riskDiplomatic: ["Diplomatico", "Diplomatic"],
-  riskInternal: ["Interno", "Internal"],
   riskTerritorial: ["Territorial", "Territorial"],
   qualityScore: ["Calidad", "Quality"],
   diplomaticReach: ["Vinculos", "Links"],
@@ -9356,7 +9422,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
   const totalConflicts = countries.reduce((sum, country) => sum + getCountryConflictCount(country), 0);
   const aggregateTimeline = buildAggregateTimeline(countries, title);
   document.getElementById("country-panel").innerHTML = `
-    <h2>${title}</h2>
+    <h2>${escapeHtml(title)}</h2>
     <div class="country-overview-grid relation-overview-grid">
       <div class="overview-card">
         <span class="overview-label">${currentLanguage === "en" ? "Population" : "Poblacion"}</span>
@@ -9377,7 +9443,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     </div>
     <p><b>${currentLanguage === "en" ? "Shown total population" : "Poblacion total mostrada"}:</b> ${formatNumber(totalPopulation)}</p>
     <p><b>${currentLanguage === "en" ? "Countries and territories found" : "Paises y territorios encontrados"}:</b> ${countries.length}</p>
-    <p><b>${descriptor}:</b></p>
+    <p><b>${escapeHtml(descriptor)}:</b></p>
     ${conflictModalKey ? `<div class="panel-actions-row group-selection-action"><button type="button" class="panel-action-button" data-conflict-key="${escapeHtml(conflictModalKey)}">${currentLanguage === "en" ? "Open conflict profile" : "Abrir ficha del conflicto"}</button></div>` : ""}
     ${renderCountryActionList(countries, country => country.continent ? translateContinentName(country.continent) : "")}
     <p><b>${currentLanguage === "en" ? "Shared timeline" : "Timeline compartido"}:</b></p>
@@ -9947,7 +10013,6 @@ async function selectRankedCountry(country) {
 
 function collectRelationGroups(country, countryCode) {
   const relations = country.politics?.relations || {};
-  const organizations = (country.politics?.organizations || []).map(getOrganizationDisplayName);
   const rivals = (country.politics?.rivals || []);
   const currentRivals = uniqueNormalizedList([
     ...(relations.currentRivals || []),
@@ -9955,7 +10020,7 @@ function collectRelationGroups(country, countryCode) {
   ]);
   const historicalRivals = uniqueNormalizedList([
     ...(relations.historicalRivals || []),
-    ...rivals.filter(rival => (rival.type || "historico") !== "actual").map(rival => rival.name || rival)
+    ...rivals.filter(rival => /^(histórico|historico|historical)$/i.test(rival.type || "")).map(rival => rival.name || rival)
   ]);
   const linkedTerritories = uniqueNormalizedList([
     ...(relations.associatedTerritories || relations.linkedTerritories || []),
@@ -9964,6 +10029,11 @@ function collectRelationGroups(country, countryCode) {
       .map(code => countriesData[code]?.name)
       .filter(Boolean)
   ]);
+  const typedBlocs = new Set([
+    ...(relations.militaryBlocs || []),
+    ...(relations.economicBlocs || []),
+    ...(relations.diplomaticBlocs || [])
+  ].map(normalizeText));
 
   return {
     exMetropole: relations.exMetropole ? [relations.exMetropole] : [],
@@ -9972,159 +10042,28 @@ function collectRelationGroups(country, countryCode) {
     militaryBlocs: uniqueNormalizedList(relations.militaryBlocs || []),
     economicBlocs: uniqueNormalizedList(relations.economicBlocs || []),
     diplomaticBlocs: uniqueNormalizedList(relations.diplomaticBlocs || []),
+    otherBlocs: uniqueNormalizedList((relations.blocs || []).filter(bloc => !typedBlocs.has(normalizeText(bloc)))),
     militaryAllies: uniqueNormalizedList(relations.militaryAllies || []),
     economicPartners: uniqueNormalizedList(relations.economicPartners || []),
     diplomaticPartners: uniqueNormalizedList(relations.diplomaticPartners || []),
     dependencies: uniqueNormalizedList(relations.dependencies || relations.protectorates || []),
     disputes: uniqueNormalizedList(relations.disputedTerritories || relations.disputes || []),
     currentRivals,
-    historicalRivals,
-    organizations: uniqueNormalizedList(organizations)
+    historicalRivals
   };
 }
 
-function renderRelationCrosswalk(country, countryCode) {
-  const peers = compareSelection.filter(code => code && code !== countryCode && countriesData[code]).slice(0, 2);
-  if (!peers.length) {
-    return "";
-  }
-
-  const sourceGroups = collectRelationGroups(country, countryCode);
-  const compareCards = peers.map(code => {
-    const peer = countriesData[code];
-    const peerGroups = collectRelationGroups(peer, code);
-    const sharedBlocs = uniqueNormalizedList([
-      ...sourceGroups.militaryBlocs.filter(item => peerGroups.militaryBlocs.includes(item)),
-      ...sourceGroups.economicBlocs.filter(item => peerGroups.economicBlocs.includes(item)),
-      ...sourceGroups.diplomaticBlocs.filter(item => peerGroups.diplomaticBlocs.includes(item))
-    ]);
-    const sharedPartners = uniqueNormalizedList([
-      ...sourceGroups.militaryAllies.filter(item => peerGroups.militaryAllies.includes(item)),
-      ...sourceGroups.economicPartners.filter(item => peerGroups.economicPartners.includes(item)),
-      ...sourceGroups.diplomaticPartners.filter(item => peerGroups.diplomaticPartners.includes(item))
-    ]);
-    const sharedRivals = uniqueNormalizedList([
-      ...sourceGroups.currentRivals.filter(item => peerGroups.currentRivals.includes(item)),
-      ...sourceGroups.historicalRivals.filter(item => peerGroups.historicalRivals.includes(item))
-    ]);
-
-    return `
-      <div class="relation-network-group">
-        <div class="relation-network-title">${getFlagEmoji(code)} ${escapeHtml(peer.name)}</div>
-        <div class="network-links">
-          <span class="network-label">${currentLanguage === "en" ? "Shared blocs" : "Bloques en comun"}:</span>
-          ${sharedBlocs.length ? sharedBlocs.map(item => `<button type="button" class="network-link" data-search-query="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join("") : `<span class="network-link network-link-muted">${t("noData")}</span>`}
-        </div>
-        <div class="network-links">
-          <span class="network-label">${currentLanguage === "en" ? "Shared partners" : "Socios en comun"}:</span>
-          ${sharedPartners.length ? sharedPartners.map(item => `<button type="button" class="network-link" data-search-query="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join("") : `<span class="network-link network-link-muted">${t("noData")}</span>`}
-        </div>
-        <div class="network-links">
-          <span class="network-label">${currentLanguage === "en" ? "Shared rivals" : "Rivales en comun"}:</span>
-          ${sharedRivals.length ? sharedRivals.map(item => `<button type="button" class="network-link" data-search-query="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join("") : `<span class="network-link network-link-muted">${t("noData")}</span>`}
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  return `
-    <div class="relation-network relation-network-compare">
-      <div class="network-center">${currentLanguage === "en" ? "Cross-country exploration" : "Exploracion cruzada entre paises"}</div>
-      <div class="relation-network-groups">${compareCards}</div>
-    </div>
-  `;
-}
-
 function renderRelationNetwork(country, countryCode) {
-  const relationGroups = collectRelationGroups(country, countryCode);
-  const groups = [
-    { title: currentLanguage === "en" ? "Military blocs" : "Bloques militares", items: relationGroups.militaryBlocs.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Economic blocs" : "Bloques economicos", items: relationGroups.economicBlocs.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Diplomatic blocs" : "Bloques diplomaticos", items: relationGroups.diplomaticBlocs.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Military allies" : "Aliados militares", items: relationGroups.militaryAllies.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Economic partners" : "Socios economicos", items: relationGroups.economicPartners.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Diplomatic partners" : "Socios diplomaticos", items: relationGroups.diplomaticPartners.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Current rivals" : "Rivales actuales", items: relationGroups.currentRivals.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Historical rivals" : "Rivales historicos", items: relationGroups.historicalRivals.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Associated territories" : "Territorios asociados", items: relationGroups.linkedTerritories.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Dependencies" : "Dependencias", items: relationGroups.dependencies.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Disputed spaces" : "Espacios en disputa", items: relationGroups.disputes.slice(0, 3) },
-    { title: currentLanguage === "en" ? "Former metropole" : "Ex metropoli", items: relationGroups.exMetropole.slice(0, 1) },
-    { title: currentLanguage === "en" ? "Former colonies / territories" : "Ex colonias / territorios", items: relationGroups.exColonies.slice(0, 3) }
-  ].filter(group => group.items.length);
-
-  if (!groups.length) {
-    return `<p>${t("noData")}</p>`;
-  }
-
-  return `
-    <div class="relation-network">
-      <div class="network-center">${getFlagEmoji(countryCode)} ${escapeHtml(country.name)}</div>
-      <div class="relation-network-groups">
-        ${groups.map(group => `
-          <div class="relation-network-group">
-            <div class="relation-network-title">${escapeHtml(group.title)}</div>
-            <div class="network-links">
-              ${group.items.map(item => `<button type="button" class="network-link" data-search-query="${escapeHtml(item)}">${escapeHtml(item)}</button>`).join("")}
-            </div>
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  ` + renderRelationCrosswalk(country, countryCode);
-}
-
-function renderRelationsSummary(country, countryCode) {
-  const relations = collectRelationGroups(country, countryCode);
-  const summaries = [
-    {
-      label: currentLanguage === "en" ? "Organizations" : "Organizaciones",
-      value: relations.organizations.length
-    },
-    {
-      label: currentLanguage === "en" ? "Military allies" : "Aliados militares",
-      value: relations.militaryAllies.length
-    },
-    {
-      label: currentLanguage === "en" ? "Economic partners" : "Socios economicos",
-      value: relations.economicPartners.length
-    },
-    {
-      label: currentLanguage === "en" ? "Diplomatic blocs" : "Bloques diplomaticos",
-      value: relations.diplomaticBlocs.length
-    },
-    {
-      label: currentLanguage === "en" ? "Current rivals" : "Rivales actuales",
-      value: relations.currentRivals.length
-    },
-    {
-      label: currentLanguage === "en" ? "Historical rivals" : "Rivales historicos",
-      value: relations.historicalRivals.length
-    },
-    {
-      label: currentLanguage === "en" ? "Dependencies" : "Dependencias",
-      value: relations.dependencies.length
-    },
-    {
-      label: currentLanguage === "en" ? "Associated territories" : "Territorios asociados",
-      value: relations.linkedTerritories.length
-    },
-    {
-      label: currentLanguage === "en" ? "Disputes" : "Disputas",
-      value: relations.disputes.length
-    }
-  ];
-
-  return `
-    <div class="country-overview-grid relation-overview-grid">
-      ${summaries.map(item => `
-        <div class="overview-card">
-          <span class="overview-label">${escapeHtml(item.label)}</span>
-          <strong class="overview-value">${formatNumber(item.value)}</strong>
-        </div>
-      `).join("")}
-    </div>
-  `;
+  return countryPanelUi.renderRelationExplorer({
+    country,
+    countryCode,
+    groups: collectRelationGroups(country, countryCode),
+    countries: countriesData,
+    preferredPeer: compareSelection.find(code => code !== countryCode),
+    language: currentLanguage,
+    normalizeText,
+    escapeHtml
+  });
 }
 
 function getStaticTextRuntimeContext() {
@@ -10513,66 +10452,19 @@ async function renderPerformancePanel() {
 }
 
 async function renderRiskRadarPanel() {
-  await ensureDeferredUiModule("riskRadar");
-  const allRiskCountries = Object.entries(countriesData || {})
-    .map(([code, country]) => ({
-      code,
-      name: country.name,
-      continent: country.continent,
-      components: getCountryRiskRadarComponents(country)
-    }));
-  const topRiskCountries = allRiskCountries
-    .slice()
-    .sort((a, b) => b.components.risk - a.components.risk)
-    .slice(0, 18);
+  const loaded = await ensureDeferredUiModule("riskRadar");
+  const en = currentLanguage === "en";
   const selected = getCurrentThemeSelectedCountry();
-  const selectedComponents = selected ? getCountryRiskRadarComponents(selected) : null;
-  const body = riskRadarUi.renderRiskRadarPanelContent
+  const body = loaded && riskRadarUi.renderRiskRadarPanelContent
     ? riskRadarUi.renderRiskRadarPanelContent({
         language: currentLanguage,
-        selected: selected ? { name: selected.name } : null,
-        selectedComponents,
-        topRiskCountries,
-        allRiskCountries,
+        selected,
+        selectedComponents: selected ? getCountryRiskRadarComponents(selected) : null,
         formatNumber,
-        getFlagEmoji
+        escapeHtml
       })
-    : `
-    <div class="product-insight-strip">
-      <span>${currentLanguage === "en"
-        ? "Unlike a military-only radar, this view weighs conflict exposure, economic stress, rivals, governance and diplomatic buffers."
-        : "A diferencia de un radar solo militar, esta vista pondera conflictos, estres economico, rivales, gobernanza y amortiguadores diplomaticos."}</span>
-    </div>
-    ${selected ? `
-      <div class="help-section">
-        <h3>${escapeHtml(selected.name)} - ${formatNumber(Math.round(selectedComponents.risk))}/100</h3>
-      </div>
-    ` : ""}
-    <div class="help-section">
-      <h3>${currentLanguage === "en" ? "Top risk watchlist" : "Watchlist de riesgo"}</h3>
-      <div class="risk-watch-grid">${topRiskCountries.map(({ code, name, components }) => `
-        <button type="button" class="risk-watch-card" data-open-country="${escapeHtml(code)}">
-          <strong>${getFlagEmoji(code)} ${escapeHtml(name)}</strong>
-          <span>${formatNumber(Math.round(components.risk))}/100</span>
-        </button>
-      `).join("")}</div>
-    </div>
-  `;
-
-  openProductModal(
-    currentLanguage === "en" ? "Multi-variable risk radar" : "Radar de riesgo multiparametrico",
-    body
-  );
-
-  document.querySelectorAll("[data-open-country]").forEach(button => {
-    button.addEventListener("click", async () => {
-      const code = button.dataset.openCountry;
-      if (code) {
-        closeProductModal();
-        await openCountryByCode(code);
-      }
-    });
-  });
+    : `<p>${en ? "The radar could not load. Reopen it to retry." : "El radar no se pudo cargar. Volvé a abrirlo para reintentar."}</p>`;
+  openProductModal(en ? "Geopolitical observatory" : "Observatorio geopolítico", body);
 }
 
 async function renderConflictAuditPanel() {
@@ -10764,6 +10656,7 @@ function setupSavedViewControls() {
   introButton?.addEventListener("click", () => openIntroModal());
   healthButton?.addEventListener("click", () => renderDatasetHealthPanel());
   riskRadarButton?.addEventListener("click", () => renderRiskRadarPanel());
+  document.getElementById("open-history-atlas-button")?.addEventListener("click", openHistoricalAtlas);
   conflictAuditButton?.addEventListener("click", () => renderConflictAuditPanel());
   projectAuditButton?.addEventListener("click", () => renderProjectAuditPanel());
   performanceButton?.addEventListener("click", () => renderPerformancePanel());
@@ -11728,6 +11621,7 @@ function getFilteredCountries(filters = getFilterState()) {
     if (filters.minPopulation && (country.general?.population || 0) < filters.minPopulation) {
       return false;
     }
+    if (filters.numeric?.length && !searchCore.matchesNumericFilters(country, filters.numeric)) return false;
 
     return true;
   });
@@ -12264,19 +12158,22 @@ function getCountryMetricValue(country, metric) {
 
 function getCountriesForNaturalRanking(naturalQuery) {
   const filters = naturalQuery?.filters || {};
+  const organizationMembers = filters.organization ? new Set(getCountriesByOrganization(filters.organization)) : null;
   return getCountryValues()
     .filter(country => {
       if (filters.continent && country.continent !== filters.continent) return false;
       if (filters.religion && !isReligionMajorityInCountry(country, filters.religion)) return false;
       if (filters.system && normalizePoliticalSystemCategory(country.politics?.system) !== normalizePoliticalSystemCategory(filters.system)) return false;
-      if (filters.organization && !getCountriesByOrganization(filters.organization).includes(country)) return false;
+      if (organizationMembers && !organizationMembers.has(country)) return false;
       if (filters.bloc && !getCountryBlocs(country).some(bloc => normalizeText(bloc) === normalizeText(filters.bloc))) return false;
       if (filters.rival && !(country.politics?.rivals || []).some(rival => normalizeCategoryLabel(rival?.name || rival) === filters.rival)) return false;
       return true;
     })
-    .filter(country => getCountryMetricValue(country, naturalQuery.metric) > 0)
-    .sort((a, b) => getCountryMetricValue(b, naturalQuery.metric) - getCountryMetricValue(a, naturalQuery.metric))
-    .slice(0, 15);
+    .map(country => ({ country, score: getCountryMetricValue(country, naturalQuery.metric) }))
+    .filter(item => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 15)
+    .map(item => item.country);
 }
 
 function renderNaturalRankingSearch(rawQuery, naturalQuery) {
@@ -12516,19 +12413,13 @@ async function searchMap() {
     document.getElementById("filter-rival-select").value = semanticFilters.rival;
     document.getElementById("filter-population-select").value = semanticFilters.minPopulation ? String(semanticFilters.minPopulation) : "";
     const semanticCountries = getFilteredCountries(semanticFilters).sort((a, b) => a.name.localeCompare(b.name, "es"));
-    if (renderSelectableCountryGroup(
+    const hasMatches = renderSelectableCountryGroup(
       rawQuery,
       currentLanguage === "en" ? "Semantic search result" : "Resultado semantico",
       semanticCountries
-    )) {
-      pushSearchHistory(rawQuery);
-      renderSearchQueryChips(semanticFilters);
-      dismissSearchInput();
-      return;
-    }
-    applyFilters();
+    );
     pushSearchHistory(rawQuery);
-    renderSearchQueryChips(semanticFilters);
+    renderSearchQueryChips(semanticFilters, !hasMatches);
     dismissSearchInput();
     return;
   }
@@ -13956,7 +13847,13 @@ function setupSearchEvents() {
     if (exportTrigger) {
       const target = document.getElementById(exportTrigger.dataset.exportTarget);
       if (target) {
-        if (exportTrigger.dataset.exportFormat === "pdf") {
+        if (exportTrigger.dataset.exportFormat === "csv") {
+          const language = currentLanguage;
+          const csv = compareUi.buildComparisonCsv(compareSelection, countriesData, getComparisonBenchmark, language);
+          if (await ensureDeferredUiModule("exportShare") && exportTrigger.isConnected && !compareModal.hidden) {
+            exportShareUi.exportCsv(csv, "georisk-comparacion", { language });
+          }
+        } else if (exportTrigger.dataset.exportFormat === "pdf") {
           await exportNodeAsPdf(target, `${exportTrigger.dataset.exportTarget}.pdf`);
         } else {
           await exportNodeAsImage(target, `${exportTrigger.dataset.exportTarget}.png`);
@@ -14789,12 +14686,11 @@ function getCompareSelectionList(filterText = "") {
 
 function getComparisonBenchmark(country) {
   const world = getCountryValues();
-  const continentPeers = world.filter(item => item.continent === country.continent);
-  const peers = compareBenchmarkMode === "continent" ? continentPeers : world;
+  const peers = compareBenchmarkMode === "continent" ? world.filter(item => item.continent === country.continent) : world;
   return {
-    populationAvg: peers.reduce((sum, item) => sum + (item.general?.population || 0), 0) / Math.max(peers.length, 1),
-    gdpPcAvg: peers.reduce((sum, item) => sum + (item.economy?.gdpPerCapita || 0), 0) / Math.max(peers.length, 1),
-    orgAvg: peers.reduce((sum, item) => sum + getCountryOrganizationCount(item), 0) / Math.max(peers.length, 1),
+    populationAvg: compareUi.benchmarkMean(peers, item => item.general?.population),
+    gdpPcAvg: compareUi.benchmarkMean(peers, item => item.economy?.gdpPerCapita),
+    populationUnit: currentLanguage === "en" ? "people" : "hab.",
     label: compareBenchmarkMode === "continent"
       ? (currentLanguage === "en" ? "Continental benchmark" : "Benchmark continental")
       : (currentLanguage === "en" ? "World benchmark" : "Benchmark mundial")
@@ -14958,7 +14854,8 @@ function setupCompareControls() {
       t,
       getCountryBlocLabel,
       getComparisonBenchmark,
-      formatPercentage
+      formatPercentage,
+      formatNumber
     );
     const timelineSummary = buildCompareTimelineSummary(compareSelection);
 
@@ -14966,10 +14863,12 @@ function setupCompareControls() {
       <div class="compare-toolbar">
         <button type="button" class="panel-action-button" data-export-target="compare-results" data-export-format="png">${currentLanguage === "en" ? "Export image" : "Exportar imagen"}</button>
         <button type="button" class="panel-action-button" data-export-target="compare-results" data-export-format="pdf">${currentLanguage === "en" ? "Export PDF" : "Exportar PDF"}</button>
+        <button type="button" class="panel-action-button" data-export-target="compare-results" data-export-format="csv">${currentLanguage === "en" ? "Download CSV" : "Descargar CSV"}</button>
         <button type="button" class="panel-action-button" data-share-target="compare-results">${currentLanguage === "en" ? "Share" : "Compartir"}</button>
       </div>
       <div class="compare-radar-wrap">${buildCompareRadarSVG(radarEntries)}</div>
       <div class="compare-country-cards">${cards}</div>
+      <p class="compare-note">${currentLanguage === "en" ? "Benchmark means use countries with data. Observation dates may differ." : "Los promedios de referencia solo incluyen países con datos. Las fechas de observación pueden diferir."}</p>
       ${timelineSummary}
     `;
 

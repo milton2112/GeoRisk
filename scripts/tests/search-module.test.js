@@ -73,6 +73,13 @@ const naturalOrganizations = search.parseNaturalQuery("paises con mas organizaci
 });
 assert.equal(naturalOrganizations.metric, "organizations", "debe resolver rankings de organizaciones sin fallback duplicado");
 
+for (const query of ["países con mayor PBI per cápita", "countries by GDP per capita"]) {
+  assert.equal(search.parseNaturalQuery(query).metric, "gdpPerCapita");
+}
+assert.equal(search.parseNaturalQuery("países con mayor PBI").metric, "gdp");
+assert.equal(search.parseNaturalQuery("países con más guerras activas").metric, "activeConflicts");
+assert.equal(search.parseNaturalQuery("países con más guerras").metric, "conflicts");
+
 const aliasContext = {
   countries: new Map([["argentina", "ARG"]]),
   countryNames: { ARG: { name: "Argentina" } },
@@ -116,6 +123,13 @@ assert.equal(semanticReligion.continent, "Asia", "filtros semanticos deben resol
 assert.equal(semanticReligion.religion, "Islam", "filtros semanticos deben resolver religion");
 assert.equal(semanticReligion.minPopulation, 50000000, "filtros semanticos deben resolver poblacion minima");
 
+for (const query of ["Países de Asia con más de 20 millones de población", "Countries in Asia with a population of more than 20 million"]) {
+  assert.equal(search.parseNaturalQuery(query, semanticContext), null, "el umbral explícito debe conservarse en lugar de activar un ranking de población");
+  const filters = search.parseSemanticFilters(query, semanticContext);
+  assert.equal(filters.continent, "Asia");
+  assert.equal(filters.minPopulation, 20000000);
+}
+
 const semanticContinentOnly = search.parseSemanticFilters("paises de Asia", semanticContext);
 assert.equal(semanticContinentOnly.continent, "Asia", "una consulta simple por continente debe abrir el grupo de paises");
 
@@ -130,6 +144,39 @@ assert.equal(semanticHistory.period, "Siglo XXI", "debe reconocer periodos histo
 
 const semanticConflict = search.parseSemanticFilters("paises de Asia en guerra civil", semanticContext);
 assert.equal(semanticConflict.conflict, "Guerra civil", "debe reconocer conflictos desde aliases diferidos");
+
+const numeric = search.parseSemanticFilters("Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones", semanticContext);
+assert.equal(numeric.continent, "Asia");
+assert.equal(numeric.organization, "", "la palabra «que» no es la sigla UE");
+assert.equal(numeric.numeric.length, 2);
+const betweenFixtures = [
+  [{ general: { population: 20e6 }, economy: { gdp: 400e9 } }, false],
+  [{ general: { population: 25e6 }, economy: { gdp: 400e9 } }, true],
+  [{ general: { population: 25e6 }, economy: { gdp: 500e9 } }, true],
+  [{ general: { population: 25e6 }, economy: { gdp: 501e9 } }, false],
+  [{ general: { population: 25e6 }, economy: { gdp: 0 } }, false]
+];
+for (const [country, expected] of betweenFixtures) assert.equal(search.matchesNumericFilters(country, numeric.numeric), expected);
+const english = search.parseSemanticFilters("countries with GDP per capita less than 25000 and formation year equals 1945");
+assert.equal(search.matchesNumericFilters({ economy: { gdpPerCapita: 20000 }, history: { year: 1945 } }, english.numeric), true);
+assert.equal(search.matchesNumericFilters({ economy: {}, history: { year: 1945 } }, english.numeric), false);
+const decimals = search.parseSemanticFilters("PBI mayor a 1,5 mil millones");
+assert.equal(decimals.numeric[0].min, 1.5e9);
+
+const recoveryContext = vm.createContext({ window: {}, console: { warn() {} } });
+vm.runInContext(source, recoveryContext);
+const recoverSearch = recoveryContext.window.GeoRiskSearch;
+let conflictRequests = 0;
+const recovery = { fetchResourceCached: async () => {
+  if (++conflictRequests === 1) throw new Error("sin conexión");
+  return [{ name: "Guerra de las Malvinas" }];
+} };
+const lookup = () => recoverSearch.findPublicConflictIndexEntry("Guerra de las Malvinas", recovery);
+assert.deepEqual(await Promise.all([lookup(), lookup()]), [null, null]);
+assert.equal(conflictRequests, 1, "las consultas simultáneas comparten el intento fallido");
+assert.equal((await lookup()).name, "Guerra de las Malvinas", "la siguiente búsqueda explícita puede recuperar el índice");
+assert.equal((await lookup()).name, "Guerra de las Malvinas");
+assert.equal(conflictRequests, 2, "el éxito se reutiliza sin otra descarga");
 
 const publicConflict = await search.findPublicConflictIndexEntry("Guerra de las Malvinas", {
   appVersion: "test",

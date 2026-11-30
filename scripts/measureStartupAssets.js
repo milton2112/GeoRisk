@@ -15,7 +15,9 @@ const LOCAL_ASSETS = [
   "app-theme.js",
   "app-text.js",
   "app-country-panel.js",
+  "app-country-series.js",
   "app-timeline-conflicts.js",
+  "app-history-atlas.js",
   "app-search.js",
   "app-rankings.js",
   "app-boot-scheduler.js",
@@ -35,6 +37,7 @@ const LOCAL_ASSETS = [
   "data/countries_index.json",
   "data/geo_aliases.json",
   "data/runtime_supplemental.json",
+  "data/timeline_index.json",
   "data/world_countries.geo.json",
   "data/world_countries_simplified.geo.json",
   "data/conflict_details.generated.json"

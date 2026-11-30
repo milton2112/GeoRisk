@@ -126,6 +126,41 @@ for (const action of ["edit", "panel", "hidden", "new-search", "none"]) {
 }
 
 {
+  const { state, input, calls } = fixture();
+  input.value = "Países de Asia con más de 20 millones de población";
+  const filters = { continent: "Asia", minPopulation: 20000000, language: "Espanol" };
+  const populationSelect = { value: "" };
+  state.document.getElementById = id => id === "map-search-input" ? input : id === "filter-population-select" ? populationSelect : {};
+  state.searchCore.parseSemanticFilters = () => filters;
+  state.currentLanguage = "es";
+  state.getFilteredCountries = applied => { assert.equal(applied, filters); return []; };
+  state.renderSelectableCountryGroup = (_title, _subtitle, countries) => { assert.equal(countries.length, 0); calls.empty.push(input.value); return false; };
+  state.applyFilters = () => assert.fail("no volver a filtrar sin idioma, período u otras facetas ausentes en el formulario");
+  state.pushSearchHistory = query => assert.equal(query, input.value);
+  state.renderSearchQueryChips = chips => assert.equal(chips, filters);
+  await state.searchMap();
+  assert.equal(populationSelect.value, "20000000");
+  assert.equal(calls.empty.length, 1);
+  assert.equal(calls.dismissed, 1);
+}
+
+{
+  const countries = [{ name: "A", score: 2 }, { name: "B", score: 5 }, { name: "C", score: 2 }, { name: "D", score: 0 }, { name: "E", score: 10 }];
+  let organizationLookups = 0;
+  const scores = [];
+  const state = vm.createContext({
+    getCountryValues: () => countries,
+    getCountriesByOrganization: () => { organizationLookups++; return countries.slice(0, 4); },
+    getCountryMetricValue: country => { scores.push(country.name); return country.score; }
+  });
+  vm.runInContext(source.slice(source.indexOf("function getCountriesForNaturalRanking("), source.indexOf("function renderNaturalRankingSearch(")), state);
+  const results = state.getCountriesForNaturalRanking({ metric: "population", filters: { organization: "ONU" } });
+  assert.deepEqual(Array.from(results, country => country.name), ["B", "A", "C"], "conservar pertenencia, orden, empates y puntajes positivos");
+  assert.equal(organizationLookups, 1);
+  assert.deepEqual(scores, ["A", "B", "C", "D"], "evaluar una sola vez el puntaje de cada candidato");
+}
+
+{
   const test = fixture();
   const { state, input, calls } = test;
   state.countriesData = JSON.parse(await fs.readFile(new URL("../../data/countries_index.json", import.meta.url), "utf8"));

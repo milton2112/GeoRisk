@@ -1,5 +1,15 @@
 # GeoRisk Roadmap
 
+La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) define la visión. El [registro de progreso](DEVELOPMENT_PROGRESS.md) muestra lo implementado y su evidencia. Las tareas, prioridades y dependencias operativas tienen un único registro en [BACKLOG.md](BACKLOG.md).
+
+## Avances y continuidad después del ciclo 4
+
+Los ciclos 1 y 2 dejaron operativa la primera versión del Atlas histórico global, búsqueda con condiciones numéricas y un comparador con brechas de población y PBI per cápita. Se redujo el tiempo observado de apertura de Militar en las fichas de EE. UU. y Reino Unido. El gate local del ciclo 2 pasó con una observación por una tarea larga en móvil emulado. El diagnóstico reprodujo en Windows el bloqueo al perder acceso a los workers remotos de Cesium. La causa en Linux sigue abierta.
+
+El ciclo 3 incorporó workers cartográficos locales, series históricas de tres indicadores y CSV de comparación. El ciclo 4 añadió un explorador de relaciones, el observatorio descriptivo con metodología del radar y la comparación de períodos del Atlas. En Windows se midió el mismo costo de transferencia de workers bajo caché y compresión equivalentes en un espejo local. Sigue pendiente una ejecución equivalente de Chromium Linux.
+
+La secuencia siguiente es validar el mapa y el SHA candidato y permitir la edición independiente de filtros numéricos. La procedencia a nivel de vínculo y de indicador habilita la vista bilateral y nuevas series. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
+
 ## Prioridad alta
 
 - Seguir profundizando conflictos y batallas con mas detalle enciclopedico.
@@ -18,7 +28,7 @@
 
 ## Mapa y rendimiento
 
-- Calidad adaptativa por FPS.
+- Validar y refinar la calidad adaptativa por FPS que ya ofrece el mapa.
 - Diferenciar todavia mas el render 2D y 3D.
 - Mejorar transiciones, hover y click por dispositivo.
 - Ajustar fronteras, etiquetas y capas tematicas.
@@ -27,9 +37,9 @@
 
 - Pulido final de paneles, hubs y modales.
 - Exportacion mas profesional.
-- Modo docente/presentacion.
+- Ampliar los modos docente y de presentación existentes.
 - Busqueda semantica mas natural.
-- Vistas guardadas y atajos mas ricos.
+- Ampliar las vistas guardadas y atajos existentes.
 
 ## Arquitectura
 

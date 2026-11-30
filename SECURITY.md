@@ -17,6 +17,8 @@ GeoRisk es una aplicacion estatica: todo JavaScript, JSON o asset publicado pued
 
 ## Dependencias y exportaciones desde v1.6.245
 
+- El CSV de comparación neutraliza prefijos de fórmulas en celdas de texto y escapa comillas y separadores. Conserva deltas numéricos negativos sin tratarlos como texto. Usa un URL de objeto temporal y no activa las bibliotecas de PNG o PDF.
+
 - La exportacion cargaba jsPDF 2.5.1 desde un CDN, fuera de package-lock y de npm audit. Se reemplaza por jsPDF 4.2.1 y html2canvas 1.4.1, fijados en npm y publicados localmente en `vendor/exports/`. El flujo usado captura PNG y lo guarda en PDF; no se demostro explotacion de los overloads HTML descritos por el aviso de jsPDF en ese flujo.
 - `npm run build:export-libs` copia las distribuciones del paquete sin modificar sus bytes ni avisos y genera hashes SHA-256/SRI SHA-384 y licencias. `build:prod` verifica versiones, archivos y manifest contra las dependencias instaladas; rechaza archivos alterados o desactualizados. Tras cambiar versiones, regenerar y revisar los artefactos.
 - Solo se solicitan al exportar. El navegador verifica SRI, la carga tiene timeout y limpia intentos fallidos para poder reintentar. No se confia en un global previo para omitir la verificacion. No forman parte del arranque ni de la cache offline: una exportacion que necesite cargar estas herramientas requiere conexion al sitio.

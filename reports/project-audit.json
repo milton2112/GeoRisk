@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-10-11T12:06:07.602Z",
+  "generatedAt": "2026-11-30T14:34:03.480Z",
   "status": "operativo",
   "startup": {
-    "critical": "878 KB",
-    "criticalBytes": 899352,
+    "critical": "877 KB",
+    "criticalBytes": 898380,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
-      "bytes": 3430614,
+      "bytes": 3431444,
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4329966,
-    "deferred": "3.16 MB",
+    "appCoreAndEngineBytes": 4329824,
+    "deferred": "3.63 MB",
     "estimatedRuntimeMemory": {
-      "countriesFullBytes": 13273009,
-      "countriesFullHuman": "12.66 MB",
-      "estimatedParsedBytes": 39819027,
-      "estimatedParsedHuman": "37.97 MB",
+      "countriesFullBytes": 13363359,
+      "countriesFullHuman": "12.74 MB",
+      "estimatedParsedBytes": 40090077,
+      "estimatedParsedHuman": "38.23 MB",
       "note": "Estimacion conservadora: JSON parseado puede ocupar alrededor de 3x el tamano del archivo en memoria."
     },
     "largestAssets": [
       {
         "path": "vendor/cesium/engine.js",
         "exists": true,
-        "bytes": 3430614,
+        "bytes": 3431444,
         "human": "3.27 MB",
         "startupCritical": false,
         "category": "startup-map-engine"
@@ -32,18 +32,26 @@
       {
         "path": "data/conflict_details.generated.json",
         "exists": true,
-        "bytes": 2647037,
-        "human": "2.52 MB",
+        "bytes": 2679324,
+        "human": "2.56 MB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 594567,
-        "human": "581 KB",
+        "bytes": 592167,
+        "human": "578 KB",
         "startupCritical": true,
         "category": "startup-app-core"
+      },
+      {
+        "path": "data/timeline_index.json",
+        "exists": true,
+        "bytes": 427930,
+        "human": "418 KB",
+        "startupCritical": false,
+        "category": "deferred-or-auxiliary"
       },
       {
         "path": "data/world_countries.geo.json",
@@ -64,7 +72,7 @@
       {
         "path": "data/countries_index.json",
         "exists": true,
-        "bytes": 144225,
+        "bytes": 144226,
         "human": "141 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -72,48 +80,40 @@
       {
         "path": "style.css",
         "exists": true,
-        "bytes": 84667,
-        "human": "83 KB",
+        "bytes": 85978,
+        "human": "84 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
       {
         "path": "app-country-panel.js",
         "exists": true,
-        "bytes": 47567,
-        "human": "46 KB",
+        "bytes": 52416,
+        "human": "51 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
       {
         "path": "index.html",
         "exists": true,
-        "bytes": 32688,
+        "bytes": 32804,
         "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
+      },
+      {
+        "path": "app-conflict-aliases.js",
+        "exists": true,
+        "bytes": 32188,
+        "human": "31 KB",
+        "startupCritical": false,
+        "category": "deferred-or-auxiliary"
       },
       {
         "path": "style-polish.css",
         "exists": true,
         "bytes": 31661,
         "human": "31 KB",
-        "startupCritical": false,
-        "category": "deferred-or-auxiliary"
-      },
-      {
-        "path": "app-conflict-aliases.js",
-        "exists": true,
-        "bytes": 30626,
-        "human": "30 KB",
-        "startupCritical": false,
-        "category": "deferred-or-auxiliary"
-      },
-      {
-        "path": "app-text.js",
-        "exists": true,
-        "bytes": 23735,
-        "human": "23 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       }
@@ -123,7 +123,7 @@
     "scanned": 1999,
     "issueCount": 0,
     "summary": {
-      "provisional_parent": 11
+      "provisional_parent": 2
     },
     "eraFocus": []
   },
@@ -132,52 +132,52 @@
       {
         "path": "data/timeline_index.json",
         "exists": true,
-        "bytes": 422867,
-        "human": "413 KB"
+        "bytes": 427930,
+        "human": "418 KB"
       },
       {
         "path": "data/conflicts_index.json",
         "exists": true,
-        "bytes": 372295,
-        "human": "364 KB"
+        "bytes": 374093,
+        "human": "365 KB"
       },
       {
         "path": "data/search_index.json",
         "exists": true,
-        "bytes": 190923,
-        "human": "186 KB"
+        "bytes": 191013,
+        "human": "187 KB"
       },
       {
         "path": "data/conflicts/details_index.json",
         "exists": true,
-        "bytes": 175717,
-        "human": "172 KB"
+        "bytes": 177240,
+        "human": "173 KB"
       },
       {
         "path": "data/countries_index.json",
         "exists": true,
-        "bytes": 144225,
+        "bytes": 144226,
         "human": "141 KB"
       },
       {
         "path": "data/country_weights.json",
         "exists": true,
-        "bytes": 118295,
+        "bytes": 118297,
         "human": "116 KB"
       }
     ],
     "countryWeights": {
       "totalCountries": 183,
-      "fullBytes": 13273009,
-      "duplicatedCountryFilesBytes": 1560736,
-      "countryConflictShardBytes": 461572,
+      "fullBytes": 13363359,
+      "duplicatedCountryFilesBytes": 1562439,
+      "countryConflictShardBytes": 462343,
       "tooLargeCount": 0,
       "largest": [
         {
           "code": "GBR",
           "name": "Reino Unido",
           "bytes": 25037,
-          "inlineBytes": 1367253,
+          "inlineBytes": 1381567,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -186,7 +186,7 @@
             "religionGroups": 6,
             "organizations": 51,
             "rivals": 78,
-            "conflicts": 339,
+            "conflicts": 341,
             "timelineEvents": 4
           },
           "metrics": {
@@ -219,8 +219,8 @@
                 "bytes": 1018
               }
             ],
-            "conflictsBytes": 80768,
-            "conflictShardBytes": 80769,
+            "conflictsBytes": 81275,
+            "conflictShardBytes": 81276,
             "averageConflictBytes": 238
           }
         },
@@ -228,7 +228,7 @@
           "code": "USA",
           "name": "Estados Unidos",
           "bytes": 24266,
-          "inlineBytes": 3464225,
+          "inlineBytes": 3478589,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -270,8 +270,8 @@
                 "bytes": 978
               }
             ],
-            "conflictsBytes": 218072,
-            "conflictShardBytes": 218073,
+            "conflictsBytes": 218215,
+            "conflictShardBytes": 218216,
             "averageConflictBytes": 237
           }
         },
@@ -330,7 +330,7 @@
           "code": "FRA",
           "name": "Francia",
           "bytes": 21334,
-          "inlineBytes": 1028409,
+          "inlineBytes": 1031601,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -372,8 +372,8 @@
                 "bytes": 933
               }
             ],
-            "conflictsBytes": 51925,
-            "conflictShardBytes": 51926,
+            "conflictsBytes": 51920,
+            "conflictShardBytes": 51921,
             "averageConflictBytes": 215
           }
         },
@@ -584,8 +584,8 @@
         {
           "code": "KOR",
           "name": "Corea del Sur",
-          "bytes": 18273,
-          "inlineBytes": 138516,
+          "bytes": 18597,
+          "inlineBytes": 145136,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -594,12 +594,12 @@
             "religionGroups": 5,
             "organizations": 31,
             "rivals": 51,
-            "conflicts": 32,
+            "conflicts": 33,
             "timelineEvents": 3
           },
           "metrics": {
             "sectionBytes": {
-              "military": 8408,
+              "military": 8732,
               "politics": 6254,
               "metadata": 1927,
               "general": 866,
@@ -612,7 +612,7 @@
             "largestSections": [
               {
                 "section": "military",
-                "bytes": 8408
+                "bytes": 8732
               },
               {
                 "section": "politics",
@@ -627,9 +627,9 @@
                 "bytes": 866
               }
             ],
-            "conflictsBytes": 8289,
+            "conflictsBytes": 8613,
             "conflictShardBytes": 0,
-            "averageConflictBytes": 259
+            "averageConflictBytes": 261
           }
         },
         {
@@ -799,7 +799,8 @@
         "data/geo_aliases.json",
         "data/world_countries_simplified.geo.json",
         "data/countries/*.json",
-        "data/countries/conflicts/*.json"
+        "data/countries/conflicts/*.json",
+        "data/countries/series/*.json"
       ],
       "prodExcludes": [
         "reports/*.json",
@@ -811,7 +812,7 @@
     },
     "curationGaps": {},
     "conflictDataConsistency": {
-      "checked": 4215,
+      "checked": 4231,
       "closedMarkedActiveCount": 0,
       "inactiveMarkedActiveCount": 0,
       "nullNarrativeTextCount": 0,
@@ -832,32 +833,38 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 594567,
-      "human": "581 KB"
+      "bytes": 592167,
+      "human": "578 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 469697,
-      "human": "459 KB"
+      "bytes": 494088,
+      "human": "483 KB"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 84667,
-      "human": "83 KB"
+      "bytes": 85978,
+      "human": "84 KB"
     },
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 41255,
-      "human": "40 KB"
+      "bytes": 42817,
+      "human": "42 KB"
     },
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32688,
+      "bytes": 32804,
       "human": "32 KB"
+    },
+    {
+      "path": "app-conflict-aliases.js",
+      "exists": true,
+      "bytes": 32188,
+      "human": "31 KB"
     },
     {
       "path": "style-polish.css",
@@ -866,15 +873,9 @@
       "human": "31 KB"
     },
     {
-      "path": "app-conflict-aliases.js",
-      "exists": true,
-      "bytes": 30626,
-      "human": "30 KB"
-    },
-    {
       "path": "app-text.js",
       "exists": true,
-      "bytes": 23735,
+      "bytes": 23701,
       "human": "23 KB"
     },
     {
@@ -896,16 +897,16 @@
       "human": "13 KB"
     },
     {
-      "path": "app-risk-radar-ui.js",
-      "exists": true,
-      "bytes": 10251,
-      "human": "10 KB"
-    },
-    {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 9892,
-      "human": "10 KB"
+      "bytes": 13025,
+      "human": "13 KB"
+    },
+    {
+      "path": "app-compare-ui.js",
+      "exists": true,
+      "bytes": 11804,
+      "human": "12 KB"
     },
     {
       "path": "app-conflict-audit-ui.js",
@@ -914,16 +915,16 @@
       "human": "9 KB"
     },
     {
-      "path": "app-compare-ui.js",
+      "path": "app-risk-radar-ui.js",
       "exists": true,
-      "bytes": 8670,
-      "human": "8 KB"
+      "bytes": 8731,
+      "human": "9 KB"
     },
     {
       "path": "package.json",
       "exists": true,
-      "bytes": 6535,
-      "human": "6 KB"
+      "bytes": 6909,
+      "human": "7 KB"
     },
     {
       "path": "app-performance-ui.js",
@@ -982,8 +983,8 @@
   ],
   "scriptMetrics": {
     "functions": 548,
-    "asyncFunctions": 53,
-    "consoleWarnings": 20,
+    "asyncFunctions": 55,
+    "consoleWarnings": 22,
     "consoleErrors": 10
   },
   "visualMetrics": {

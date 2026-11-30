@@ -16,3 +16,20 @@ Todos los cambios deben responder a los criterios de green coding definidos en
   o limitacion. Comparar escenarios equivalentes; no afirmar ahorro energetico o
   de CO2 a partir de bytes, FPS o tiempos sin medicion/modelo validado.
 - Conservar trabajo ajeno. No borrar datos, fuentes ni historial para ahorrar espacio.
+
+## Continuidad de desarrollo
+
+La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) es la orientación estratégica permanente de GeoRisk. Se aplica junto con las reglas vigentes de Green Coding, accesibilidad, seguridad, arquitectura, contribución y publicación. Respetar [GREEN_CODING.md](GREEN_CODING.md), [SECURITY.md](SECURITY.md), [ARCHITECTURE.md](ARCHITECTURE.md) y [CONTRIBUTING_INTERNAL.md](CONTRIBUTING_INTERNAL.md).
+
+En cada sesión de desarrollo:
+
+1. Leer `AGENTS.md`.
+2. Consultar [DEVELOPMENT_MASTER_PLAN.md](DEVELOPMENT_MASTER_PLAN.md).
+3. Consultar [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) y su matriz.
+4. Revisar [BACKLOG.md](BACKLOG.md).
+5. Verificar rama, SHA, cambios y evidencia del repositorio.
+6. Seleccionar las siguientes tareas según sus dependencias y prioridad.
+7. Implementar y validar con las comprobaciones correspondientes.
+8. Actualizar el registro de progreso y el backlog. Registrar en el changelog los cambios de producto que correspondan.
+
+Si falta una instrucción o no se puede comprobar un resultado, dejar constancia de la ausencia y conservar su estado como pendiente o bloqueado según corresponda.

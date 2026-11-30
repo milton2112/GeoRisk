@@ -1,4 +1,4 @@
-const CACHE_VERSION = "2026-10-09-release-4";
+const CACHE_VERSION = "2026-11-30-release-1";
 const APP_CACHE = `geo-risk-app-${CACHE_VERSION}`;
 const TILE_CACHE = `geo-risk-tiles-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `geo-risk-runtime-${CACHE_VERSION}`;
@@ -30,6 +30,8 @@ const HEAVY_RUNTIME_PATHS = [
 const RUNTIME_CACHEABLE_PATHS = [
   "/data/countries/",
   "/data/runtime_supplemental.json",
+  "/data/timeline_index.json",
+  "/vendor/cesium/Workers/",
   "/data/world_countries_simplified.geo.json",
   "/assets/flags/",
   "/assets/coats/",
@@ -164,7 +166,7 @@ self.addEventListener("fetch", event => {
     }
 
     if (isRuntimeCacheableRequest(url)) {
-      if (path.startsWith("/data/countries/") && event.request.cache === "reload") {
+      if ((path.startsWith("/data/countries/") || path === "/data/timeline_index.json") && event.request.cache === "reload") {
         event.respondWith(fetch(event.request)
           .then(response => putIfOk(RUNTIME_CACHE, event.request, response, MAX_RUNTIME_CACHE_ENTRIES))
           .catch(() => Response.error()));

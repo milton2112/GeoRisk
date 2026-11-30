@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-10-11T12:08:22.374Z",
-  "packageVersion": "1.6.303",
+  "generatedAt": "2026-11-30T14:36:21.511Z",
+  "packageVersion": "1.7.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 1,
+    "totalFindings": 4,
     "bySeverity": {
-      "media": 1
+      "media": 4
     },
-    "startupBytes": 899352,
-    "scriptBytes": 594567,
-    "countriesIndexBytes": 144225,
+    "startupBytes": 898380,
+    "scriptBytes": 592167,
+    "countriesIndexBytes": 144226,
     "conflictAuditIssues": 0,
     "dataCounts": {
       "englishConflictNames": 0,
-      "undatedConflicts": 77,
+      "undatedConflicts": 70,
       "undatedHighLevelConflicts": 0,
-      "provisionalConflictHierarchies": 11,
+      "provisionalConflictHierarchies": 2,
       "suspectRegions": 0,
       "duplicateConflictNames": 0,
       "sameCountryDuplicateConflicts": 0,
-      "sharedConflictNames": 626,
+      "sharedConflictNames": 633,
       "redundantReligions": 0,
       "uppercaseCities": 0,
       "mojibakeText": 0,
@@ -33,6 +33,21 @@
   },
   "topActions": [
     {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
@@ -41,14 +56,43 @@
   "findings": [
     {
       "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "desktop: 1 tareas >200 ms; maxima 518 ms.",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "mobile-emulated: 2 tareas >200 ms; maxima 233 ms.",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "mobile-emulated: render activo 13.5 FPS, umbral 17.6 (objetivo 22).",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "severity": "media",
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
-      "detail": "11 acciones usan un padre regional generico y no deben contarse como jerarquias verificadas.",
+      "detail": "2 acciones usan un padre regional generico y no deben contarse como jerarquias verificadas.",
       "command": "npm run fix:conflicts:batches"
     }
   ],
   "observedContracts": {
     "deferredModules": [
+      {
+        "key": "countrySeries",
+        "file": "app-country-series.js"
+      },
+      {
+        "key": "historyAtlas",
+        "file": "app-history-atlas.js"
+      },
       {
         "key": "news",
         "file": "app-news-ui.js"
@@ -127,7 +171,7 @@
     {
       "priority": "media",
       "title": "Reemplazar jerarquias regionales provisionales por guerras verificadas",
-      "count": 11,
+      "count": 2,
       "command": "npm run fix:conflicts:batches"
     },
     {

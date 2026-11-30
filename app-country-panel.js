@@ -444,12 +444,6 @@ function renderProfile(options = {}) {
   const noData = options.noData || translate("noData");
   const renderers = options.renderers || {};
   const call = (name, ...args) => typeof renderers[name] === "function" ? renderers[name](...args) : "";
-  const normalizeList = typeof renderers.uniqueNormalizedList === "function"
-    ? renderers.uniqueNormalizedList
-    : items => [...new Set((items || []).filter(Boolean))];
-  const getOrganizationDisplayName = typeof renderers.getOrganizationDisplayName === "function"
-    ? renderers.getOrganizationDisplayName
-    : item => item?.name || item || "";
   const translateContinentName = typeof renderers.translateContinentName === "function"
     ? renderers.translateContinentName
     : value => value;
@@ -467,7 +461,6 @@ function renderProfile(options = {}) {
   const sharedOptions = { language, formatNumber, escapeHtml, noData };
   const deferredPrompt = sectionId => renderDeferredSectionPrompt(sectionId, sharedOptions);
   const section = (title, content, isOpen, sectionId) => renderPanelSection(title, content, isOpen, sectionId, escapeHtml);
-  const relatedTerritories = options.relatedTerritories || [];
   const conflictGroups = options.conflictGroups || [];
   const conflicts = options.conflicts || [];
   const conflictLabel = history.year
@@ -552,6 +545,7 @@ function renderProfile(options = {}) {
           <p><b>${escapeHtml(translate("gdp"))}:</b> ${escapeHtml(economy.gdp ? `US$ ${formatNumber(Math.round(economy.gdp))}` : noData)}</p>
           <p><b>${escapeHtml(translate("gdpPerCapita"))}:</b> ${escapeHtml(economy.gdpPerCapita ? `US$ ${formatNumber(Math.round(economy.gdpPerCapita))}` : noData)}</p>
           <p><b>${escapeHtml(translate("inflation"))}:</b> ${escapeHtml(call("formatInflation", economy.inflation))}</p>
+          <div data-country-series><button type="button" class="panel-action-button" data-load-country-series>${language === "en" ? "Load indicator history" : "Ver series históricas"}</button><p role="status" data-country-series-status></p></div>
           <p><b>${language === "en" ? "Economic snapshot" : "Pulso economico"}:</b></p>
           ${call("renderEconomyMiniMetrics", country)}
           <p><b>${language === "en" ? "Exports" : "Exportaciones"}:</b></p>
@@ -599,21 +593,7 @@ function renderProfile(options = {}) {
       ${compactMode || teachingMode ? "" : section(
         translate("relations"),
         loadedSections.has("country-section-relations") ? `
-          ${call("renderRelationsSummary", country, countryCode)}
           ${call("renderRelationNetwork", country, countryCode)}
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Former metropole" : "Ex metropoli"}</p>${call("renderRelationChips", country.politics?.relations?.exMetropole ? [country.politics.relations.exMetropole] : [])}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Former colonies / linked territories" : "Ex colonias y territorios vinculados"}</p>${call("renderRelationChips", normalizeList([...(country.politics?.relations?.exColonies || []), ...(country.politics?.relations?.associatedTerritories || country.politics?.relations?.linkedTerritories || []), ...relatedTerritories]))}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Military blocs" : "Bloques militares"}</p>${call("renderRelationChips", country.politics?.relations?.militaryBlocs)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Economic blocs" : "Bloques economicos"}</p>${call("renderRelationChips", country.politics?.relations?.economicBlocs)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Diplomatic blocs" : "Bloques diplomaticos"}</p>${call("renderRelationChips", country.politics?.relations?.diplomaticBlocs)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Military allies" : "Aliados militares"}</p>${call("renderRelationChips", country.politics?.relations?.militaryAllies)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Economic partners" : "Socios economicos"}</p>${call("renderRelationChips", country.politics?.relations?.economicPartners)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Diplomatic partners" : "Socios diplomaticos"}</p>${call("renderRelationChips", country.politics?.relations?.diplomaticPartners)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Disputes and contested spaces" : "Disputas y espacios disputados"}</p>${call("renderRelationChips", country.politics?.relations?.disputedTerritories || country.politics?.relations?.disputes)}</div>
-          <div class="relation-group"><p class="relation-title">${language === "en" ? "Dependencies and protectorates" : "Dependencias y protectorados"}</p>${call("renderRelationChips", country.politics?.relations?.dependencies || country.politics?.relations?.protectorates)}</div>
-          <div class="relation-group"><p class="relation-title">${escapeHtml(translate("organizations"))}</p>${call("renderRelationChips", (politics.organizations || []).slice(0, 8).map(getOrganizationDisplayName))}</div>
-          <div class="relation-group"><p class="relation-title">${escapeHtml(translate("historicalRivals"))}</p>${call("renderRelationChips", normalizeList([...((politics.rivals || []).filter(rival => (rival.type || "historico") !== "actual").map(rival => rival.name || rival)), ...(country.politics?.relations?.historicalRivals || [])]))}</div>
-          <div class="relation-group"><p class="relation-title">${escapeHtml(translate("currentRivals"))}</p>${call("renderRelationChips", normalizeList([...((politics.rivals || []).filter(rival => rival.type === "actual").map(rival => rival.name || rival)), ...(country.politics?.relations?.currentRivals || [])]))}</div>
         ` : deferredPrompt("country-section-relations"),
         activeSection === "country-section-relations",
         "country-section-relations"
@@ -638,7 +618,166 @@ function renderProfile(options = {}) {
   `;
 }
 
+const RELATION_LABELS = {
+  organizations: ["Organizaciones registradas", "Recorded organizations"],
+  militaryBlocs: ["Bloques militares registrados", "Recorded military blocs"],
+  economicBlocs: ["Bloques económicos", "Economic blocs"],
+  diplomaticBlocs: ["Bloques diplomáticos", "Diplomatic blocs"],
+  otherBlocs: ["Bloques sin clasificación", "Unclassified blocs"],
+  militaryAllies: ["Vínculos militares por verificar", "Military ties to verify"],
+  economicPartners: ["Socios económicos registrados", "Recorded economic partners"],
+  diplomaticPartners: ["Socios diplomáticos registrados", "Recorded diplomatic partners"],
+  currentRivals: ["Rivalidades catalogadas como actuales", "Rivalries catalogued as current"],
+  historicalRivals: ["Rivalidades históricas", "Historical rivalries"],
+  linkedTerritories: ["Territorios asociados", "Associated territories"],
+  dependencies: ["Dependencias", "Dependencies"],
+  disputes: ["Espacios en disputa", "Disputed areas"],
+  exMetropole: ["Antiguas metrópolis", "Former metropoles"],
+  exColonies: ["Antiguas colonias", "Former colonies"]
+};
+
+function relationOrganizations(country, normalizeText) {
+  const rows = [];
+  const seen = new Set();
+  for (const entry of country?.politics?.organizations || []) {
+    const name = typeof entry === "string" ? entry : entry?.name;
+    const key = normalizeText(name);
+    const start = Number.isInteger(entry?.startYear) && entry.startYear > 0 ? entry.startYear : null;
+    const end = Number.isInteger(entry?.endYear) && entry.endYear > 0 ? entry.endYear : null;
+    const recordKey = JSON.stringify([key, start, end]);
+    if (!key || seen.has(recordKey)) continue;
+    seen.add(recordKey);
+    rows.push({ name, key, start, end });
+  }
+  return rows;
+}
+
+function getSharedOrganizations(country, peer, normalizeText) {
+  if (!peer || peer.metadata?.isIndex) return null;
+  const peerKeys = new Set(relationOrganizations(peer, normalizeText).map(row => row.key));
+  const shared = new Map();
+  for (const row of relationOrganizations(country, normalizeText)) {
+    if (peerKeys.has(row.key) && !shared.has(row.key)) shared.set(row.key, row.name);
+  }
+  return [...shared.values()];
+}
+
+function renderRelationExplorer({ country, countryCode, groups, countries, preferredPeer, language, normalizeText, escapeHtml }) {
+  const en = language === "en";
+  const say = (es, english) => en ? english : es;
+  const entries = Object.entries(countries)
+    .filter(([code, item]) => code !== countryCode && item.name)
+    .sort((a, b) => a[1].name.localeCompare(b[1].name, language));
+  const countryKeys = new Map();
+  for (const [code, item] of entries) {
+    const key = normalizeText(item.name);
+    countryKeys.set(key, countryKeys.has(key) ? null : code);
+  }
+  const option = ([code, item], selected = false) =>
+    `<option value="${escapeHtml(code)}"${selected ? " selected" : ""}>${escapeHtml(item.name)}</option>`;
+  const organizations = relationOrganizations(country, normalizeText);
+  const categories = Object.entries(RELATION_LABELS).flatMap(([key, labels]) => {
+    const rows = key === "organizations" ? organizations : (groups[key] || []).map(name => ({ name }));
+    if (!rows.length) return [];
+    return [{ key, rows, title: labels[Number(en)] }];
+  });
+  const noDate = say("sin dato", "unknown");
+  return `
+    <div class="relation-network" data-relation-explorer>
+      <h3>${say("Explorador de relaciones internacionales", "International relations explorer")}</h3>
+      <p class="data-source-note">${say(
+        "Registros de GeoRisk por categoría. La evidencia por vínculo, la vigencia y las fechas pueden faltar. Una organización compartida indica coincidencia en las fichas.",
+        "GeoRisk records by category. Link-level evidence, dates and current status may be missing. Shared organizations indicate overlap in the profiles."
+      )}</p>
+      <label>${say("País en el mapa", "Country on the map")}
+        <select data-relation-country>${[[countryCode, country], ...entries].map(entry => option(entry)).join("")}</select>
+      </label>
+      <button type="button" class="panel-action-button" data-relation-open>${say("Abrir ficha en el mapa", "Open profile on the map")}</button>
+      <label>${say("Tipo de relación", "Relationship type")}
+        <select data-relation-filter>
+          <option value="">${say("Todas las categorías", "All categories")}</option>
+          ${categories.map(({ key, title, rows }) => `<option value="${key}">${title} (${rows.length})</option>`).join("")}
+        </select>
+      </label>
+      <div class="relation-network-groups">
+        ${categories.map(({ key, rows, title }) => `
+          <details class="relation-network-group" data-relation-group="${key}">
+            <summary>${title} (${rows.length})</summary>
+            <ul>${rows.map(({ name, start, end }) => {
+              const target = ["organizations", "militaryBlocs", "economicBlocs", "diplomaticBlocs", "otherBlocs", "disputes"].includes(key)
+                ? null : countryKeys.get(normalizeText(name));
+              return `<li>${target
+                ? `<button type="button" class="network-link" data-relation-target="${escapeHtml(target)}">${escapeHtml(name)}</button>`
+                : escapeHtml(name)}${key === "organizations"
+                ? ` <small>(${say("Ingreso", "Joined")}: ${start ?? noDate} · ${say("Salida", "Left")}: ${end ?? noDate})</small>`
+                : ""}</li>`;
+            }).join("")}</ul>
+          </details>
+        `).join("") || `<p>${say("Sin vínculos catalogados para este perfil.", "No links catalogued for this profile.")}</p>`}
+      </div>
+      <div class="relation-group">
+        <label>${say("Organizaciones en común con", "Organizations shared with")}
+          <select data-relation-peer>
+            <option value="">${say("Elegí otro país", "Choose another country")}</option>
+            ${entries.map(entry => option(entry, entry[0] === preferredPeer)).join("")}
+          </select>
+        </label>
+        <button type="button" class="panel-action-button" data-relation-compare>${say("Consultar coincidencias", "Check overlap")}</button>
+        <p data-relation-result role="status"></p>
+      </div>
+      <button type="button" class="panel-action-button" data-country-nav="country-section-sources">
+        ${say("Ver procedencia de la ficha", "See profile sources")}
+      </button>
+    </div>`;
+}
+
+function bindRelationExplorer(panel, { language, country, loadPeer, openCountry, normalizeText }) {
+  const explorer = panel.querySelector("[data-relation-explorer]");
+  if (!explorer) return;
+  const countrySelect = explorer.querySelector("[data-relation-country]");
+  const filterSelect = explorer.querySelector("[data-relation-filter]");
+  const peerSelect = explorer.querySelector("[data-relation-peer]");
+  const output = explorer.querySelector("[data-relation-result]");
+  const groups = [...explorer.querySelectorAll("[data-relation-group]")];
+  const en = language === "en";
+  let request = 0;
+  peerSelect.addEventListener("change", () => {
+    request++;
+    output.textContent = "";
+  });
+  filterSelect.addEventListener("change", () => {
+    for (const group of groups) {
+      group.hidden = Boolean(filterSelect.value && group.dataset.relationGroup !== filterSelect.value);
+      if (filterSelect.value && !group.hidden) group.open = true;
+    }
+  });
+  explorer.addEventListener("click", async event => {
+    const target = event.target.closest("[data-relation-open], [data-relation-target]");
+    if (target) {
+      await openCountry(target.dataset.relationTarget || countrySelect.value);
+      return;
+    }
+    if (!event.target.closest("[data-relation-compare]")) return;
+    const code = peerSelect.value;
+    const token = ++request;
+    if (!code) {
+      output.textContent = en ? "Choose a second country." : "Elegí un segundo país.";
+      return;
+    }
+    output.textContent = en ? "Loading profile…" : "Cargando ficha…";
+    const peer = await loadPeer(code);
+    if (request !== token || !explorer.isConnected) return;
+    const shared = getSharedOrganizations(country, peer, normalizeText);
+    output.textContent = !shared
+      ? (en ? "Profile unavailable. You can retry." : "Ficha no disponible. Podés reintentar.")
+      : shared.join(" · ") || (en ? "No overlap in the available records." : "Sin coincidencias en los registros disponibles.");
+  });
+}
+
 window.GeoRiskCountryPanel = {
+  renderRelationExplorer,
+  bindRelationExplorer,
+  getSharedOrganizations,
   replaceProfileContent,
   formatProvenanceValue,
   handleInteraction,

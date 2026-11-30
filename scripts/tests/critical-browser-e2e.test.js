@@ -2859,6 +2859,7 @@ async function testBackgroundPanels(browser, baseUrl) {
   for (const viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
     const label = viewport === MOBILE_VIEWPORT ? "mobile" : "desktop";
     let rankingAttempts = 0;
+    const atlasRequests = { module: 0, timeline: 0 };
     const startupRequests = { aliases: 0, search: 0, supplemental: 0 };
     let releaseRankings;
     const stalledRankings = new Promise(resolve => { releaseRankings = resolve; });
@@ -2869,6 +2870,8 @@ async function testBackgroundPanels(browser, baseUrl) {
         if (url.includes("/app-conflict-aliases.js?")) startupRequests.aliases++;
         if (url.includes("/app-search.js?")) startupRequests.search++;
         if (url.includes("/data/runtime_supplemental.json?")) startupRequests.supplemental++;
+        if (url.includes("/app-history-atlas.js?")) atlasRequests.module++;
+        if (url.includes("/data/timeline_index.json?")) atlasRequests.timeline++;
       });
       await page.route("**/app-rankings.js*", async route => {
         rankingAttempts++;
@@ -2959,6 +2962,108 @@ async function testBackgroundPanels(browser, baseUrl) {
       assert.equal(await page.evaluate(() => mapSearchAliasesRegistered), true, "the first requested advanced search still prepares all category aliases");
       assert.equal(startupRequests.search, 1, "advanced search imports once on actual use");
       assert.equal(startupRequests.aliases, 0, "category searches do not need heavy conflict aliases");
+
+      const populationQuery = "Países de Asia con más de 20 millones de población";
+      await submitSearch(page, populationQuery);
+      await page.waitForFunction(title => currentPanelState.type === "group" && currentPanelState.title === title &&
+        !document.getElementById("country-modal").hidden, populationQuery);
+      const populationGroup = await page.evaluate(() => ({
+        eligible: currentPanelState.countries.length > 0 && currentPanelState.countries.every(country =>
+          country.continent === "Asia" && country.general.population >= 20000000),
+        ranking: currentPanelState.descriptor === "Consulta natural de ranking",
+        minimum: document.getElementById("filter-population-select").value
+      }));
+      assert.deepEqual(populationGroup, { eligible: true, ranking: false, minimum: "20000000" });
+      await closeCountryPanel(page);
+
+      const combined = "Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones";
+      await submitSearch(page, combined);
+      await page.waitForFunction(title => currentPanelState.title === title && !document.getElementById("country-modal").hidden, combined).catch(async error => {
+        console.error("Combined search:", await page.evaluate(query => ({ filters: searchCore.parseSemanticFilters(query, getSearchAliasContext()),
+          panel: currentPanelState.type, input: document.getElementById("map-search-input").value }), combined), test.pageErrors);
+        throw error;
+      });
+      assert.deepEqual(await page.evaluate(() => {
+        const expected = Object.entries(countriesData).filter(([, country]) => country.continent === "Asia" &&
+          country.general?.population > 2e7 && country.economy?.gdp >= 1e11 && country.economy?.gdp <= 5e11).map(([code]) => code).sort();
+        return { count: expected.length, matches: currentPanelState.countries.map(getCountryCodeByObject).sort().join() === expected.join() };
+      }), { count: 9, matches: true }, "both numeric conditions and Asia must hold in the real results");
+      await closeCountryPanel(page);
+
+      assert.deepEqual(atlasRequests, { module: 0, timeline: 0 }, "atlas must stay out of startup and regular search");
+      await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+      await page.locator("#open-history-atlas-button").press("Enter");
+      const atlas = page.locator("#history-atlas");
+      await atlas.locator("[name=period]").fill("1783");
+      await atlas.locator("[name=country]").selectOption("USA");
+      await atlas.locator("[name=category]").selectOption("conflict");
+      await atlas.locator("[name=compare]").check();
+      await atlas.locator("[name=unitB]").selectOption("range");
+      await atlas.locator("[name=periodB]").fill("1783");
+      await atlas.locator("[name=endB]").fill("1810");
+      await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
+      assert.match(await atlas.locator("[data-atlas-coverage]").innerText(), /En ambos [1-9]/);
+      await atlas.locator("[data-atlas-period-group]").selectOption("both");
+      const florida = atlas.getByRole("button", { name: /Alliance y el Sybil/ });
+      await florida.press("Enter");
+      assert.match(await atlas.locator("article").textContent(), /referencias.*fronteras/);
+      assert.ok(await atlas.getByRole("button", { name: "Reino Unido", exact: true }).isVisible());
+      await atlas.getByRole("button", { name: "Volver a la cronología" }).press("Enter");
+      assert.ok(await florida.evaluate(element => document.activeElement === element));
+      await florida.press("Enter");
+      await atlas.getByRole("button", { name: "Destacar en el mapa actual" }).click();
+      await atlas.waitFor({ state: "detached" });
+      assert.ok(await page.evaluate(() => selectedLayers.some(layer => layer.code === "USA")));
+      assert.deepEqual(atlasRequests, { module: 1, timeline: 1 });
+
+      let peerProfiles = 0;
+      page.on("request", request => {
+        if (new URL(request.url()).pathname.endsWith("/data/countries/BRA.json")) peerProfiles++;
+      });
+      await page.evaluate(() => openCountryByCode("ARG"));
+      await page.locator('#country-panel [data-country-nav="country-section-relations"]').press("Enter");
+      const relations = page.locator("[data-relation-explorer]");
+      await relations.locator("[data-relation-filter]").selectOption("economicPartners");
+      assert.equal(await relations.locator("[data-relation-group]:visible").count(), 1);
+      assert.equal(peerProfiles, 0, "opening and type filtering do not fetch another profile");
+      await relations.locator("[data-relation-peer]").selectOption("BRA");
+      await relations.locator("[data-relation-compare]").press("Enter");
+      await page.waitForFunction(() => /Mercosur|Naciones Unidas/i.test(document.querySelector("[data-relation-result]")?.textContent || ""));
+      assert.equal(peerProfiles, 1, "the explicit peer check loads just the requested profile");
+      await relations.locator('[data-relation-group="economicPartners"] [data-relation-target="BRA"]').press("Enter");
+      await page.waitForFunction(() => currentPanelState.code === "BRA" &&
+        currentPanelState.countryActiveSection === "country-section-relations" &&
+        selectedLayers.some(layer => layer.code === "BRA"));
+      assert.equal(peerProfiles, 1, "map navigation reuses the downloaded peer profile");
+      await closeCountryPanel(page);
+      if (!await page.locator("#open-risk-radar-button").isVisible()) {
+        await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+      }
+      const radar = page.locator("#open-risk-radar-button");
+      await radar.press("Enter");
+      const observatory = page.locator("#product-modal-body");
+      await observatory.getByRole("heading", { name: "Observatorio geopolítico" }).waitFor();
+      assert.equal(await observatory.locator(".risk-dimension-grid article").count(), 5);
+      const sample = await page.evaluate(() => {
+        const details = { conflictCount: 1, active: 0 };
+        const economy = { inflation: 0, gdpPerCapita: 28000 };
+        const politics = { system: "Junta", organizations: [], relations: { currentRivals: [], disputedTerritories: [], blocs: [] } };
+        const country = { military: details, economy, politics };
+        return [
+          getCountryRiskRadarComponents(country),
+          getCountryRiskRadarComponents({ ...country, metadata: { quality: { estimatedFields: ["military.active"] } } }),
+          getCountryRiskRadarComponents({ ...country, metadata: { isIndex: true } })
+        ].map(({ risk, militaryPressure, coverage }) => ({ risk, militaryPressure, coverage }));
+      });
+      assert.ok(Math.abs(sample[0].risk - 3.92) < 1e-9);
+      assert.deepEqual(sample, [
+        { risk: sample[0].risk, militaryPressure: 0, coverage: 5 },
+        { risk: null, militaryPressure: null, coverage: 4 },
+        { risk: null, militaryPressure: 0, coverage: 3 }
+      ]);
+      await observatory.getByText("Fórmulas, ponderaciones y fuentes").press("Enter");
+      assert.ok(await observatory.getByText(/El total suma los cinco componentes/).isVisible());
+      await page.locator("#product-modal-close").click();
 
       for (const [id, content] of panels) {
         // Native details state must still expose the existing workspace without CSS overrides.
@@ -3482,6 +3587,21 @@ async function testSecureExports(browser, baseUrl) {
       assert.equal(requests.some(url => /cdn.*(?:jspdf|html2canvas)/.test(url)), false);
       assert.equal(requests.filter(url => /vendor\/exports\/html2canvas.*\.js$/.test(url)).length, 1);
       assert.equal(downloads.length, 2, "only the explicitly retried PNG and PDF produce downloads");
+      await page.evaluate(async () => {
+        await ensureDeferredUiModule("compare");
+        compareSelection = ["ARG", "BRA"];
+        renderComparePanel();
+        openCompareModal();
+      });
+      const csvDownload = page.waitForEvent("download", { timeout: APP_TIMEOUT_MS });
+      await page.locator('#compare-modal [data-export-format="csv"]').click();
+      const csv = await csvDownload;
+      const csvBytes = await fs.readFile(await csv.path());
+      assert.deepEqual([...csvBytes.subarray(0, 3)], [0xef, 0xbb, 0xbf]);
+      assert.match(csvBytes.toString("utf8"), /"Argentina","Población"/);
+      assert.match(csvBytes.toString("utf8"), /"Brasil","PBI per cápita"/);
+      assert.equal(csvBytes.toString("utf8").trim().split("\r\n").length, 5);
+      assert.match(csv.suggestedFilename(), /\.csv$/);
       assertHealthyPage(test.pageErrors, label + " verified exports");
     } finally {
       releaseModule();
@@ -4104,7 +4224,13 @@ async function testPagesBuild(browser) {
   try {
     for (const viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
       const failures = [];
+      const requests = new Set();
       const test = await createTestPage(browser, base, viewport, async page => {
+        await page.route("https://cesium.com/**/Workers/**", route => route.abort("namenotresolved"));
+        if (viewport === MOBILE_VIEWPORT) await page.addInitScript(() => {
+          Object.defineProperty(navigator, "connection", { configurable: true, value: { saveData: true } });
+        });
+        page.on("request", request => requests.add(new URL(request.url()).pathname));
         page.on("response", response => {
           if (response.url().startsWith(base) && response.status() >= 400) failures.push(response.url());
         });
@@ -4115,6 +4241,39 @@ async function testPagesBuild(browser) {
         await waitForCountryPanel(test.page, "Argentina");
         await test.page.waitForFunction(() => countriesData.ARG.metadata.isIndex !== true);
         assert.deepEqual(await test.page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
+        assert.ok(requests.has("/GeoRisk/vendor/cesium/Workers/createGeometry.js"));
+        assert.ok(![...requests].some(request => request.includes("/countries/series/") || request.endsWith("/app-country-series.js")));
+        await test.page.evaluate(() => activateCountrySection("country-section-economy"));
+        await test.page.locator("[data-load-country-series]").click();
+        await test.page.locator("[data-series-indicator]").selectOption("2");
+        await test.page.locator("[data-series-range]").selectOption("10");
+        await test.page.locator("[data-series-results] summary").click();
+        // Chromium can return an empty computed style while a details subtree has no rendered box.
+        const renderedSeries = await test.page.waitForFunction(() => {
+          const panel = document.querySelector("[data-series-results]");
+          const table = panel?.querySelector("details[open] tbody");
+          const link = panel?.querySelector("a");
+          if (!table?.getClientRects().length || !link?.getClientRects().length) return false;
+          const color = getComputedStyle(link).color;
+          if (!color) return false;
+          return {
+            rows: table.rows.length,
+            href: link.getAttribute("href"),
+            color,
+            fits: panel.scrollWidth <= panel.clientWidth + 1
+          };
+        });
+        try {
+          assert.deepEqual(await renderedSeries.jsonValue(), {
+            rows: 10,
+            href: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+            color: "rgb(140, 222, 243)",
+            fits: true
+          });
+        } finally {
+          await renderedSeries.dispose();
+        }
+        assert.ok(requests.has("/GeoRisk/data/countries/series/ARG.json"));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
         assertHealthyPage(test.pageErrors, "Pages build");
         await test.page.screenshot({ path: `tmp/pages-${viewport.width}.png` });

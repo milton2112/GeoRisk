@@ -9,6 +9,7 @@ import {
 import { buildPublicCountryConflictRecord, buildPublicCountryRecord } from "./lib/public-country-record.js";
 import { normalizeVisibleValue } from "./lib/visible-data-corrections.js";
 import { buildRuntimeSupplemental } from "./lib/runtime-supplemental.js";
+import { buildCountrySeries } from "./lib/country-series.js";
 
 const projectRoot = path.resolve(process.cwd());
 const dataDir = path.join(projectRoot, "data");
@@ -29,7 +30,8 @@ const PUBLIC_DATA_FILES = [
   "data/geo_aliases.json",
   "data/world_countries_simplified.geo.json",
   "data/countries/*.json",
-  "data/countries/conflicts/*.json"
+  "data/countries/conflicts/*.json",
+  "data/countries/series/*.json"
 ];
 const TECHNICAL_DATA_FILES = [
   "data/countries_full.json",
@@ -158,8 +160,8 @@ function getTimelineEvents(country = {}, code = "") {
     base.push({
       country: code,
       year,
-      type: event.type || "evento",
-      title: event.title || event.name || event.description || "Evento historico",
+      type: event.type || event.category || "evento",
+      title: event.title || event.name || event.description || event.text || "Evento historico",
       source: "history.events"
     });
   });
@@ -539,6 +541,7 @@ function buildManifest() {
 
 await fs.ensureDir(reportsDir);
 const countries = await readJsonWithRetry(path.join(dataDir, "countries_full.json"));
+await buildCountrySeries(countries, dataDir, reportsDir);
 const runtimeSupplemental = await buildRuntimeSupplemental(countries, await fs.readFile(path.join(dataDir, "raw", "population.csv"), "utf8"));
 await writeJsonIfChanged(path.join(dataDir, "runtime_supplemental.json"), runtimeSupplemental, { spaces: 0 });
 const conflictIndexResult = buildConflictIndex(countries);

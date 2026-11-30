@@ -273,6 +273,18 @@ async function exportNode(node, filename, format, context = {}) {
   }
 }
 
+function exportCsv(content, filename, context = {}) {
+  const url = URL.createObjectURL(new Blob(["\ufeff", content], { type: "text/csv;charset=utf-8" }));
+  try {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${buildExportFilename(filename, context)}.csv`;
+    link.click();
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+
 async function exportNodeAsImage(node, filename, context = {}) {
   return exportNode(node, filename, "image", context);
 }
@@ -313,6 +325,7 @@ async function shareText(title, text, context = {}) {
 }
 
 window.GeoRiskExportShare = {
+  exportCsv,
   ensureExportLibraries,
   exportNodeAsImage,
   exportNodeAsPdf,

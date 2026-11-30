@@ -34,17 +34,75 @@
     ["rival", "rivals"]
   ];
   const METRIC_ALIASES = [
-    { metric: "conflicts", pattern: /(mas conflictos|more conflicts|conflictivos|guerras|wars)/ },
     { metric: "activeConflicts", pattern: /(conflictos activos|active conflicts|guerras activas)/ },
+    { metric: "conflicts", pattern: /(mas conflictos|more conflicts|conflictivos|guerras|wars)/ },
     { metric: "organizations", pattern: /(mas organizaciones|more organizations|organizaciones|organizations)/ },
     { metric: "population", pattern: /(mas poblacion|mayor poblacion|population|poblacion)/ },
-    { metric: "gdp", pattern: /(mayor pbi|mayor pib|gdp|economia mas grande)/ },
     { metric: "gdpPerCapita", pattern: /(pbi per capita|pib per capita|gdp per capita|riqueza per capita)/ },
+    { metric: "gdp", pattern: /(mayor pbi|mayor pib|gdp|economia mas grande)/ },
     { metric: "military", pattern: /(presion militar|militares|personal militar|military pressure|military)/ },
     { metric: "fragility", pattern: /(fragilidad|fragiles|fragile|fragility|riesgo)/ },
     { metric: "diplomacy", pattern: /(diplomatico|diplomacia|diplomatic|diplomacy)/ },
     { metric: "dataQuality", pattern: /(calidad de datos|data quality|mejor curados|curaduria)/ }
   ];
+  const POPULATION_FILTERS = [
+    { pattern: /\b(?:mas de 100 millones|more than 100 million)\b/, value: 100000000 },
+    { pattern: /\b(?:mas de 50 millones|more than 50 million)\b/, value: 50000000 },
+    { pattern: /\b(?:mas de 20 millones|more than 20 million)\b/, value: 20000000 },
+    { pattern: /\b(?:mas de 10 millones|more than 10 million)\b/, value: 10000000 },
+    { pattern: /\b(?:mas de 1 millon|more than 1 million)\b/, value: 1000000 }
+  ];
+  const NUMERIC_METRICS = {
+    "poblacion": "population", population: "population",
+    "pbi per capita": "gdpPerCapita", "pib per capita": "gdpPerCapita", "gdp per capita": "gdpPerCapita",
+    pbi: "gdp", pib: "gdp", gdp: "gdp",
+    "ano de formacion": "formation", "formation year": "formation"
+  };
+  const NUMERIC_FIELD = Object.keys(NUMERIC_METRICS).sort((a, b) => b.length - a.length).join("|");
+  const AMOUNT = "(-?\\d+(?:[.,]\\d+)?)(?:\\s+(mil millones|miles de millones|billions?|millones|millon|millions?))?";
+  const OPERATORS = "mayor que|mayor a|superior a|mas de|greater than|more than|menor que|menor a|inferior a|menos de|less than|igual a|equal to|equals|[<>=]";
+
+  function readAmount(value, scale) {
+    const multiplier = /^(?:mil |miles |billion)/.test(scale || "") ? 1e9 : scale ? 1e6 : 1;
+    return Number(value.replace(",", ".")) * multiplier;
+  }
+
+  function parseNumericFilters(query) {
+    const normalized = String(query).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+    const filters = [];
+    const add = (field, operator, first, scale, second, secondScale) => {
+      const metric = NUMERIC_METRICS[field];
+      const min = readAmount(first, scale || secondScale);
+      const max = second === undefined ? min : readAmount(second, secondScale || scale);
+      if (!Number.isFinite(min) || !Number.isFinite(max)) return;
+      const op = /^(?:entre|between)$/.test(operator) ? "between" : /^(?:igual|equal|=)/.test(operator) ? "="
+        : /^(?:menor|inferior|menos|less|<)/.test(operator) ? "<" : ">";
+      filters.push({ metric, op, min: Math.min(min, max), max: Math.max(min, max) });
+    };
+    for (const match of normalized.matchAll(new RegExp(`\\b(${NUMERIC_FIELD})\\s+(entre|between)\\s+${AMOUNT}\\s+(?:y|and)\\s+${AMOUNT}(?![\\w.,])`, "g"))) {
+      add(...match.slice(1));
+    }
+    for (const match of normalized.matchAll(new RegExp(`\\b(${NUMERIC_FIELD})\\s*(${OPERATORS})\\s*${AMOUNT}(?![\\w.,])`, "g"))) {
+      add(...match.slice(1));
+    }
+    for (const match of normalized.matchAll(new RegExp(`\\b(mas de|menos de|more than|less than)\\s+${AMOUNT}\\s+(?:de\\s+)?(poblacion|population)\\b`, "g"))) {
+      add(match[4], match[1], match[2], match[3]);
+    }
+    return filters;
+  }
+
+  function matchesNumericFilters(country, filters) {
+    const values = { population: country.general?.population, gdp: country.economy?.gdp,
+      gdpPerCapita: country.economy?.gdpPerCapita, formation: country.history?.year };
+    return filters.every(({ metric, op, min, max }) => {
+      const value = values[metric];
+      if (!Number.isFinite(value) || (metric === "formation" ? value === 0 : value <= 0)) return false;
+      if (op === ">") return value > min;
+      if (op === "<") return value < min;
+      if (op === "=") return value === min;
+      return value >= min && value <= max;
+    });
+  }
   let publicConflictIndexPromise = null;
 
   function normalizeText(value = "") {
@@ -212,6 +270,7 @@
           searchKeys: getPublicConflictSearchKeys(entry?.name, translateConflictName)
         })))
         .catch(error => {
+          publicConflictIndexPromise = null;
           console.warn("No se pudo cargar el indice publico de conflictos:", error);
           return [];
         });
@@ -228,7 +287,8 @@
   function parseNaturalQuery(rawQuery = "", context = {}) {
     const normalized = normalizeText(rawQuery);
     const metricMatch = METRIC_ALIASES.find(item => item.pattern.test(normalized));
-    if (!metricMatch) return null;
+    if (!metricMatch || parseNumericFilters(rawQuery).length ||
+        (metricMatch.metric === "population" && POPULATION_FILTERS.some(item => item.pattern.test(normalized)))) return null;
     const filters = {
       continent: findAliasValue(normalized, [{ entries: context.continents || [] }]),
       religion: findAliasValue(normalized, [{ entries: context.religions || [] }]),
@@ -325,7 +385,7 @@
     if (!filters.rival && /\brusia\b|russia/.test(normalized)) {
       filters.rival = "Rusia";
     }
-    if (!filters.organization && /(union europea|ue\b|european union)/.test(normalized)) {
+    if (!filters.organization && /\b(?:union europea|ue|european union)\b/.test(normalized)) {
       filters.organization = "Union Europea";
       filters.bloc = "Union Europea";
     }
@@ -357,17 +417,12 @@
       filters.religion = "Hinduismo";
     }
 
-    const populationMatchers = [
-      { pattern: /mas de 100 millones|more than 100 million/, value: 100000000 },
-      { pattern: /mas de 50 millones|more than 50 million/, value: 50000000 },
-      { pattern: /mas de 20 millones|more than 20 million/, value: 20000000 },
-      { pattern: /mas de 10 millones|more than 10 million/, value: 10000000 },
-      { pattern: /mas de 1 millon|more than 1 million/, value: 1000000 }
-    ];
-    const populationMatch = populationMatchers.find(item => item.pattern.test(normalized));
-    if (populationMatch) {
+    const numeric = parseNumericFilters(rawQuery);
+    const populationMatch = POPULATION_FILTERS.find(item => item.pattern.test(normalized));
+    if (populationMatch && (!numeric.length || numeric.some(item => item.metric === "population" && item.op === ">" && item.min === populationMatch.value))) {
       filters.minPopulation = populationMatch.value;
     }
+    if (numeric.length) filters.numeric = numeric;
 
     const semanticPatterns = [
       /miembros? de /,
@@ -391,7 +446,7 @@
     ];
     const score = Object.values(filters).filter(Boolean).length;
     const hasCountryCollectionIntent = /\b(paises?|countries)\b/.test(normalized);
-    return score >= 2 || (score >= 1 && (hasCountryCollectionIntent || semanticPatterns.some(pattern => pattern.test(normalized))))
+    return numeric.length || score >= 2 || (score >= 1 && (hasCountryCollectionIntent || semanticPatterns.some(pattern => pattern.test(normalized))))
       ? filters
       : null;
   }
@@ -430,6 +485,7 @@
     findPublicConflictIndexEntry,
     parseNaturalQuery,
     parseSemanticFilters,
+    matchesNumericFilters,
     createRecentSearchCache
   };
 })();

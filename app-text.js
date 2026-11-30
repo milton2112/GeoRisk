@@ -265,7 +265,6 @@
       riskMilitary: en ? "Military risk" : "Riesgo militar",
       riskEconomic: en ? "Economic risk" : "Riesgo economico",
       riskDiplomatic: en ? "Diplomatic risk" : "Riesgo diplomatico",
-      riskInternal: en ? "Internal risk" : "Riesgo interno",
       riskTerritorial: en ? "Territorial risk" : "Riesgo territorial",
       qualityScore: en ? "Dataset quality" : "Calidad del dataset",
       languageDiversity: en ? "Language diversity" : "Diversidad linguistica",
@@ -363,7 +362,7 @@
     setText("save-favorite-button", en ? "Save favorite" : "Guardar favorito");
     setText("open-intro-button", en ? "Start" : "Inicio");
     setText("open-health-button", en ? "Dataset health" : "Salud dataset");
-    setText("open-risk-radar-button", en ? "Risk radar" : "Radar riesgo");
+    setText("open-risk-radar-button", en ? "Geopolitical observatory" : "Observatorio geopolítico");
     setText("open-conflict-audit-button", en ? "Conflict quality" : "Calidad conflictos");
     setText("open-project-audit-button", en ? "Project status" : "Estado proyecto");
     setText("open-changelog-button", "Changelog");
