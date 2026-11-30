@@ -4248,10 +4248,31 @@ async function testPagesBuild(browser) {
         await test.page.locator("[data-series-indicator]").selectOption("2");
         await test.page.locator("[data-series-range]").selectOption("10");
         await test.page.locator("[data-series-results] summary").click();
-        assert.equal(await test.page.locator("[data-series-results] tbody tr").count(), 10);
-        assert.equal(await test.page.locator("[data-series-results] a").getAttribute("href"), "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD");
-        assert.equal(await test.page.locator("[data-series-results] a").evaluate(link => getComputedStyle(link).color), "rgb(140, 222, 243)");
-        assert.equal(await test.page.locator("[data-series-results]").evaluate(panel => panel.scrollWidth <= panel.clientWidth + 1), true);
+        // Chromium can return an empty computed style while a details subtree has no rendered box.
+        const renderedSeries = await test.page.waitForFunction(() => {
+          const panel = document.querySelector("[data-series-results]");
+          const table = panel?.querySelector("details[open] tbody");
+          const link = panel?.querySelector("a");
+          if (!table?.getClientRects().length || !link?.getClientRects().length) return false;
+          const color = getComputedStyle(link).color;
+          if (!color) return false;
+          return {
+            rows: table.rows.length,
+            href: link.getAttribute("href"),
+            color,
+            fits: panel.scrollWidth <= panel.clientWidth + 1
+          };
+        });
+        try {
+          assert.deepEqual(await renderedSeries.jsonValue(), {
+            rows: 10,
+            href: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+            color: "rgb(140, 222, 243)",
+            fits: true
+          });
+        } finally {
+          await renderedSeries.dispose();
+        }
         assert.ok(requests.has("/GeoRisk/data/countries/series/ARG.json"));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
         assertHealthyPage(test.pageErrors, "Pages build");
