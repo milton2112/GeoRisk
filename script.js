@@ -9426,7 +9426,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
   panel.innerHTML = `
     <h2>${escapeHtml(title)}</h2>
     ${options.numericSearch ? '<div data-numeric-editor></div>' : ""}
-    ${countries.length ? `
+    ${countries.length || !options.numericSearch ? `
     <div class="country-overview-grid relation-overview-grid">
       <div class="overview-card">
         <span class="overview-label">${currentLanguage === "en" ? "Population" : "Poblacion"}</span>
