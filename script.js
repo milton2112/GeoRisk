@@ -9407,6 +9407,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     title,
     descriptor,
     countries,
+    numericSearch: options.numericSearch,
     conflictModalKey,
     timelineFilter,
     timelineCentury,
@@ -9420,9 +9421,12 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     : 0;
   const totalOrganizations = countries.reduce((sum, country) => sum + getCountryOrganizationCount(country), 0);
   const totalConflicts = countries.reduce((sum, country) => sum + getCountryConflictCount(country), 0);
-  const aggregateTimeline = buildAggregateTimeline(countries, title);
-  document.getElementById("country-panel").innerHTML = `
+  const aggregateTimeline = countries.length ? buildAggregateTimeline(countries, title) : [];
+  const panel = document.getElementById("country-panel");
+  panel.innerHTML = `
     <h2>${escapeHtml(title)}</h2>
+    ${options.numericSearch ? '<div data-numeric-editor></div>' : ""}
+    ${countries.length ? `
     <div class="country-overview-grid relation-overview-grid">
       <div class="overview-card">
         <span class="overview-label">${currentLanguage === "en" ? "Population" : "Poblacion"}</span>
@@ -9447,8 +9451,24 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     ${conflictModalKey ? `<div class="panel-actions-row group-selection-action"><button type="button" class="panel-action-button" data-conflict-key="${escapeHtml(conflictModalKey)}">${currentLanguage === "en" ? "Open conflict profile" : "Abrir ficha del conflicto"}</button></div>` : ""}
     ${renderCountryActionList(countries, country => country.continent ? translateContinentName(country.continent) : "")}
     <p><b>${currentLanguage === "en" ? "Shared timeline" : "Timeline compartido"}:</b></p>
-    ${renderTimelineCollection(aggregateTimeline)}
+    ${renderTimelineCollection(aggregateTimeline)}` : `
+    <p>${currentLanguage === "en" ? "No countries match the current conditions." : "Ningún país coincide con las condiciones actuales."}</p>`}
   `;
+  if (options.numericSearch) {
+    const state = options.numericSearch;
+    searchCore.mountNumericFilterEditor(panel.querySelector("[data-numeric-editor]"), {
+      filters: state.filters.numeric,
+      original: state.original,
+      open: state.open,
+      language: currentLanguage,
+      escapeHtml,
+      apply(conditions) {
+        if (JSON.stringify(conditions) === JSON.stringify(state.filters.numeric)) return false;
+        renderSemanticSearchGroup(title, { ...state, filters: { ...state.filters, numeric: conditions }, open: true });
+        return true;
+      }
+    });
+  }
   renderNewsHub();
 
   openCountryModal();
@@ -10139,7 +10159,8 @@ function rerenderCurrentPanel() {
 
     if (currentPanelState.type === "group") {
       renderGroupSelection(currentPanelState.title, currentPanelState.descriptor, currentPanelState.countries, {
-        conflictModalKey: currentPanelState.conflictModalKey
+        conflictModalKey: currentPanelState.conflictModalKey,
+        numericSearch: currentPanelState.numericSearch
       });
       return;
     }
@@ -12095,6 +12116,18 @@ function renderSelectableCountryGroup(title, subtitle, countries, options = {}) 
   return true;
 }
 
+function renderSemanticSearchGroup(query, state) {
+  const { filters } = state;
+  const population = filters.numeric.find(item => item.metric === "population" && [">", ">="].includes(item.op));
+  document.getElementById("filter-population-select").value = population ? String(population.min) : "";
+  const countries = getFilteredCountries(filters).sort((a, b) => a.name.localeCompare(b.name, "es"));
+  const descriptor = currentLanguage === "en" ? "Semantic search result" : "Resultado semantico";
+  if (countries.length) selectCountryGroupLayers(countries);
+  else clearSelection();
+  renderGroupSelection(query, descriptor, countries, { numericSearch: state });
+  renderSearchQueryChips(filters, !countries.length);
+}
+
 function registerSearchConflictModal(result = {}) {
   const name = translateConflictName(result.value || result.label || "");
   if (!name) {
@@ -12411,15 +12444,10 @@ async function searchMap() {
     document.getElementById("filter-history-type-select").value = semanticFilters.historyType;
     document.getElementById("filter-origin-select").value = semanticFilters.origin;
     document.getElementById("filter-rival-select").value = semanticFilters.rival;
-    document.getElementById("filter-population-select").value = semanticFilters.minPopulation ? String(semanticFilters.minPopulation) : "";
-    const semanticCountries = getFilteredCountries(semanticFilters).sort((a, b) => a.name.localeCompare(b.name, "es"));
-    const hasMatches = renderSelectableCountryGroup(
-      rawQuery,
-      currentLanguage === "en" ? "Semantic search result" : "Resultado semantico",
-      semanticCountries
-    );
+    const { minPopulation, numeric, ...facets } = semanticFilters;
+    const original = numeric || (minPopulation ? [{ metric: "population", op: ">=", min: minPopulation, max: minPopulation }] : []);
+    renderSemanticSearchGroup(rawQuery, { filters: { ...facets, numeric: original }, original });
     pushSearchHistory(rawQuery);
-    renderSearchQueryChips(semanticFilters, !hasMatches);
     dismissSearchInput();
     return;
   }

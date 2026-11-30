@@ -44,6 +44,29 @@ export function compareAtlasPeriods(events, first, second) {
   return groups;
 }
 
+export function shiftAtlasPeriod(unit, value, direction) {
+  if (!["year", "decade", "century"].includes(unit) || !periodBounds(unit, value) || ![-1, 1].includes(direction)) return null;
+  const number = Number(value);
+  const step = unit === "decade" ? 10 : 1;
+  const next = unit === "decade" ? Math.floor(number / 10) * 10 + step * direction : number + direction;
+  const result = next || (unit === "decade" || direction === 1 ? 1 : -1);
+  return periodBounds(unit, result) ? result : null;
+}
+
+const independenceStops = [
+  [1775, "Batalla de Bunker Hill", "conflict"],
+  [1776, "Declaración de Independencia", "event"],
+  [1783, "Acción naval del Alliance y el Sybil (10 de marzo de 1783)", "conflict"]
+];
+
+export function atlanticIndependenceEvents(events) {
+  return independenceStops.flatMap(([year, title, category]) => {
+    const event = events.find(item => item.year === year && item.title === title &&
+      item.category === category && item.countries.includes("USA"));
+    return event ? [event] : [];
+  });
+}
+
 export function mountHistoryAtlas(root, rows, options) {
   const { countries, escapeHtml: text, year, continentLabel, language, openCountry, openConflict, highlight, canHighlight } = options;
   const en = language === "en";
@@ -65,6 +88,10 @@ export function mountHistoryAtlas(root, rows, options) {
     <form class="history-atlas-filters">
       <label>${label("Período A", "Period A")} <select name="unit">${units}</select></label>
       <label>${label("Valor del período", "Period value")} <input name="period" type="number" min="-9999" max="9999" step="1" placeholder="1900" aria-describedby="atlas-period-help"></label>
+      <div>
+        <button class="panel-action-button" type="button" data-atlas-shift="-1" disabled>${label("Período A anterior", "Previous period A")}</button>
+        <button class="panel-action-button" type="button" data-atlas-shift="1" disabled>${label("Período A siguiente", "Next period A")}</button>
+      </div>
       <label data-atlas-end hidden>${label("Año final A", "End year A")} ${yearInput("end")}</label>
       <label><input name="compare" type="checkbox"> ${label("Comparar dos períodos", "Compare two periods")}</label>
       <div data-atlas-second hidden>
@@ -76,8 +103,13 @@ export function mountHistoryAtlas(root, rows, options) {
       <label>${label("Continente actual", "Modern continent")} <select name="continent">${option("", label("Todos", "All"))}${continents.map(value => option(value, continentLabel(value))).join("")}</select></label>
       <label>${label("País o territorio actual", "Modern country or territory")} <select name="country">${option("", label("Todos", "All"))}${entries.map(code => option(code, countryName(code))).join("")}</select></label>
       <label>${label("Tipo", "Type")} <select name="category">${option("", label("Todos", "All"))}${Object.entries(categories).map(([key, name]) => option(key, name)).join("")}</select></label>
+      <label>${label("Recorrido histórico", "Historical route")} <select name="route">
+        ${option("", label("Catálogo completo", "Full catalogue"))}
+        ${option("independence", label("Independencia de Estados Unidos · 1775–1783", "United States independence · 1775–1783"))}
+      </select></label>
       <button class="panel-action-button" type="submit">${label("Aplicar filtros", "Apply filters")}</button>
     </form>
+    <section data-atlas-route-context hidden></section>
     <div data-atlas-coverage hidden></div>
     <label data-atlas-group-control hidden>${label("Acontecimientos a consultar", "Events to browse")}
       <select data-atlas-period-group>${Object.entries(periodLabels).map(([key, name]) => option(key, name)).join("")}</select>
@@ -88,6 +120,9 @@ export function mountHistoryAtlas(root, rows, options) {
   const status = root.querySelector("[data-atlas-status]");
   const results = root.querySelector("[data-atlas-results]");
   const coverage = root.querySelector("[data-atlas-coverage]");
+  const routeContext = root.querySelector("[data-atlas-route-context]");
+  const shifts = Array.from(root.querySelectorAll("[data-atlas-shift]"));
+  let independenceEvents;
   const periodGroup = root.querySelector("[data-atlas-period-group]");
   const pageSize = 20;
   let filtered = events;
@@ -102,7 +137,8 @@ export function mountHistoryAtlas(root, rows, options) {
     const visible = filtered.slice(start, start + pageSize);
     selected = null;
     status.textContent = filtered.length ? `${start + 1}–${start + visible.length} / ${filtered.length}` : label("No hay acontecimientos para estos filtros. Probá otro período o quitá un filtro.", "No events match. Try another period or remove a filter.");
-    results.innerHTML = visible.length ? `<ol class="history-atlas-events" start="${start + 1}">${visible.map((event, index) => `<li><span>${text(dates(event))}</span> ${button("event", start + index, event.title)}</li>`).join("")}</ol>
+    results.innerHTML = visible.length ? `<ol class="history-atlas-events" start="${start + 1}">${visible.map((event, index) => `<li><span>${text(dates(event))}</span>
+      ${event.year < event.endYear ? `<small>${label("Intervalo", "Span")}</small>` : ""} ${button("event", start + index, event.title)}</li>`).join("")}</ol>
       ${button("page", page - 1, label("Anterior", "Previous"), page === 0)} ${button("page", page + 1, label("Siguiente", "Next"), start + pageSize >= filtered.length)}` : "";
   }
 
@@ -114,9 +150,21 @@ export function mountHistoryAtlas(root, rows, options) {
     fields.end.disabled = fields.unit.value !== "range";
     fields.unitB.disabled = fields.periodB.disabled = !fields.compare.checked;
     fields.endB.disabled = !fields.compare.checked || fields.unitB.value !== "range";
+    for (const control of shifts) {
+      control.disabled = shiftAtlasPeriod(fields.unit.value, fields.period.value, Number(control.dataset.atlasShift)) === null;
+    }
   }
 
   form.addEventListener("change", syncPeriodFields);
+  form.elements.period.addEventListener("input", syncPeriodFields);
+  for (const control of shifts) control.addEventListener("click", () => {
+    const fields = form.elements;
+    const next = shiftAtlasPeriod(fields.unit.value, fields.period.value, Number(control.dataset.atlasShift));
+    if (next === null) return;
+    fields.period.value = String(next);
+    syncPeriodFields();
+    form.requestSubmit();
+  });
   syncPeriodFields();
   periodGroup.addEventListener("change", () => {
     if (!comparison) return;
@@ -138,7 +186,21 @@ export function mountHistoryAtlas(root, rows, options) {
       (bounds ? fields.periodB : fields.period).focus();
       return;
     }
-    filtered = filterAtlasEvents(events, countries, { bounds: compare ? null : bounds, continent: fields.continent.value,
+    const route = fields.route.value === "independence";
+    if (route && !independenceEvents) independenceEvents = atlanticIndependenceEvents(events);
+    routeContext.hidden = !route;
+    if (route && !routeContext.hasChildNodes()) routeContext.innerHTML = `
+      <h3>${label("Independencia de Estados Unidos · 1775–1783", "United States independence · 1775–1783")}</h3>
+      <p>${label(
+        "Tres registros conectan los combates de las colonias británicas de Norteamérica, la declaración de las trece colonias y una acción naval de la guerra frente a Florida. El Tratado de París de 1783 formalizó el reconocimiento británico de la independencia.",
+        "Three records connect fighting in British North America, the declaration by the thirteen colonies and a wartime naval action off Florida. The 1783 Treaty of Paris formalized British recognition of independence."
+      )}</p>
+      <ul>
+        <li><a href="https://www.nps.gov/bost/learn/historyculture/bhm.htm" target="_blank" rel="noopener noreferrer">Bunker Hill · National Park Service</a></li>
+        <li><a href="https://www.archives.gov/historical-docs/declaration" target="_blank" rel="noopener noreferrer">${label("Declaración de Independencia", "Declaration of Independence")} · National Archives</a></li>
+        <li><a href="https://www.archives.gov/milestone-documents/treaty-of-paris" target="_blank" rel="noopener noreferrer">${label("Tratado de París", "Treaty of Paris")} · National Archives</a></li>
+      </ul>`;
+    filtered = filterAtlasEvents(route ? independenceEvents : events, countries, { bounds: compare ? null : bounds, continent: fields.continent.value,
       country: fields.country.value, category: fields.category.value });
     coverage.hidden = periodGroup.parentElement.hidden = !compare;
     comparison = compare ? compareAtlasPeriods(filtered, bounds, second) : null;
@@ -168,15 +230,22 @@ export function mountHistoryAtlas(root, rows, options) {
     } else if (data.atlasEvent !== undefined) {
       const index = Number(data.atlasEvent);
       selected = filtered[index];
+      if (!selected) return;
+      page = Math.floor(index / pageSize);
       const linked = selected.countries.filter(code => Object.hasOwn(countries, code));
       const source = selected.category === "conflict" ? label("Índice de conflictos de GeoRisk", "GeoRisk conflict index") : label("Cronología de la ficha de GeoRisk", "GeoRisk country timeline");
       results.innerHTML = `<article><h3 tabindex="-1">${text(selected.title)}</h3>
         <p>${text(dates(selected))} · ${text(selected.type || categories[selected.category])}</p>
+        <p>${selected.year < selected.endYear
+          ? label("Inicio y fin registrados por año.", "Start and end recorded by year.")
+          : label("El índice muestra un solo año. La duración y la precisión pueden requerir consultar la fuente.", "The index shows one year. Consult the source for duration and date precision.")}</p>
         <p>${text(source)} (${text(selected.source)}). ${label("El índice solo aporta años y asociaciones de catálogo. Estas referencias no establecen fronteras ni bandos históricos.", "The index provides years and catalogue links. These references do not establish historic borders or belligerents.")}</p>
         ${linked.map(code => button("country", code, countryName(code))).join(" ")}
         ${linked.some(canHighlight) ? button("map", "", label("Destacar en el mapa actual", "Highlight on modern map")) : ""}
         ${selected.category === "conflict" ? button("conflict", "", label("Abrir ficha y fuentes del conflicto", "Open conflict record and sources")) : ""}
-        <p>${button("back", index, label("Volver a la cronología", "Back to timeline"))}</p></article>`;
+        <p>${button("event", index - 1, label("Acontecimiento anterior", "Previous event"), index === 0)}
+          ${button("event", index + 1, label("Acontecimiento siguiente", "Next event"), index + 1 >= filtered.length)}
+          ${button("back", index, label("Volver a la cronología", "Back to timeline"))}</p></article>`;
       results.querySelector("h3").focus();
     } else if (data.atlasBack !== undefined) {
       renderPage();

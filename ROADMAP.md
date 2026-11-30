@@ -8,7 +8,7 @@ Los ciclos 1 y 2 dejaron operativa la primera versión del Atlas histórico glob
 
 El ciclo 3 incorporó workers cartográficos locales, series históricas de tres indicadores y CSV de comparación. El ciclo 4 añadió un explorador de relaciones, el observatorio descriptivo con metodología del radar y la comparación de períodos del Atlas. En Windows se midió el mismo costo de transferencia de workers bajo caché y compresión equivalentes en un espejo local. Sigue pendiente una ejecución equivalente de Chromium Linux.
 
-La secuencia siguiente es validar el mapa y el SHA candidato y permitir la edición independiente de filtros numéricos. La procedencia a nivel de vínculo y de indicador habilita la vista bilateral y nuevas series. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
+La candidata 1.7.0 pasó el gate de Chromium Linux. La rama del ciclo 5 incorpora edición de filtros numéricos, navegación entre períodos y el primer recorrido del Atlas. La siguiente ampliación combina entidades históricas y fuentes por acontecimiento, cobertura del radar y vista bilateral. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
 
 ## Prioridad alta
 

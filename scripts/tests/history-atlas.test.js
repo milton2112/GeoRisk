@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { buildAtlasEvents, compareAtlasPeriods, filterAtlasEvents, periodBounds } from "../../app-history-atlas.js";
+import { atlanticIndependenceEvents, buildAtlasEvents, compareAtlasPeriods, filterAtlasEvents, periodBounds, shiftAtlasPeriod } from "../../app-history-atlas.js";
 
 const load = name => readFile(new URL(`../../data/${name}.json`, import.meta.url), "utf8").then(JSON.parse);
 const [index, countries] = await Promise.all([load("timeline_index"), load("countries_index")]);
@@ -29,4 +29,12 @@ assert.equal(overlapping.first.length, 0, "the first interval lies entirely insi
 assert.ok(overlapping.second.every(event => event.year > 1783 && event.year <= 1810));
 const spanning = { year: 1900, endYear: 1945 };
 assert.deepEqual(compareAtlasPeriods([spanning], [1900, 1900], [1945, 1945]).both, [spanning]);
+for (const unit of ["year", "century", "decade"]) {
+  assert.equal(shiftAtlasPeriod(unit, -1, 1), 1);
+  assert.ok(shiftAtlasPeriod(unit, 1, -1) < 0);
+}
+assert.equal(shiftAtlasPeriod("decade", 1943, 1), 1950);
+assert.equal(shiftAtlasPeriod("year", 9999, 1), null);
+assert.equal(shiftAtlasPeriod("range", 1800, 1), null);
+assert.deepEqual(atlanticIndependenceEvents(events).map(event => event.year), [1775, 1776, 1783]);
 console.log("history-atlas.test.js ok: periods, interval overlap, real rows and linked country matching");

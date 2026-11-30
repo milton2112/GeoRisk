@@ -32,6 +32,15 @@
 
 ## Integraciones y criterios
 
+### Atlas y cobertura del radar · ciclo 5
+
+- El recorrido de independencia de Estados Unidos vincula tres entradas existentes en `timeline_index.json`: Bunker Hill, la Declaración de Independencia y la acción del *Alliance* y el *Sybil* frente a Florida. El Tratado de París aporta el contexto de cierre. El detalle naval conserva las fuentes curadas en el catálogo. [National Park Service](https://www.nps.gov/bost/learn/historyculture/bhm.htm) · [Declaración](https://www.archives.gov/historical-docs/declaration) · [Tratado de París](https://www.archives.gov/milestone-documents/treaty-of-paris).
+- La auditoría de 183 perfiles conserva 31 radares calculables. Faltan 151 valores de personal activo, nueve de PBI per cápita y uno de inflación. Además, 16 valores de inflación están marcados como estimados. La presión militar queda indisponible en 151 perfiles y el componente económico en 17. La auditoría distingue campos sin año de observación registrado. La fecha de actualización de la ficha corresponde al registro completo. [Cobertura interna por país](reports/cycle5-radar-coverage.json).
+- El indicador WDI de personal de las fuerzas armadas cubre 1985–2020 e incluye fuerzas paramilitares activas. Se requiere reconciliar definición, vigencia y procedencia a nivel de observación antes de utilizarlo en `military.active`. [Metodología WDI](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1).
+- CShapes 2.0 distribuye polígonos GeoJSON de 1886–2019, con una serie europea que comienza en 1816, bajo CC BY-NC-SA 4.0. El intervalo queda fuera del primer recorrido y la incorporación futura requiere revisar licencia, tamaños por período y representación de áreas inciertas. [CShapes](https://icr.ethz.ch/data/cshapes/).
+
+### Integraciones existentes
+
 - Series del ciclo 3: se reutilizan los CSV locales de World Development Indicators `population.csv`, `worldbank_gdp.csv` y `gdp_per_capita.csv`, con fecha de fuente 2026-02-24. Se filtran códigos presentes en GeoRisk y se conserva cada par año/valor válido. Solo se reorganizan los datos por perfil. Los indicadores de PBI usan dólares corrientes, con unidad por persona para PBI per cápita. Estos archivos no aportan una distinción anual fiable de observado frente a estimado. `reports/country-series-coverage.json` mide cobertura y procedencia por sección para mantenimiento interno. [SP.POP.TOTL](https://data.worldbank.org/indicator/SP.POP.TOTL) · [NY.GDP.MKTP.CD](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) · [NY.GDP.PCAP.CD](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - Inflacion: prioriza serie local consolidada con base del Banco Mundial.

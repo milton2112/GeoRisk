@@ -31,6 +31,7 @@ function fixture() {
     APP_VERSION: "test", fetchResourceCached() {}, translateConflictName: value => value
   });
   vm.runInContext(source.slice(start, end), state);
+  vm.runInContext(source.slice(source.indexOf("function renderSemanticSearchGroup("), source.indexOf("function registerSearchConflictModal(")), state);
   return { state, input, calls };
 }
 
@@ -133,11 +134,21 @@ for (const action of ["edit", "panel", "hidden", "new-search", "none"]) {
   state.document.getElementById = id => id === "map-search-input" ? input : id === "filter-population-select" ? populationSelect : {};
   state.searchCore.parseSemanticFilters = () => filters;
   state.currentLanguage = "es";
-  state.getFilteredCountries = applied => { assert.equal(applied, filters); return []; };
-  state.renderSelectableCountryGroup = (_title, _subtitle, countries) => { assert.equal(countries.length, 0); calls.empty.push(input.value); return false; };
+  state.getFilteredCountries = applied => {
+    assert.equal(applied.language, "Espanol");
+    assert.equal(applied.continent, "Asia");
+    assert.equal(applied.numeric[0].min, 20000000);
+    return [];
+  };
+  state.clearSelection = () => {};
+  state.renderGroupSelection = (_title, _subtitle, countries, options) => {
+    assert.equal(countries.length, 0);
+    assert.equal(options.numericSearch.original[0].op, ">=");
+    calls.empty.push(input.value);
+  };
   state.applyFilters = () => assert.fail("no volver a filtrar sin idioma, período u otras facetas ausentes en el formulario");
   state.pushSearchHistory = query => assert.equal(query, input.value);
-  state.renderSearchQueryChips = chips => assert.equal(chips, filters);
+  state.renderSearchQueryChips = (chips, empty) => { assert.equal(chips.language, "Espanol"); assert.equal(empty, true); };
   await state.searchMap();
   assert.equal(populationSelect.value, "20000000");
   assert.equal(calls.empty.length, 1);

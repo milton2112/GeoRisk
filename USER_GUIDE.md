@@ -62,6 +62,8 @@ Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, d�
 
 Para encontrar la acción del *Alliance* y el *Sybil*, seleccioná 1783, Estados Unidos y Conflictos. Los años negativos representan fechas a. C. Desde el detalle podés abrir las fichas relacionadas, consultar fuentes o destacar países en el mapa con referencias geográficas actuales.
 
+Usá **Período A anterior** y **Período A siguiente** para recorrer años, décadas o siglos. En cada ficha de acontecimiento, los botones anterior y siguiente recorren los resultados del filtro activo. **Recorrido histórico → Independencia de Estados Unidos** selecciona tres registros del catálogo con contexto y fuentes.
+
 ### Relaciones internacionales
 
 Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categoría, desplegá registros y abrí un país vinculado en el mapa. Consultá **Organizaciones en común con** para comparar las fichas. La coincidencia se obtiene de los nombres catalogados. Las fechas aparecen cuando el registro las incluye. **Ver procedencia de la ficha** lleva a los orígenes de datos por sección.
@@ -71,6 +73,8 @@ Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categorí
 Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. El desglose del radar detalla sus fórmulas, pesos y cobertura. La puntuación compuesta requiere las cinco entradas calculables. Las capas del radar usan gris para entradas insuficientes.
 
 ### Consultas numéricas
+
+En los resultados de una búsqueda semántica, abrí **Editar filtros numéricos**. Podés agregar, cambiar o quitar condiciones, conservar las facetas de la consulta y volver a las condiciones originales. El editor admite comparaciones estrictas, inclusivas, exactas y por intervalo. Ingresá importes y población en unidades completas. Si el filtro queda sin resultados, el editor sigue disponible.
 
 Podés buscar «Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones» o «PBI per cápita menor que 15000». Las etiquetas debajo del buscador muestran los filtros interpretados. Para corregirlos, editá el texto y ejecutá la búsqueda de nuevo. Las comparaciones `mayor que` y `menor que` son estrictas. `Entre` incluye ambos límites.
 

@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- Los resultados de búsquedas semánticas permiten agregar, editar, quitar y restablecer condiciones numéricas sin perder las facetas interpretadas. El editor se carga con el buscador diferido, distingue cero de dato ausente y vuelve a filtrar solo cuando se aplica un cambio.
+- El Atlas permite avanzar y retroceder por años, décadas o siglos y recorrer los detalles de resultados consecutivos. Distingue intervalos de registros con un solo año. El primer recorrido reúne tres registros sobre la independencia de Estados Unidos, con contexto y enlaces de referencia. Carga el índice existente bajo demanda y mantiene la paginación.
 - Se documentaran aca los cambios posteriores a v1.7.0 antes de cerrar la siguiente version.
 
 ## v1.7.0 - 2026-11-30
