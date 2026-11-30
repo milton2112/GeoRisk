@@ -2997,7 +2997,13 @@ async function testBackgroundPanels(browser, baseUrl) {
       await atlas.locator("[name=period]").fill("1783");
       await atlas.locator("[name=country]").selectOption("USA");
       await atlas.locator("[name=category]").selectOption("conflict");
+      await atlas.locator("[name=compare]").check();
+      await atlas.locator("[name=unitB]").selectOption("range");
+      await atlas.locator("[name=periodB]").fill("1783");
+      await atlas.locator("[name=endB]").fill("1810");
       await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
+      assert.match(await atlas.locator("[data-atlas-coverage]").innerText(), /En ambos [1-9]/);
+      await atlas.locator("[data-atlas-period-group]").selectOption("both");
       const florida = atlas.getByRole("button", { name: /Alliance y el Sybil/ });
       await florida.press("Enter");
       assert.match(await atlas.locator("article").textContent(), /referencias.*fronteras/);
@@ -3009,6 +3015,55 @@ async function testBackgroundPanels(browser, baseUrl) {
       await atlas.waitFor({ state: "detached" });
       assert.ok(await page.evaluate(() => selectedLayers.some(layer => layer.code === "USA")));
       assert.deepEqual(atlasRequests, { module: 1, timeline: 1 });
+
+      let peerProfiles = 0;
+      page.on("request", request => {
+        if (new URL(request.url()).pathname.endsWith("/data/countries/BRA.json")) peerProfiles++;
+      });
+      await page.evaluate(() => openCountryByCode("ARG"));
+      await page.locator('#country-panel [data-country-nav="country-section-relations"]').press("Enter");
+      const relations = page.locator("[data-relation-explorer]");
+      await relations.locator("[data-relation-filter]").selectOption("economicPartners");
+      assert.equal(await relations.locator("[data-relation-group]:visible").count(), 1);
+      assert.equal(peerProfiles, 0, "opening and type filtering do not fetch another profile");
+      await relations.locator("[data-relation-peer]").selectOption("BRA");
+      await relations.locator("[data-relation-compare]").press("Enter");
+      await page.waitForFunction(() => /Mercosur|Naciones Unidas/i.test(document.querySelector("[data-relation-result]")?.textContent || ""));
+      assert.equal(peerProfiles, 1, "the explicit peer check loads just the requested profile");
+      await relations.locator('[data-relation-group="economicPartners"] [data-relation-target="BRA"]').press("Enter");
+      await page.waitForFunction(() => currentPanelState.code === "BRA" &&
+        currentPanelState.countryActiveSection === "country-section-relations" &&
+        selectedLayers.some(layer => layer.code === "BRA"));
+      assert.equal(peerProfiles, 1, "map navigation reuses the downloaded peer profile");
+      await closeCountryPanel(page);
+      if (!await page.locator("#open-risk-radar-button").isVisible()) {
+        await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+      }
+      const radar = page.locator("#open-risk-radar-button");
+      await radar.press("Enter");
+      const observatory = page.locator("#product-modal-body");
+      await observatory.getByRole("heading", { name: "Observatorio geopolítico" }).waitFor();
+      assert.equal(await observatory.locator(".risk-dimension-grid article").count(), 5);
+      const sample = await page.evaluate(() => {
+        const details = { conflictCount: 1, active: 0 };
+        const economy = { inflation: 0, gdpPerCapita: 28000 };
+        const politics = { system: "Junta", organizations: [], relations: { currentRivals: [], disputedTerritories: [], blocs: [] } };
+        const country = { military: details, economy, politics };
+        return [
+          getCountryRiskRadarComponents(country),
+          getCountryRiskRadarComponents({ ...country, metadata: { quality: { estimatedFields: ["military.active"] } } }),
+          getCountryRiskRadarComponents({ ...country, metadata: { isIndex: true } })
+        ].map(({ risk, militaryPressure, coverage }) => ({ risk, militaryPressure, coverage }));
+      });
+      assert.ok(Math.abs(sample[0].risk - 3.92) < 1e-9);
+      assert.deepEqual(sample, [
+        { risk: sample[0].risk, militaryPressure: 0, coverage: 5 },
+        { risk: null, militaryPressure: null, coverage: 4 },
+        { risk: null, militaryPressure: 0, coverage: 3 }
+      ]);
+      await observatory.getByText("Fórmulas, ponderaciones y fuentes").press("Enter");
+      assert.ok(await observatory.getByText(/El total suma los cinco componentes/).isVisible());
+      await page.locator("#product-modal-close").click();
 
       for (const [id, content] of panels) {
         // Native details state must still expose the existing workspace without CSS overrides.

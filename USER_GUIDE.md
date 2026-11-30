@@ -58,7 +58,17 @@ Usa este modo para:
 
 ### Atlas histórico
 
-Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, década o siglo y combiná los filtros de continente, país y tipo de acontecimiento. Por ejemplo, seleccioná el año 1783, Estados Unidos y Conflictos para encontrar la acción del *Alliance* y el *Sybil*. Los años negativos representan fechas a. C. Al abrir un resultado podés navegar a sus fichas, consultar el detalle del conflicto o destacar los países disponibles en el mapa actual. El índice aporta años y referencias de catálogo. La ficha de conflicto muestra las fuentes y precisiones disponibles.
+Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, década, siglo o rango y combiná los filtros de continente, país y tipo de acontecimiento. Para comparar, activá **Comparar dos períodos** y completá A y B. Cada registro se incluye en todos los períodos que intersecta. Consultá los resultados solo de A, solo de B o de ambos. Los conteos muestran la cobertura del catálogo para la consulta.
+
+Para encontrar la acción del *Alliance* y el *Sybil*, seleccioná 1783, Estados Unidos y Conflictos. Los años negativos representan fechas a. C. Desde el detalle podés abrir las fichas relacionadas, consultar fuentes o destacar países en el mapa con referencias geográficas actuales.
+
+### Relaciones internacionales
+
+Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categoría, desplegá registros y abrí un país vinculado en el mapa. Consultá **Organizaciones en común con** para comparar las fichas. La coincidencia se obtiene de los nombres catalogados. Las fechas aparecen cuando el registro las incluye. **Ver procedencia de la ficha** lleva a los orígenes de datos por sección.
+
+### Observatorio geopolítico
+
+Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. El desglose del radar detalla sus fórmulas, pesos y cobertura. La puntuación compuesta requiere las cinco entradas calculables. Las capas del radar usan gris para entradas insuficientes.
 
 ### Consultas numéricas
 

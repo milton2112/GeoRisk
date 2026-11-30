@@ -37,6 +37,19 @@
 - Inflacion: prioriza serie local consolidada con base del Banco Mundial.
 - Historia, politica, religion y conflictos: mezcla de base local mas curaduria manual del proyecto.
 - Simbolos: assets locales en `assets/flags` y `assets/coats` con fallback visual cuando falta SVG real.
+- El explorador de relaciones usa `politics.organizations`, `politics.rivals`, `politics.relations` y los vínculos territoriales del runtime. La ficha expone el linaje de las secciones Política y Relaciones. Fechas de ingreso o salida solo cuando están en el registro. La evidencia disponible es mayormente por sección y sigue pendiente la comprobación por vínculo de la vigencia, el alcance y las alianzas formales.
+
+### Discrepancias WDI de 2024
+
+La auditoría compara `NY.GDP.MKTP.CD / SP.POP.TOTL` con `NY.GDP.PCAP.CD`. La definición oficial usa el PBI dividido por la población de mitad de año. Los CSV locales del 24 de febrero de 2026 se contrastaron con el servicio WDI actualizado el 11 de noviembre de 2026. La población coincide en los tres casos y el PBI agregado y el PBI por persona cambiaron levemente. Las nueve filas consultadas no traen notas de observación. Las diferencias se mantienen, con denominadores implícitos distintos de la población publicada. El contraste deja abierta la causa metodológica, poblacional o territorial. Conservar las observaciones originales.
+
+| Perfil | Población WDI | Población implícita del CSV, aprox. | Desvío CSV | Desvío API |
+| --- | ---: | ---: | ---: | ---: |
+| Chipre | 1.358.282 | 973.115 | 28,3569 % | 28,3569 % |
+| Tanzania | 68.560.157 | 66.439.101 | 3,0937 % | 3,0937 % |
+| Ucrania | 37.860.221 | 35.391.449 | 6,5208 % | 6,5127 % |
+
+[Definición del PBI per cápita](https://databank.worldbank.org/metadataglossary/all/series/page/69) · [PBI](https://api.worldbank.org/v2/country/CYP;TZA;UKR/indicator/NY.GDP.MKTP.CD?date=2024&format=json&footnote=y) · [Población](https://api.worldbank.org/v2/country/CYP;TZA;UKR/indicator/SP.POP.TOTL?date=2024&format=json&footnote=y) · [PBI per cápita](https://api.worldbank.org/v2/country/CYP;TZA;UKR/indicator/NY.GDP.PCAP.CD?date=2024&format=json&footnote=y)
 
 ## Estado actual
 

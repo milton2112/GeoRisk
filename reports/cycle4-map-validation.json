@@ -1,0 +1,380 @@
+{
+  "scope": "Windows local diagnostics, separate from release profiling",
+  "reference": "65fe533f",
+  "baseline": "Original engine with its pinned CDN base redirected to a same-origin mirror of the installed Cesium distribution. The current engine resolves the selected workers from vendor/cesium/Workers. Common ancillary Cesium resources use the same mirror.",
+  "methodology": {
+    "host": "One Windows host and Chrome build; localhost with no network throttling; identical browser profiles across variants",
+    "mobile": "390x844, CPU x4, touch, Save-Data header and connection.saveData, adaptive auto quality. Desktop 1440x920, Save-Data off, quality auto. Device scale 1 in both contexts.",
+    "samples": "ABBA per profile, fresh context per variant, navigation to a separate query in the same context for warm runs. Service workers blocked to isolate the HTTP cache. Both worker paths served with gzip and max-age=3600. Scope ends 800 ms after readiness.",
+    "requests": "Logical browser requests include worker imports satisfied by the browser cache. Responses count HTTP worker bodies actually served by the mirror. Reported bytes are compressed response bodies, without HTTP headers, transport or total app transfer.",
+    "timing": "ready is bootMetrics.completedAt - bootMetrics.startedAt. overlay is the duration of the countryOverlayReady step. Times are milliseconds. This mirror does not characterize CDN routing, DNS or TLS and has two samples per cell.",
+    "storage": "Local distribution contains 45 uncompressed files totaling 1213027 bytes. Browser on-disk usage is unmeasured."
+  },
+  "node": "v22.21.0",
+  "platform": "win32",
+  "browser": "158.0.8127.89",
+  "distinctWorkerFiles": 43,
+  "notRequested": [
+    "createGroundPolylineGeometry.js",
+    "createPolygonOutlineGeometry.js"
+  ],
+  "note": "Both unrequested files are explicit dynamic factory entries in the supported Cesium subset. No file was removed based on this sample.",
+  "samples": [
+    {
+      "profile": "desktop",
+      "variant": "old",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1584.9,
+      "overlay": 537.7,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "old",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1131.3,
+      "overlay": 332.3,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "new",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1227.2,
+      "overlay": 349.6,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "new",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1061,
+      "overlay": 301.4,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "new",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1267.6,
+      "overlay": 381.8,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "new",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1036,
+      "overlay": 286.8,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "old",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1124.6,
+      "overlay": 318.3,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "desktop",
+      "variant": "old",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": false,
+      "ready": 1042.5,
+      "overlay": 295.5,
+      "overlayCount": 179,
+      "canvas": [
+        1612,
+        1030
+      ],
+      "mode": "3d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "old",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": true,
+      "ready": 2239.4,
+      "overlay": 572.5,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "old",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": true,
+      "ready": 1556,
+      "overlay": 631.2,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "new",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": true,
+      "ready": 2071.9,
+      "overlay": 515.6,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "new",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": true,
+      "ready": 1521.8,
+      "overlay": 392.5,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "new",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": true,
+      "ready": 1707.4,
+      "overlay": 403.2,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "new",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": true,
+      "ready": 1197.3,
+      "overlay": 396.5,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "old",
+      "stage": "cold",
+      "fatal": false,
+      "saveData": true,
+      "ready": 1583.1,
+      "overlay": 326.9,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 43,
+      "errors": [],
+      "gzipBodyBytes": 220421,
+      "distinctRequestedFiles": 43
+    },
+    {
+      "profile": "mobile-x4-save-data",
+      "variant": "old",
+      "stage": "warm",
+      "fatal": false,
+      "saveData": true,
+      "ready": 1221.8,
+      "overlay": 501.6,
+      "overlayCount": 179,
+      "canvas": [
+        195,
+        422
+      ],
+      "mode": "2d",
+      "quality": "auto",
+      "requests": 461,
+      "responses": 0,
+      "errors": [],
+      "gzipBodyBytes": 0,
+      "distinctRequestedFiles": 43
+    }
+  ],
+  "desktopTrace": {
+    "browser": "158.0.8127.89",
+    "method": "Diagnostic trace and CPU sampling; timings include instrumentation overhead, not the release benchmark. afterReadyMs is relative to the map-ready mark. Overrides replace only their selected resource or the explicitly requested native canvas AA setting. DOM/WebGL details add observation and wrappers only when requested; active-map repeats the release camera movement for up to six seconds.",
+    "observeAfterReadyMs": 1500,
+    "longestObservedTask": {
+      "name": "RunTask",
+      "durationMs": 424.806,
+      "afterReadyMs": -2121.992,
+      "url": "",
+      "line": null,
+      "functionName": null
+    },
+    "largestNamedSample": {
+      "name": "dye",
+      "url": "/vendor/cesium/engine.js?v=2026-10-09-release-4",
+      "line": 3858,
+      "selfMs": 373.54500000000013
+    },
+    "interpretation": "The minified dye function calls canvas.getContext to initialize WebGL. This is a named hotspot in the sampled run; the top trace task itself has no attributed Script URL. The other bounded diagnostic exceeded its retention limit and was kept as a partial trace. Neither sample identifies the historical 352 or 284 ms task."
+  }
+}

@@ -126,8 +126,8 @@ assert.ok(script.includes("function hideStartupStatus"), "estado de arranque deb
 assert.ok(script.includes("function runIntroAction"), "portada debe convertir acciones guiadas en flujo real");
 assert.ok(script.includes('help: `./app-help-ui.js?v=${APP_VERSION}`'), "guia rapida debe cargarse como modulo diferido versionado");
 assert.ok(script.includes("renderHelpModalContent"), "guia rapida debe renderizarse bajo demanda");
-assert.ok(riskRadarUi.includes("function buildScenarioCards"), "radar de riesgo debe armar escenarios en su modulo diferido");
-assert.ok(riskRadarUi.includes("function getRiskMainDriverLabel"), "radar de riesgo debe explicar factor principal fuera del runtime critico");
+assert.ok(riskRadarUi.includes("function buildDimensionCards"), "radar de riesgo debe renderizar dimensiones en su modulo diferido");
+assert.ok(riskRadarUi.includes("Fórmulas, ponderaciones y fuentes"), "el observatorio debe exponer su metodología desde el módulo diferido");
 assert.ok(!script.includes("function getRiskMainDriverLabel"), "runtime principal no debe conservar helpers visuales del radar de riesgo");
 assert.ok(script.includes("setTheme(\"riskRadar\")"), "accion de riesgo debe activar la capa de radar");
 assert.ok(script.includes("setTheme(\"conflicts\")"), "accion de conflictos debe activar la capa de conflictos");

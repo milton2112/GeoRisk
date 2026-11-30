@@ -24,6 +24,15 @@ assert.equal(storeWindow.GeoRiskStore.selectUiState().appMode, "presentation");
 
 const countryPanelWindow = await loadBrowserModule("app-country-panel.js");
 const countryPanel = countryPanelWindow.GeoRiskCountryPanel;
+const normalizeRelation = value => String(value || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const sourceProfile = {
+  politics: { organizations: [{ name: "Unión" }, { name: "Unión", startYear: 1990 }, { name: "Grupo A" }] }
+};
+const peerProfile = {
+  politics: { organizations: [{ name: "Union" }], relations: { blocs: ["Grupo A"] } }
+};
+assert.deepEqual(Array.from(countryPanel.getSharedOrganizations(sourceProfile, peerProfile, normalizeRelation)), ["Unión"]);
+assert.equal(countryPanel.getSharedOrganizations(sourceProfile, { ...peerProfile, metadata: { isIndex: true } }, normalizeRelation), null);
 const qualityHtml = countryPanel.renderDataQuality({
   general: { cities: [{ name: "Buenos Aires" }, { name: "Cordoba" }] },
   religion: { composition: [{ name: "Cristianismo", percentage: 70 }] },
