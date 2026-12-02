@@ -14,6 +14,68 @@
       "min(35, 0.7 × organization records + 0.35 × diplomatic reach)"]
   ];
 
+  const radarInputs = {
+    conflictExposure: [["military", "conflictCount", "Registros de conflictos", "Conflict records"]],
+    militaryPressure: [["military", "active", "Personal activo", "Active personnel"]],
+    rivalryPressure: [
+      ["relations", "currentRivals", "Rivalidades actuales", "Current rivalries"],
+      ["relations", "disputedTerritories", "Disputas territoriales", "Territorial disputes"]
+    ],
+    economicStress: [
+      ["economy", "inflation", "Inflación", "Inflation"],
+      ["economy", "gdpPerCapita", "PBI per cápita", "GDP per capita"]
+    ],
+    diplomaticBuffer: [
+      ["politics", "organizations", "Organizaciones", "Organizations"],
+      ["relations", "blocs", "Bloques", "Blocs"]
+    ]
+  };
+
+  function renderInputEvidence(country, component, say, text) {
+    const metadata = country.metadata ?? {};
+    const quality = metadata.quality ?? {};
+    const labels = {
+      curated: say("Curada", "Curated"), confirmed: say("Confirmada", "Confirmed"),
+      base: say("Base", "Baseline"), mixed: say("Mixta", "Mixed"), fallback: say("De respaldo", "Fallback")
+    };
+    const inputs = radarInputs[component];
+    const rows = inputs.map(([section, field, es, english]) => {
+      const record = section === "relations" ? country.politics?.relations : country[section];
+      const fieldPath = section === "relations" ? `politics.relations.${field}` : `${section}.${field}`;
+      const value = record?.[field];
+      const observed = record?.[`${field}Year`];
+      const isArrayInput = section === "relations" || field === "organizations";
+      const exists = isArrayInput ? Array.isArray(value) : Number.isFinite(value);
+      const estimate = quality.estimatedFields?.includes(fieldPath);
+      const indexOnly = metadata.isIndex && isArrayInput;
+      const signInvalid = field === "active" && value < 0 || field === "gdpPerCapita" && value <= 0;
+      const excludesEstimate = component === "economicStress" || component === "militaryPressure";
+      const status = indexOnly ? say("Requiere la ficha completa", "Requires full profile") :
+        !exists ? say("Dato ausente", "Missing value") :
+        estimate && excludesEstimate ? say("Estimación excluida del cálculo", "Estimate excluded from calculation") :
+        signInvalid ? say("Valor fuera del rango del método", "Value outside the method’s range") :
+        estimate ? say("Estimado en la ficha", "Estimated in profile") :
+        quality.confirmedFields?.includes(fieldPath) ? say("Confirmado en la ficha", "Confirmed in profile") :
+        quality.curatedFields?.includes(fieldPath) ? say("Curado en la ficha", "Curated in profile") :
+        say("Calidad individual sin declarar", "Field quality not declared");
+      const when = !indexOnly && exists && Number.isInteger(observed) && observed > 0 && observed <= 9999 ?
+        String(observed) : say("Año de observación sin documentar", "Observation year undocumented");
+      return `<li><strong>${say(es, english)}</strong> · ${text(status)} · ${text(when)}</li>`;
+    }).join("");
+    const sections = new Set(inputs.map(([section]) => section));
+    const sectionNames = { military: say("Militar", "Military"), economy: say("Economía", "Economy"),
+      politics: say("Política", "Politics"), relations: say("Relaciones", "Relations") };
+    const sources = Array.from(sections, section => {
+      const refs = metadata.sources?.[section];
+      const state = metadata.provenance?.sections?.[section]?.status ?? quality.sectionStatus?.[section];
+      const qualityName = Object.hasOwn(labels, state) ? labels[state] : say("Calidad de sección sin declarar", "Section quality not declared");
+      const names = Array.isArray(refs) && refs.length ? refs.join(" · ") : say("Sin fuente de sección", "No section source");
+      return `<li><strong>${sectionNames[section]}</strong> · ${text(qualityName)} · ${text(names)}</li>`;
+    }).join("");
+    return `<details><summary>${say("Datos usados y procedencia", "Inputs and provenance")}</summary>
+      <ul>${rows}</ul><p>${say("Fuentes por sección de la ficha", "Sources by profile section")}</p><ul>${sources}</ul></details>`;
+  }
+
   function buildDimensionCards({ selected, isEnglish, formatNumber, escapeHtml }) {
     if (!selected) return "";
     const rows = isEnglish ? [
@@ -56,12 +118,15 @@
           <p>${say("Componentes calculables", "Calculable components")} ${selectedComponents.coverage}/5 ·
             ${selectedComponents.risk === null ? say("Cobertura insuficiente para el total", "Insufficient coverage for a total") : `${formatNumber(Math.round(selectedComponents.risk))}/100`}
           </p>
-          <ul class="health-progress-list">${components.map(([key, es, english, max]) => {
+          <ul data-radar-components>${components.map(([key, es, english, max]) => {
             const value = selectedComponents[key];
-            return `<li><span>${say(es, english)}</span><b>${value === null
-              ? say("Sin datos suficientes", "Insufficient data")
-              : `${formatNumber(Math.round(value))}/${max}`}</b></li>`;
+            return `<li data-radar-component="${key}"><strong>${say(es, english)}</strong> · ${value === null
+              ? say("No calculable", "Not calculable")
+              : say("Calculable", "Calculable") + ` · ${formatNumber(Math.round(value))}/${max}`}
+              ${renderInputEvidence(selected, key, say, escapeHtml)}</li>`;
           }).join("")}</ul>
+          <p>${say("Los valores por componente se pueden consultar por separado. Las fuentes corresponden a secciones y la fecha de actualización de la ficha no indica el año de cada dato.",
+            "Component values can be reviewed separately. Sources are listed by section, and the profile update date does not indicate the year of each input.")}</p>
         </div>` : `<p>${say("Seleccioná un país en el mapa para consultar sus indicadores.", "Select a country on the map to inspect its indicators.")}</p>`}
       <details class="help-section">
         <summary>${say("Fórmulas, ponderaciones y fuentes", "Formulas, weights and sources")}</summary>

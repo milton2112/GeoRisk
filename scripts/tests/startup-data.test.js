@@ -58,6 +58,8 @@ const appShellMatch = sw.match(/const APP_SHELL = \[([\s\S]*?)\];/);
 assert.ok(appShellMatch, "service worker debe declarar APP_SHELL");
 const appShellBlock = appShellMatch[1];
 assert.ok(!appShellBlock.includes("timeline_index") && !appShellBlock.includes("app-history-atlas"));
+assert.ok(!appShellBlock.includes("data/history/") && !indexHtml.includes("data/history/"));
+assert.ok(sw.includes('"/data/history/"'), "el catálogo y las fichas históricas se cachean solo cuando se consultan");
 assert.ok(!indexHtml.includes('src="./app-history-atlas.js'));
 assert.ok(!appShellBlock.includes("/series/") && !appShellBlock.includes("app-country-series") && !indexHtml.includes('src="./app-country-series.js'));
 

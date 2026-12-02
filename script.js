@@ -1156,6 +1156,8 @@ function closeProductModal() {
 }
 
 let historicalTimelineRequest;
+let historicalCatalogueRequest;
+const historicalEntityRequests = new Map();
 
 async function openHistoricalAtlas() {
   const en = currentLanguage === "en";
@@ -1169,10 +1171,24 @@ async function openHistoricalAtlas() {
     if (!loaded) throw new Error("Historical atlas module unavailable");
     historicalTimelineRequest ||= fetchCountryDataJson(`./data/timeline_index.json?v=${APP_VERSION}`, Array.isArray)
       .catch(error => { historicalTimelineRequest = null; throw error; });
-    const rows = await historicalTimelineRequest;
+    const atlas = window.GeoRiskHistoryAtlas;
+    historicalCatalogueRequest ||= fetchCountryDataJson(`./data/history/catalog.json?v=${APP_VERSION}`, atlas.validHistoryCatalogue)
+      .catch(() => { historicalCatalogueRequest = null; return null; });
+    const [rows, catalogue] = await Promise.all([historicalTimelineRequest, historicalCatalogueRequest]);
     if (!isCurrent()) return;
-    window.GeoRiskHistoryAtlas.mountHistoryAtlas(root, rows, {
+    atlas.mountHistoryAtlas(root, rows, {
       countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
+      catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: openHistoricalAtlas,
+      loadEntity: id => {
+        if (!catalogue?.entities.some(entry => entry.id === id)) return Promise.reject(new Error("Unknown historical entity"));
+        if (!historicalEntityRequests.has(id)) {
+          const request = fetchCountryDataJson(`./data/history/${encodeURIComponent(id)}.json?v=${APP_VERSION}`,
+            detail => atlas.validHistoryEntity(detail, id, catalogue))
+            .catch(error => { historicalEntityRequests.delete(id); throw error; });
+          historicalEntityRequests.set(id, request);
+        }
+        return historicalEntityRequests.get(id);
+      },
       canHighlight: code => countryLayers.has(code),
       openCountry: code => { closeProductModal(); void openCountryByCode(code); },
       highlight: codes => { closeProductModal(); selectCountryGroupLayers(codes.map(code => countriesData[code])); },

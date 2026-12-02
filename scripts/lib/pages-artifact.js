@@ -12,7 +12,8 @@ export const EXCLUDED_PUBLIC_PATHS = [
 export const REQUIRED_PUBLIC_PATHS = [
   "index.html", "script.js", "sw.js", "app-bootstrap.js", "app-country-panel.js",
   "app-rankings.js", "app-search.js", "style.css", "vendor/cesium/engine.js",
-  "data/countries_index.json", "data/countries/ARG.json", "data/conflicts/details_index.json"
+  "data/countries_index.json", "data/countries/ARG.json", "data/conflicts/details_index.json",
+  "data/history/catalog.json", "data/history/czechoslovakia.json"
 ];
 
 export function assertPublicAssetPath(file) {

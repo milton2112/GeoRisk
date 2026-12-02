@@ -62,7 +62,9 @@ Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, d�
 
 Para encontrar la acción del *Alliance* y el *Sybil*, seleccioná 1783, Estados Unidos y Conflictos. Los años negativos representan fechas a. C. Desde el detalle podés abrir las fichas relacionadas, consultar fuentes o destacar países en el mapa con referencias geográficas actuales.
 
-Usá **Período A anterior** y **Período A siguiente** para recorrer años, décadas o siglos. En cada ficha de acontecimiento, los botones anterior y siguiente recorren los resultados del filtro activo. **Recorrido histórico → Independencia de Estados Unidos** selecciona tres registros del catálogo con contexto y fuentes.
+Usá **Período A anterior** y **Período A siguiente** para recorrer años, décadas o siglos. En cada ficha de acontecimiento, los botones anterior y siguiente recorren los resultados del filtro activo. Los registros sin fecha aparecen en el catálogo general. Los filtros por período usan años y, para fechas disputadas, el rango de las alternativas registradas.
+
+En **Recorrido histórico** podés elegir la independencia de Estados Unidos, la Revolución de Mayo e independencia argentina o el paso de la RDA a la reunificación alemana. Aplicá los filtros para ver los acontecimientos, su contexto y fuentes. Abrí **Buscar entidades históricas** y consultá por nombre o alias, como «DDR» o «Provincias Unidas». Las fichas se descargan al abrirlas. Sus relaciones distinguen cambios políticos, sucesión, ocupación y referencias a países actuales. Los límites históricos se explican en texto y el mapa conserva la cartografía actual.
 
 ### Relaciones internacionales
 
@@ -70,7 +72,7 @@ Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categorí
 
 ### Observatorio geopolítico
 
-Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. El desglose del radar detalla sus fórmulas, pesos y cobertura. La puntuación compuesta requiere las cinco entradas calculables. Las capas del radar usan gris para entradas insuficientes.
+Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. En **Desglose del radar**, cada componente calculable muestra su propio valor. Abrí **Datos usados y procedencia** para ver los insumos requeridos, faltantes o estimaciones, el año de observación cuando está documentado y las fuentes por sección. La puntuación compuesta requiere los cinco componentes calculables. Las capas del radar usan gris para entradas insuficientes.
 
 ### Consultas numéricas
 

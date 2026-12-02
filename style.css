@@ -2893,6 +2893,11 @@ body[data-app-mode="encyclopedia"] #country-modal #country-panel {
 #atlas-period-help { grid-column: 1 / -1; }
 .history-atlas-events > li { margin-block: 0.45rem; }
 .history-atlas-events button { white-space: normal; text-align: start; }
+[data-atlas-entities] { margin-block: 0.6rem; }
+[data-atlas-entity-search] { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; margin-block: 0.5rem; }
+[data-atlas-entity-search] label { display: grid; min-width: 0; }
+[data-atlas-entity-search] input { width: 100%; min-width: 0; }
+#history-atlas article button { white-space: normal; overflow-wrap: anywhere; text-align: start; }
 
 .country-series-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block: 0.5rem; }
 .country-series-controls label { display: grid; gap: 0.25rem; }

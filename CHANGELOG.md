@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- El Atlas incorpora cuatro fichas de entidades históricas, búsqueda bilingüe por nombre y alias, dos recorridos nuevos y la firma del Tratado de París en el recorrido estadounidense. Los registros curados muestran la precisión sustentada por sus fuentes, desde el año hasta la fecha completa, y permiten distinguir procesos y fechas inciertas. El catálogo se pide al abrir el Atlas y cada ficha al consultarla. El caché de runtime reutiliza los recursos visitados.
+- El desglose del radar identifica cada componente calculable y muestra los datos requeridos, su año documentado, calidad declarada y procedencia por sección. El total de referencia conserva su fórmula y sus cinco requisitos. La interfaz usa la ficha disponible y su información de calidad sin consultas adicionales.
 - Los resultados de búsquedas semánticas permiten agregar, editar, quitar y restablecer condiciones numéricas sin perder las facetas interpretadas. El editor se carga con el buscador diferido, distingue cero de dato ausente y vuelve a filtrar solo cuando se aplica un cambio.
 - El Atlas permite avanzar y retroceder por años, décadas o siglos y recorrer los detalles de resultados consecutivos. Distingue intervalos de registros con un solo año. El primer recorrido reúne tres registros sobre la independencia de Estados Unidos, con contexto y enlaces de referencia. Carga el índice existente bajo demanda y mantiene la paginación. La casilla de comparación conserva su ancho nativo para evitar desborde en móvil.
 - Se documentaran aca los cambios posteriores a v1.7.0 antes de cerrar la siguiente version.

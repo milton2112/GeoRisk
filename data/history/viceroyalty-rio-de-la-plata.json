@@ -1,0 +1,10 @@
+{
+  "id":"viceroyalty-rio-de-la-plata",
+  "period":{"kind":"interval","start":{"year":1776},"end":{"year":1814,"approximate":true}},
+  "summary":{"es":"Jurisdicción de la monarquía española creada en 1776. Buenos Aires fue su sede inicial. Autoridades realistas se mantuvieron en Montevideo después de mayo de 1810.","en":"A jurisdiction of the Spanish monarchy created in 1776. Buenos Aires was its initial seat. Royalist authorities remained in Montevideo after May 1810."},
+  "limits":{"es":"El fin del control realista en Montevideo en 1814 se usa como referencia regional. El traspaso de autoridad fue desigual y no tuvo una única fecha para todo el territorio.","en":"The end of royalist control in Montevideo in 1814 is used as a regional reference. The transfer of authority was uneven and had no single date across the territory."},
+  "predecessors":[],
+  "successors":[{"entity":"united-provinces-rio-de-la-plata","kind":"political","source":"may-junta"}],
+  "territories":[{"country":"ARG","kind":"geographic","source":"archives-viceroyalty"},{"country":"URY","kind":"geographic","source":"montevideo"}],
+  "sources":["archives-viceroyalty","may-junta","montevideo"]
+}

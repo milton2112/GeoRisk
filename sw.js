@@ -31,6 +31,7 @@ const RUNTIME_CACHEABLE_PATHS = [
   "/data/countries/",
   "/data/runtime_supplemental.json",
   "/data/timeline_index.json",
+  "/data/history/",
   "/vendor/cesium/Workers/",
   "/data/world_countries_simplified.geo.json",
   "/assets/flags/",
@@ -166,7 +167,7 @@ self.addEventListener("fetch", event => {
     }
 
     if (isRuntimeCacheableRequest(url)) {
-      if ((path.startsWith("/data/countries/") || path === "/data/timeline_index.json") && event.request.cache === "reload") {
+      if ((path.startsWith("/data/countries/") || path.startsWith("/data/history/") || path === "/data/timeline_index.json") && event.request.cache === "reload") {
         event.respondWith(fetch(event.request)
           .then(response => putIfOk(RUNTIME_CACHE, event.request, response, MAX_RUNTIME_CACHE_ENTRIES))
           .catch(() => Response.error()));
