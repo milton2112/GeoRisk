@@ -13,6 +13,77 @@
       "min(35, 0.7 × registros de organizaciones + 0.35 × alcance diplomático)",
       "min(35, 0.7 × organization records + 0.35 × diplomatic reach)"]
   ];
+  const referenceWeights = [28, 18, 20, 18, 35];
+  const referenceMagnitude = referenceWeights.reduce((sum, weight) => sum + weight, 0) / 100;
+
+  function evaluateRadarScenario(weights, values) {
+    if (!Array.isArray(weights) || weights.length !== components.length ||
+      weights.some(weight => !Number.isFinite(weight) || weight < 0)) return null;
+    const sum = weights.reduce((total, weight) => total + weight, 0);
+    if (!Number.isFinite(sum) || sum <= 0) return null;
+    const shares = weights.map(weight => weight / sum);
+    const inputs = components.map(([key, , , max]) => {
+      const value = values?.[key];
+      return Number.isFinite(value) && value >= 0 && value <= max ? value : null;
+    });
+    const result = inputs.includes(null) ? null :
+      Math.min(100, Math.max(0, inputs.reduce((total, value, i) =>
+        total + value * shares[i] * (i === 4 ? -1 : 1), 0) * referenceMagnitude));
+    return { sum, shares, result };
+  }
+
+  function renderScenario(say) {
+    return `<details class="help-section" data-radar-scenario>
+      <summary>${say("Ponderaciones experimentales", "Experimental weights")}</summary>
+      <p>${say("Elegí magnitudes relativas. El aporte diplomático se resta. El cálculo exige los cinco componentes incluso con un peso cero. El experimento conserva el factor total 1,19 y se limita a 0–100.",
+        "Choose relative magnitudes. The diplomatic contribution is subtracted. Calculation requires all five components even with a zero weight. The experiment retains the total factor 1.19 and is clipped to 0–100.")}</p>
+      <form class="radar-scenario-controls" novalidate>
+        ${components.map(([, es, en], index) => `<label>${say(es, en)} · ${say("original", "original")} ${referenceWeights[index]}
+          <input type="number" min="0" step="any" required value="${referenceWeights[index]}"></label>`).join("")}
+        <button type="submit" class="panel-action-button">${say("Calcular escenario", "Calculate scenario")}</button>
+        <button type="button" class="panel-action-button" data-normalize-weights>${say("Normalizar a 100", "Normalize to 100")}</button>
+        <button type="reset" class="panel-action-button">${say("Restablecer pesos", "Restore weights")}</button>
+      </form><p data-radar-scenario-result role="status"></p>
+    </details>`;
+  }
+
+  function bindRadarScenario(root, values, language) {
+    const section = root.querySelector("[data-radar-scenario]");
+    if (!section) return;
+    const form = section.querySelector("form");
+    const inputs = [...form.querySelectorAll("input")];
+    const status = section.querySelector("[role=status]");
+    const say = (es, en) => language === "en" ? en : es;
+    const display = value => value === null ? say("sin total por cobertura insuficiente", "total unavailable due to coverage") : `${Math.round(value)}/100`;
+    const formatSum = new Intl.NumberFormat(language === "en" ? "en" : "es", { maximumFractionDigits: 6 });
+    const read = () => evaluateRadarScenario(inputs.map(input => input.valueAsNumber), values);
+    const show = scenario => {
+      if (!scenario) {
+        status.textContent = say("Ingresá cinco números no negativos con suma positiva y finita.", "Enter five nonnegative numbers with a positive finite sum.");
+        return;
+      }
+      status.textContent = say(
+        `Suma ${formatSum.format(scenario.sum)} · Referencia de GeoRisk ${display(values.risk)} · Escenario experimental ${display(scenario.result)}`,
+        `Sum ${formatSum.format(scenario.sum)} · GeoRisk reference ${display(values.risk)} · Experimental scenario ${display(scenario.result)}`);
+    };
+    form.addEventListener("submit", event => { event.preventDefault(); show(read()); });
+    form.addEventListener("input", () => {
+      const scenario = read();
+      status.textContent = scenario ? say(`Suma ${formatSum.format(scenario.sum)}`, `Sum ${formatSum.format(scenario.sum)}`) :
+        say("Suma no válida", "Invalid sum");
+    });
+    form.querySelector("[data-normalize-weights]").addEventListener("click", () => {
+      const scenario = read();
+      if (!scenario) { show(null); return; }
+      const normalized = scenario.shares.map(share => Math.round(share * 100000000));
+      const largest = normalized.indexOf(Math.max(...normalized));
+      normalized[largest] += 100000000 - normalized.reduce((total, part) => total + part, 0);
+      inputs.forEach((input, i) => { input.value = String(normalized[i] / 1000000); });
+      show(read());
+    });
+    form.addEventListener("reset", () => show(evaluateRadarScenario(referenceWeights, values)));
+    show(read());
+  }
 
   const radarInputs = {
     conflictExposure: [["military", "conflictCount", "Registros de conflictos", "Conflict records"]],
@@ -31,7 +102,7 @@
     ]
   };
 
-  function renderInputEvidence(country, component, say, text) {
+  function renderInputEvidence(country, component, say, text, safeUrl) {
     const metadata = country.metadata ?? {};
     const quality = metadata.quality ?? {};
     const labels = {
@@ -72,8 +143,13 @@
       const names = Array.isArray(refs) && refs.length ? refs.join(" · ") : say("Sin fuente de sección", "No section source");
       return `<li><strong>${sectionNames[section]}</strong> · ${text(qualityName)} · ${text(names)}</li>`;
     }).join("");
+    const observation = component === "militaryPressure" ? country.military?.activeObservation : null;
+    const observationUrl = safeUrl?.(observation?.url);
     return `<details><summary>${say("Datos usados y procedencia", "Inputs and provenance")}</summary>
-      <ul>${rows}</ul><p>${say("Fuentes por sección de la ficha", "Sources by profile section")}</p><ul>${sources}</ul></details>`;
+      <ul>${rows}</ul>
+      ${observationUrl ? `<p>${text(observation.date)} · ${text(observation.definition)} · ${say("Recuento observado de personas", "Observed headcount")} ·
+        <a href="${text(observationUrl)}" target="_blank" rel="noopener noreferrer">${text(observation.source)}</a> · ${text(observation.license)}</p>` : ""}
+      <p>${say("Fuentes por sección de la ficha", "Sources by profile section")}</p><ul>${sources}</ul></details>`;
   }
 
   function buildDimensionCards({ selected, isEnglish, formatNumber, escapeHtml }) {
@@ -100,7 +176,7 @@
     }).join("");
   }
 
-  function renderRiskRadarPanelContent({ language, selected, selectedComponents, formatNumber, escapeHtml }) {
+  function renderRiskRadarPanelContent({ language, selected, selectedComponents, formatNumber, escapeHtml, safeUrl }) {
     const en = language === "en";
     const say = (es, english) => en ? english : es;
     return `
@@ -123,10 +199,11 @@
             return `<li data-radar-component="${key}"><strong>${say(es, english)}</strong> · ${value === null
               ? say("No calculable", "Not calculable")
               : say("Calculable", "Calculable") + ` · ${formatNumber(Math.round(value))}/${max}`}
-              ${renderInputEvidence(selected, key, say, escapeHtml)}</li>`;
+              ${renderInputEvidence(selected, key, say, escapeHtml, safeUrl)}</li>`;
           }).join("")}</ul>
           <p>${say("Los valores por componente se pueden consultar por separado. Las fuentes corresponden a secciones y la fecha de actualización de la ficha no indica el año de cada dato.",
             "Component values can be reviewed separately. Sources are listed by section, and the profile update date does not indicate the year of each input.")}</p>
+          ${renderScenario(say)}
         </div>` : `<p>${say("Seleccioná un país en el mapa para consultar sus indicadores.", "Select a country on the map to inspect its indicators.")}</p>`}
       <details class="help-section">
         <summary>${say("Fórmulas, ponderaciones y fuentes", "Formulas, weights and sources")}</summary>
@@ -167,5 +244,5 @@
       </details>`;
   }
 
-  window.GeoRiskRiskRadarUi = { renderRiskRadarPanelContent };
+  window.GeoRiskRiskRadarUi = { renderRiskRadarPanelContent, bindRadarScenario, evaluateRadarScenario };
 })();

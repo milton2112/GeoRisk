@@ -16,9 +16,27 @@ async function loadBrowserModule(file) {
 const compareWindow = await loadBrowserModule("app-compare-ui.js");
 const quizWindow = await loadBrowserModule("app-quiz-ui.js");
 const compare = compareWindow.GeoRiskCompareUI;
+const radar = (await loadBrowserModule("app-risk-radar-ui.js")).GeoRiskRiskRadarUi;
 const quiz = quizWindow.GeoRiskQuizUI;
 assert.equal(compare.benchmarkMean([{ value: 0 }, {}, { value: 40 }, { value: 60 }], item => item.value), 50);
 assert.equal(compare.benchmarkMean([{ value: 0 }, {}], item => item.value), null);
+const gaps = compare.buildBilateralMetrics({ general: { population: 20 }, economy: { gdp: 0 } },
+  { general: { population: 50 }, economy: { gdp: 100 } });
+assert.equal(gaps[0].gap, -30);
+assert.equal(gaps[1].a, null);
+assert.equal(gaps[1].gap, null);
+const inputs = { conflictExposure: 14, militaryPressure: 0, rivalryPressure: 5, economicStress: 50, diplomaticBuffer: 20 };
+const weights = [28, 18, 20, 18, 35];
+for (const invalid of [[0, 0, 0, 0, 0], [-1, 1, 1, 1, 1], [NaN, 1, 1, 1, 1], ["12", 1, 1, 1, 1]]) {
+  assert.equal(radar.evaluateRadarScenario(invalid, inputs), null);
+}
+const restored = radar.evaluateRadarScenario(weights, inputs);
+assert.ok(Math.abs(restored.result - (14 * 0.28 + 5 * 0.2 + 50 * 0.18 - 20 * 0.35)) < 1e-10);
+assert.ok(Math.abs(restored.shares.reduce((total, weight) => total + weight, 0) - 1) < 1e-10);
+assert.ok(Math.abs(radar.evaluateRadarScenario(restored.shares, inputs).result - restored.result) < 1e-10);
+assert.equal(radar.evaluateRadarScenario([1, 0, 0, 0, 0], { ...inputs, militaryPressure: null }).result, null);
+assert.equal(radar.evaluateRadarScenario([0, 0, 0, 0, 1], inputs).result, 0);
+assert.equal(radar.evaluateRadarScenario([1, 0, 0, 0, 0], { ...inputs, conflictExposure: 100 }).result, 100);
 const comparedCards = compare.buildCountryCards(["A", "B"], {
   A: { name: "A", general: { population: 120 } }, B: { name: "B", economy: { gdpPerCapita: 500 } }
 }, String, () => "", () => "", key => key, () => "", () => ({ populationAvg: 100, gdpPcAvg: 1000, populationUnit: "hab.", label: "Mundo" }), n => `${n}%`, String);

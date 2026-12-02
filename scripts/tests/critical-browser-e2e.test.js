@@ -3100,6 +3100,33 @@ async function testBackgroundPanels(browser, baseUrl) {
       await page.waitForFunction(() => currentPanelState.code === "BRA" &&
         currentPanelState.countryActiveSection === "country-section-relations" &&
         selectedLayers.some(layer => layer.code === "BRA"));
+      await closeCountryPanel(page);
+      await page.evaluate(() => openCountryByCode("ARG"));
+      await page.locator('#country-panel [data-country-nav="country-section-relations"]').click();
+      await relations.locator("[data-relation-peer]").selectOption("BRA");
+      await relations.locator("[data-relation-bilateral]").press("Enter");
+      const bilateral = page.locator("#bilateral-comparison");
+      const posted = bilateral.locator("[data-bilateral-results]");
+      await posted.getByRole("heading", { name: /Argentina · Brasil/ }).waitFor();
+      assert.ok(await posted.getByRole("link", { name: /Ley 23.695/ }).isVisible());
+      assert.ok(await posted.getByRole("link", { name: /Cancillería argentina/ }).isVisible());
+      assert.match(await posted.textContent(), /Compartidas.*Solo Argentina.*Solo Brasil/s);
+      assert.match(await posted.textContent(), /Alianzas formales · 0/);
+      assert.ok(await bilateral.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
+      await posted.getByRole("button", { name: "Comparador estadístico" }).press("Enter");
+      const statistical = page.locator("#compare-modal");
+      await statistical.getByRole("button", { name: "Comparación bilateral", exact: true }).press("Enter");
+      await posted.getByRole("heading", { name: /Argentina · Brasil/ }).waitFor();
+      await bilateral.locator("[name=right]").selectOption("ARG");
+      await bilateral.getByRole("button", { name: "Consultar vínculos" }).press("Enter");
+      assert.match(await bilateral.getByRole("status").textContent(), /dos países distintos/);
+      await bilateral.locator("[name=right]").selectOption("BRA");
+      await bilateral.getByRole("button", { name: "Consultar vínculos" }).press("Enter");
+      await posted.getByRole("heading", { name: /Argentina · Brasil/ }).waitFor();
+      await posted.getByRole("button", { name: "Atlas · Argentina", exact: true }).press("Enter");
+      await page.waitForFunction(() => document.querySelector("#history-atlas [name=country]")?.value === "ARG");
+      await page.locator("#product-modal-close").click();
+      await page.evaluate(() => openCountryByCode("BRA"));
       assert.equal(peerProfiles, 1, "map navigation reuses the downloaded peer profile");
       await closeCountryPanel(page);
       if (!await page.locator("#open-risk-radar-button").isVisible()) {
@@ -3129,6 +3156,20 @@ async function testBackgroundPanels(browser, baseUrl) {
       ]);
       await observatory.getByText("Fórmulas, ponderaciones y fuentes").press("Enter");
       assert.ok(await observatory.getByText(/El total suma los cinco componentes/).isVisible());
+      const scenarios = observatory.locator("[data-radar-scenario]");
+      await scenarios.locator("summary").press("Enter");
+      const weights = scenarios.locator("input");
+      const scenarioStatus = scenarios.getByRole("status");
+      const originalScenario = await scenarioStatus.textContent();
+      await weights.first().fill("0");
+      await scenarios.getByRole("button", { name: "Normalizar a 100" }).press("Enter");
+      assert.match(await scenarioStatus.textContent(), /Suma 100 · Referencia.*Escenario experimental/);
+      await scenarios.getByRole("button", { name: "Restablecer pesos" }).press("Enter");
+      assert.equal(await weights.first().inputValue(), "28");
+      assert.equal(await scenarioStatus.textContent(), originalScenario);
+      await weights.first().fill("-1");
+      await scenarios.getByRole("button", { name: "Calcular escenario" }).press("Enter");
+      assert.match(await scenarioStatus.textContent(), /no negativos/);
       await page.locator("#product-modal-close").click();
       await page.evaluate(() => openCountryByCode("CZE"));
       await closeCountryPanel(page);
@@ -3142,6 +3183,10 @@ async function testBackgroundPanels(browser, baseUrl) {
       assert.ok(await personnel.getByText(/military\.json/).isVisible());
       const economy = observatory.locator('[data-radar-component="economicStress"]');
       assert.match(await economy.textContent(), /Calculable · \d+\/100/);
+      await scenarios.locator("summary").press("Enter");
+      await scenarios.locator("input").nth(1).fill("0");
+      await scenarios.getByRole("button", { name: "Calcular escenario" }).press("Enter");
+      assert.match(await scenarioStatus.textContent(), /Escenario experimental sin total por cobertura insuficiente/);
       await page.locator("#product-modal-close").click();
 
       for (const [id, content] of panels) {

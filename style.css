@@ -2899,6 +2899,14 @@ body[data-app-mode="encyclopedia"] #country-modal #country-panel {
 [data-atlas-entity-search] input { width: 100%; min-width: 0; }
 #history-atlas article button { white-space: normal; overflow-wrap: anywhere; text-align: start; }
 
+.bilateral-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+.bilateral-controls label { display: grid; gap: 0.25rem; min-width: 0; max-width: 100%; }
+.bilateral-controls select { width: 100%; min-width: 0; }
+#bilateral-comparison button { white-space: normal; overflow-wrap: anywhere; }
+.radar-scenario-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.5rem; }
+.radar-scenario-controls label { display: grid; min-width: 0; }
+.radar-scenario-controls input { width: 100%; min-width: 0; }
+
 .country-series-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block: 0.5rem; }
 .country-series-controls label { display: grid; gap: 0.25rem; }
 .country-series-chart { display: flex; align-items: end; gap: 1px; height: 7rem; border-bottom: 1px solid currentColor; }

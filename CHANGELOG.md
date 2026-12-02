@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- El comparador y el explorador abren una vista bilateral con brechas económicas y demográficas, organizaciones compartidas y exclusivas según las fichas, y evidencia directa por categoría. La primera curaduría directa cubre Argentina–Brasil. Las fichas se solicitan al consultar una pareja y se reutilizan al volver.
+- El radar permite ensayar ponderaciones, normalizarlas y restablecerlas. Conserva el total de referencia y exige los cinco componentes para ambos resultados. Nueva Zelanda incorpora un recuento oficial de personal regular con fecha y procedencia. La cobertura del radar completo pasa de 31 a 32 de 183 perfiles.
 - El Atlas incorpora cuatro fichas de entidades históricas, búsqueda bilingüe por nombre y alias, dos recorridos nuevos y la firma del Tratado de París en el recorrido estadounidense. Los registros curados muestran la precisión sustentada por sus fuentes, desde el año hasta la fecha completa, y permiten distinguir procesos y fechas inciertas. El catálogo se pide al abrir el Atlas y cada ficha al consultarla. El caché de runtime reutiliza los recursos visitados.
 - El desglose del radar identifica cada componente calculable y muestra los datos requeridos, su año documentado, calidad declarada y procedencia por sección. El total de referencia conserva su fórmula y sus cinco requisitos. La interfaz usa la ficha disponible y su información de calidad sin consultas adicionales.
 - Los resultados de búsquedas semánticas permiten agregar, editar, quitar y restablecer condiciones numéricas sin perder las facetas interpretadas. El editor se carga con el buscador diferido, distingue cero de dato ausente y vuelve a filtrar solo cuando se aplica un cambio.

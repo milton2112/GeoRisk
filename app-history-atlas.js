@@ -169,7 +169,7 @@ export function searchHistoricalEntities(entities, query) {
 
 export function mountHistoryAtlas(root, rows, options) {
   const { countries, escapeHtml: text, year, continentLabel, language, openCountry, openConflict, highlight, canHighlight,
-    catalogue, loadEntity, retryCatalogue, safeUrl } = options;
+    catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry } = options;
   const en = language === "en";
   const label = (es, english) => en ? english : es;
   const localized = value => value?.[en ? "en" : "es"] || value?.es || "";
@@ -524,7 +524,12 @@ export function mountHistoryAtlas(root, rows, options) {
       openConflict(selected);
     }
   });
-  renderPage();
+  if (entries.includes(initialCountry)) {
+    form.elements.country.value = initialCountry;
+    form.requestSubmit();
+  } else {
+    renderPage();
+  }
 }
 
 if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity };

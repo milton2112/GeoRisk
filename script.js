@@ -1153,13 +1153,15 @@ function closeProductModal() {
   modal.hidden = true;
   syncModalOpenState();
   document.getElementById("history-atlas")?.remove();
+  document.getElementById("bilateral-comparison")?.remove();
 }
 
 let historicalTimelineRequest;
 let historicalCatalogueRequest;
 const historicalEntityRequests = new Map();
 
-async function openHistoricalAtlas() {
+async function openHistoricalAtlas(argument) {
+  const initialCountry = typeof argument === "string" && Object.hasOwn(countriesData, argument) ? argument : "";
   const en = currentLanguage === "en";
   openProductModal(en ? "Historical atlas" : "Atlas histórico",
     `<div id="history-atlas"><p role="status">${en ? "Loading the timeline…" : "Cargando la cronología…"}</p></div>`);
@@ -1178,7 +1180,7 @@ async function openHistoricalAtlas() {
     if (!isCurrent()) return;
     atlas.mountHistoryAtlas(root, rows, {
       countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
-      catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: openHistoricalAtlas,
+      initialCountry, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(initialCountry),
       loadEntity: id => {
         if (!catalogue?.entities.some(entry => entry.id === id)) return Promise.reject(new Error("Unknown historical entity"));
         if (!historicalEntityRequests.has(id)) {
@@ -1202,8 +1204,44 @@ async function openHistoricalAtlas() {
     console.warn("No se pudo abrir el atlas histórico:", error);
     root.innerHTML = `<p role="status">${en ? "The timeline could not load. Check your connection." : "No se pudo cargar la cronología. Revisá la conexión."}</p>
       <button class="panel-action-button" type="button">${en ? "Retry" : "Reintentar"}</button>`;
-    root.querySelector("button").addEventListener("click", openHistoricalAtlas, { once: true });
+    root.querySelector("button").addEventListener("click", () => openHistoricalAtlas(initialCountry), { once: true });
   }
+}
+
+async function openBilateralComparison(initial) {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Bilateral comparison" : "Comparación bilateral",
+    `<div id="bilateral-comparison"><p role="status">${en ? "Loading comparison…" : "Cargando comparación…"}</p></div>`);
+  const root = document.getElementById("bilateral-comparison");
+  const isCurrent = () => root?.isConnected && !document.getElementById("product-modal").hidden;
+  const ready = await Promise.all(["compare", "countryPanel"].map(ensureDeferredUiModule));
+  if (!isCurrent()) return;
+  if (!ready.every(Boolean) || !compareUi.mountBilateral || !countryPanelUi.compareRecordedOrganizations) {
+    root.innerHTML = `<p role="status">${en ? "Comparison unavailable." : "Comparación no disponible."}</p>
+      <button type="button" class="panel-action-button">${en ? "Retry" : "Reintentar"}</button>`;
+    root.querySelector("button").addEventListener("click", () => openBilateralComparison(initial), { once: true });
+    return;
+  }
+  compareUi.mountBilateral(root, {
+    countries: countriesData, initial, language: currentLanguage, loadCountry: loadCountryDetail,
+    compareOrganizations: (a, b) => countryPanelUi.compareRecordedOrganizations(a, b, normalizeText),
+    escapeHtml, safeUrl: getSafeConflictSourceUrl, formatNumber, isCurrent,
+    openProfile: async (code, relations) => {
+      closeProductModal();
+      if (await openCountryByCode(code) && relations && currentPanelState.code === code) {
+        await activateCountrySection("country-section-relations");
+      }
+    },
+    openAtlas: code => openHistoricalAtlas(code),
+    openStats: codes => {
+      closeProductModal();
+      compareSelection = [...codes];
+      compareDataCache.clear();
+      renderComparePanel();
+      openCompareModal();
+    }
+  });
+  if (!root.contains(document.activeElement)) root.querySelector("select")?.focus();
 }
 
 function formatApproxBytes(bytes) {
@@ -6808,6 +6846,10 @@ async function renderCountry(country, fallbackName) {
     language: currentLanguage,
     country,
     loadPeer: loadCountryDetail,
+    openBilateral: peer => {
+      closeCountryModal();
+      void openBilateralComparison([countryCode, peer]);
+    },
     openCountry: async code => {
       if (await openCountryByCode(code, countriesData[code]?.name)) {
         if (currentPanelState.code === code) await activateCountrySection("country-section-relations");
@@ -10492,16 +10534,19 @@ async function renderRiskRadarPanel() {
   const loaded = await ensureDeferredUiModule("riskRadar");
   const en = currentLanguage === "en";
   const selected = getCurrentThemeSelectedCountry();
+  const selectedComponents = selected ? getCountryRiskRadarComponents(selected) : null;
   const body = loaded && riskRadarUi.renderRiskRadarPanelContent
     ? riskRadarUi.renderRiskRadarPanelContent({
         language: currentLanguage,
         selected,
-        selectedComponents: selected ? getCountryRiskRadarComponents(selected) : null,
+        selectedComponents,
         formatNumber,
-        escapeHtml
+        escapeHtml,
+        safeUrl: getSafeConflictSourceUrl
       })
     : `<p>${en ? "The radar could not load. Reopen it to retry." : "El radar no se pudo cargar. Volvé a abrirlo para reintentar."}</p>`;
   openProductModal(en ? "Geopolitical observatory" : "Observatorio geopolítico", body);
+  if (selectedComponents) riskRadarUi.bindRadarScenario?.(document.getElementById("product-modal-body"), selectedComponents, currentLanguage);
 }
 
 async function renderConflictAuditPanel() {
@@ -11148,8 +11193,14 @@ function openCompareModal() {
       <strong>${currentLanguage === "en" ? "Comparison" : "Comparacion"}:</strong>
       <span>${escapeHtml(compareSelection.map(code => countriesData[code]?.name || code).join(" · "))}</span>
     </div>
+    <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
+  const initial = compareSelection.slice(0, 2);
+  body.querySelector("[data-open-bilateral]").addEventListener("click", () => {
+    closeCompareModal();
+    void openBilateralComparison(initial);
+  });
   modal.hidden = false;
   syncModalOpenState();
 }

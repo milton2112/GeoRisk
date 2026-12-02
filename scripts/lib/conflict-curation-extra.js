@@ -205,6 +205,8 @@ export const EXTRA_CURATED_CONFLICT_DETAIL_FIXES = {
 };
 
 EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Gołąb"] = "Batalla de Golab";
+// The raw build folds ł before the earlier alias is consulted.
+EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Goląb"] = "Batalla de Golab";
 EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Møn"] = "Batalla de Mon";
 EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Køge Bay"] = "Batalla de Koge Bay";
 EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Kościanem (1655)"] = "Batalla de Koscianem (1655)";

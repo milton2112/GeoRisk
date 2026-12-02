@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-26T16:04:25.770Z",
+  "generatedAt": "2026-12-02T22:09:02.221Z",
   "purpose": "Auditoria interna/tecnica para priorizar curaduria. No forma parte del shell de produccion.",
   "weightSummary": {
     "totalCountries": 183,
-    "fullBytes": 13363359,
-    "duplicatedCountryFilesBytes": 1562439,
+    "fullBytes": 13363757,
+    "duplicatedCountryFilesBytes": 1562837,
     "countryConflictShardBytes": 462343,
     "tooLargeCount": 0,
     "largest": [

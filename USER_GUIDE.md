@@ -74,6 +74,14 @@ Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categorí
 
 Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. En **Desglose del radar**, cada componente calculable muestra su propio valor. Abrí **Datos usados y procedencia** para ver los insumos requeridos, faltantes o estimaciones, el año de observación cuando está documentado y las fuentes por sección. La puntuación compuesta requiere los cinco componentes calculables. Las capas del radar usan gris para entradas insuficientes.
 
+En **Ponderaciones experimentales**, editá las cinco magnitudes relativas y calculá el escenario. **Normalizar a 100** ajusta la suma proporcionalmente. **Restablecer pesos** recupera las magnitudes originales. La vista muestra el resultado de referencia y el experimental, ambos sujetos a cobertura completa. La personalización dura mientras está abierto el panel.
+
+### Comparación bilateral
+
+Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las coincidencias y exclusividades institucionales se calculan sobre los nombres registrados en ambas fichas.
+
+En **Relaciones directas y fuentes**, consultá los registros disponibles de historia, tratados, comercio, alianzas y disputas. La primera curaduría directa cubre Argentina–Brasil. Desde la vista podés abrir las dos fichas, sus exploradores de relaciones, el Atlas filtrado por país y la comparación estadística.
+
 ### Consultas numéricas
 
 En los resultados de una búsqueda semántica, abrí **Editar filtros numéricos**. Podés agregar, cambiar o quitar condiciones, conservar las facetas de la consulta y volver a las condiciones originales. El editor admite comparaciones estrictas, inclusivas, exactas y por intervalo. Ingresá importes y población en unidades completas. Si el filtro queda sin resultados, el editor sigue disponible.
