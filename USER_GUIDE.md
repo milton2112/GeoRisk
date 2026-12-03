@@ -4,6 +4,8 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
+Esta guía cubre GeoRisk 1.8.0. Para probar las funciones de la versión, abrí el editor de filtros desde una búsqueda, recorré períodos consecutivos en el Atlas o compará dos países desde **Relaciones**. Los accesos y los límites de cada vista se detallan abajo.
+
 Incluye:
 
 - mapa 2D y 3D;
@@ -76,11 +78,15 @@ Seleccioná un país y abrí **Observatorio geopolítico** desde las herramienta
 
 En **Ponderaciones experimentales**, editá las cinco magnitudes relativas y calculá el escenario. **Normalizar a 100** ajusta la suma proporcionalmente. **Restablecer pesos** recupera las magnitudes originales. La vista muestra el resultado de referencia y el experimental, ambos sujetos a cobertura completa. La personalización dura mientras está abierto el panel.
 
+El radar completo está disponible en **32 de 183 perfiles**. El componente económico se puede calcular en **166**. En los perfiles parciales, consultá los componentes disponibles y el motivo de cada faltante en **Datos usados y procedencia**.
+
 ### Comparación bilateral
 
 Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las coincidencias y exclusividades institucionales se calculan sobre los nombres registrados en ambas fichas.
 
 En **Relaciones directas y fuentes**, consultá los registros disponibles de historia, tratados, comercio, alianzas y disputas. La primera curaduría directa cubre Argentina–Brasil. Desde la vista podés abrir las dos fichas, sus exploradores de relaciones, el Atlas filtrado por país y la comparación estadística.
+
+Una categoría sin registros indica que falta evidencia en el catálogo. Las coincidencias institucionales describen las membresías registradas en cada ficha, con la fecha o calidad que indiquen sus fuentes.
 
 ### Consultas numéricas
 

@@ -8,6 +8,11 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- Se documentaran aca los cambios posteriores a v1.8.0 antes de cerrar la siguiente version.
+
+## v1.8.0 - 2026-12-03
+
+- GeoRisk 1.8.0 reúne los bloques 5A, 5B y 5C. El editor numérico, las fichas de entidades históricas, el comparador bilateral y el radar reutilizan índices y módulos diferidos. La corrección de series conserva el trabajo de una consulta al refrescar la ficha, sin iniciar una descarga adicional desde el refresco. Se mantiene el motor cartográfico y sus criterios de calidad adaptativa.
 - Los refrescos de una ficha abierta conservan la serie histórica en curso o ya cargada. Se mantienen el indicador, el período, la tabla abierta y su foco dentro de la misma ficha e idioma.
 - El comparador y el explorador abren una vista bilateral con brechas económicas y demográficas, organizaciones compartidas y exclusivas según las fichas, y evidencia directa por categoría. La primera curaduría directa cubre Argentina–Brasil. Las fichas se solicitan al consultar una pareja y se reutilizan al volver.
 - El radar permite ensayar ponderaciones, normalizarlas y restablecerlas. Conserva el total de referencia y exige los cinco componentes para ambos resultados. Nueva Zelanda incorpora un recuento oficial de personal regular con fecha y procedencia. La cobertura del radar completo pasa de 31 a 32 de 183 perfiles.
@@ -15,7 +20,9 @@ Este proyecto usa versionado semantico:
 - El desglose del radar identifica cada componente calculable y muestra los datos requeridos, su año documentado, calidad declarada y procedencia por sección. El total de referencia conserva su fórmula y sus cinco requisitos. La interfaz usa la ficha disponible y su información de calidad sin consultas adicionales.
 - Los resultados de búsquedas semánticas permiten agregar, editar, quitar y restablecer condiciones numéricas sin perder las facetas interpretadas. El editor se carga con el buscador diferido, distingue cero de dato ausente y vuelve a filtrar solo cuando se aplica un cambio.
 - El Atlas permite avanzar y retroceder por años, décadas o siglos y recorrer los detalles de resultados consecutivos. Distingue intervalos de registros con un solo año. El primer recorrido reúne tres registros sobre la independencia de Estados Unidos, con contexto y enlaces de referencia. Carga el índice existente bajo demanda y mantiene la paginación. La casilla de comparación conserva su ancho nativo para evitar desborde en móvil.
-- Se documentaran aca los cambios posteriores a v1.7.0 antes de cerrar la siguiente version.
+- El generador conserva el alias curado de Goląb con su país y su vínculo con El Diluvio. El replay aún difiere de la base curada en 29 archivos. El radar completo cubre 32 de 183 perfiles y su componente económico, 166. La evidencia bilateral directa es inicial y la cartografía histórica sigue pendiente.
+- Las mediciones del ciclo 5C registraron FPS bajos y tareas largas en Chromium Linux con SwiftShader. La demora intermitente de inicialización observada en Windows se localizó en el arranque síncrono del visor Cesium. Su atribución interna sigue abierta. La nueva estampa de caché activa el ciclo habitual de actualización del service worker. La actualización de documentación suma texto al build; el rendimiento se verifica nuevamente sobre las entradas congeladas de 1.8.0.
+- Actualiza `APP_VERSION` y `CACHE_VERSION` a `2026-12-03-release-1`.
 
 ## v1.7.0 - 2026-11-30
 

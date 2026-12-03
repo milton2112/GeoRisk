@@ -310,6 +310,13 @@ La puerta de release permite `--reuse-browser`: reutiliza una muestra completa d
 - Economía carga el fragmento WDI al pedir las series. Relaciones reutiliza las fichas de país y compara organizaciones por nombre normalizado. La procedencia se comunica a nivel de sección cuando faltan referencias por vínculo.
 - El Observatorio explica cinco componentes del radar y exige cobertura de todos para calcular el total. El índice geopolítico de la capa temática conserva un método propio. Las entradas tienen cobertura y períodos heterogéneos.
 
+### Consultas y vistas de GeoRisk 1.8.0
+
+- El editor numérico conserva las facetas interpretadas y aplica cambios explícitos sobre el índice local. El Atlas reutiliza su catálogo diferido para períodos consecutivos, recorrido de resultados y precisión cronológica. Las fichas de entidades se cargan al abrirlas. El mapa usa geometrías contemporáneas.
+- El comparador bilateral reutiliza la carga de fichas. La evidencia directa por categoría se presenta por separado de la coincidencia de organizaciones registradas. Las series cargadas o en curso conservan su nodo y foco durante el refresco del mismo país e idioma.
+- El radar calcula las dimensiones disponibles y exige las cinco entradas para el total de referencia o experimental. Al normalizar el escenario se conserva la relación entre magnitudes, con el signo diplomático y la magnitud total de la referencia. No se guardan cambios a la ponderación oficial.
+- `npm run release:prepare` sincroniza la versión del paquete, la estampa de aplicación y caché, y las referencias de `index.html`. El gate verifica los workers, Pages, offline y actualización del service worker en `/` y `/GeoRisk/`. La versión estable se identifica por su etiqueta sobre la revisión integrada y por el despliegue vigente.
+
 ## Seguridad de publicacion
 
 Desde v1.6.244, `scripts/lib/security-policy.js` comparte la politica de archivos sensibles entre el build y el servidor local. La copia de directorios publicos se valida antes de copiar y el resultado se vuelve a revisar. El servidor verifica tanto la ruta solicitada como su destino real y mantiene escucha local; no sustituye un hosting de produccion.
