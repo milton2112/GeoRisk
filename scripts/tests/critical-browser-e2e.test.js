@@ -4371,6 +4371,18 @@ async function testPagesBuild(browser) {
         await test.page.locator("[data-load-country-series]").click();
         await test.page.locator("[data-series-indicator]").selectOption("2");
         await test.page.locator("[data-series-range]").selectOption("10");
+        // A supplemental refresh can land between choosing a period and opening its table.
+        const preservedSelection = await test.page.evaluate(async () => {
+          const original = document.querySelector("[data-country-series]");
+          await renderCountry(countriesData.ARG, "Argentina");
+          const current = document.querySelector("[data-country-series]");
+          return {
+            sameView: current === original,
+            indicator: current?.querySelector("[data-series-indicator]")?.value,
+            range: current?.querySelector("[data-series-range]")?.value
+          };
+        });
+        assert.deepEqual(preservedSelection, { sameView: true, indicator: "2", range: "10" });
         await test.page.locator("[data-series-results] summary").click();
         // Chromium can return an empty computed style while a details subtree has no rendered box.
         const renderedSeries = await test.page.waitForFunction(() => {

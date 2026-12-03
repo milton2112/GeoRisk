@@ -61,15 +61,25 @@ function getInteractionTrigger(event, selector) {
     : null;
 }
 
-function replaceProfileContent(panel, html, { preserveNavigationFocus = false } = {}) {
+function replaceProfileContent(panel, html, { preserveNavigationFocus = false, preserveSeries = false } = {}) {
   const focused = panel.ownerDocument.activeElement;
   const section = preserveNavigationFocus && panel.contains(focused) ? focused?.dataset.countryNav : null;
+  const existingSeries = preserveSeries ? panel.querySelector("[data-country-series]") : null;
+  const seriesButton = existingSeries?.querySelector("[data-load-country-series]");
+  const keepSeries = existingSeries && (!seriesButton || seriesButton.disabled);
+  const focusInSeries = keepSeries && focused && existingSeries.contains(focused);
   panel.innerHTML = html;
+  const placeholder = keepSeries ? panel.querySelector("[data-country-series]") : null;
+  if (placeholder) {
+    placeholder.replaceWith(existingSeries);
+    if (focusInSeries) focused.focus({ preventScroll: true });
+  }
   if (section) {
     const replacement = [...panel.querySelectorAll("[data-country-nav]")]
       .find(button => button.dataset.countryNav === section && !button.disabled);
     replacement?.focus({ preventScroll: true });
   }
+  return Boolean(placeholder);
 }
 
 function readFavoriteCodes(storage) {

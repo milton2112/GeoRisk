@@ -6715,6 +6715,8 @@ async function renderCountry(country, fallbackName) {
       ? (currentPanelState.conflictFilter || defaultTimelineFilters.conflictFilter)
       : defaultTimelineFilters.conflictFilter;
   const preserveConflictState = currentPanelState.type === "country" && currentPanelState.code === countryCode;
+  const sameOpenProfile = preserveConflictState && document.getElementById("country-modal")?.hidden === false;
+  const preserveSeries = sameOpenProfile && currentPanelState.countryLoadLanguage === currentLanguage;
   const conflictRegion = preserveConflictState ? (currentPanelState.conflictRegion || "all") : "all";
   const conflictOutcome = preserveConflictState ? (currentPanelState.conflictOutcome || "all") : "all";
   const conflictSide = preserveConflictState ? (currentPanelState.conflictSide || "all") : "all";
@@ -6730,7 +6732,7 @@ async function renderCountry(country, fallbackName) {
     currentPanelState.type === "country" && currentPanelState.code === countryCode
       ? (currentPanelState.countryViewMode || "full")
       : "full";
-  currentPanelState = { type: "country", code: countryCode, fallbackName, timelineFilter, timelineCentury, timelineIntensity, timelineRelevance, timelineMode, conflictFilter, conflictRegion, conflictOutcome, conflictSide, conflictVisibleLimit, conflictChildLimits, countryViewMode, countryLoadedSections, countryActiveSection };
+  currentPanelState = { type: "country", code: countryCode, fallbackName, timelineFilter, timelineCentury, timelineIntensity, timelineRelevance, timelineMode, conflictFilter, conflictRegion, conflictOutcome, conflictSide, conflictVisibleLimit, conflictChildLimits, countryViewMode, countryLoadedSections, countryActiveSection, countryLoadLanguage: currentLanguage };
   const conflictsSinceFormation = getConflictsSinceFormation(country);
   const shouldRenderMilitaryDetail =
     countryLoadedSections.includes("country-section-military")
@@ -6837,10 +6839,13 @@ async function renderCountry(country, fallbackName) {
     }
   });
 
-  countryPanelUi.replaceProfileContent(panel, profileHtml, {
-    preserveNavigationFocus: preserveConflictState && document.getElementById("country-modal")?.hidden === false
+  const seriesPreserved = countryPanelUi.replaceProfileContent(panel, profileHtml, {
+    preserveNavigationFocus: sameOpenProfile,
+    preserveSeries
   });
-  panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
+  if (!seriesPreserved) {
+    panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
+  }
 
   countryPanelUi.bindRelationExplorer?.(panel, {
     language: currentLanguage,
