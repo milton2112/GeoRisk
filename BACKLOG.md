@@ -8,7 +8,7 @@ El backlog es el registro operativo de tareas abiertas. La visión está en la [
 
 | ID | Prioridad | Tarea | Dependencias y criterio de avance |
 | --- | --- | --- | --- |
-| MAP-01 | P0 | Medir costo de despliegue y atribuir tareas largas. | La demora de Windows de hasta 2.908 ms coincide con el arranque síncrono del visor. La sonda no reprodujo el máximo y la atribución interna sigue abierta. Priorizar una captura de un arranque lento y una comparación equivalente en SwiftShader, con los presupuestos vigentes. |
+| MAP-01 | P0 | Medir costo de despliegue y atribuir tareas largas. | La demora de Windows de hasta 2.908 ms coincide con el arranque síncrono del visor. La sonda no reprodujo el máximo y la atribución interna sigue abierta. El gate de 5C registró 5,7 FPS de escritorio y 1,9 FPS de móvil emulado con SwiftShader. Priorizar una captura de un arranque lento y un A/B de resolución, geometría y etiquetas en SwiftShader con los presupuestos vigentes. |
 | MAP-02 | P1 | Evaluar acceso liviano a fichas cuando no arranca el mapa. | Indagar junto con MAP-01 qué recursos siguen siendo necesarios. Usar el índice existente y conservar teclado, aviso y experiencia offline parcial dentro del presupuesto. |
 | PERF-01 | P1 | Medir normalización y preparación de Militar en equipos modestos. | Reutilizar el antes/después del ciclo 2 y priorizar EE. UU. Dividir datos, virtualizar o extraer código del orquestador solo si una medición equivalente lo justifica. |
 | DATA-01 | P1 | Ampliar procedencia y reproducibilidad de fichas y series. | El alias de Goląb conserva la curaduría durante el replay. Quedan 29 archivos de datos con diferencias respecto de la base curada, pese a la reproducción de los datos entre replays descontando el timestamp de pesos. Reconciliar campos y fuentes por conflicto. Para series, verificar años, definición y licencia antes de incorporar observaciones. |
@@ -26,7 +26,7 @@ El backlog es el registro operativo de tareas abiertas. La visión está en la [
 | INFRA-01 | P2 | Evaluar API, búsqueda externa, sincronización o cuentas si hay un caso comprobado. | Medir límites reales de la versión estática y estimar costos operativos, seguridad, privacidad y migración offline antes de decidir. |
 | QA-01 | P0 | Mantener evidencia de la revisión exacta y ejecutar el protocolo de cierre. | Durante la edición usar pruebas pertinentes. En cierre correr el gate completo y conservar huella, entornos y fallos. Para publicar, seguir la política de PR y verificar el gate remoto correspondiente. |
 
-Después del primer bloque 5B, `MAP-01` y `QA-01` conservan prioridad técnica. `DATA-01` habilita la mejora de cobertura y las próximas series. La vista bilateral (`COMPARE-01`) reutiliza el explorador y requiere evidencia por vínculo para acuerdos, disputas y comercio (`REL-01`). El Atlas seguirá creciendo con entidades y recorridos documentados. Los resultados y presupuestos están en [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
+Después del bloque 5C, `MAP-01` y `QA-01` conservan prioridad técnica. `DATA-01` habilita la mejora de cobertura y las próximas series. La vista bilateral (`COMPARE-01`) reutiliza el explorador y requiere evidencia por vínculo para ampliar acuerdos, disputas y comercio (`REL-01`). La expansión del Atlas depende de entidades, recorridos y geometrías documentados. Los resultados y presupuestos están en [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
 <details>
 <summary>Archivo histórico anterior a la consolidación del ciclo 2</summary>
