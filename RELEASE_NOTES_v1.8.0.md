@@ -7,6 +7,7 @@
 - **Radar y ponderaciones.** Consultá componentes calculables, requisitos, año documentado y procedencia. Probá distintos pesos, normalizalos a 100, compará ambos totales cuando la ficha tiene cobertura completa y restablecé los pesos originales.
 - **Comparación bilateral.** Abrí dos países desde el comparador o desde **Relaciones**. Revisá sus diferencias económicas y demográficas, las organizaciones registradas y la evidencia directa disponible. Podés navegar a ambas fichas, al Atlas con filtro de país y al comparador estadístico.
 - **Datos y estabilidad.** Nueva Zelanda incorpora el recuento oficial de personal militar regular y su fecha. La reconstrucción conserva el alias curado de Goląb, su país y el vínculo con El Diluvio. Los refrescos de una ficha conservan las series en curso o cargadas, el período seleccionado y el foco. El control de comparación de períodos mantiene su ancho en móvil.
+- **Seguridad.** La candidata incorpora DOMPurify 3.5.1 en el motor Cesium local. [CVE-2026-144292](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)
 
 ## Límites conocidos
 

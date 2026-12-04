@@ -12,6 +12,7 @@ Este proyecto usa versionado semantico:
 
 ## v1.8.0 - 2026-12-03
 
+- Se actualiza DOMPurify a 3.5.1 y se regenera el motor local de Cesium por el aviso CVE-2026-144292. El motor aumenta 2.214 bytes y conserva sus 24 exportaciones y el conjunto de workers. [Aviso de seguridad](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j).
 - GeoRisk 1.8.0 reúne los bloques 5A, 5B y 5C. El editor numérico, las fichas de entidades históricas, el comparador bilateral y el radar reutilizan índices y módulos diferidos. La corrección de series conserva el trabajo de una consulta al refrescar la ficha, sin iniciar una descarga adicional desde el refresco. Se mantiene el motor cartográfico y sus criterios de calidad adaptativa.
 - Los refrescos de una ficha abierta conservan la serie histórica en curso o ya cargada. Se mantienen el indicador, el período, la tabla abierta y su foco dentro de la misma ficha e idioma.
 - El comparador y el explorador abren una vista bilateral con brechas económicas y demográficas, organizaciones compartidas y exclusivas según las fichas, y evidencia directa por categoría. La primera curaduría directa cubre Argentina–Brasil. Las fichas se solicitan al consultar una pareja y se reutilizan al volver.
