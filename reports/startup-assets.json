@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-03T21:03:11.176Z",
-  "startupBytes": 905044,
-  "startupHuman": "884 KB",
+  "generatedAt": "2026-12-04T20:48:20.265Z",
+  "startupBytes": 908557,
+  "startupHuman": "887 KB",
   "startupScope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
   "mapEngine": {
     "path": "vendor/cesium/engine.js",
-    "bytes": 3431444,
+    "bytes": 3433658,
     "human": "3.27 MB",
     "precached": false
   },
-  "appCoreAndEngineBytes": 4336488,
+  "appCoreAndEngineBytes": 4342215,
   "appCoreAndEngineHuman": "4.14 MB",
   "excludedStartupCosts": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size.",
-  "deferredBytes": 3849120,
+  "deferredBytes": 3849947,
   "deferredHuman": "3.67 MB",
   "estimatedRuntimeMemory": {
     "countriesFullBytes": 13363757,
@@ -25,7 +25,7 @@
     {
       "path": "vendor/cesium/engine.js",
       "exists": true,
-      "bytes": 3431444,
+      "bytes": 3433658,
       "human": "3.27 MB",
       "startupCritical": false,
       "category": "startup-map-engine"
@@ -41,8 +41,8 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 597839,
-      "human": "584 KB",
+      "bytes": 600811,
+      "human": "587 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
@@ -81,7 +81,7 @@
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 86956,
+      "bytes": 87497,
       "human": "85 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -131,15 +131,15 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 597839,
-      "human": "584 KB",
+      "bytes": 600811,
+      "human": "587 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 86956,
+      "bytes": 87497,
       "human": "85 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -187,7 +187,7 @@
     {
       "path": "app-country-series.js",
       "exists": true,
-      "bytes": 4649,
+      "bytes": 5360,
       "human": "5 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -275,7 +275,7 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 21309,
+      "bytes": 21425,
       "human": "21 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -427,7 +427,7 @@
     {
       "path": "vendor/cesium/engine.js",
       "exists": true,
-      "bytes": 3431444,
+      "bytes": 3433658,
       "human": "3.27 MB",
       "startupCritical": false,
       "category": "startup-map-engine"
