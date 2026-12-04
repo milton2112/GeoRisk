@@ -60,7 +60,7 @@
     },
     {
       "name": "dompurify",
-      "version": "3.4.18",
+      "version": "3.5.1",
       "license": "(MPL-2.0 OR Apache-2.0)"
     },
     {
@@ -132,13 +132,13 @@
   "artifacts": [
     {
       "path": "vendor/cesium/engine.js",
-      "bytes": 3431444,
-      "sha256": "14fd68101fb15cfc57cdf7622487e0ee34e0e5dbe99046def743f7113c5bf5aa"
+      "bytes": 3433658,
+      "sha256": "21a47d76f46e6947e27901adff98011ee74909216da2ae008d535b5c18ab0d8e"
     },
     {
       "path": "vendor/cesium/LICENSES.txt",
-      "bytes": 97874,
-      "sha256": "8a64aac9d9fb3d78ccc9849e3b0c8f9337edabfadb90151cb6375d7edb59bb11"
+      "bytes": 97873,
+      "sha256": "a9320083328d2936a659bb5cc7e0fdda221f791a52d7da49487ae05bb3eca0b2"
     },
     {
       "path": "vendor/cesium/Workers/chunk-25TOENEE.js",
