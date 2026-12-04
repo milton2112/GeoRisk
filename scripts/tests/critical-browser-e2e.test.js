@@ -4413,7 +4413,7 @@ async function testPagesBuild(browser) {
         assert.ok(!requests.has("/GeoRisk/app-series-compare.js") && !requests.has("/GeoRisk/data/countries/series/BRA.json"));
         await closeCountryPanel(test.page);
         await test.page.evaluate(() => {
-          compareSelection = ["ARG", "BRA"];
+          compareSelection = ["ARG", "BRA", "CHL", "URY", "PRY"];
           renderComparePanel();
         });
         await test.page.waitForFunction(() => typeof compareUi.serializeComparisonCsv === "function");
@@ -4422,11 +4422,11 @@ async function testPagesBuild(browser) {
         const comparison = test.page.locator("#series-comparison");
         await comparison.locator('select[name="mode"]').selectOption("index");
         assert.ok(requests.has("/GeoRisk/app-series-compare.js") && requests.has("/GeoRisk/data/countries/series/BRA.json"));
-        assert.equal([...requests].filter(url => url.includes("/countries/series/")).length, 2);
+        assert.equal([...requests].filter(url => url.includes("/countries/series/")).length, 5);
         const base = await comparison.locator('select[name="base"]').inputValue();
         const row = comparison.locator("tbody tr").filter({ has: test.page.getByRole("rowheader", { name: base, exact: true }) });
-        assert.deepEqual(await row.locator("td").allTextContents(), ["100", "100"]);
-        assert.ok(await comparison.locator(".series-comparison-chart polyline").count() >= 2);
+        assert.deepEqual(await row.locator("td").allTextContents(), ["100", "100", "100", "100", "100"]);
+        assert.ok(await comparison.locator(".series-comparison-chart polyline").count() >= 5);
         const [download] = await Promise.all([
           test.page.waitForEvent("download"), comparison.locator("[data-series-compare-export]").click()
         ]);
@@ -4436,7 +4436,11 @@ async function testPagesBuild(browser) {
         await comparison.locator('select[name="indicator"]').selectOption("SP.DYN.LE00.IN");
         await comparison.locator('select[name="mode"]').selectOption("level");
         await comparison.locator('select[name="first"]').selectOption("2024");
-        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["77,54", "76,02"]);
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["77,54", "76,02", "81,36", "78,29", "73,98"]);
+        await comparison.locator('select[name="mode"]').selectOption("gap");
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["0", "-1,52", "3,82", "0,74", "-3,56"]);
+        await comparison.locator('select[name="mode"]').selectOption("cumulative");
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["0", "0", "0", "0", "0"]);
         assert.equal(await comparison.locator("[data-series-compare-result] a").evaluate(link => getComputedStyle(link).color), "rgb(140, 222, 243)");
         assert.ok(await comparison.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
@@ -4458,9 +4462,9 @@ async function testPagesBuild(browser) {
           openCompareModal();
         });
         await test.page.locator("[data-open-series-comparison]").click();
-        await test.page.waitForFunction(() => window.seriesCompareStarts === 2);
+        await test.page.waitForFunction(() => window.seriesCompareStarts === 5);
         await test.page.locator("#product-modal-close").click();
-        assert.equal(await test.page.evaluate(() => window.seriesCompareAborts), 2);
+        assert.equal(await test.page.evaluate(() => window.seriesCompareAborts), 5);
         assertHealthyPage(test.pageErrors, "Series comparison cancellation");
       } finally {
         await test.context.close();
