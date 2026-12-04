@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-30T14:34:03.480Z",
+  "generatedAt": "2026-11-30T20:25:06.971Z",
   "status": "operativo",
   "startup": {
-    "critical": "877 KB",
-    "criticalBytes": 898380,
+    "critical": "879 KB",
+    "criticalBytes": 899919,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,8 +11,8 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4329824,
-    "deferred": "3.63 MB",
+    "appCoreAndEngineBytes": 4331363,
+    "deferred": "3.64 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13363359,
       "countriesFullHuman": "12.74 MB",
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 592167,
-        "human": "578 KB",
+        "bytes": 593691,
+        "human": "580 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -80,7 +80,7 @@
       {
         "path": "style.css",
         "exists": true,
-        "bytes": 85978,
+        "bytes": 85993,
         "human": "84 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -112,7 +112,7 @@
       {
         "path": "style-polish.css",
         "exists": true,
-        "bytes": 31661,
+        "bytes": 32073,
         "human": "31 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
@@ -833,19 +833,19 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 592167,
-      "human": "578 KB"
+      "bytes": 593691,
+      "human": "580 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 494088,
+      "bytes": 494813,
       "human": "483 KB"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 85978,
+      "bytes": 85993,
       "human": "84 KB"
     },
     {
@@ -869,7 +869,7 @@
     {
       "path": "style-polish.css",
       "exists": true,
-      "bytes": 31661,
+      "bytes": 32073,
       "human": "31 KB"
     },
     {
@@ -891,15 +891,15 @@
       "human": "14 KB"
     },
     {
-      "path": "app-quiz-ui.js",
+      "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 13670,
+      "bytes": 13759,
       "human": "13 KB"
     },
     {
-      "path": "USER_GUIDE.md",
+      "path": "app-quiz-ui.js",
       "exists": true,
-      "bytes": 13025,
+      "bytes": 13670,
       "human": "13 KB"
     },
     {
@@ -982,7 +982,7 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 548,
+    "functions": 549,
     "asyncFunctions": 55,
     "consoleWarnings": 22,
     "consoleErrors": 10

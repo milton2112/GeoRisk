@@ -61,15 +61,25 @@ function getInteractionTrigger(event, selector) {
     : null;
 }
 
-function replaceProfileContent(panel, html, { preserveNavigationFocus = false } = {}) {
+function replaceProfileContent(panel, html, { preserveNavigationFocus = false, preserveSeries = false } = {}) {
   const focused = panel.ownerDocument.activeElement;
   const section = preserveNavigationFocus && panel.contains(focused) ? focused?.dataset.countryNav : null;
+  const existingSeries = preserveSeries ? panel.querySelector("[data-country-series]") : null;
+  const seriesButton = existingSeries?.querySelector("[data-load-country-series]");
+  const keepSeries = existingSeries && (!seriesButton || seriesButton.disabled);
+  const focusInSeries = keepSeries && focused && existingSeries.contains(focused);
   panel.innerHTML = html;
+  const placeholder = keepSeries ? panel.querySelector("[data-country-series]") : null;
+  if (placeholder) {
+    placeholder.replaceWith(existingSeries);
+    if (focusInSeries) focused.focus({ preventScroll: true });
+  }
   if (section) {
     const replacement = [...panel.querySelectorAll("[data-country-nav]")]
       .find(button => button.dataset.countryNav === section && !button.disabled);
     replacement?.focus({ preventScroll: true });
   }
+  return Boolean(placeholder);
 }
 
 function readFavoriteCodes(storage) {
@@ -652,14 +662,27 @@ function relationOrganizations(country, normalizeText) {
   return rows;
 }
 
+function compareRecordedOrganizations(country, peer, normalizeText) {
+  if (!country || country.metadata?.isIndex || !peer || peer.metadata?.isIndex ||
+    !Array.isArray(country.politics?.organizations) || !Array.isArray(peer.politics?.organizations)) return null;
+  const unique = profile => {
+    const records = new Map();
+    for (const { key, name } of relationOrganizations(profile, normalizeText)) if (!records.has(key)) records.set(key, name);
+    return records;
+  };
+  const left = unique(country);
+  const right = unique(peer);
+  const shared = [];
+  const leftOnly = [];
+  const rightOnly = [];
+  for (const [key, name] of left) (right.has(key) ? shared : leftOnly).push(name);
+  for (const [key, name] of right) if (!left.has(key)) rightOnly.push(name);
+  return { shared, leftOnly, rightOnly };
+}
+
 function getSharedOrganizations(country, peer, normalizeText) {
   if (!peer || peer.metadata?.isIndex) return null;
-  const peerKeys = new Set(relationOrganizations(peer, normalizeText).map(row => row.key));
-  const shared = new Map();
-  for (const row of relationOrganizations(country, normalizeText)) {
-    if (peerKeys.has(row.key) && !shared.has(row.key)) shared.set(row.key, row.name);
-  }
-  return [...shared.values()];
+  return compareRecordedOrganizations(country, peer, normalizeText)?.shared ?? [];
 }
 
 function renderRelationExplorer({ country, countryCode, groups, countries, preferredPeer, language, normalizeText, escapeHtml }) {
@@ -723,6 +746,7 @@ function renderRelationExplorer({ country, countryCode, groups, countries, prefe
           </select>
         </label>
         <button type="button" class="panel-action-button" data-relation-compare>${say("Consultar coincidencias", "Check overlap")}</button>
+        <button type="button" class="panel-action-button" data-relation-bilateral>${say("Abrir comparación bilateral", "Open bilateral comparison")}</button>
         <p data-relation-result role="status"></p>
       </div>
       <button type="button" class="panel-action-button" data-country-nav="country-section-sources">
@@ -731,7 +755,7 @@ function renderRelationExplorer({ country, countryCode, groups, countries, prefe
     </div>`;
 }
 
-function bindRelationExplorer(panel, { language, country, loadPeer, openCountry, normalizeText }) {
+function bindRelationExplorer(panel, { language, country, loadPeer, openCountry, openBilateral, normalizeText }) {
   const explorer = panel.querySelector("[data-relation-explorer]");
   if (!explorer) return;
   const countrySelect = explorer.querySelector("[data-relation-country]");
@@ -752,6 +776,10 @@ function bindRelationExplorer(panel, { language, country, loadPeer, openCountry,
     }
   });
   explorer.addEventListener("click", async event => {
+    if (event.target.closest("[data-relation-bilateral]")) {
+      openBilateral?.(peerSelect.value);
+      return;
+    }
     const target = event.target.closest("[data-relation-open], [data-relation-target]");
     if (target) {
       await openCountry(target.dataset.relationTarget || countrySelect.value);
@@ -778,6 +806,7 @@ window.GeoRiskCountryPanel = {
   renderRelationExplorer,
   bindRelationExplorer,
   getSharedOrganizations,
+  compareRecordedOrganizations,
   replaceProfileContent,
   formatProvenanceValue,
   handleInteraction,

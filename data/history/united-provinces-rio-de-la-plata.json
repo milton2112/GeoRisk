@@ -1,0 +1,11 @@
+{
+  "id":"united-provinces-rio-de-la-plata",
+  "period":{"kind":"process","start":{"year":1810,"approximate":true},"end":{"year":1820,"approximate":true}},
+  "summary":{"es":"Organización política surgida del proceso iniciado en 1810. La Asamblea del Año XIII precedió a la declaración de independencia de 1816.","en":"A political organization that emerged from the process beginning in 1810. The Assembly of Year XIII preceded the 1816 declaration of independence."},
+  "limits":{"es":"El intervalo delimita la etapa revolucionaria y de gobierno central hasta 1820. No indica el abandono de la denominación. El artículo 35 de la Constitución argentina la conserva como nombre oficial.","en":"The range covers the revolutionary and central-government phase through 1820. It does not date the abandonment of the name. Article 35 of the Argentine Constitution retains it as an official name."},
+  "predecessors":[{"entity":"viceroyalty-rio-de-la-plata","kind":"political","source":"may-junta"}],
+  "successors":[],
+  "territories":[{"country":"ARG","kind":"geographic","source":"declaration"}],
+  "affiliations":[{"country":"ARG","kind":"official-name","source":"constitution-ar"}],
+  "sources":["may-junta","assembly","declaration","constitution-ar","archives-provinces"]
+}

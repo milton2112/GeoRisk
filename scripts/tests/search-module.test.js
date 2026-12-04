@@ -162,6 +162,15 @@ assert.equal(search.matchesNumericFilters({ economy: { gdpPerCapita: 20000 }, hi
 assert.equal(search.matchesNumericFilters({ economy: {}, history: { year: 1945 } }, english.numeric), false);
 const decimals = search.parseSemanticFilters("PBI mayor a 1,5 mil millones");
 assert.equal(decimals.numeric[0].min, 1.5e9);
+const inclusive = search.parseSemanticFilters("GDP >= 0 and GDP per capita at most 20000", semanticContext);
+assert.equal(inclusive.numeric.length, 2);
+assert.deepEqual(Array.from(inclusive.numeric, item => item.op), [">=", "<="]);
+assert.equal(search.matchesNumericFilters({ economy: { gdp: 0, gdpPerCapita: 20000 } }, inclusive.numeric), true);
+assert.equal(search.matchesNumericFilters({ economy: { gdpPerCapita: 20000 } }, inclusive.numeric), false);
+assert.equal(search.matchesNumericFilters({ economy: { gdp: 0, gdpPerCapita: 20001 } }, inclusive.numeric), false);
+const bce = search.parseSemanticFilters("Año de formación menor o igual que -1", semanticContext);
+assert.equal(search.matchesNumericFilters({ history: { year: -1 } }, bce.numeric), true);
+assert.equal(search.matchesNumericFilters({ history: { year: 0 } }, bce.numeric), false);
 
 const recoveryContext = vm.createContext({ window: {}, console: { warn() {} } });
 vm.runInContext(source, recoveryContext);

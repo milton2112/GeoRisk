@@ -28,6 +28,19 @@
   "ISR": { "active": 170000, "reserve": 465000 },
   "AUS": { "active": 60000, "reserve": 30000 },
   "CAN": { "active": 68000, "reserve": 27000 },
+  "NZL": {
+    "active": 9182,
+    "activeYear": 2026,
+    "activeObservation": {
+      "date": "2026-06-30",
+      "definition": "NZDF Regular Force · full-time armed forces personnel",
+      "unit": "persons",
+      "quality": "observed",
+      "source": "New Zealand Defence Force · Annual Report 2026, p. 83 · Crown copyright",
+      "url": "https://www.nzdf.mil.nz/assets/Uploads/DocumentLibrary/26-0450-2026-Annual-Report-FA-WEB.pdf#page=83",
+      "license": "CC BY 4.0"
+    }
+  },
   "MEX": { "active": 280000, "reserve": 80000 },
   "NGA": { "active": 230000, "reserve": 0 },
   "ZAF": { "active": 74000, "reserve": 15000 }

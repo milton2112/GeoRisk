@@ -1,0 +1,11 @@
+{
+  "id":"german-democratic-republic",
+  "period":{"kind":"interval","start":{"year":1949,"month":10,"day":7},"end":{"year":1990,"month":10,"day":3}},
+  "summary":{"es":"Estado alemán constituido en 1949 en la zona de ocupación soviética. En 1990 se incorporó a la República Federal de Alemania.","en":"A German state constituted in 1949 in the Soviet occupation zone. It acceded to the Federal Republic of Germany in 1990."},
+  "limits":{"es":"La zona de ocupación aporta contexto territorial. La incorporación de 1990 y el fin de los derechos de las cuatro potencias siguieron instrumentos distintos.","en":"The occupation zone provides territorial context. The 1990 accession and the ending of the Four Powers' rights followed different legal instruments."},
+  "predecessors":[],
+  "successors":[{"country":"DEU","kind":"accession","source":"un-treaties"}],
+  "territories":[{"country":"DEU","kind":"geographic","source":"german-foundation"}],
+  "occupations":[{"name":{"es":"Zona de ocupación soviética en Alemania","en":"Soviet occupation zone in Germany"},"kind":"occupation","source":"occupation-de"}],
+  "sources":["german-foundation","occupation-de","unification","un-treaties"]
+}

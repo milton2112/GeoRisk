@@ -2859,7 +2859,7 @@ async function testBackgroundPanels(browser, baseUrl) {
   for (const viewport of [DESKTOP_VIEWPORT, MOBILE_VIEWPORT]) {
     const label = viewport === MOBILE_VIEWPORT ? "mobile" : "desktop";
     let rankingAttempts = 0;
-    const atlasRequests = { module: 0, timeline: 0 };
+    const atlasRequests = { module: 0, timeline: 0, catalogue: 0, entities: 0 };
     const startupRequests = { aliases: 0, search: 0, supplemental: 0 };
     let releaseRankings;
     const stalledRankings = new Promise(resolve => { releaseRankings = resolve; });
@@ -2872,6 +2872,8 @@ async function testBackgroundPanels(browser, baseUrl) {
         if (url.includes("/data/runtime_supplemental.json?")) startupRequests.supplemental++;
         if (url.includes("/app-history-atlas.js?")) atlasRequests.module++;
         if (url.includes("/data/timeline_index.json?")) atlasRequests.timeline++;
+        if (url.includes("/data/history/catalog.json?")) atlasRequests.catalogue++;
+        else if (url.includes("/data/history/")) atlasRequests.entities++;
       });
       await page.route("**/app-rankings.js*", async route => {
         rankingAttempts++;
@@ -2988,13 +2990,77 @@ async function testBackgroundPanels(browser, baseUrl) {
           country.general?.population > 2e7 && country.economy?.gdp >= 1e11 && country.economy?.gdp <= 5e11).map(([code]) => code).sort();
         return { count: expected.length, matches: currentPanelState.countries.map(getCountryCodeByObject).sort().join() === expected.join() };
       }), { count: 9, matches: true }, "both numeric conditions and Asia must hold in the real results");
+      const editor = page.locator("[data-numeric-editor]");
+      await editor.locator("summary").press("Enter");
+      assert.ok(await editor.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
+      const conditions = editor.locator("[data-numeric-row]");
+      const populationCondition = conditions.filter({ has: page.locator('[name=metric] option[value=population]:checked') });
+      const gdpCondition = conditions.filter({ has: page.locator('[name=metric] option[value=gdp]:checked') });
+      await populationCondition.locator("[name=operator]").selectOption(">=");
+      await populationCondition.locator("[name=min]").fill("50000000");
+      await editor.locator("[data-apply-numeric]").press("Enter");
+      assert.ok(await page.evaluate(() => {
+        const expected = Object.entries(countriesData).filter(([, c]) => c.continent === "Asia" &&
+          c.general?.population >= 5e7 && c.economy?.gdp >= 1e11 && c.economy?.gdp <= 5e11).map(([code]) => code).sort();
+        return expected.length > 0 && currentPanelState.countries.map(getCountryCodeByObject).sort().join() === expected.join();
+      }));
+      await gdpCondition.locator("[data-remove-numeric]").click();
+      await editor.locator("[data-add-numeric]").click();
+      await conditions.last().locator("[name=metric]").selectOption("gdp");
+      await conditions.last().locator("[name=min]").fill("9000000000000000");
+      await editor.locator("[data-apply-numeric]").press("Enter");
+      assert.ok(await page.getByText("Ningún país coincide con las condiciones actuales.").isVisible());
+      await editor.locator("[data-reset-numeric]").press("Enter");
+      assert.equal(await page.evaluate(() => currentPanelState.countries.length), 9);
+      assert.equal(await conditions.count(), 2);
+      const unchangedOwner = await page.evaluate(() => countryPanelRenderToken);
+      await editor.locator("[data-apply-numeric]").press("Enter");
+      assert.equal(await page.evaluate(() => countryPanelRenderToken), unchangedOwner);
       await closeCountryPanel(page);
 
-      assert.deepEqual(atlasRequests, { module: 0, timeline: 0 }, "atlas must stay out of startup and regular search");
+      assert.deepEqual(atlasRequests, { module: 0, timeline: 0, catalogue: 0, entities: 0 }, "atlas must stay out of startup and regular search");
       await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
       await page.locator("#open-history-atlas-button").press("Enter");
       const atlas = page.locator("#history-atlas");
-      await atlas.locator("[name=period]").fill("1783");
+      await atlas.locator("[name=route]").selectOption("independence");
+      await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
+      assert.equal(await atlas.locator(".history-atlas-events li").count(), 4);
+      assert.ok(await atlas.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
+      await atlas.getByRole("button", { name: "Declaración de Independencia" }).press("Enter");
+      await atlas.getByRole("button", { name: "Acontecimiento anterior" }).press("Enter");
+      assert.match(await atlas.locator("article h3").textContent(), /Bunker Hill/);
+      await atlas.getByRole("button", { name: "Volver a la cronología" }).press("Enter");
+      await atlas.locator("[name=route]").selectOption("argentine-independence");
+      await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
+      assert.equal(await atlas.locator(".history-atlas-events li").count(), 3);
+      assert.equal(atlasRequests.entities, 0);
+      await atlas.getByRole("button", { name: "Revolución de Mayo", exact: true }).press("Enter");
+      const eventDetail = atlas.locator("[data-atlas-results] article");
+      assert.match(await eventDetail.textContent(), /25 de mayo de 1810/);
+      const provinces = eventDetail.getByRole("button", { name: "Provincias Unidas del Río de la Plata" });
+      await provinces.press("Enter");
+      const entityPanel = atlas.locator("[data-atlas-entities]");
+      const entity = entityPanel.locator("article");
+      await entity.getByRole("heading", { name: "Provincias Unidas del Río de la Plata" }).waitFor();
+      assert.equal(atlasRequests.entities, 1);
+      await entity.getByRole("button", { name: "Virreinato del Río de la Plata" }).press("Enter");
+      await entity.getByRole("heading", { name: "Virreinato del Río de la Plata" }).waitFor();
+      assert.ok(await entity.getByRole("link", { name: /División Colonia/ }).first().isVisible());
+      assert.equal(atlasRequests.entities, 2);
+      await entity.getByRole("button", { name: "Revolución de Mayo", exact: true }).press("Enter");
+      await eventDetail.getByRole("button", { name: "Volver a la entidad" }).press("Enter");
+      assert.ok(await entity.getByRole("button", { name: "Revolución de Mayo", exact: true }).evaluate(element => document.activeElement === element));
+      await entity.getByRole("button", { name: "Volver a la búsqueda" }).press("Enter");
+      await entityPanel.getByRole("searchbox").fill("DDR");
+      await entityPanel.getByRole("button", { name: "Buscar", exact: true }).press("Enter");
+      assert.equal(await entityPanel.locator("[data-atlas-entity-results] li").count(), 1);
+      assert.equal(atlasRequests.entities, 2, "alias search uses the catalogue without downloading profiles");
+      assert.ok(await atlas.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
+      await entityPanel.locator("summary").press("Enter");
+      await atlas.locator("[name=route]").selectOption("");
+      await atlas.locator("[name=period]").fill("1782");
+      await atlas.getByRole("button", { name: "Período A siguiente" }).press("Enter");
+      assert.equal(await atlas.locator("[name=period]").inputValue(), "1783");
       await atlas.locator("[name=country]").selectOption("USA");
       await atlas.locator("[name=category]").selectOption("conflict");
       await atlas.locator("[name=compare]").check();
@@ -3014,7 +3080,7 @@ async function testBackgroundPanels(browser, baseUrl) {
       await atlas.getByRole("button", { name: "Destacar en el mapa actual" }).click();
       await atlas.waitFor({ state: "detached" });
       assert.ok(await page.evaluate(() => selectedLayers.some(layer => layer.code === "USA")));
-      assert.deepEqual(atlasRequests, { module: 1, timeline: 1 });
+      assert.deepEqual(atlasRequests, { module: 1, timeline: 1, catalogue: 1, entities: 2 });
 
       let peerProfiles = 0;
       page.on("request", request => {
@@ -3034,6 +3100,33 @@ async function testBackgroundPanels(browser, baseUrl) {
       await page.waitForFunction(() => currentPanelState.code === "BRA" &&
         currentPanelState.countryActiveSection === "country-section-relations" &&
         selectedLayers.some(layer => layer.code === "BRA"));
+      await closeCountryPanel(page);
+      await page.evaluate(() => openCountryByCode("ARG"));
+      await page.locator('#country-panel [data-country-nav="country-section-relations"]').click();
+      await relations.locator("[data-relation-peer]").selectOption("BRA");
+      await relations.locator("[data-relation-bilateral]").press("Enter");
+      const bilateral = page.locator("#bilateral-comparison");
+      const posted = bilateral.locator("[data-bilateral-results]");
+      await posted.getByRole("heading", { name: /Argentina · Brasil/ }).waitFor();
+      assert.ok(await posted.getByRole("link", { name: /Ley 23.695/ }).isVisible());
+      assert.ok(await posted.getByRole("link", { name: /Cancillería argentina/ }).isVisible());
+      assert.match(await posted.textContent(), /Compartidas.*Solo Argentina.*Solo Brasil/s);
+      assert.match(await posted.textContent(), /Alianzas formales · 0/);
+      assert.ok(await bilateral.evaluate(panel => panel.clientWidth > 0 && panel.scrollWidth <= panel.clientWidth + 1));
+      await posted.getByRole("button", { name: "Comparador estadístico" }).press("Enter");
+      const statistical = page.locator("#compare-modal");
+      await statistical.getByRole("button", { name: "Comparación bilateral", exact: true }).press("Enter");
+      await posted.getByRole("heading", { name: /Argentina · Brasil/ }).waitFor();
+      await bilateral.locator("[name=right]").selectOption("ARG");
+      await bilateral.getByRole("button", { name: "Consultar vínculos" }).press("Enter");
+      assert.match(await bilateral.getByRole("status").textContent(), /dos países distintos/);
+      await bilateral.locator("[name=right]").selectOption("BRA");
+      await bilateral.getByRole("button", { name: "Consultar vínculos" }).press("Enter");
+      await posted.getByRole("heading", { name: /Argentina · Brasil/ }).waitFor();
+      await posted.getByRole("button", { name: "Atlas · Argentina", exact: true }).press("Enter");
+      await page.waitForFunction(() => document.querySelector("#history-atlas [name=country]")?.value === "ARG");
+      await page.locator("#product-modal-close").click();
+      await page.evaluate(() => openCountryByCode("BRA"));
       assert.equal(peerProfiles, 1, "map navigation reuses the downloaded peer profile");
       await closeCountryPanel(page);
       if (!await page.locator("#open-risk-radar-button").isVisible()) {
@@ -3063,6 +3156,37 @@ async function testBackgroundPanels(browser, baseUrl) {
       ]);
       await observatory.getByText("Fórmulas, ponderaciones y fuentes").press("Enter");
       assert.ok(await observatory.getByText(/El total suma los cinco componentes/).isVisible());
+      const scenarios = observatory.locator("[data-radar-scenario]");
+      await scenarios.locator("summary").press("Enter");
+      const weights = scenarios.locator("input");
+      const scenarioStatus = scenarios.getByRole("status");
+      const originalScenario = await scenarioStatus.textContent();
+      await weights.first().fill("0");
+      await scenarios.getByRole("button", { name: "Normalizar a 100" }).press("Enter");
+      assert.match(await scenarioStatus.textContent(), /Suma 100 · Referencia.*Escenario experimental/);
+      await scenarios.getByRole("button", { name: "Restablecer pesos" }).press("Enter");
+      assert.equal(await weights.first().inputValue(), "28");
+      assert.equal(await scenarioStatus.textContent(), originalScenario);
+      await weights.first().fill("-1");
+      await scenarios.getByRole("button", { name: "Calcular escenario" }).press("Enter");
+      assert.match(await scenarioStatus.textContent(), /no negativos/);
+      await page.locator("#product-modal-close").click();
+      await page.evaluate(() => openCountryByCode("CZE"));
+      await closeCountryPanel(page);
+      if (!await radar.isVisible()) await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+      await radar.press("Enter");
+      await observatory.getByText(/Cobertura insuficiente para el total/).waitFor();
+      const personnel = observatory.locator('[data-radar-component="militaryPressure"]');
+      assert.match(await personnel.textContent(), /No calculable/);
+      await personnel.getByText("Datos usados y procedencia", { exact: true }).press("Enter");
+      assert.ok(await personnel.getByText(/Dato ausente.*Año de observación sin documentar/).isVisible());
+      assert.ok(await personnel.getByText(/military\.json/).isVisible());
+      const economy = observatory.locator('[data-radar-component="economicStress"]');
+      assert.match(await economy.textContent(), /Calculable · \d+\/100/);
+      await scenarios.locator("summary").press("Enter");
+      await scenarios.locator("input").nth(1).fill("0");
+      await scenarios.getByRole("button", { name: "Calcular escenario" }).press("Enter");
+      assert.match(await scenarioStatus.textContent(), /Escenario experimental sin total por cobertura insuficiente/);
       await page.locator("#product-modal-close").click();
 
       for (const [id, content] of panels) {
@@ -4247,6 +4371,18 @@ async function testPagesBuild(browser) {
         await test.page.locator("[data-load-country-series]").click();
         await test.page.locator("[data-series-indicator]").selectOption("2");
         await test.page.locator("[data-series-range]").selectOption("10");
+        // A supplemental refresh can land between choosing a period and opening its table.
+        const preservedSelection = await test.page.evaluate(async () => {
+          const original = document.querySelector("[data-country-series]");
+          await renderCountry(countriesData.ARG, "Argentina");
+          const current = document.querySelector("[data-country-series]");
+          return {
+            sameView: current === original,
+            indicator: current?.querySelector("[data-series-indicator]")?.value,
+            range: current?.querySelector("[data-series-range]")?.value
+          };
+        });
+        assert.deepEqual(preservedSelection, { sameView: true, indicator: "2", range: "10" });
         await test.page.locator("[data-series-results] summary").click();
         // Chromium can return an empty computed style while a details subtree has no rendered box.
         const renderedSeries = await test.page.waitForFunction(() => {

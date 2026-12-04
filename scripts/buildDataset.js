@@ -6146,6 +6146,10 @@ for (const code of allCodes) {
     },
     military: {
       active: militaryData?.active ?? null,
+      ...(militaryData?.activeObservation ? {
+        activeYear: militaryData.activeYear,
+        activeObservation: militaryData.activeObservation
+      } : {}),
       reserve: militaryData?.reserve ?? null,
       conflicts: mergedConflicts
     },
