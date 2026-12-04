@@ -88,6 +88,14 @@ En **Relaciones directas y fuentes**, consultá los registros disponibles de his
 
 Una categoría sin registros indica que falta evidencia en el catálogo. Las coincidencias institucionales describen las membresías registradas en cada ficha, con la fecha o calidad que indiquen sus fuentes.
 
+### Comparar series históricas
+
+Agregá de dos a cinco países en el comparador y abrí **Comparar series históricas**. Elegí el indicador, el año inicial y final, y si querés ver el gráfico, la tabla o ambos. Podés consultar población, PBI nominal, PBI por persona y esperanza de vida al nacer. El panel enumera los años con datos para todos los países.
+
+**Variación interanual** compara con el año calendario anterior. **Crecimiento acumulado** mide el cambio porcentual desde el año base. **Índice base 100** expresa cada observación en relación con ese mismo año. Podés elegir otro año base de los que tienen valores distintos de cero para todos los países. Si el intervalo carece de un año común, ampliá las fechas, cambiá de indicador o volvé al comparador y ajustá el conjunto de países. **Diferencia con el primer país** resta el valor de ese país en cada año. Las variaciones del PBI en dólares corrientes son nominales.
+
+**Descargar CSV de series** incluye los datos observados, los valores calculados, las unidades, el año de referencia y las fuentes. Los años sin observación quedan vacíos. Las series y el comparador se guardan en caché al consultarlos y su disponibilidad offline depende de los recursos ya guardados.
+
 ### Consultas numéricas
 
 En los resultados de una búsqueda semántica, abrí **Editar filtros numéricos**. Podés agregar, cambiar o quitar condiciones, conservar las facetas de la consulta y volver a las condiciones originales. El editor admite comparaciones estrictas, inclusivas, exactas y por intervalo. Ingresá importes y población en unidades completas. Si el filtro queda sin resultados, el editor sigue disponible.

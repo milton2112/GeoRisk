@@ -1,0 +1,161 @@
+const colors = ["#1686a5", "#b46214", "#8c65ad", "#23844c", "#ba447e"];
+const dashes = ["", "7 4", "2 3", "10 3 2 3", "4 3 1 3"];
+
+export function compareSeries(entries, { first, last, base, mode }) {
+  const years = Array.from({ length: last - first + 1 }, (_, index) => first + index);
+  const values = entries.map(entry => new Map(entry?.points));
+  const shared = years.filter(year => values.every(series => series.has(year)));
+  const baseYears = shared.filter(year => values.every(series => series.get(year) !== 0));
+  const baseYear = baseYears.includes(base) ? base : baseYears[0] ?? null;
+  const ratio = (value, denominator) => {
+    if (value === null || !Number.isFinite(denominator) || denominator === 0) return null;
+    const result = value / denominator * 100;
+    return Number.isFinite(result) ? result : null;
+  };
+  const rows = years.map(year => {
+    const observed = values.map(series => series.get(year) ?? null);
+    const comparison = observed.map((value, index) => {
+      if (value === null) return null;
+      if (mode === "gap") return observed[0] === null ? null : value - observed[0];
+      if (mode === "level") return value;
+      const denominator = mode === "annual" ? values[index].get(year - 1) : values[index].get(baseYear);
+      if (mode === "cumulative" && year < baseYear) return null;
+      const indexed = ratio(value, denominator);
+      return indexed === null || mode === "index" ? indexed : indexed - 100;
+    });
+    return { year, observed, comparison };
+  });
+  return { rows, shared, baseYears, baseYear };
+}
+
+export function lineSeriesPaths(rows, count) {
+  const present = rows.flatMap(row => row.comparison.filter(value => value !== null));
+  if (!present.length) return null;
+  const low = Math.min(...present);
+  const high = Math.max(...present);
+  const paths = Array.from({ length: count }, (_, index) => {
+    const segments = [];
+    let previousGap = true;
+    rows.forEach(({ comparison }, i) => {
+      const value = comparison[index];
+      if (value === null) {
+        previousGap = true;
+        return;
+      }
+      if (previousGap) segments.push([]);
+      segments.at(-1).push([
+        rows.length === 1 ? 300 : 16 + i * 568 / (rows.length - 1),
+        high === low ? 90 : 164 - (value - low) / (high - low) * 148
+      ].map(point => point.toFixed(2)).join(" "));
+      previousGap = false;
+    });
+    return segments;
+  });
+  return { low, high, paths };
+}
+
+export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv }) {
+  const en = language === "en";
+  const l = (es, english) => en ? english : es;
+  const { indicators } = window.GeoRiskCountrySeries;
+  const metadata = [l("País", "Country"), "ISO3", l("Indicador", "Indicator"), l("Año", "Year"),
+    l("Observación", "Observation"), l("Unidad original", "Original unit"), l("Modo", "Mode"), l("Resultado", "Result"),
+    l("Unidad del resultado", "Result unit"), l("Año base", "Base year"), l("Referencia", "Reference"),
+    l("Fuente", "Source"), l("Actualización de fuente", "Source update")];
+  const modeLabels = {
+    level: l("Valores absolutos", "Absolute values"), annual: l("Variación interanual", "Year-over-year change"),
+    cumulative: l("Crecimiento acumulado", "Cumulative growth"), index: l("Índice base 100", "Base 100 index"),
+    gap: l("Diferencia con el primer país", "Difference from the first country")
+  };
+  const options = (values, selected) => values.map(([value, label]) =>
+    `<option value="${text(String(value))}"${value === selected ? " selected" : ""}>${text(String(label))}</option>`).join("");
+  const failed = profiles.filter(profile => profile.failed);
+  root.innerHTML = `<p>${profiles.map(profile => text(profile.name)).join(" · ")}</p>
+    ${failed.length ? `<p role="status">${l("No se pudieron cargar las series de", "Could not load series for")} ${failed.map(profile => text(profile.name)).join(", ")}.</p><button type="button" class="panel-action-button" data-series-retry>${l("Reintentar", "Retry")}</button>` : ""}
+    <form class="country-series-controls" data-series-compare-form>
+      <label>${l("Indicador", "Indicator")} <select name="indicator">${options(Object.entries(indicators).map(([id, info]) => [id, info[en ? 1 : 0]]))}</select></label>
+      <label>${l("Año inicial", "Start year")} <select name="first"></select></label>
+      <label>${l("Año final", "End year")} <select name="last"></select></label>
+      <label>${l("Cálculo", "Calculation")} <select name="mode">${options(Object.entries(modeLabels))}</select></label>
+      <label data-base-label hidden>${l("Año base", "Base year")} <select name="base"></select></label>
+      <label>${l("Visualización", "Display")} <select name="view">${options([["both", l("Gráfico y tabla", "Chart and table")], ["table", l("Tabla", "Table")], ["chart", l("Gráfico", "Chart")]])}</select></label>
+    </form><p role="status" data-series-compare-status></p><div data-series-compare-result></div>
+    <button type="button" class="panel-action-button" data-series-compare-export hidden>${l("Descargar CSV de series", "Download series CSV")}</button>`;
+  const form = root.querySelector("form");
+  const fields = form.elements;
+  const status = root.querySelector("[data-series-compare-status]");
+  const result = root.querySelector("[data-series-compare-result]");
+  const download = root.querySelector("[data-series-compare-export]");
+  const format = new Intl.NumberFormat(en ? "en" : "es-AR", { maximumFractionDigits: 2 });
+  const sourceName = "World Development Indicators (Banco Mundial / World Bank)";
+  let csvRows = [];
+  const entriesFor = () => profiles.map(profile => profile.series.find(entry => entry.indicator === fields.indicator.value));
+
+  function resetRange() {
+    const observed = entriesFor().flatMap(entry => (entry?.points || []).map(point => point[0]));
+    const first = Math.min(...observed);
+    const last = Math.max(...observed);
+    const years = Array.from({ length: observed.length ? last - first + 1 : 0 }, (_, i) => [first + i, first + i]);
+    fields.first.innerHTML = options(years, Math.max(first, last - 19));
+    fields.last.innerHTML = options(years, last);
+  }
+
+  function render(changed) {
+    const id = fields.indicator.value;
+    const entries = entriesFor();
+    const mode = fields.mode.value;
+    const usesBase = mode === "index" || mode === "cumulative";
+    root.querySelector("[data-base-label]").hidden = !usesBase;
+    result.replaceChildren();
+    download.hidden = true;
+    if (!fields.first.value) {
+      status.textContent = l("No hay observaciones para este indicador en los países seleccionados.", "There are no observations for this indicator in the selected countries.");
+      return;
+    }
+    if (Number(fields.first.value) > Number(fields.last.value)) {
+      if (changed === "last") fields.first.value = fields.last.value;
+      else fields.last.value = fields.first.value;
+    }
+    const { rows, shared, baseYears, baseYear } = compareSeries(entries, {
+      first: Number(fields.first.value), last: Number(fields.last.value), base: Number(fields.base.value), mode
+    });
+    fields.base.innerHTML = options(baseYears.map(year => [year, year]), baseYear);
+    fields.base.disabled = !baseYears.length;
+    const [indicator, unit] = en ? [indicators[id][1], indicators[id][3]] : [indicators[id][0], indicators[id][2]];
+    const resultUnit = mode === "index" ? l("índice", "index") : mode === "annual" || mode === "cumulative" ? "%" : unit;
+    const extended = l("Probá otro intervalo, indicador o conjunto de países.", "Try another range, indicator or group of countries.");
+    status.textContent = usesBase && baseYear === null
+      ? `${l("No hay un año base con valores distintos de cero para todos los países.", "No shared year has nonzero values for every country.")} ${extended}`
+      : `${l("Años con datos de todos los países", "Years with data for every country")}: ${shared.length ? shared.join(", ") : l("ninguno", "none")}.`;
+    const chart = fields.view.value === "table" ? null : lineSeriesPaths(rows, profiles.length);
+    const source = `https://data.worldbank.org/indicator/${id}`;
+    const providers = id === "SP.DYN.LE00.IN" ? "World Population Prospects (UN), NSOs, Eurostat" : null;
+    const graph = chart ? `<figure class="series-comparison-chart"><svg viewBox="0 0 600 180" aria-hidden="true" focusable="false">${chart.paths.flatMap((segments, i) => segments.map(segment => segment.length === 1
+      ? `<circle cx="${segment[0].split(" ")[0]}" cy="${segment[0].split(" ")[1]}" r="3" fill="${colors[i]}"/>`
+      : `<polyline points="${segment.join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`)).join("")}</svg>
+      <figcaption>${rows[0].year}–${rows.at(-1).year} · ${text(indicator)} · ${text(format.format(chart.low))}–${text(format.format(chart.high))} ${text(resultUnit)}</figcaption><ul>${profiles.map((profile, i) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="${colors[i]}" stroke-width="2" stroke-dasharray="${dashes[i]}"/></svg> ${text(profile.name)}</li>`).join("")}</ul></figure>` : "";
+    const table = `<div class="series-comparison-table" tabindex="0" role="region" aria-label="${l("Tabla de series", "Series table")}"><table><caption>${text(modeLabels[mode])} · ${text(resultUnit)}</caption>
+      <thead><tr><th scope="col">${l("Año", "Year")}</th>${profiles.map(profile => `<th scope="col">${text(profile.name)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(({ year, comparison }) => `<tr><th scope="row">${year}</th>${comparison.map(value => `<td>${value === null ? l("Sin dato", "No data") : text(format.format(value))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    result.innerHTML = `${graph}${fields.view.value === "chart" ? `<details><summary>${l("Ver tabla de valores", "View value table")}</summary>${table}</details>` : table}
+      <p><a href="${source}" target="_blank" rel="noopener noreferrer">${sourceName}</a> · ${text(unit)}. ${l("Fechas de actualización", "Source update dates")}: ${profiles.map((profile, i) => `${text(profile.name)} ${entries[i]?.updated || "—"}`).join(" · ")}. ${providers ? text(providers) : ""}</p>
+      <p>${l("Los huecos se conservan. La variación interanual exige el año anterior. El acumulado y el índice usan un mismo año base para todos. El PBI en dólares corrientes mide variación nominal. La fuente puede incluir estimaciones.", "Gaps are preserved. Year-over-year change requires the previous year. Cumulative growth and the index use a shared base year. GDP in current dollars measures nominal change. The source may include estimates.")}</p>`;
+    csvRows = [metadata, ...rows.flatMap(row => profiles.map((profile, i) => [profile.name, profile.code, id, row.year,
+      row.observed[i], unit, modeLabels[mode], row.comparison[i], resultUnit, usesBase ? baseYear : null,
+      mode === "gap" ? profiles[0].code : null, entries[i] ? [source, providers].filter(Boolean).join(" · ") : null, entries[i]?.updated]))];
+    download.hidden = !rows.some(row => row.comparison.some(value => value !== null));
+  }
+
+  root.querySelector("[data-series-retry]")?.addEventListener("click", retry);
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("change", event => {
+    if (event.target.name === "indicator") resetRange();
+    render(event.target.name);
+  });
+  download.addEventListener("click", () => exportCsv(serializeCsv(csvRows)));
+  resetRange();
+  render();
+  fields.indicator.focus();
+}
+
+if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison };

@@ -11,6 +11,7 @@ export const PUBLIC_FILES = [
   "app-text.js",
   "app-country-panel.js",
   "app-country-series.js",
+  "app-series-compare.js",
   "app-timeline-conflicts.js",
   "app-history-atlas.js",
   "app-search.js",

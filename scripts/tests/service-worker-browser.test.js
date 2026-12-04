@@ -94,15 +94,17 @@ async function checkOfflineCache(browser, origin, basePath) {
     assert.ok(shellCache);
     const installedShell = inventory[shellCache].sort();
     assert.ok(installedShell.includes(baseUrl + "index.html"));
-    assert.ok(!Object.values(inventory).flat().some(url => /app-country-panel|\/data\/countries\/ARG|app-history-atlas|timeline_index|\/data\/history\//.test(url)), "fichas, atlas y modulos diferidos no deben precargarse");
+    assert.ok(!Object.values(inventory).flat().some(url => /app-country-panel|\/data\/countries\/ARG|app-history-atlas|app-series-compare|timeline_index|\/data\/history\//.test(url)), "fichas, atlas y modulos diferidos no deben precargarse");
 
     const runtimePaths = [
       "app-country-panel.js?v=offline-test",
       "app-history-atlas.js?v=offline-test",
       "app-country-series.js?v=offline-test",
+      "app-series-compare.js?v=offline-test",
       "style-polish.css?v=offline-test",
       "data/countries/ARG.json?v=offline-test",
       "data/countries/series/ARG.json?v=offline-test",
+      "data/countries/series/BRA.json?v=offline-test",
       "vendor/cesium/Workers/createGeometry.js",
       "data/runtime_supplemental.json?v=offline-test",
       "data/timeline_index.json?v=offline-test",

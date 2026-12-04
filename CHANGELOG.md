@@ -8,6 +8,9 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- El ciclo 6A incorpora la comparación de hasta cinco series históricas con un gráfico de líneas y tabla, valores absolutos, variación interanual, crecimiento acumulado, índice base 100 y brechas con el primer país. Cada vista pide únicamente los fragmentos elegidos. Se cancelan las solicitudes pendientes al cerrar el panel. La descarga CSV incluye unidades y fuentes y reutiliza la exportación liviana existente.
+- Se incorpora esperanza de vida al nacer de World Development Indicators en 175 perfiles. Los valores se agregan a fragmentos bajo demanda. Se conservan los años faltantes y la procedencia original. El shell incorpora el acceso al comparador y el estilo de tabla, sin cargar el módulo, las series ni un motor gráfico al inicio.
+- El generador reproduce seis rótulos de conflictos ya presentes en la base curada. Una herramienta interna identifica diferencias del replay por país, identidad y campo. El replay queda aislado para revisar las 24 diferencias por archivo restantes sin sustituir la base curada.
 - Se documentaran aca los cambios posteriores a v1.8.0 antes de cerrar la siguiente version.
 
 ## v1.8.0 - 2026-12-03

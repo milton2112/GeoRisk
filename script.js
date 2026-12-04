@@ -99,6 +99,7 @@ function createFallbackSearchCache() {
 
 const DEFERRED_UI_MODULES = {
   countrySeries: `./app-country-series.js?v=${APP_VERSION}`,
+  seriesCompare: `./app-series-compare.js?v=${APP_VERSION}`,
   historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
   compare: `./app-compare-ui.js?v=${APP_VERSION}`,
@@ -1134,12 +1135,16 @@ function setupIntroModalControls(modal = document.getElementById("intro-modal"))
   });
 }
 
+let cancelProductWork;
+
 function openProductModal(title, bodyHtml) {
   const modal = document.getElementById("product-modal");
   const body = document.getElementById("product-modal-body");
   if (!modal || !body) {
     return;
   }
+  cancelProductWork?.();
+  cancelProductWork = undefined;
   body.innerHTML = `<h2 id="product-modal-title">${escapeHtml(title)}</h2>${bodyHtml}`;
   modal.hidden = false;
   syncModalOpenState();
@@ -1150,10 +1155,54 @@ function closeProductModal() {
   if (!modal) {
     return;
   }
+  cancelProductWork?.();
+  cancelProductWork = undefined;
   modal.hidden = true;
   syncModalOpenState();
   document.getElementById("history-atlas")?.remove();
   document.getElementById("bilateral-comparison")?.remove();
+  document.getElementById("series-comparison")?.remove();
+}
+
+async function openSeriesComparison(codes) {
+  const language = currentLanguage;
+  const en = language === "en";
+  openProductModal(en ? "Compare historical series" : "Comparar series históricas",
+    `<div id="series-comparison"><p role="status">${en ? "Loading series…" : "Cargando series…"}</p></div>`);
+  const root = document.getElementById("series-comparison");
+  if (!root) return;
+  const controller = new AbortController();
+  const { signal } = controller;
+  cancelProductWork = () => controller.abort();
+  const selected = [...new Set(codes)].filter(code => /^[A-Z]{3}$/.test(code) && Object.hasOwn(countriesData, code)).slice(0, 5);
+  const ready = await Promise.all(["seriesCompare", "countrySeries", "compare"].map(ensureDeferredUiModule));
+  if (signal.aborted) return;
+  const retry = () => openSeriesComparison(selected);
+  if (!ready.every(Boolean) || !window.GeoRiskSeriesCompare) {
+    root.innerHTML = `<p role="status">${en ? "Series unavailable." : "Series no disponibles."}</p><button type="button" class="panel-action-button">${en ? "Retry" : "Reintentar"}</button>`;
+    const button = root.querySelector("button");
+    button.addEventListener("click", retry, { once: true });
+    button.focus();
+    return;
+  }
+  const profiles = await Promise.all(selected.map(async code => {
+    try {
+      const payload = await fetchCountryDataJson(`./data/countries/series/${code}.json?v=${APP_VERSION}`,
+        data => window.GeoRiskCountrySeries.isCountrySeries(data, code), 20000, signal);
+      return { code, name: countriesData[code].name, series: payload.series };
+    } catch {
+      return { code, name: countriesData[code].name, series: [], failed: true };
+    }
+  }));
+  if (signal.aborted) return;
+  window.GeoRiskSeriesCompare.mountSeriesComparison(root, profiles, {
+    language, escapeHtml, retry, serializeCsv: compareUi.serializeComparisonCsv,
+    exportCsv: async content => {
+      if (await ensureDeferredUiModule("exportShare") && !signal.aborted) {
+        exportShareUi.exportCsv(content, "georisk-series", { language });
+      }
+    }
+  });
 }
 
 let historicalTimelineRequest;
@@ -11199,12 +11248,18 @@ function openCompareModal() {
       <span>${escapeHtml(compareSelection.map(code => countriesData[code]?.name || code).join(" · "))}</span>
     </div>
     <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
+    <button type="button" class="panel-action-button" data-open-series-comparison>${currentLanguage === "en" ? "Compare historical series" : "Comparar series históricas"}</button>
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
   const initial = compareSelection.slice(0, 2);
   body.querySelector("[data-open-bilateral]").addEventListener("click", () => {
     closeCompareModal();
     void openBilateralComparison(initial);
+  });
+  body.querySelector("[data-open-series-comparison]").addEventListener("click", () => {
+    const codes = compareSelection.slice(0, 5);
+    closeCompareModal();
+    void openSeriesComparison(codes);
   });
   modal.hidden = false;
   syncModalOpenState();
@@ -12945,10 +13000,13 @@ async function hydrateCountriesData(countriesJson, { refresh = false } = {}) {
   }
 }
 
-async function fetchCountryDataJson(url, validate, timeoutMs = 20000) {
+async function fetchCountryDataJson(url, validate, timeoutMs = 20000, ownerSignal) {
   const controller = new AbortController();
+  const abort = () => controller.abort();
   let timer;
   try {
+    ownerSignal?.throwIfAborted();
+    ownerSignal?.addEventListener("abort", abort, { once: true });
     // Race the full body read too: a response can stall after its headers arrive.
     const data = await Promise.race([
       fetch(url, { signal: controller.signal, cache: failedCountryDataRequests.has(url) ? "reload" : "default" })
@@ -12967,10 +13025,11 @@ async function fetchCountryDataJson(url, validate, timeoutMs = 20000) {
     failedCountryDataRequests.delete(url);
     return data;
   } catch (error) {
-    failedCountryDataRequests.add(url);
+    if (!ownerSignal?.aborted) failedCountryDataRequests.add(url);
     throw error;
   } finally {
     clearTimeout(timer);
+    ownerSignal?.removeEventListener("abort", abort);
   }
 }
 

@@ -62,6 +62,7 @@ assert.ok(!appShellBlock.includes("data/history/") && !indexHtml.includes("data/
 assert.ok(sw.includes('"/data/history/"'), "el catálogo y las fichas históricas se cachean solo cuando se consultan");
 assert.ok(!indexHtml.includes('src="./app-history-atlas.js'));
 assert.ok(!appShellBlock.includes("/series/") && !appShellBlock.includes("app-country-series") && !indexHtml.includes('src="./app-country-series.js'));
+assert.ok(!appShellBlock.includes("app-series-compare") && !indexHtml.includes('src="./app-series-compare.js'));
 
 {
   let keyReads = 0;

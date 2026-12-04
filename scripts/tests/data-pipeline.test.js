@@ -5,6 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { EXTRA_SAFE_CONFLICT_RENAMES, EXTRA_CURATED_CONFLICT_DETAIL_FIXES } from "../lib/conflict-curation-extra.js";
+import { normalizeVisibleValue } from "../lib/visible-data-corrections.js";
+import { compareReplayFile } from "../compareDataReplay.js";
 
 const { scripts } = JSON.parse(await fs.readFile(new URL("../../package.json", import.meta.url), "utf8"));
 const golab = EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Goląb"];
@@ -15,6 +17,21 @@ const observedActive = JSON.parse(await fs.readFile(new URL("../../data/raw/mili
 const nzProfile = JSON.parse(await fs.readFile(new URL("../../data/countries/NZL.json", import.meta.url), "utf8"));
 for (const key of ["active", "activeYear", "activeObservation"]) assert.deepEqual(nzProfile.military[key], observedActive[key]);
 assert.equal(nzProfile.military.reserve, undefined);
+const source = "https://example.test/raw/source";
+const replayEntry = { name: "Conflicto afgano-iraní de 2021", source, startYear: 2021 };
+const curatedEntry = { ...replayEntry, name: "Conflicto afgano-Iraní de 2021" };
+assert.deepEqual(normalizeVisibleValue(replayEntry), curatedEntry);
+assert.deepEqual(normalizeVisibleValue(curatedEntry), curatedEntry);
+const timelineEntry = { country: "IRN", source: "military.conflicts", year: 2021, title: replayEntry.name };
+const replayRows = [{ ...timelineEntry, year: 2022 }, { ...timelineEntry, title: curatedEntry.name }];
+const curatedRows = [{ ...timelineEntry, title: curatedEntry.name }, { ...timelineEntry, title: curatedEntry.name, year: 2023 }];
+const [changedYear, changedName] = compareReplayFile("timeline_index.json", curatedRows, replayRows).sort((a, b) => b.field.localeCompare(a.field));
+assert.equal(changedYear.country, "IRN");
+assert.ok(changedYear.field.endsWith(".year"));
+assert.equal(changedYear.before, 2023);
+assert.equal(changedName.after, replayEntry.name);
+const timestamps = compareReplayFile("country_weights.json", { generatedAt: "2026-12-01T00:00:00Z" }, { generatedAt: "2026-12-02T00:00:00Z" });
+assert.equal(timestamps[0].category, "build-timestamp");
 for (const name of ["build:data", "fix:conflicts"]) {
   const commands = scripts[name].split(" && ");
   const compact = commands.indexOf("node scripts/compactStartupIndex.js");

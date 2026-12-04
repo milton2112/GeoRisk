@@ -3,7 +3,8 @@
   "indicatorCoverage": {
     "SP.POP.TOTL": 175,
     "NY.GDP.MKTP.CD": 174,
-    "NY.GDP.PCAP.CD": 174
+    "NY.GDP.PCAP.CD": 174,
+    "SP.DYN.LE00.IN": 175
   },
   "fieldSummary": {
     "general.officialName": {
@@ -191,6 +192,13 @@
           "lastYear": 2023,
           "observations": 24,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -226,6 +234,13 @@
           "lastYear": 2024,
           "observations": 45,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -260,6 +275,13 @@
           "firstYear": 1980,
           "lastYear": 2024,
           "observations": 45,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -298,6 +320,13 @@
           "lastYear": 2024,
           "observations": 55,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -333,6 +362,13 @@
           "lastYear": 2024,
           "observations": 55,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -362,6 +398,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -400,6 +443,13 @@
           "firstYear": 1990,
           "lastYear": 2024,
           "observations": 35,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -472,6 +522,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -503,6 +560,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -542,6 +606,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -573,6 +644,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -612,6 +690,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -643,6 +728,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -682,6 +774,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -713,6 +812,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -752,6 +858,13 @@
           "lastYear": 2024,
           "observations": 45,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -787,6 +900,13 @@
           "lastYear": 2024,
           "observations": 55,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -820,6 +940,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -859,6 +986,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -894,6 +1028,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -927,6 +1068,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -969,6 +1117,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1000,6 +1155,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1039,6 +1201,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1073,6 +1242,13 @@
           "firstYear": 1965,
           "lastYear": 2024,
           "observations": 60,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -1109,6 +1285,13 @@
           "lastYear": 2023,
           "observations": 54,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1140,6 +1323,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1179,6 +1369,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1210,6 +1407,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1249,6 +1453,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1280,6 +1491,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1319,6 +1537,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1350,6 +1575,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1389,6 +1621,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1420,6 +1659,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1459,6 +1705,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1490,6 +1743,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1529,6 +1789,13 @@
           "lastYear": 2024,
           "observations": 45,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1560,6 +1827,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1620,6 +1894,13 @@
           "lastYear": 2020,
           "observations": 51,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1654,6 +1935,13 @@
           "firstYear": 1975,
           "lastYear": 2024,
           "observations": 50,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -1690,6 +1978,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1721,6 +2016,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1760,6 +2062,13 @@
           "lastYear": 2024,
           "observations": 39,
           "gaps": 1
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1791,6 +2100,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1830,6 +2146,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1861,6 +2184,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1900,6 +2230,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -1931,6 +2268,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -1971,6 +2315,13 @@
           "firstYear": 1992,
           "lastYear": 2011,
           "observations": 20,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -2026,6 +2377,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2061,6 +2419,13 @@
           "lastYear": 2024,
           "observations": 32,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2092,6 +2457,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2131,6 +2503,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2162,6 +2541,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2220,6 +2606,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2251,6 +2644,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2290,6 +2690,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2325,6 +2732,13 @@
           "lastYear": 2024,
           "observations": 38,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2356,6 +2770,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2395,6 +2816,13 @@
           "lastYear": 2024,
           "observations": 55,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2429,6 +2857,13 @@
           "firstYear": 1966,
           "lastYear": 2024,
           "observations": 59,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -2465,6 +2900,13 @@
           "lastYear": 2024,
           "observations": 55,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2500,6 +2942,13 @@
           "lastYear": 2024,
           "observations": 61,
           "gaps": 2
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2531,6 +2980,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2572,6 +3028,13 @@
           "lastYear": 2023,
           "observations": 54,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2603,6 +3066,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2661,6 +3131,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2692,6 +3169,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2731,6 +3215,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2762,6 +3253,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2801,6 +3299,13 @@
           "lastYear": 2024,
           "observations": 57,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2836,6 +3341,13 @@
           "lastYear": 2024,
           "observations": 58,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2867,6 +3379,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2906,6 +3425,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -2937,6 +3463,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -2976,6 +3509,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3007,6 +3547,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3046,6 +3593,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1961,
+          "lastYear": 2024,
+          "observations": 61,
+          "gaps": 3
         }
       }
     },
@@ -3077,6 +3631,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3116,6 +3677,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3151,6 +3719,13 @@
           "lastYear": 2024,
           "observations": 60,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3182,6 +3757,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3221,6 +3803,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3252,6 +3841,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3291,6 +3887,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3326,6 +3929,13 @@
           "lastYear": 2024,
           "observations": 50,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3357,6 +3967,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3396,6 +4013,13 @@
           "lastYear": 2024,
           "observations": 63,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3430,6 +4054,13 @@
           "firstYear": 1984,
           "lastYear": 2024,
           "observations": 41,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -3466,6 +4097,13 @@
           "lastYear": 2023,
           "observations": 36,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3497,6 +4135,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3536,6 +4181,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3567,6 +4219,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3606,6 +4265,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3641,6 +4307,13 @@
           "lastYear": 2024,
           "observations": 30,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3672,6 +4345,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3711,6 +4391,13 @@
           "lastYear": 2024,
           "observations": 30,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3742,6 +4429,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3781,6 +4475,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3812,6 +4513,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -3851,6 +4559,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3885,6 +4600,13 @@
           "firstYear": 1990,
           "lastYear": 2024,
           "observations": 35,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -3921,6 +4643,13 @@
           "lastYear": 2024,
           "observations": 58,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3956,6 +4685,13 @@
           "lastYear": 2024,
           "observations": 55,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -3987,6 +4723,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4026,6 +4769,13 @@
           "lastYear": 2024,
           "observations": 28,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4060,6 +4810,13 @@
           "firstYear": 1980,
           "lastYear": 2024,
           "observations": 45,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -4096,6 +4853,13 @@
           "lastYear": 2024,
           "observations": 34,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4130,6 +4894,13 @@
           "firstYear": 1961,
           "lastYear": 2024,
           "observations": 64,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -4166,6 +4937,13 @@
           "lastYear": 2024,
           "observations": 45,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4197,6 +4975,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4236,6 +5021,13 @@
           "lastYear": 2024,
           "observations": 45,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4271,6 +5063,13 @@
           "lastYear": 2024,
           "observations": 60,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4302,6 +5101,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4341,6 +5147,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4372,6 +5185,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4411,6 +5231,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4442,6 +5269,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4481,6 +5315,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4512,6 +5353,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4551,6 +5399,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4582,6 +5437,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4621,6 +5483,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4656,6 +5525,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4687,6 +5563,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4728,6 +5611,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4762,6 +5652,13 @@
           "firstYear": 1990,
           "lastYear": 2024,
           "observations": 35,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -4801,6 +5698,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4822,6 +5726,13 @@
       "series": {
         "SP.POP.TOTL": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4861,6 +5772,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -4892,6 +5810,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -4933,6 +5858,13 @@
           "lastYear": 2024,
           "observations": 31,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1990,
+          "lastYear": 2024,
+          "observations": 35,
+          "gaps": 0
         }
       }
     },
@@ -4967,6 +5899,13 @@
           "firstYear": 1970,
           "lastYear": 2024,
           "observations": 55,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -5003,6 +5942,13 @@
           "lastYear": 2024,
           "observations": 38,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5038,6 +5984,13 @@
           "lastYear": 2024,
           "observations": 37,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5069,6 +6022,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5108,6 +6068,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5139,6 +6106,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5178,6 +6152,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5209,6 +6190,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5248,6 +6236,13 @@
           "lastYear": 2024,
           "observations": 57,
           "gaps": 1
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5279,6 +6274,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5318,6 +6320,13 @@
           "lastYear": 2024,
           "observations": 60,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5351,6 +6360,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5390,6 +6406,13 @@
           "lastYear": 2024,
           "observations": 30,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5425,6 +6448,13 @@
           "lastYear": 2015,
           "observations": 8,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5456,6 +6486,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5495,6 +6532,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5530,6 +6574,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5561,6 +6612,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5600,6 +6658,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5635,6 +6700,13 @@
           "lastYear": 2022,
           "observations": 63,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5666,6 +6738,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5705,6 +6784,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5736,6 +6822,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5775,6 +6868,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5812,6 +6912,13 @@
           "lastYear": 2024,
           "observations": 38,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5847,6 +6954,13 @@
           "lastYear": 2024,
           "observations": 35,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5878,6 +6992,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -5917,6 +7038,13 @@
           "lastYear": 2024,
           "observations": 64,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -5948,6 +7076,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -6005,6 +7140,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6036,6 +7178,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -6075,6 +7224,13 @@
           "lastYear": 2024,
           "observations": 38,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6110,6 +7266,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6139,6 +7302,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -6178,6 +7348,13 @@
           "lastYear": 2024,
           "observations": 38,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6209,6 +7386,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -6248,6 +7432,13 @@
           "lastYear": 2024,
           "observations": 40,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6282,6 +7473,13 @@
           "firstYear": 1979,
           "lastYear": 2024,
           "observations": 46,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
           "gaps": 0
         }
       }
@@ -6318,6 +7516,13 @@
           "lastYear": 2018,
           "observations": 29,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6349,6 +7554,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,
@@ -6388,6 +7600,13 @@
           "lastYear": 2024,
           "observations": 65,
           "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
         }
       }
     },
@@ -6419,6 +7638,13 @@
         },
         "NY.GDP.PCAP.CD": {
           "updated": "2026-02-24",
+          "firstYear": 1960,
+          "lastYear": 2024,
+          "observations": 65,
+          "gaps": 0
+        },
+        "SP.DYN.LE00.IN": {
+          "updated": "2026-11-11",
           "firstYear": 1960,
           "lastYear": 2024,
           "observations": 65,

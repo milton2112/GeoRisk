@@ -7,7 +7,8 @@ import { writeJsonIfChanged } from "./resilient-fs.js";
 const inputs = [
   ["population.csv", "SP.POP.TOTL"],
   ["worldbank_gdp.csv", "NY.GDP.MKTP.CD"],
-  ["gdp_per_capita.csv", "NY.GDP.PCAP.CD"]
+  ["gdp_per_capita.csv", "NY.GDP.PCAP.CD"],
+  ["life_expectancy.csv", "SP.DYN.LE00.IN"]
 ];
 
 export async function readWdiIndicator(file, indicator, allowedCodes) {
@@ -60,8 +61,9 @@ function auditProfile(country, series) {
 }
 
 function compareLatestSharedObservation(series) {
-  if (series.length !== 3) return null;
-  const [population, gdp, perCapita] = series.map(item => new Map(item.points));
+  const entries = inputs.slice(0, 3).map(([, indicator]) => series.find(item => item.indicator === indicator));
+  if (entries.some(entry => !entry)) return null;
+  const [population, gdp, perCapita] = entries.map(item => new Map(item.points));
   for (const [year, value] of [...perCapita].reverse()) {
     if (!population.has(year) || !gdp.has(year)) continue;
     const difference = Math.abs(gdp.get(year) / population.get(year) - value) / value;

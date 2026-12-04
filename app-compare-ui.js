@@ -201,6 +201,10 @@
           quality?.sectionStatus?.[section] || unknown, status, reference.label, average, gap, gap === null ? null : gap / average * 100]);
       }
     }
+    return serializeComparisonCsv(rows);
+  }
+
+  function serializeComparisonCsv(rows) {
     function cell(value) {
       if (value === null || value === undefined) return "";
       if (typeof value === "number" && Number.isFinite(value)) return String(value);
@@ -357,6 +361,7 @@
     buildCountryCards,
     benchmarkMean,
     buildComparisonCsv,
+    serializeComparisonCsv,
     buildComparisonModel,
     buildProfessionalSections,
     getPresetCountries,

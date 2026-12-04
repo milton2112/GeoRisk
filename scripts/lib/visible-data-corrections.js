@@ -4,6 +4,13 @@ const TECHNICAL_IDENTIFIER_RE = /^Q\d+$/i;
 const HTTP_URL_RE = /^https?:\/\//i;
 
 export const visibleStringReplacements = new Map([
+  // Exact display labels preserved from the curated country, timeline and conflict data.
+  ["Guerra subsidiaria irano-saudí", "Guerra subsidiaria Irano-saudí"],
+  ["Conflicto irano-israelí", "Conflicto Irano-israelí"],
+  ["Guerra subsidiaria irano-turca", "Guerra subsidiaria Irano-turca"],
+  ["Conflicto afgano-iraní de 2021", "Conflicto afgano-Iraní de 2021"],
+  ["Conflicto afgano-iraní de 2023", "Conflicto afgano-Iraní de 2023"],
+  ["Bombardeos iranies en el Kurdistan iraqui en 2022", "Bombardeos Iranies en el Kurdistan iraqui en 2022"],
   ["estado of Bahrain", "Protectorado británico de Baréin"],
   ["Protectorado britanico de Barein", "Protectorado británico de Baréin"],
   ["Cameroon", "Camerún francés"],

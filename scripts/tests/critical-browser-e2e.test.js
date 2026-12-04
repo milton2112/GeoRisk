@@ -4410,9 +4410,57 @@ async function testPagesBuild(browser) {
           await renderedSeries.dispose();
         }
         assert.ok(requests.has("/GeoRisk/data/countries/series/ARG.json"));
+        assert.ok(!requests.has("/GeoRisk/app-series-compare.js") && !requests.has("/GeoRisk/data/countries/series/BRA.json"));
+        await closeCountryPanel(test.page);
+        await test.page.evaluate(() => {
+          compareSelection = ["ARG", "BRA"];
+          renderComparePanel();
+        });
+        await test.page.waitForFunction(() => typeof compareUi.serializeComparisonCsv === "function");
+        await test.page.evaluate(() => { renderComparePanel(); openCompareModal(); });
+        await test.page.locator("[data-open-series-comparison]").click();
+        const comparison = test.page.locator("#series-comparison");
+        await comparison.locator('select[name="mode"]').selectOption("index");
+        assert.ok(requests.has("/GeoRisk/app-series-compare.js") && requests.has("/GeoRisk/data/countries/series/BRA.json"));
+        assert.equal([...requests].filter(url => url.includes("/countries/series/")).length, 2);
+        const base = await comparison.locator('select[name="base"]').inputValue();
+        const row = comparison.locator("tbody tr").filter({ has: test.page.getByRole("rowheader", { name: base, exact: true }) });
+        assert.deepEqual(await row.locator("td").allTextContents(), ["100", "100"]);
+        assert.ok(await comparison.locator(".series-comparison-chart polyline").count() >= 2);
+        const [download] = await Promise.all([
+          test.page.waitForEvent("download"), comparison.locator("[data-series-compare-export]").click()
+        ]);
+        const csv = await fs.readFile(await download.path(), "utf8");
+        assert.match(csv, /SP\.POP\.TOTL/);
+        assert.match(csv, /https:\/\/data\.worldbank\.org\/indicator\//);
+        await comparison.locator('select[name="indicator"]').selectOption("SP.DYN.LE00.IN");
+        await comparison.locator('select[name="mode"]').selectOption("level");
+        await comparison.locator('select[name="first"]').selectOption("2024");
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["77,54", "76,02"]);
+        assert.ok(await comparison.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
         assertHealthyPage(test.pageErrors, "Pages build");
         await test.page.screenshot({ path: `tmp/pages-${viewport.width}.png` });
+        await test.page.locator("#product-modal-close").click();
+        await test.page.evaluate(() => {
+          window.seriesCompareAborts = 0;
+          window.seriesCompareStarts = 0;
+          const originalFetch = window.fetch;
+          window.fetch = (input, init) => {
+            if (!String(input).includes("/countries/series/")) return originalFetch(input, init);
+            window.seriesCompareStarts++;
+            return new Promise((_, reject) => init.signal.addEventListener("abort", () => {
+              window.seriesCompareAborts++;
+              reject(init.signal.reason);
+            }, { once: true }));
+          };
+          openCompareModal();
+        });
+        await test.page.locator("[data-open-series-comparison]").click();
+        await test.page.waitForFunction(() => window.seriesCompareStarts === 2);
+        await test.page.locator("#product-modal-close").click();
+        assert.equal(await test.page.evaluate(() => window.seriesCompareAborts), 2);
+        assertHealthyPage(test.pageErrors, "Series comparison cancellation");
       } finally {
         await test.context.close();
       }

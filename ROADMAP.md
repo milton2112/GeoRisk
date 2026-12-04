@@ -10,6 +10,10 @@ El ciclo 3 incorporó workers cartográficos locales, series históricas de tres
 
 La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit integrado. La rama del ciclo 5 incorpora edición de filtros numéricos, navegación entre períodos, entidades históricas, recorridos con fuentes y detalle del radar parcial. El primer bloque 5C suma la vista bilateral y los escenarios del radar, con evidencia inicial para Argentina–Brasil y una observación adicional de cobertura. El ciclo 6 podrá ampliar las series comparables y la curaduría de organizaciones sobre esas vistas. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
 
+## Ciclo 6
+
+El primer bloque reúne comparación de series, exportación estadística y reconciliación de la base curada. Los bloques siguientes dependen de la disponibilidad demostrada de datos comparables. 6B incorpora comercio y relaciones. 6C reutiliza las vistas para colecciones, informes y análisis local. Los experimentos del mapa y la cobertura estadística avanzan con tareas independientes en el backlog.
+
 ## Prioridad alta
 
 - Seguir profundizando conflictos y batallas con mas detalle enciclopedico.
