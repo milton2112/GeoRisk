@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-03T20:29:42.619Z",
-  "packageVersion": "1.7.0",
-  "appVersion": "2026-11-30-release-1",
-  "cacheVersion": "2026-11-30-release-1",
-  "performanceInputHash": "fd3485473682a2b0ca0dd142183f65897039d0d21fbce07d5a87f80e3bfd9304",
+  "generatedAt": "2026-12-03T21:05:26.319Z",
+  "packageVersion": "1.8.0",
+  "appVersion": "2026-12-03-release-1",
+  "cacheVersion": "2026-12-03-release-1",
+  "performanceInputHash": "325a0b48bae9c883e76c845525e59854707b7d174e07ff4d9be3e3e718e6a001",
   "thresholds": {
     "scriptJsBytes": 700000,
     "countriesIndexBytes": 240000,
@@ -42,16 +42,16 @@
       "excludes": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size."
     },
     "buildTotal": {
-      "bytes": 15367193,
+      "bytes": 15370488,
       "human": "14.66 MB",
       "assetCount": 1687
     }
   },
-  "browserMeasurementKey": "8a3f19cfbb30cb842490c7bb0350d8276585365ab2129f2ad189a48d12447efb",
+  "browserMeasurementKey": "1da57c333a3df2c5fffe2b01ec007a64dae9bdf95e737a8506e08280f040192f",
   "browserMeasurementReused": false,
   "browserPerformance": {
     "source": "chromium-performance-observer-and-cesium-post-render",
-    "measuredAt": "2026-12-03T20:29:41.924Z",
+    "measuredAt": "2026-12-03T21:05:25.554Z",
     "browserVersion": "158.0.8127.108",
     "browserSelection": {
       "requestedChannel": "chrome",
@@ -90,68 +90,63 @@
         },
         "isMobile": false,
         "cpuSlowdown": 1,
-        "observedWindowMs": 60005.39999999991,
-        "appReadyMs": 2416.600000000093,
+        "observedWindowMs": 60007.10000000056,
+        "appReadyMs": 2298.100000000559,
         "initialMapMode": "3d",
         "initialSceneMode": "3d",
         "longTasks": {
           "budgetMs": 200,
-          "count": 7,
+          "count": 6,
           "overBudgetCount": 0,
-          "totalDurationMs": 730,
-          "totalBlockingTimeMs": 380,
-          "longestDurationMs": 141,
+          "totalDurationMs": 683,
+          "totalBlockingTimeMs": 383,
+          "longestDurationMs": 170,
           "worst": [
             {
-              "startTime": 2042.4000000001397,
-              "duration": 141,
+              "startTime": 1179.5,
+              "duration": 170,
               "name": "self"
             },
             {
-              "startTime": 1521.8000000000466,
-              "duration": 127,
+              "startTime": 2043.5,
+              "duration": 140,
               "name": "self"
             },
             {
-              "startTime": 842.6000000000931,
-              "duration": 113,
+              "startTime": 1351.9000000003725,
+              "duration": 124,
               "name": "self"
             },
             {
-              "startTime": 1425.8000000000466,
-              "duration": 93,
+              "startTime": 648.7000000001863,
+              "duration": 120,
               "name": "self"
             },
             {
-              "startTime": 1309,
-              "duration": 90,
+              "startTime": 1943.800000000745,
+              "duration": 75,
               "name": "self"
             },
             {
-              "startTime": 2325.7000000001863,
-              "duration": 90,
-              "name": "self"
-            },
-            {
-              "startTime": 2192.4000000001397,
-              "duration": 76,
+              "startTime": 2243.5,
+              "duration": 54,
               "name": "self"
             }
           ]
         },
         "activeRender": {
-          "durationMs": 6009.59999999986,
+          "durationMs": 6013.299999999814,
           "frames": 203,
-          "averageFps": 33.779286474974164,
-          "longestFrameGapMs": 97.10000000009313,
+          "averageFps": 33.75850198726262,
+          "longestFrameGapMs": 102.8999999994412,
           "targetFps": 34
         },
         "canvasVerification": {
-          "startedAt": 60010.30000000028,
+          "startedAt": 60027.40000000037,
           "samples": 2,
           "nonblankCanvas": true,
           "changingCanvas": true,
-          "finishedAt": 60117.10000000009
+          "finishedAt": 60151
         },
         "renderDiagnostics": {
           "initial": {
@@ -174,7 +169,7 @@
             "vendor": "Google Inc. (Intel)",
             "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)"
           },
-          "collectedAt": 60128.10000000009
+          "collectedAt": 60161.300000000745
         },
         "renderState": {
           "running": true,
@@ -185,19 +180,19 @@
           "events": []
         },
         "bootSteps": {
-          "mapEngine": 72.5,
-          "viewerBoot": 45.800000000046566,
-          "loadMapOverlay": 194.5,
-          "geoJsonPrepare": 133.5999999998603,
-          "mapBootReady": 807.8999999999069,
-          "loadData": 201.60000000009313,
-          "fetchCountriesIndex": 127.4000000001397,
-          "fetchGeoAliases": 126.79999999981374,
-          "startupResources": 807.1000000000931,
-          "geoJsonCesiumLoad": 14.399999999906868,
-          "geoJsonEntityIndex": 43.200000000186265,
-          "countryOverlayReady": 618.1000000000931,
-          "deferredUi": 39.800000000046566
+          "mapEngine": 70.69999999925494,
+          "viewerBoot": 37.30000000074506,
+          "loadMapOverlay": 227.40000000037253,
+          "geoJsonPrepare": 140.79999999981374,
+          "mapBootReady": 828.6000000005588,
+          "loadData": 232.29999999981374,
+          "fetchCountriesIndex": 158.90000000037253,
+          "fetchGeoAliases": 159,
+          "startupResources": 828,
+          "geoJsonCesiumLoad": 17.299999999813735,
+          "geoJsonEntityIndex": 65.8999999994412,
+          "countryOverlayReady": 706.5,
+          "deferredUi": 46
         },
         "resourceErrors": [],
         "pageErrors": [],
@@ -226,83 +221,83 @@
         },
         "isMobile": true,
         "cpuSlowdown": 4,
-        "observedWindowMs": 60004.10000000009,
-        "appReadyMs": 3110.6999999997206,
+        "observedWindowMs": 60004.299999999814,
+        "appReadyMs": 3199.5999999996275,
         "initialMapMode": "2d",
         "initialSceneMode": "2d",
         "longTasks": {
           "budgetMs": 200,
           "count": 10,
           "overBudgetCount": 0,
-          "totalDurationMs": 1118,
-          "totalBlockingTimeMs": 618,
-          "longestDurationMs": 193,
+          "totalDurationMs": 1174,
+          "totalBlockingTimeMs": 674,
+          "longestDurationMs": 181,
           "worst": [
             {
-              "startTime": 705.3999999999069,
-              "duration": 193,
+              "startTime": 908.4000000003725,
+              "duration": 181,
               "name": "self"
             },
             {
-              "startTime": 913.1000000000931,
-              "duration": 191,
+              "startTime": 3035,
+              "duration": 159,
               "name": "self"
             },
             {
-              "startTime": 1691.8999999999069,
-              "duration": 131,
+              "startTime": 742.2999999998137,
+              "duration": 151,
               "name": "self"
             },
             {
-              "startTime": 2983.5,
-              "duration": 122,
+              "startTime": 1695,
+              "duration": 130,
               "name": "self"
             },
             {
-              "startTime": 1968.2999999998137,
-              "duration": 99,
+              "startTime": 1091.5,
+              "duration": 121,
               "name": "self"
             },
             {
-              "startTime": 1105.7999999998137,
-              "duration": 98,
+              "startTime": 2099.5999999996275,
+              "duration": 102,
               "name": "self"
             },
             {
-              "startTime": 2641.6999999997206,
+              "startTime": 2827.4000000003725,
+              "duration": 97,
+              "name": "self"
+            },
+            {
+              "startTime": 2639.0999999996275,
               "duration": 95,
               "name": "self"
             },
             {
-              "startTime": 2807.2999999998137,
-              "duration": 69,
+              "startTime": 1335.2000000001863,
+              "duration": 80,
               "name": "self"
             },
             {
-              "startTime": 1338.3999999999069,
-              "duration": 68,
-              "name": "self"
-            },
-            {
-              "startTime": 2080.5,
-              "duration": 52,
+              "startTime": 1997.2000000001863,
+              "duration": 58,
               "name": "self"
             }
           ]
         },
         "activeRender": {
-          "durationMs": 6004.799999999814,
-          "frames": 132,
-          "averageFps": 21.982414068745687,
-          "longestFrameGapMs": 65.20000000018626,
+          "durationMs": 6000,
+          "frames": 131,
+          "averageFps": 21.833333333333332,
+          "longestFrameGapMs": 114.09999999962747,
           "targetFps": 22
         },
         "canvasVerification": {
-          "startedAt": 60023.5,
+          "startedAt": 60023.200000000186,
           "samples": 2,
           "nonblankCanvas": true,
           "changingCanvas": true,
-          "finishedAt": 60150.10000000009
+          "finishedAt": 60159.59999999963
         },
         "renderDiagnostics": {
           "initial": {
@@ -325,7 +320,7 @@
             "vendor": "Google Inc. (Intel)",
             "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A68) Direct3D11 vs_5_0 ps_5_0, D3D11)"
           },
-          "collectedAt": 60167.39999999991
+          "collectedAt": 60179.5
         },
         "renderState": {
           "running": true,
@@ -336,19 +331,19 @@
           "events": []
         },
         "bootSteps": {
-          "mapEngine": 264.5,
-          "viewerBoot": 174.20000000018626,
-          "loadMapOverlay": 579.8999999999069,
-          "geoJsonPrepare": 261.5,
-          "mapBootReady": 1061.7000000001863,
-          "loadData": 1025.8999999999069,
-          "fetchCountriesIndex": 309.8000000002794,
-          "fetchGeoAliases": 307.39999999990687,
-          "startupResources": 1055.1000000000931,
-          "geoJsonCesiumLoad": 44.700000000186265,
-          "geoJsonEntityIndex": 262.10000000009313,
-          "countryOverlayReady": 605.8999999999069,
-          "deferredUi": 197.10000000009313
+          "mapEngine": 228.90000000037253,
+          "viewerBoot": 166,
+          "loadMapOverlay": 609.5999999996275,
+          "geoJsonPrepare": 275.09999999962747,
+          "mapBootReady": 985.3999999994412,
+          "loadData": 962.3999999994412,
+          "fetchCountriesIndex": 334.20000000018626,
+          "fetchGeoAliases": 332.70000000018626,
+          "startupResources": 979.7999999998137,
+          "geoJsonCesiumLoad": 52.799999999813735,
+          "geoJsonEntityIndex": 264.90000000037253,
+          "countryOverlayReady": 697.9000000003725,
+          "deferredUi": 246.20000000018626
         },
         "resourceErrors": [],
         "pageErrors": [],
