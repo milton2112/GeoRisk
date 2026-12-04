@@ -2918,7 +2918,7 @@ body[data-app-mode="encyclopedia"] #country-modal #country-panel {
 .series-comparison-table { max-width: 100%; overflow-x: auto; }
 .series-comparison-table :is(th, td) { padding: 0.25rem 0.4rem; }
 #series-comparison [data-base-label][hidden] { display: none; }
-[data-series-results] a { color: #8cdef3; overflow-wrap: anywhere; }
+:is([data-series-results], [data-series-compare-result]) a { color: #8cdef3; overflow-wrap: anywhere; }
 [data-series-results] table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 [data-series-results] caption { text-align: start; padding-block: 0.35rem; }
 [data-series-results] th, [data-series-results] td { padding: 0.2rem 0.4rem; text-align: start; }

@@ -4437,6 +4437,7 @@ async function testPagesBuild(browser) {
         await comparison.locator('select[name="mode"]').selectOption("level");
         await comparison.locator('select[name="first"]').selectOption("2024");
         assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["77,54", "76,02"]);
+        assert.equal(await comparison.locator("[data-series-compare-result] a").evaluate(link => getComputedStyle(link).color), "rgb(140, 222, 243)");
         assert.ok(await comparison.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
         assertHealthyPage(test.pageErrors, "Pages build");
