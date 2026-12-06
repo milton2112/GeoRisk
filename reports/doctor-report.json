@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-30T20:27:23.901Z",
-  "packageVersion": "1.7.0",
+  "generatedAt": "2026-12-06T21:33:14.431Z",
+  "packageVersion": "1.8.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 1,
+    "totalFindings": 2,
     "bySeverity": {
-      "media": 1
+      "media": 2
     },
-    "startupBytes": 899919,
-    "scriptBytes": 593691,
-    "countriesIndexBytes": 144226,
+    "startupBytes": 911964,
+    "scriptBytes": 604358,
+    "countriesIndexBytes": 144100,
     "conflictAuditIssues": 0,
     "dataCounts": {
       "englishConflictNames": 0,
@@ -33,12 +33,24 @@
   },
   "topActions": [
     {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
     }
   ],
   "findings": [
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "mobile-emulated: 2 tareas >200 ms; maxima 420 ms.",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
     {
       "severity": "media",
       "area": "datos",
@@ -52,6 +64,14 @@
       {
         "key": "countrySeries",
         "file": "app-country-series.js"
+      },
+      {
+        "key": "trade",
+        "file": "app-trade-ui.js"
+      },
+      {
+        "key": "seriesCompare",
+        "file": "app-series-compare.js"
       },
       {
         "key": "historyAtlas",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:09:24.549Z",
+  "generatedAt": "2026-12-06T21:30:58.840Z",
   "startupBytes": 911964,
   "startupHuman": "891 KB",
   "startupScope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
@@ -12,7 +12,7 @@
   "appCoreAndEngineBytes": 4345622,
   "appCoreAndEngineHuman": "4.14 MB",
   "excludedStartupCosts": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size.",
-  "deferredBytes": 3852934,
+  "deferredBytes": 3852961,
   "deferredHuman": "3.67 MB",
   "estimatedRuntimeMemory": {
     "countriesFullBytes": 13369563,
@@ -275,7 +275,7 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 22715,
+      "bytes": 22742,
       "human": "22 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
