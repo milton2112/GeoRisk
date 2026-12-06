@@ -87,7 +87,7 @@ const mapInteractionCore = window.GeoRiskMapInteractions || {};
 const globeQuality = mapInteractionCore.createGlobeQualityController();
 const appStore = window.GeoRiskStore?.store || null;
 let uiPolish = window.GeoRiskUiPolish || {};
-const APP_VERSION = "2026-11-30-release-1";
+const APP_VERSION = "2026-12-03-release-1";
 window.GeoRiskAppVersion = APP_VERSION;
 function createFallbackCache() {
   return { isFallback: true, get(key, revision, build) { return build(); }, invalidate() {}, size() { return 0; } };
@@ -1153,11 +1153,15 @@ function closeProductModal() {
   modal.hidden = true;
   syncModalOpenState();
   document.getElementById("history-atlas")?.remove();
+  document.getElementById("bilateral-comparison")?.remove();
 }
 
 let historicalTimelineRequest;
+let historicalCatalogueRequest;
+const historicalEntityRequests = new Map();
 
-async function openHistoricalAtlas() {
+async function openHistoricalAtlas(argument) {
+  const initialCountry = typeof argument === "string" && Object.hasOwn(countriesData, argument) ? argument : "";
   const en = currentLanguage === "en";
   openProductModal(en ? "Historical atlas" : "Atlas histórico",
     `<div id="history-atlas"><p role="status">${en ? "Loading the timeline…" : "Cargando la cronología…"}</p></div>`);
@@ -1169,10 +1173,24 @@ async function openHistoricalAtlas() {
     if (!loaded) throw new Error("Historical atlas module unavailable");
     historicalTimelineRequest ||= fetchCountryDataJson(`./data/timeline_index.json?v=${APP_VERSION}`, Array.isArray)
       .catch(error => { historicalTimelineRequest = null; throw error; });
-    const rows = await historicalTimelineRequest;
+    const atlas = window.GeoRiskHistoryAtlas;
+    historicalCatalogueRequest ||= fetchCountryDataJson(`./data/history/catalog.json?v=${APP_VERSION}`, atlas.validHistoryCatalogue)
+      .catch(() => { historicalCatalogueRequest = null; return null; });
+    const [rows, catalogue] = await Promise.all([historicalTimelineRequest, historicalCatalogueRequest]);
     if (!isCurrent()) return;
-    window.GeoRiskHistoryAtlas.mountHistoryAtlas(root, rows, {
+    atlas.mountHistoryAtlas(root, rows, {
       countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
+      initialCountry, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(initialCountry),
+      loadEntity: id => {
+        if (!catalogue?.entities.some(entry => entry.id === id)) return Promise.reject(new Error("Unknown historical entity"));
+        if (!historicalEntityRequests.has(id)) {
+          const request = fetchCountryDataJson(`./data/history/${encodeURIComponent(id)}.json?v=${APP_VERSION}`,
+            detail => atlas.validHistoryEntity(detail, id, catalogue))
+            .catch(error => { historicalEntityRequests.delete(id); throw error; });
+          historicalEntityRequests.set(id, request);
+        }
+        return historicalEntityRequests.get(id);
+      },
       canHighlight: code => countryLayers.has(code),
       openCountry: code => { closeProductModal(); void openCountryByCode(code); },
       highlight: codes => { closeProductModal(); selectCountryGroupLayers(codes.map(code => countriesData[code])); },
@@ -1186,8 +1204,44 @@ async function openHistoricalAtlas() {
     console.warn("No se pudo abrir el atlas histórico:", error);
     root.innerHTML = `<p role="status">${en ? "The timeline could not load. Check your connection." : "No se pudo cargar la cronología. Revisá la conexión."}</p>
       <button class="panel-action-button" type="button">${en ? "Retry" : "Reintentar"}</button>`;
-    root.querySelector("button").addEventListener("click", openHistoricalAtlas, { once: true });
+    root.querySelector("button").addEventListener("click", () => openHistoricalAtlas(initialCountry), { once: true });
   }
+}
+
+async function openBilateralComparison(initial) {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Bilateral comparison" : "Comparación bilateral",
+    `<div id="bilateral-comparison"><p role="status">${en ? "Loading comparison…" : "Cargando comparación…"}</p></div>`);
+  const root = document.getElementById("bilateral-comparison");
+  const isCurrent = () => root?.isConnected && !document.getElementById("product-modal").hidden;
+  const ready = await Promise.all(["compare", "countryPanel"].map(ensureDeferredUiModule));
+  if (!isCurrent()) return;
+  if (!ready.every(Boolean) || !compareUi.mountBilateral || !countryPanelUi.compareRecordedOrganizations) {
+    root.innerHTML = `<p role="status">${en ? "Comparison unavailable." : "Comparación no disponible."}</p>
+      <button type="button" class="panel-action-button">${en ? "Retry" : "Reintentar"}</button>`;
+    root.querySelector("button").addEventListener("click", () => openBilateralComparison(initial), { once: true });
+    return;
+  }
+  compareUi.mountBilateral(root, {
+    countries: countriesData, initial, language: currentLanguage, loadCountry: loadCountryDetail,
+    compareOrganizations: (a, b) => countryPanelUi.compareRecordedOrganizations(a, b, normalizeText),
+    escapeHtml, safeUrl: getSafeConflictSourceUrl, formatNumber, isCurrent,
+    openProfile: async (code, relations) => {
+      closeProductModal();
+      if (await openCountryByCode(code) && relations && currentPanelState.code === code) {
+        await activateCountrySection("country-section-relations");
+      }
+    },
+    openAtlas: code => openHistoricalAtlas(code),
+    openStats: codes => {
+      closeProductModal();
+      compareSelection = [...codes];
+      compareDataCache.clear();
+      renderComparePanel();
+      openCompareModal();
+    }
+  });
+  if (!root.contains(document.activeElement)) root.querySelector("select")?.focus();
 }
 
 function formatApproxBytes(bytes) {
@@ -6661,6 +6715,8 @@ async function renderCountry(country, fallbackName) {
       ? (currentPanelState.conflictFilter || defaultTimelineFilters.conflictFilter)
       : defaultTimelineFilters.conflictFilter;
   const preserveConflictState = currentPanelState.type === "country" && currentPanelState.code === countryCode;
+  const sameOpenProfile = preserveConflictState && document.getElementById("country-modal")?.hidden === false;
+  const preserveSeries = sameOpenProfile && currentPanelState.countryLoadLanguage === currentLanguage;
   const conflictRegion = preserveConflictState ? (currentPanelState.conflictRegion || "all") : "all";
   const conflictOutcome = preserveConflictState ? (currentPanelState.conflictOutcome || "all") : "all";
   const conflictSide = preserveConflictState ? (currentPanelState.conflictSide || "all") : "all";
@@ -6676,7 +6732,7 @@ async function renderCountry(country, fallbackName) {
     currentPanelState.type === "country" && currentPanelState.code === countryCode
       ? (currentPanelState.countryViewMode || "full")
       : "full";
-  currentPanelState = { type: "country", code: countryCode, fallbackName, timelineFilter, timelineCentury, timelineIntensity, timelineRelevance, timelineMode, conflictFilter, conflictRegion, conflictOutcome, conflictSide, conflictVisibleLimit, conflictChildLimits, countryViewMode, countryLoadedSections, countryActiveSection };
+  currentPanelState = { type: "country", code: countryCode, fallbackName, timelineFilter, timelineCentury, timelineIntensity, timelineRelevance, timelineMode, conflictFilter, conflictRegion, conflictOutcome, conflictSide, conflictVisibleLimit, conflictChildLimits, countryViewMode, countryLoadedSections, countryActiveSection, countryLoadLanguage: currentLanguage };
   const conflictsSinceFormation = getConflictsSinceFormation(country);
   const shouldRenderMilitaryDetail =
     countryLoadedSections.includes("country-section-military")
@@ -6783,15 +6839,22 @@ async function renderCountry(country, fallbackName) {
     }
   });
 
-  countryPanelUi.replaceProfileContent(panel, profileHtml, {
-    preserveNavigationFocus: preserveConflictState && document.getElementById("country-modal")?.hidden === false
+  const seriesPreserved = countryPanelUi.replaceProfileContent(panel, profileHtml, {
+    preserveNavigationFocus: sameOpenProfile,
+    preserveSeries
   });
-  panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
+  if (!seriesPreserved) {
+    panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
+  }
 
   countryPanelUi.bindRelationExplorer?.(panel, {
     language: currentLanguage,
     country,
     loadPeer: loadCountryDetail,
+    openBilateral: peer => {
+      closeCountryModal();
+      void openBilateralComparison([countryCode, peer]);
+    },
     openCountry: async code => {
       if (await openCountryByCode(code, countriesData[code]?.name)) {
         if (currentPanelState.code === code) await activateCountrySection("country-section-relations");
@@ -9407,6 +9470,7 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     title,
     descriptor,
     countries,
+    numericSearch: options.numericSearch,
     conflictModalKey,
     timelineFilter,
     timelineCentury,
@@ -9420,9 +9484,12 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     : 0;
   const totalOrganizations = countries.reduce((sum, country) => sum + getCountryOrganizationCount(country), 0);
   const totalConflicts = countries.reduce((sum, country) => sum + getCountryConflictCount(country), 0);
-  const aggregateTimeline = buildAggregateTimeline(countries, title);
-  document.getElementById("country-panel").innerHTML = `
+  const aggregateTimeline = countries.length ? buildAggregateTimeline(countries, title) : [];
+  const panel = document.getElementById("country-panel");
+  panel.innerHTML = `
     <h2>${escapeHtml(title)}</h2>
+    ${options.numericSearch ? '<div data-numeric-editor></div>' : ""}
+    ${countries.length || !options.numericSearch ? `
     <div class="country-overview-grid relation-overview-grid">
       <div class="overview-card">
         <span class="overview-label">${currentLanguage === "en" ? "Population" : "Poblacion"}</span>
@@ -9447,8 +9514,24 @@ function renderGroupSelection(title, descriptor, countries, options = {}) {
     ${conflictModalKey ? `<div class="panel-actions-row group-selection-action"><button type="button" class="panel-action-button" data-conflict-key="${escapeHtml(conflictModalKey)}">${currentLanguage === "en" ? "Open conflict profile" : "Abrir ficha del conflicto"}</button></div>` : ""}
     ${renderCountryActionList(countries, country => country.continent ? translateContinentName(country.continent) : "")}
     <p><b>${currentLanguage === "en" ? "Shared timeline" : "Timeline compartido"}:</b></p>
-    ${renderTimelineCollection(aggregateTimeline)}
+    ${renderTimelineCollection(aggregateTimeline)}` : `
+    <p>${currentLanguage === "en" ? "No countries match the current conditions." : "Ningún país coincide con las condiciones actuales."}</p>`}
   `;
+  if (options.numericSearch) {
+    const state = options.numericSearch;
+    searchCore.mountNumericFilterEditor(panel.querySelector("[data-numeric-editor]"), {
+      filters: state.filters.numeric,
+      original: state.original,
+      open: state.open,
+      language: currentLanguage,
+      escapeHtml,
+      apply(conditions) {
+        if (JSON.stringify(conditions) === JSON.stringify(state.filters.numeric)) return false;
+        renderSemanticSearchGroup(title, { ...state, filters: { ...state.filters, numeric: conditions }, open: true });
+        return true;
+      }
+    });
+  }
   renderNewsHub();
 
   openCountryModal();
@@ -10139,7 +10222,8 @@ function rerenderCurrentPanel() {
 
     if (currentPanelState.type === "group") {
       renderGroupSelection(currentPanelState.title, currentPanelState.descriptor, currentPanelState.countries, {
-        conflictModalKey: currentPanelState.conflictModalKey
+        conflictModalKey: currentPanelState.conflictModalKey,
+        numericSearch: currentPanelState.numericSearch
       });
       return;
     }
@@ -10455,16 +10539,19 @@ async function renderRiskRadarPanel() {
   const loaded = await ensureDeferredUiModule("riskRadar");
   const en = currentLanguage === "en";
   const selected = getCurrentThemeSelectedCountry();
+  const selectedComponents = selected ? getCountryRiskRadarComponents(selected) : null;
   const body = loaded && riskRadarUi.renderRiskRadarPanelContent
     ? riskRadarUi.renderRiskRadarPanelContent({
         language: currentLanguage,
         selected,
-        selectedComponents: selected ? getCountryRiskRadarComponents(selected) : null,
+        selectedComponents,
         formatNumber,
-        escapeHtml
+        escapeHtml,
+        safeUrl: getSafeConflictSourceUrl
       })
     : `<p>${en ? "The radar could not load. Reopen it to retry." : "El radar no se pudo cargar. Volvé a abrirlo para reintentar."}</p>`;
   openProductModal(en ? "Geopolitical observatory" : "Observatorio geopolítico", body);
+  if (selectedComponents) riskRadarUi.bindRadarScenario?.(document.getElementById("product-modal-body"), selectedComponents, currentLanguage);
 }
 
 async function renderConflictAuditPanel() {
@@ -11111,8 +11198,14 @@ function openCompareModal() {
       <strong>${currentLanguage === "en" ? "Comparison" : "Comparacion"}:</strong>
       <span>${escapeHtml(compareSelection.map(code => countriesData[code]?.name || code).join(" · "))}</span>
     </div>
+    <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
+  const initial = compareSelection.slice(0, 2);
+  body.querySelector("[data-open-bilateral]").addEventListener("click", () => {
+    closeCompareModal();
+    void openBilateralComparison(initial);
+  });
   modal.hidden = false;
   syncModalOpenState();
 }
@@ -12095,6 +12188,18 @@ function renderSelectableCountryGroup(title, subtitle, countries, options = {}) 
   return true;
 }
 
+function renderSemanticSearchGroup(query, state) {
+  const { filters } = state;
+  const population = filters.numeric.find(item => item.metric === "population" && [">", ">="].includes(item.op));
+  document.getElementById("filter-population-select").value = population ? String(population.min) : "";
+  const countries = getFilteredCountries(filters).sort((a, b) => a.name.localeCompare(b.name, "es"));
+  const descriptor = currentLanguage === "en" ? "Semantic search result" : "Resultado semantico";
+  if (countries.length) selectCountryGroupLayers(countries);
+  else clearSelection();
+  renderGroupSelection(query, descriptor, countries, { numericSearch: state });
+  renderSearchQueryChips(filters, !countries.length);
+}
+
 function registerSearchConflictModal(result = {}) {
   const name = translateConflictName(result.value || result.label || "");
   if (!name) {
@@ -12411,15 +12516,10 @@ async function searchMap() {
     document.getElementById("filter-history-type-select").value = semanticFilters.historyType;
     document.getElementById("filter-origin-select").value = semanticFilters.origin;
     document.getElementById("filter-rival-select").value = semanticFilters.rival;
-    document.getElementById("filter-population-select").value = semanticFilters.minPopulation ? String(semanticFilters.minPopulation) : "";
-    const semanticCountries = getFilteredCountries(semanticFilters).sort((a, b) => a.name.localeCompare(b.name, "es"));
-    const hasMatches = renderSelectableCountryGroup(
-      rawQuery,
-      currentLanguage === "en" ? "Semantic search result" : "Resultado semantico",
-      semanticCountries
-    );
+    const { minPopulation, numeric, ...facets } = semanticFilters;
+    const original = numeric || (minPopulation ? [{ metric: "population", op: ">=", min: minPopulation, max: minPopulation }] : []);
+    renderSemanticSearchGroup(rawQuery, { filters: { ...facets, numeric: original }, original });
     pushSearchHistory(rawQuery);
-    renderSearchQueryChips(semanticFilters, !hasMatches);
     dismissSearchInput();
     return;
   }

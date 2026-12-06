@@ -2,13 +2,13 @@
 
 La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) define la visión. El [registro de progreso](DEVELOPMENT_PROGRESS.md) muestra lo implementado y su evidencia. Las tareas, prioridades y dependencias operativas tienen un único registro en [BACKLOG.md](BACKLOG.md).
 
-## Avances y continuidad después del ciclo 4
+## Avances y continuidad del ciclo 5
 
 Los ciclos 1 y 2 dejaron operativa la primera versión del Atlas histórico global, búsqueda con condiciones numéricas y un comparador con brechas de población y PBI per cápita. Se redujo el tiempo observado de apertura de Militar en las fichas de EE. UU. y Reino Unido. El gate local del ciclo 2 pasó con una observación por una tarea larga en móvil emulado. El diagnóstico reprodujo en Windows el bloqueo al perder acceso a los workers remotos de Cesium. La causa en Linux sigue abierta.
 
-El ciclo 3 incorporó workers cartográficos locales, series históricas de tres indicadores y CSV de comparación. El ciclo 4 añadió un explorador de relaciones, el observatorio descriptivo con metodología del radar y la comparación de períodos del Atlas. En Windows se midió el mismo costo de transferencia de workers bajo caché y compresión equivalentes en un espejo local. Sigue pendiente una ejecución equivalente de Chromium Linux.
+El ciclo 3 incorporó workers cartográficos locales, series históricas de tres indicadores y CSV de comparación. El ciclo 4 añadió un explorador de relaciones, el observatorio descriptivo con metodología del radar y la comparación de períodos del Atlas. En Windows se midió el costo de transferencia de workers bajo caché y compresión equivalentes en un espejo local. El gate Linux de 1.7.0 verificó la operación y registró advertencias de SwiftShader. La comparación de transferencia equivalente en Linux sigue pendiente.
 
-La secuencia siguiente es validar el mapa y el SHA candidato y permitir la edición independiente de filtros numéricos. La procedencia a nivel de vínculo y de indicador habilita la vista bilateral y nuevas series. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
+La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit integrado. La rama del ciclo 5 incorpora edición de filtros numéricos, navegación entre períodos, entidades históricas, recorridos con fuentes y detalle del radar parcial. El primer bloque 5C suma la vista bilateral y los escenarios del radar, con evidencia inicial para Argentina–Brasil y una observación adicional de cobertura. El ciclo 6 podrá ampliar las series comparables y la curaduría de organizaciones sobre esas vistas. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
 
 ## Prioridad alta
 

@@ -60,7 +60,16 @@
   };
   const NUMERIC_FIELD = Object.keys(NUMERIC_METRICS).sort((a, b) => b.length - a.length).join("|");
   const AMOUNT = "(-?\\d+(?:[.,]\\d+)?)(?:\\s+(mil millones|miles de millones|billions?|millones|millon|millions?))?";
-  const OPERATORS = "mayor que|mayor a|superior a|mas de|greater than|more than|menor que|menor a|inferior a|menos de|less than|igual a|equal to|equals|[<>=]";
+  const OPERATORS = "mayor o igual que|menor o igual que|greater than or equal to|less than or equal to|at least|at most|mayor que|mayor a|superior a|mas de|greater than|more than|menor que|menor a|inferior a|menos de|less than|igual a|equal to|equals|>=|<=|≥|≤|[<>=]";
+  const NUMERIC_OPERATORS = [">", ">=", "<", "<=", "=", "between"];
+
+  function validNumericCondition({ metric, op, min, max }) {
+    const validValue = value => Number.isFinite(value) && (metric === "formation"
+      ? Number.isInteger(value) && value !== 0 && Math.abs(value) <= 9999
+      : value >= 0 && value <= Number.MAX_SAFE_INTEGER);
+    return Object.values(NUMERIC_METRICS).includes(metric) && NUMERIC_OPERATORS.includes(op) &&
+      validValue(min) && (op !== "between" || validValue(max) && min <= max);
+  }
 
   function readAmount(value, scale) {
     const multiplier = /^(?:mil |miles |billion)/.test(scale || "") ? 1e9 : scale ? 1e6 : 1;
@@ -76,8 +85,11 @@
       const max = second === undefined ? min : readAmount(second, secondScale || scale);
       if (!Number.isFinite(min) || !Number.isFinite(max)) return;
       const op = /^(?:entre|between)$/.test(operator) ? "between" : /^(?:igual|equal|=)/.test(operator) ? "="
+        : /^(?:mayor o igual|greater than or equal|at least|>=|≥)/.test(operator) ? ">="
+        : /^(?:menor o igual|less than or equal|at most|<=|≤)/.test(operator) ? "<="
         : /^(?:menor|inferior|menos|less|<)/.test(operator) ? "<" : ">";
-      filters.push({ metric, op, min: Math.min(min, max), max: Math.max(min, max) });
+      const condition = { metric, op, min: Math.min(min, max), max: Math.max(min, max) };
+      if (validNumericCondition(condition)) filters.push(condition);
     };
     for (const match of normalized.matchAll(new RegExp(`\\b(${NUMERIC_FIELD})\\s+(entre|between)\\s+${AMOUNT}\\s+(?:y|and)\\s+${AMOUNT}(?![\\w.,])`, "g"))) {
       add(...match.slice(1));
@@ -96,11 +108,95 @@
       gdpPerCapita: country.economy?.gdpPerCapita, formation: country.history?.year };
     return filters.every(({ metric, op, min, max }) => {
       const value = values[metric];
-      if (!Number.isFinite(value) || (metric === "formation" ? value === 0 : value <= 0)) return false;
+      if (!Number.isFinite(value) || (metric === "formation" ? value === 0 : value < 0)) return false;
       if (op === ">") return value > min;
+      if (op === ">=") return value >= min;
       if (op === "<") return value < min;
+      if (op === "<=") return value <= min;
       if (op === "=") return value === min;
-      return value >= min && value <= max;
+      return op === "between" && value >= min && value <= max;
+    });
+  }
+
+  function mountNumericFilterEditor(root, { filters, original, open, language, apply, escapeHtml }) {
+    const en = language === "en";
+    const say = (es, english) => en ? english : es;
+    const metrics = [["population", say("Población", "Population")], ["gdp", say("PBI (US$)", "GDP (US$)")],
+      ["gdpPerCapita", say("PBI per cápita (US$)", "GDP per capita (US$)")], ["formation", say("Año de formación", "Formation year")]];
+    const operators = [say("Mayor que", "Greater than"), say("Mayor o igual que", "At least"), say("Menor que", "Less than"),
+      say("Menor o igual que", "At most"), say("Igual a", "Equal to"), say("Entre", "Between")];
+    const option = (value, label, selected) => `<option value="${escapeHtml(value)}"${value === selected ? " selected" : ""}>${label}</option>`;
+    const row = ({ metric = "population", op = ">", min = "", max = "" } = {}) => `
+      <fieldset data-numeric-row>
+        <legend>${say("Condición", "Condition")}</legend>
+        <label>${say("Indicador", "Indicator")} <select name="metric">${metrics.map(([key, label]) => option(key, label, metric)).join("")}</select></label>
+        <label>${say("Operador", "Operator")} <select name="operator">${NUMERIC_OPERATORS.map((key, i) => option(key, operators[i], op)).join("")}</select></label>
+        <label>${say("Valor", "Value")} <input name="min" type="number" step="any" required value="${escapeHtml(String(min))}"></label>
+        <label${op === "between" ? "" : " hidden"}>${say("Hasta", "Through")} <input name="max" type="number" step="any" value="${escapeHtml(String(max))}"${op === "between" ? " required" : " disabled"}></label>
+        <button type="button" class="panel-action-button" data-remove-numeric>${say("Quitar condición", "Remove condition")}</button>
+      </fieldset>`;
+    root.innerHTML = `
+      <details${open ? " open" : ""}>
+        <summary>${say("Editar filtros numéricos", "Edit numeric filters")}</summary>
+        <form>
+          <p>${say("Se aplican todas las condiciones junto con las facetas de la consulta. Ingresá valores en unidades completas y años a. C. como negativos.", "All conditions apply together with the query facets. Enter full units and use negative numbers for BCE years.")}</p>
+          <div data-numeric-rows>${filters.map(row).join("")}</div>
+          <p role="status" data-numeric-status></p>
+          <button type="button" class="panel-action-button" data-add-numeric>${say("Agregar condición", "Add condition")}</button>
+          <button type="submit" class="panel-action-button" data-apply-numeric>${say("Aplicar condiciones", "Apply conditions")}</button>
+          <button type="button" class="panel-action-button" data-reset-numeric>${say("Restablecer condiciones originales", "Reset original conditions")}</button>
+        </form>
+      </details>`;
+    const form = root.querySelector("form");
+    const rows = form.querySelector("[data-numeric-rows]");
+    const status = form.querySelector("[data-numeric-status]");
+    const add = form.querySelector("[data-add-numeric]");
+    const limit = Math.max(8, original.length);
+    add.disabled = rows.children.length >= limit;
+    const keepFocus = () => document.querySelector("[data-apply-numeric]")?.focus({ preventScroll: true });
+    const submit = conditions => {
+      if (apply(conditions)) keepFocus();
+      else status.textContent = say("Las condiciones aplicadas siguen iguales.", "The applied conditions are unchanged.");
+    };
+    form.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (button === add && rows.children.length < limit) {
+        rows.insertAdjacentHTML("beforeend", row());
+        rows.lastElementChild.querySelector("select").focus();
+      } else if (button?.hasAttribute("data-remove-numeric")) {
+        button.closest("fieldset").remove();
+        add.disabled = false;
+        add.focus();
+      } else if (button?.hasAttribute("data-reset-numeric")) {
+        if (apply(original)) keepFocus();
+        else {
+          rows.innerHTML = original.map(row).join("");
+          status.textContent = say("Condiciones originales restablecidas.", "Original conditions restored.");
+        }
+      }
+      add.disabled = rows.children.length >= limit;
+    });
+    rows.addEventListener("change", event => {
+      if (event.target.name !== "operator") return;
+      const end = event.target.closest("fieldset").querySelector("[name=max]");
+      end.required = event.target.value === "between";
+      end.disabled = end.parentElement.hidden = !end.required;
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const conditions = Array.from(rows.children, fieldset => {
+        const metric = fieldset.querySelector("[name=metric]").value;
+        const op = fieldset.querySelector("[name=operator]").value;
+        const min = fieldset.querySelector("[name=min]").valueAsNumber;
+        return { metric, op, min, max: op === "between" ? fieldset.querySelector("[name=max]").valueAsNumber : min };
+      });
+      const invalid = conditions.findIndex(condition => !validNumericCondition(condition));
+      if (invalid >= 0) {
+        status.textContent = say("Revisá el valor y el orden del rango. Los años de formación son enteros distintos de cero.", "Check the value and range order. Formation years are nonzero integers.");
+        rows.children[invalid].querySelector("[name=min]").focus();
+        return;
+      }
+      submit(conditions);
     });
   }
   let publicConflictIndexPromise = null;
@@ -485,6 +581,7 @@
     findPublicConflictIndexEntry,
     parseNaturalQuery,
     parseSemanticFilters,
+    mountNumericFilterEditor,
     matchesNumericFilters,
     createRecentSearchCache
   };

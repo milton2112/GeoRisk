@@ -60,4 +60,4 @@ export const PUBLIC_FILES = [
   "data/world_countries_simplified.geo.json"
 ];
 
-export const PUBLIC_DIRS = ["assets", "data/countries", "data/conflicts", "vendor/cesium/Workers"];
+export const PUBLIC_DIRS = ["assets", "data/countries", "data/conflicts", "data/history", "vendor/cesium/Workers"];

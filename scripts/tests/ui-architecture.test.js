@@ -33,6 +33,11 @@ const peerProfile = {
 };
 assert.deepEqual(Array.from(countryPanel.getSharedOrganizations(sourceProfile, peerProfile, normalizeRelation)), ["Unión"]);
 assert.equal(countryPanel.getSharedOrganizations(sourceProfile, { ...peerProfile, metadata: { isIndex: true } }, normalizeRelation), null);
+const organizationSplit = countryPanel.compareRecordedOrganizations(sourceProfile, peerProfile, normalizeRelation);
+assert.deepEqual(Array.from(organizationSplit.shared), ["Unión"]);
+assert.deepEqual(Array.from(organizationSplit.leftOnly), ["Grupo A"]);
+assert.deepEqual(Array.from(organizationSplit.rightOnly), []);
+assert.equal(countryPanel.compareRecordedOrganizations(sourceProfile, { politics: {} }, normalizeRelation), null);
 const qualityHtml = countryPanel.renderDataQuality({
   general: { cities: [{ name: "Buenos Aires" }, { name: "Cordoba" }] },
   religion: { composition: [{ name: "Cristianismo", percentage: 70 }] },

@@ -4,6 +4,8 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
+Esta guía cubre GeoRisk 1.8.0. Para probar las funciones de la versión, abrí el editor de filtros desde una búsqueda, recorré períodos consecutivos en el Atlas o compará dos países desde **Relaciones**. Los accesos y los límites de cada vista se detallan abajo.
+
 Incluye:
 
 - mapa 2D y 3D;
@@ -62,15 +64,33 @@ Abrí **Capas temáticas → Proyecto → Atlas histórico**. Elegí un año, d�
 
 Para encontrar la acción del *Alliance* y el *Sybil*, seleccioná 1783, Estados Unidos y Conflictos. Los años negativos representan fechas a. C. Desde el detalle podés abrir las fichas relacionadas, consultar fuentes o destacar países en el mapa con referencias geográficas actuales.
 
+Usá **Período A anterior** y **Período A siguiente** para recorrer años, décadas o siglos. En cada ficha de acontecimiento, los botones anterior y siguiente recorren los resultados del filtro activo. Los registros sin fecha aparecen en el catálogo general. Los filtros por período usan años y, para fechas disputadas, el rango de las alternativas registradas.
+
+En **Recorrido histórico** podés elegir la independencia de Estados Unidos, la Revolución de Mayo e independencia argentina o el paso de la RDA a la reunificación alemana. Aplicá los filtros para ver los acontecimientos, su contexto y fuentes. Abrí **Buscar entidades históricas** y consultá por nombre o alias, como «DDR» o «Provincias Unidas». Las fichas se descargan al abrirlas. Sus relaciones distinguen cambios políticos, sucesión, ocupación y referencias a países actuales. Los límites históricos se explican en texto y el mapa conserva la cartografía actual.
+
 ### Relaciones internacionales
 
 Abrí una ficha en vista completa y elegí **Relaciones**. Filtrá por categoría, desplegá registros y abrí un país vinculado en el mapa. Consultá **Organizaciones en común con** para comparar las fichas. La coincidencia se obtiene de los nombres catalogados. Las fechas aparecen cuando el registro las incluye. **Ver procedencia de la ficha** lleva a los orígenes de datos por sección.
 
 ### Observatorio geopolítico
 
-Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. El desglose del radar detalla sus fórmulas, pesos y cobertura. La puntuación compuesta requiere las cinco entradas calculables. Las capas del radar usan gris para entradas insuficientes.
+Seleccioná un país y abrí **Observatorio geopolítico** desde las herramientas del mapa. La vista describe registros de economía, demografía, diplomacia, instituciones y defensa. En **Desglose del radar**, cada componente calculable muestra su propio valor. Abrí **Datos usados y procedencia** para ver los insumos requeridos, faltantes o estimaciones, el año de observación cuando está documentado y las fuentes por sección. La puntuación compuesta requiere los cinco componentes calculables. Las capas del radar usan gris para entradas insuficientes.
+
+En **Ponderaciones experimentales**, editá las cinco magnitudes relativas y calculá el escenario. **Normalizar a 100** ajusta la suma proporcionalmente. **Restablecer pesos** recupera las magnitudes originales. La vista muestra el resultado de referencia y el experimental, ambos sujetos a cobertura completa. La personalización dura mientras está abierto el panel.
+
+El radar completo está disponible en **32 de 183 perfiles**. El componente económico se puede calcular en **166**. En los perfiles parciales, consultá los componentes disponibles y el motivo de cada faltante en **Datos usados y procedencia**.
+
+### Comparación bilateral
+
+Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las coincidencias y exclusividades institucionales se calculan sobre los nombres registrados en ambas fichas.
+
+En **Relaciones directas y fuentes**, consultá los registros disponibles de historia, tratados, comercio, alianzas y disputas. La primera curaduría directa cubre Argentina–Brasil. Desde la vista podés abrir las dos fichas, sus exploradores de relaciones, el Atlas filtrado por país y la comparación estadística.
+
+Una categoría sin registros indica que falta evidencia en el catálogo. Las coincidencias institucionales describen las membresías registradas en cada ficha, con la fecha o calidad que indiquen sus fuentes.
 
 ### Consultas numéricas
+
+En los resultados de una búsqueda semántica, abrí **Editar filtros numéricos**. Podés agregar, cambiar o quitar condiciones, conservar las facetas de la consulta y volver a las condiciones originales. El editor admite comparaciones estrictas, inclusivas, exactas y por intervalo. Ingresá importes y población en unidades completas. Si el filtro queda sin resultados, el editor sigue disponible.
 
 Podés buscar «Países de Asia con población mayor que 20 millones y PBI entre 100 y 500 mil millones» o «PBI per cápita menor que 15000». Las etiquetas debajo del buscador muestran los filtros interpretados. Para corregirlos, editá el texto y ejecutá la búsqueda de nuevo. Las comparaciones `mayor que` y `menor que` son estrictas. `Entre` incluye ambos límites.
 

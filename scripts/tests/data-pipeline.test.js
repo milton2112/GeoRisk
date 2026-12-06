@@ -4,8 +4,17 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { EXTRA_SAFE_CONFLICT_RENAMES, EXTRA_CURATED_CONFLICT_DETAIL_FIXES } from "../lib/conflict-curation-extra.js";
 
 const { scripts } = JSON.parse(await fs.readFile(new URL("../../package.json", import.meta.url), "utf8"));
+const golab = EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Goląb"];
+assert.equal(golab, EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Gołąb"]);
+assert.equal(EXTRA_CURATED_CONFLICT_DETAIL_FIXES[golab].region, "Polonia");
+assert.equal(EXTRA_CURATED_CONFLICT_DETAIL_FIXES[golab].parent, "El Diluvio");
+const observedActive = JSON.parse(await fs.readFile(new URL("../../data/raw/military.json", import.meta.url), "utf8")).NZL;
+const nzProfile = JSON.parse(await fs.readFile(new URL("../../data/countries/NZL.json", import.meta.url), "utf8"));
+for (const key of ["active", "activeYear", "activeObservation"]) assert.deepEqual(nzProfile.military[key], observedActive[key]);
+assert.equal(nzProfile.military.reserve, undefined);
 for (const name of ["build:data", "fix:conflicts"]) {
   const commands = scripts[name].split(" && ");
   const compact = commands.indexOf("node scripts/compactStartupIndex.js");

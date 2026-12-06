@@ -221,6 +221,136 @@
     return (presets[preset] || []).filter(code => countriesData[code]);
   }
 
+  const bilateralEvidence = {
+    "ARG:BRA": [
+      ["history", "1985-11-30", "Declaración de Iguazú", "Iguaçu Declaration",
+        "Declaración conjunta sobre cooperación e integración", "Joint declaration on cooperation and integration",
+        "Itamaraty", "https://concordia.itamaraty.gov.br/acordo/3329?IdEnvolvido=19&page=22&tipoPesquisa=2"],
+      ["agreements", "1988-11-29", "Tratado de Integración, Cooperación y Desarrollo", "Treaty on Integration, Cooperation and Development",
+        "Tratado firmado en Buenos Aires y aprobado por la Ley 23.695", "Treaty signed in Buenos Aires and approved by Law 23.695",
+        "Argentina · Ley 23.695", "https://www.argentina.gob.ar/normativa/nacional/ley-23695-97/texto"],
+      ["trade", "2024", "Intercambio de bienes Argentina–Brasil", "Argentina–Brazil goods trade",
+        "Informe anual de exportaciones e importaciones de bienes. Fuente estadística: INDEC.", "Annual report on goods exports and imports. Statistical source: INDEC.",
+        "Cancillería argentina · CEI", "https://cancilleria.gob.ar/userfiles/ut/analisis_del_comercio_de_bienes_de_la_argentina_en_2024-engl-bilingue_0.pdf#page=19"]
+    ]
+  };
+
+  function buildBilateralMetrics(left, right) {
+    return [
+      ["general", "population", "Población", "Population", "personas", "people"],
+      ["economy", "gdp", "PBI nominal", "Nominal GDP", "US$ corrientes", "current US$"],
+      ["economy", "gdpPerCapita", "PBI per cápita", "GDP per capita", "US$ corrientes por persona", "current US$ per person"]
+    ].map(([section, field, es, en, unitEs, unitEn]) => {
+      const positive = value => Number.isFinite(value) && value > 0 ? value : null;
+      const a = positive(left?.[section]?.[field]);
+      const b = positive(right?.[section]?.[field]);
+      return { field, es, en, unitEs, unitEn, a, b, gap: a === null || b === null ? null : a - b };
+    });
+  }
+
+  function mountBilateral(root, options) {
+    const { countries, initial, language, loadCountry, compareOrganizations, escapeHtml: text, safeUrl,
+      formatNumber, openProfile, openAtlas, openStats, isCurrent } = options;
+    const en = language === "en";
+    const say = (es, english) => en ? english : es;
+    const entries = Object.entries(countries).filter(([, profile]) => profile?.name)
+      .sort((a, b) => a[1].name.localeCompare(b[1].name, language));
+    const names = new Map(entries.map(([code, profile]) => [code, profile.name]));
+    const select = (field, position) => `<label>${position}<select name="${field}">
+      <option value="">${say("Elegí un país", "Choose a country")}</option>
+      ${entries.map(([code, profile]) => `<option value="${text(code)}">${text(profile.name)}</option>`).join("")}</select></label>`;
+    root.innerHTML = `<form class="bilateral-controls">
+      ${select("left", say("Primer país", "First country"))}${select("right", say("Segundo país", "Second country"))}
+      <button class="panel-action-button" type="submit">${say("Consultar vínculos", "Review links")}</button>
+    </form><p data-bilateral-status role="status"></p><div data-bilateral-results></div>`;
+    const form = root.querySelector("form");
+    const status = root.querySelector("[data-bilateral-status]");
+    const output = root.querySelector("[data-bilateral-results]");
+    const noData = say("Sin dato", "Unknown");
+    const emptyRecord = say("Sin registros en la cobertura disponible.", "No records in the available coverage.");
+    const action = (type, code, title) => `<button type="button" class="panel-action-button" data-bilateral-action="${type}" data-code="${text(code)}">${text(title)}</button>`;
+    const list = records => records.length ? `<ul>${records.map(record => `<li>${text(record)}</li>`).join("")}</ul>` : `<p>${emptyRecord}</p>`;
+    let request = 0;
+    let displayed = null;
+    form.elements.left.value = names.has(initial[0]) ? initial[0] : "";
+    form.elements.right.value = names.has(initial[1]) ? initial[1] : "";
+    form.addEventListener("change", () => {
+      request++;
+      displayed = null;
+      status.textContent = "";
+      output.textContent = "";
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const codes = [form.elements.left.value, form.elements.right.value];
+      if (!codes.every(code => names.has(code)) || codes[0] === codes[1]) {
+        status.textContent = say("Elegí dos países distintos.", "Choose two different countries.");
+        return;
+      }
+      const ticket = ++request;
+      displayed = null;
+      output.textContent = "";
+      status.textContent = say("Cargando fichas…", "Loading profiles…");
+      const profiles = await Promise.all(codes.map(code => loadCountry(code).catch(() => null)));
+      if (ticket !== request || !isCurrent()) return;
+      displayed = codes;
+      const [left, right] = profiles;
+      const [a, b] = codes.map(code => names.get(code));
+      const organizations = compareOrganizations(left, right);
+      const key = [...codes].sort().join(":");
+      const records = Object.hasOwn(bilateralEvidence, key) ? bilateralEvidence[key] : [];
+      const categories = [
+        ["history", say("Vínculos históricos documentados", "Documented historical links")],
+        ["agreements", say("Acuerdos bilaterales", "Bilateral agreements")],
+        ["trade", say("Comercio documentado", "Documented trade")],
+        ["alliances", say("Alianzas formales", "Formal alliances")],
+        ["disputes", say("Disputas documentadas", "Documented disputes")]
+      ];
+      const metricValue = value => value === null ? noData : text(formatNumber(Math.round(value)));
+      status.textContent = organizations ? say("Comparación lista.", "Comparison ready.") :
+        say("Faltan fichas completas o registros de organizaciones. Podés reintentar.", "Full profiles or organization records are missing. You can retry.");
+      output.innerHTML = `<h3 tabindex="-1">${text(a)} · ${text(b)}</h3>
+        <p>${codes.map(code => action("profile", code, names.get(code))).join(" ")}
+        ${codes.map(code => action("relations", code, `${say("Relaciones", "Relations")} · ${names.get(code)}`)).join(" ")}
+        ${codes.map(code => action("atlas", code, `Atlas · ${names.get(code)}`)).join(" ")}
+        ${action("statistics", "", say("Comparador estadístico", "Statistical comparison"))}</p>
+        <h4>${say("Indicadores de las fichas", "Profile indicators")}</h4>
+        <p>${say("La diferencia resta el segundo país al primero. Las fechas pueden diferir o faltar.", "The gap subtracts the second country from the first. Observation dates can differ or be missing.")}</p>
+        <ul>${buildBilateralMetrics(left, right).map(row => `<li><strong>${say(row.es, row.en)}</strong> · ${say(row.unitEs, row.unitEn)}
+          <ul><li>${text(a)} · ${metricValue(row.a)}</li><li>${text(b)} · ${metricValue(row.b)}</li>
+          <li>${say("Diferencia", "Gap")} · ${metricValue(row.gap)}</li></ul></li>`).join("")}</ul>
+        <h4>${say("Organizaciones registradas", "Recorded organizations")}</h4>
+        <p>${say("La clasificación compara nombres en las fichas. La vigencia, las variantes de nombre y la cobertura pueden diferir.",
+          "The grouping compares profile names. Dates, name variants and coverage can differ.")}</p>
+        ${organizations ? [[say("Compartidas", "Shared"), organizations.shared],
+          [`${say("Solo", "Only")} ${a}`, organizations.leftOnly], [`${say("Solo", "Only")} ${b}`, organizations.rightOnly]]
+          .map(([title, rows]) => `<details><summary>${text(title)} · ${rows.length}</summary>${list(rows)}</details>`).join("") :
+          `<p>${emptyRecord}</p>`}
+        <h4>${say("Relaciones directas y fuentes", "Direct links and sources")}</h4>
+        ${categories.map(([category, title]) => {
+          const found = records.filter(row => row[0] === category);
+          return `<details${found.length ? " open" : ""}><summary>${text(title)} · ${found.length}</summary>
+            ${found.length ? `<ul>${found.map(([, date, es, english, contextEs, contextEn, source, url]) =>
+              `<li>${text(date)} · <strong>${text(say(es, english))}</strong><p>${text(say(contextEs, contextEn))}
+                <a href="${text(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text(source)}</a></p></li>`).join("")}</ul>` :
+              `<p>${emptyRecord}</p>`}</details>`;
+        }).join("")}
+        <p>${say("La cobertura bilateral curada es inicial. Consultá los enlaces para revisar el alcance y la vigencia de cada documento.",
+          "The curated bilateral coverage is preliminary. Follow the sources for each document’s scope and current status.")}</p>`;
+      output.querySelector("h3").focus();
+    });
+    output.addEventListener("click", event => {
+      const button = event.target.closest("[data-bilateral-action]");
+      if (!button || !displayed) return;
+      const { bilateralAction, code } = button.dataset;
+      if (bilateralAction === "statistics") openStats(displayed);
+      else if (!displayed.includes(code)) return;
+      else if (bilateralAction === "atlas") openAtlas(code);
+      else if (bilateralAction === "profile" || bilateralAction === "relations") openProfile(code, bilateralAction === "relations");
+    });
+    if (form.elements.left.value && form.elements.right.value && form.elements.left.value !== form.elements.right.value) form.requestSubmit();
+  }
+
   window.GeoRiskCompareUI = {
     buildCompareChips,
     buildLightCards,
@@ -229,6 +359,8 @@
     buildComparisonCsv,
     buildComparisonModel,
     buildProfessionalSections,
-    getPresetCountries
+    getPresetCountries,
+    buildBilateralMetrics,
+    mountBilateral
   };
 })();
