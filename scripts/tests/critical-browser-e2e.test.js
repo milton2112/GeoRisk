@@ -4411,6 +4411,12 @@ async function testPagesBuild(browser) {
         }
         assert.ok(requests.has("/GeoRisk/data/countries/series/ARG.json"));
         assert.ok(!requests.has("/GeoRisk/app-series-compare.js") && !requests.has("/GeoRisk/data/countries/series/BRA.json"));
+        assert.ok(![...requests].some(url => url.includes("/countries/trade/") || url.endsWith("/app-trade-ui.js")));
+        await test.page.locator("[data-load-country-trade]").click();
+        await test.page.locator("[data-trade-year]").selectOption("2024");
+        assert.match(await test.page.locator("[data-trade-selected]").textContent(), /2024.*Saldo de mercancías/);
+        assert.equal(await test.page.locator("[data-country-trade] tbody tr").count(), 11);
+        assert.equal([...requests].filter(url => url.includes("/countries/trade/")).length, 1);
         await closeCountryPanel(test.page);
         await test.page.evaluate(() => {
           compareSelection = ["ARG", "BRA", "CHL", "URY", "PRY"];
@@ -4466,6 +4472,21 @@ async function testPagesBuild(browser) {
         await test.page.locator("#product-modal-close").click();
         assert.equal(await test.page.evaluate(() => window.seriesCompareAborts), 5);
         assertHealthyPage(test.pageErrors, "Series comparison cancellation");
+        await test.page.evaluate(() => openCompareModal());
+        await test.page.locator("[data-open-trade-comparison]").click();
+        await comparison.locator('select[name="mode"]').selectOption("index");
+        await comparison.locator('select[name="indicator"]').selectOption("MERCH.BALANCE");
+        assert.equal(await comparison.locator('select[name="mode"]').inputValue(), "level");
+        assert.equal(await comparison.locator('option[value="index"]').isDisabled(), true);
+        assert.equal([...requests].filter(url => url.includes("/countries/trade/")).length, 5);
+        await test.page.locator("#product-modal-close").click();
+        await test.page.evaluate(() => openBilateralComparison(["BRA", "ARG"]));
+        await test.page.locator("[data-load-bilateral-trade]").click();
+        const bilateralTrade = test.page.locator("[data-bilateral-trade]");
+        await bilateralTrade.getByRole("heading", { name: /informante Argentina/ }).waitFor();
+        assert.match(await bilateralTrade.locator("tbody").textContent(), /18\.356\.845/);
+        assert.deepEqual(failures, []);
+        assertHealthyPage(test.pageErrors, "On-demand merchandise trade");
       } finally {
         await test.context.close();
       }

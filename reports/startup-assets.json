@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-04T20:48:20.265Z",
-  "startupBytes": 908557,
-  "startupHuman": "887 KB",
+  "generatedAt": "2026-12-06T21:07:54.365Z",
+  "startupBytes": 911774,
+  "startupHuman": "890 KB",
   "startupScope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
   "mapEngine": {
     "path": "vendor/cesium/engine.js",
@@ -9,16 +9,16 @@
     "human": "3.27 MB",
     "precached": false
   },
-  "appCoreAndEngineBytes": 4342215,
+  "appCoreAndEngineBytes": 4345432,
   "appCoreAndEngineHuman": "4.14 MB",
   "excludedStartupCosts": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size.",
-  "deferredBytes": 3849947,
+  "deferredBytes": 3852421,
   "deferredHuman": "3.67 MB",
   "estimatedRuntimeMemory": {
-    "countriesFullBytes": 13363757,
-    "countriesFullHuman": "12.74 MB",
-    "estimatedParsedBytes": 40091271,
-    "estimatedParsedHuman": "38.23 MB",
+    "countriesFullBytes": 13369563,
+    "countriesFullHuman": "12.75 MB",
+    "estimatedParsedBytes": 40108689,
+    "estimatedParsedHuman": "38.25 MB",
     "note": "Estimacion conservadora: JSON parseado puede ocupar alrededor de 3x el tamano del archivo en memoria."
   },
   "largestAssets": [
@@ -33,7 +33,7 @@
     {
       "path": "data/conflict_details.generated.json",
       "exists": true,
-      "bytes": 2679324,
+      "bytes": 2679348,
       "human": "2.56 MB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -41,8 +41,8 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 600811,
-      "human": "587 KB",
+      "bytes": 604168,
+      "human": "590 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
@@ -73,7 +73,7 @@
     {
       "path": "data/countries_index.json",
       "exists": true,
-      "bytes": 144240,
+      "bytes": 144100,
       "human": "141 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -89,8 +89,8 @@
     {
       "path": "app-country-panel.js",
       "exists": true,
-      "bytes": 53949,
-      "human": "53 KB",
+      "bytes": 55109,
+      "human": "54 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -131,8 +131,8 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 600811,
-      "human": "587 KB",
+      "bytes": 604168,
+      "human": "590 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
@@ -179,8 +179,8 @@
     {
       "path": "app-country-panel.js",
       "exists": true,
-      "bytes": 53949,
-      "human": "53 KB",
+      "bytes": 55109,
+      "human": "54 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -275,8 +275,8 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 21425,
-      "human": "21 KB",
+      "bytes": 22715,
+      "human": "22 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -339,7 +339,7 @@
     {
       "path": "data/countries_index.json",
       "exists": true,
-      "bytes": 144240,
+      "bytes": 144100,
       "human": "141 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -387,7 +387,7 @@
     {
       "path": "data/conflict_details.generated.json",
       "exists": true,
-      "bytes": 2679324,
+      "bytes": 2679348,
       "human": "2.56 MB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"

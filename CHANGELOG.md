@@ -8,6 +8,9 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- El ciclo 6B incorpora comercio de mercancías en Economía y en el comparador histórico de hasta cinco países. El importador conserva 3.796 observaciones WDI de 2015–2025. Los fragmentos, gráficos estáticos y tablas se cargan al consultar. El saldo requiere ambos flujos y admite valores absolutos y brechas. La vista bilateral Argentina–Brasil incorpora dos años desde la perspectiva argentina de INDEC. El núcleo local pasa de 908.557 a 911.774 bytes. Se reutiliza el gráfico del comparador y se mantiene el motor cartográfico existente.
+- Se curan 27 membresías vigentes de la Unión Europea por código de país y se distingue la pertenencia histórica del Reino Unido. La reconstrucción protege la campaña sudamericana de la batalla del Alto de la Alianza frente a la asignación homónima de la Segunda Guerra Mundial.
+
 - El ciclo 6A incorpora la comparación de hasta cinco series históricas con un gráfico de líneas y tabla, valores absolutos, variación interanual, crecimiento acumulado, índice base 100 y brechas con el primer país. Cada vista pide únicamente los fragmentos elegidos. Se cancelan las solicitudes pendientes al cerrar el panel. La descarga CSV incluye unidades y fuentes y reutiliza la exportación liviana existente.
 - Se incorpora esperanza de vida al nacer de World Development Indicators en 175 perfiles. Los valores se agregan a fragmentos bajo demanda. Se conservan los años faltantes y la procedencia original. El shell incorpora el acceso al comparador y el estilo de tabla, sin cargar el módulo, las series ni un motor gráfico al inicio.
 - El generador reproduce seis rótulos de conflictos ya presentes en la base curada. Una herramienta interna identifica diferencias del replay por país, identidad y campo. El replay queda aislado para revisar las 24 diferencias por archivo restantes sin sustituir la base curada.

@@ -54,10 +54,10 @@ export function lineSeriesPaths(rows, count) {
   return { low, high, paths };
 }
 
-export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv }) {
+export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv, trade }) {
   const en = language === "en";
   const l = (es, english) => en ? english : es;
-  const { indicators } = window.GeoRiskCountrySeries;
+  const indicators = trade?.tradeIndicators || window.GeoRiskCountrySeries.indicators;
   const metadata = [l("País", "Country"), "ISO3", l("Indicador", "Indicator"), l("Año", "Year"),
     l("Observación", "Observation"), l("Unidad original", "Original unit"), l("Modo", "Mode"), l("Resultado", "Result"),
     l("Unidad del resultado", "Result unit"), l("Año base", "Base year"), l("Referencia", "Reference"),
@@ -103,6 +103,9 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
   function render(changed) {
     const id = fields.indicator.value;
     const entries = entriesFor();
+    const isBalance = id === trade?.balanceIndicator;
+    for (const option of fields.mode.options) option.disabled = isBalance && !["level", "gap"].includes(option.value);
+    if (fields.mode.selectedOptions[0]?.disabled) fields.mode.value = "level";
     const mode = fields.mode.value;
     const usesBase = mode === "index" || mode === "cumulative";
     root.querySelector("[data-base-label]").hidden = !usesBase;
@@ -128,8 +131,9 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
       ? `${l("No hay un año base con valores distintos de cero para todos los países.", "No shared year has nonzero values for every country.")} ${extended}`
       : `${l("Años con datos de todos los países", "Years with data for every country")}: ${shared.length ? shared.join(", ") : l("ninguno", "none")}.`;
     const chart = fields.view.value === "table" ? null : lineSeriesPaths(rows, profiles.length);
-    const source = `https://data.worldbank.org/indicator/${id}`;
-    const providers = id === "SP.DYN.LE00.IN" ? "World Population Prospects (UN), NSOs, Eurostat" : null;
+    const source = `https://data.worldbank.org/indicator/${isBalance ? "TX.VAL.MRCH.CD.WT" : id}`;
+    const importsSource = isBalance ? "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT" : null;
+    const providers = trade ? "WTO · CC BY 4.0" : id === "SP.DYN.LE00.IN" ? "World Population Prospects (UN), NSOs, Eurostat" : null;
     const graph = chart ? `<figure class="series-comparison-chart"><svg viewBox="0 0 600 180" aria-hidden="true" focusable="false">${chart.paths.flatMap((segments, i) => segments.map(segment => segment.length === 1
       ? `<circle cx="${segment[0].split(" ")[0]}" cy="${segment[0].split(" ")[1]}" r="3" fill="${colors[i]}"/>`
       : `<polyline points="${segment.join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`)).join("")}</svg>
@@ -138,11 +142,12 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
       <thead><tr><th scope="col">${l("Año", "Year")}</th>${profiles.map(profile => `<th scope="col">${text(profile.name)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(({ year, comparison }) => `<tr><th scope="row">${year}</th>${comparison.map(value => `<td>${value === null ? l("Sin dato", "No data") : text(format.format(value))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     result.innerHTML = `${graph}${fields.view.value === "chart" ? `<details><summary>${l("Ver tabla de valores", "View value table")}</summary>${table}</details>` : table}
-      <p><a href="${source}" target="_blank" rel="noopener noreferrer">${sourceName}</a> · ${text(unit)}. ${l("Fechas de actualización", "Source update dates")}: ${profiles.map((profile, i) => `${text(profile.name)} ${entries[i]?.updated || "—"}`).join(" · ")}. ${providers ? text(providers) : ""}</p>
-      <p>${l("Los huecos se conservan. La variación interanual exige el año anterior. El acumulado y el índice usan un mismo año base para todos. El PBI en dólares corrientes mide variación nominal. La fuente puede incluir estimaciones.", "Gaps are preserved. Year-over-year change requires the previous year. Cumulative growth and the index use a shared base year. GDP in current dollars measures nominal change. The source may include estimates.")}</p>`;
+      <p><a href="${source}" target="_blank" rel="noopener noreferrer">${sourceName}</a>${importsSource ? ` · <a href="${importsSource}" target="_blank" rel="noopener noreferrer">${l("Importaciones", "Imports")}</a>` : ""} · ${text(unit)}. ${l("Fechas de actualización", "Source update dates")}: ${profiles.map((profile, i) => `${text(profile.name)} ${text(entries[i]?.updated || "—")}`).join(" · ")}. ${providers ? text(providers) : ""}</p>
+      <p>${trade ? l("Comercio de mercancías en valores nominales. La fuente puede incluir estimaciones. Los huecos se conservan.", "Merchandise trade in nominal values. The source may include estimates. Gaps are preserved.") : l("Los huecos se conservan. La variación interanual exige el año anterior. El acumulado y el índice usan un mismo año base para todos. El PBI en dólares corrientes mide variación nominal. La fuente puede incluir estimaciones.", "Gaps are preserved. Year-over-year change requires the previous year. Cumulative growth and the index use a shared base year. GDP in current dollars measures nominal change. The source may include estimates.")}
+      ${isBalance ? l("El saldo admite valores absolutos y brechas. Los porcentajes e índices quedan desactivados por los ceros y cambios de signo.", "Balances support absolute values and gaps. Percentages and indices are disabled because of zeros and sign changes.") : ""}</p>`;
     csvRows = [metadata, ...rows.flatMap(row => profiles.map((profile, i) => [profile.name, profile.code, id, row.year,
       row.observed[i], unit, modeLabels[mode], row.comparison[i], resultUnit, usesBase ? baseYear : null,
-      mode === "gap" ? profiles[0].code : null, entries[i] ? [source, providers].filter(Boolean).join(" · ") : null, entries[i]?.updated]))];
+      mode === "gap" ? profiles[0].code : null, entries[i] ? [source, importsSource, providers].filter(Boolean).join(" · ") : null, entries[i]?.updated]))];
     download.hidden = !rows.some(row => row.comparison.some(value => value !== null));
   }
 
@@ -158,4 +163,4 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
   fields.indicator.focus();
 }
 
-if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison };
+if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison, lineSeriesPaths };

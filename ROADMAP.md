@@ -12,7 +12,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 
 ## Ciclo 6
 
-El primer bloque reúne comparación de series, exportación estadística y reconciliación de la base curada. Los bloques siguientes dependen de la disponibilidad demostrada de datos comparables. 6B incorpora comercio y relaciones. 6C reutiliza las vistas para colecciones, informes y análisis local. Los experimentos del mapa y la cobertura estadística avanzan con tareas independientes en el backlog.
+6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y conserva su PR independiente en borrador. El primer bloque local de 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada. 6C queda planificado para colecciones, informes y análisis local. Los experimentos del mapa y la cobertura estadística avanzan con tareas independientes en el backlog.
 
 ## Prioridad alta
 

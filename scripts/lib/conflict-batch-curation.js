@@ -1,6 +1,8 @@
 import { cleanConflictLabel, normalizeConflictKey } from "./conflict-cleaning.js";
 
 const ACTIVE_THRESHOLD_YEAR = 2020;
+const PACIFIC_WWII = "Guerra del Pacifico de la Segunda Guerra Mundial";
+const SOUTH_AMERICAN_PACIFIC = "Guerra del Pacifico";
 
 const NAME_RENAMES = new Map([
   ["Allied bombings de Amsterdam-Noord", "Bombardeos aliados de Amsterdam-Noord"],
@@ -517,6 +519,13 @@ export function curateConflictEntry(entry = {}, context = {}) {
     && /^Conflicto regional de\b/i.test(inheritedParent)
     && !hasBattleName(renamedEntry);
   const baseEntry = { ...renamedEntry };
+  const year = getYear(baseEntry);
+  if (year >= 1879 && year <= 1884 &&
+    normalizeConflictKey(inheritedParent) === normalizeConflictKey(SOUTH_AMERICAN_PACIFIC) &&
+    normalizeConflictKey(baseEntry.campaign) === normalizeConflictKey(PACIFIC_WWII)) {
+    delete baseEntry.campaign;
+    if (baseEntry.scale === "mundial") delete baseEntry.scale;
+  }
   if (hasObsoleteGenericParent) {
     delete baseEntry.type;
   }

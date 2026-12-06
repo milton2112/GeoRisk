@@ -99,6 +99,7 @@ function createFallbackSearchCache() {
 
 const DEFERRED_UI_MODULES = {
   countrySeries: `./app-country-series.js?v=${APP_VERSION}`,
+  trade: `./app-trade-ui.js?v=${APP_VERSION}`,
   seriesCompare: `./app-series-compare.js?v=${APP_VERSION}`,
   historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
@@ -1164,10 +1165,12 @@ function closeProductModal() {
   document.getElementById("series-comparison")?.remove();
 }
 
-async function openSeriesComparison(codes) {
+async function openSeriesComparison(codes, compareTrade = false) {
   const language = currentLanguage;
   const en = language === "en";
-  openProductModal(en ? "Compare historical series" : "Comparar series históricas",
+  const title = compareTrade ? (en ? "Compare merchandise trade" : "Comparar comercio de mercancías")
+    : (en ? "Compare historical series" : "Comparar series históricas");
+  openProductModal(title,
     `<div id="series-comparison"><p role="status">${en ? "Loading series…" : "Cargando series…"}</p></div>`);
   const root = document.getElementById("series-comparison");
   if (!root) return;
@@ -1175,9 +1178,9 @@ async function openSeriesComparison(codes) {
   const { signal } = controller;
   cancelProductWork = () => controller.abort();
   const selected = [...new Set(codes)].filter(code => /^[A-Z]{3}$/.test(code) && Object.hasOwn(countriesData, code)).slice(0, 5);
-  const ready = await Promise.all(["seriesCompare", "countrySeries", "compare"].map(ensureDeferredUiModule));
+  const ready = await Promise.all(["seriesCompare", compareTrade ? "trade" : "countrySeries", "compare"].map(ensureDeferredUiModule));
   if (signal.aborted) return;
-  const retry = () => openSeriesComparison(selected);
+  const retry = () => openSeriesComparison(selected, compareTrade);
   if (!ready.every(Boolean) || !window.GeoRiskSeriesCompare) {
     root.innerHTML = `<p role="status">${en ? "Series unavailable." : "Series no disponibles."}</p><button type="button" class="panel-action-button">${en ? "Retry" : "Reintentar"}</button>`;
     const button = root.querySelector("button");
@@ -1185,21 +1188,24 @@ async function openSeriesComparison(codes) {
     button.focus();
     return;
   }
+  const trade = compareTrade ? window.GeoRiskTradeUi : null;
   const profiles = await Promise.all(selected.map(async code => {
     try {
-      const payload = await fetchCountryDataJson(`./data/countries/series/${code}.json?v=${APP_VERSION}`,
-        data => window.GeoRiskCountrySeries.isCountrySeries(data, code), 20000, signal);
-      return { code, name: countriesData[code].name, series: payload.series };
+      const group = trade ? "trade" : "series";
+      const validate = trade ? trade.isMerchandiseTrade : window.GeoRiskCountrySeries.isCountrySeries;
+      const payload = await fetchCountryDataJson(`./data/countries/${group}/${code}.json?v=${APP_VERSION}`,
+        data => validate(data, code), 20000, signal);
+      return { code, name: countriesData[code].name, series: trade ? trade.tradeAsSeries(payload) : payload.series };
     } catch {
       return { code, name: countriesData[code].name, series: [], failed: true };
     }
   }));
   if (signal.aborted) return;
   window.GeoRiskSeriesCompare.mountSeriesComparison(root, profiles, {
-    language, escapeHtml, retry, serializeCsv: compareUi.serializeComparisonCsv,
+    language, escapeHtml, retry, trade, serializeCsv: compareUi.serializeComparisonCsv,
     exportCsv: async content => {
       if (await ensureDeferredUiModule("exportShare") && !signal.aborted) {
-        exportShareUi.exportCsv(content, "georisk-series", { language });
+        exportShareUi.exportCsv(content, trade ? "georisk-merchandise" : "georisk-series", { language });
       }
     }
   });
@@ -1263,6 +1269,8 @@ async function openBilateralComparison(initial) {
     `<div id="bilateral-comparison"><p role="status">${en ? "Loading comparison…" : "Cargando comparación…"}</p></div>`);
   const root = document.getElementById("bilateral-comparison");
   const isCurrent = () => root?.isConnected && !document.getElementById("product-modal").hidden;
+  const controller = new AbortController();
+  cancelProductWork = () => controller.abort();
   const ready = await Promise.all(["compare", "countryPanel"].map(ensureDeferredUiModule));
   if (!isCurrent()) return;
   if (!ready.every(Boolean) || !compareUi.mountBilateral || !countryPanelUi.compareRecordedOrganizations) {
@@ -1275,6 +1283,16 @@ async function openBilateralComparison(initial) {
     countries: countriesData, initial, language: currentLanguage, loadCountry: loadCountryDetail,
     compareOrganizations: (a, b) => countryPanelUi.compareRecordedOrganizations(a, b, normalizeText),
     escapeHtml, safeUrl: getSafeConflictSourceUrl, formatNumber, isCurrent,
+    signal: controller.signal,
+    loadTrade: async (target, signal) => {
+      if (!await ensureDeferredUiModule("trade") || signal.aborted) return false;
+      const trade = window.GeoRiskTradeUi;
+      const payload = await fetchCountryDataJson(`./data/countries/trade/ARG-BRA.json?v=${APP_VERSION}`,
+        trade.isBilateralTrade, 20000, signal);
+      if (signal.aborted) return false;
+      trade.mountBilateralTrade(target, payload, currentLanguage, escapeHtml);
+      return true;
+    },
     openProfile: async (code, relations) => {
       closeProductModal();
       if (await openCountryByCode(code) && relations && currentPanelState.code === code) {
@@ -4853,6 +4871,7 @@ function openCountryModal() {
 
 function closeCountryModal() {
   countryPanelRenderToken += 1;
+  countryTradeRequest?.controller.abort();
   const modal = document.getElementById("country-modal");
   if (!modal || modal.hidden) {
     return;
@@ -6679,6 +6698,37 @@ async function showCountrySeries(button, code) {
   }
 }
 
+let countryTradeRequest = null;
+
+async function showCountryTrade(button, code) {
+  const root = button.closest("[data-country-trade]");
+  const status = root.querySelector("[data-trade-status]");
+  const language = currentLanguage;
+  const en = language === "en";
+  countryTradeRequest?.controller.abort();
+  const controller = new AbortController();
+  const request = { controller, root };
+  countryTradeRequest = request;
+  const isCurrent = () => !controller.signal.aborted && root.isConnected && currentPanelState.code === code;
+  button.disabled = true;
+  status.textContent = en ? "Loading merchandise trade…" : "Cargando comercio de mercancías…";
+  try {
+    const loaded = await Promise.all(["trade", "seriesCompare"].map(ensureDeferredUiModule));
+    if (!isCurrent()) return;
+    if (!loaded.every(Boolean)) throw new Error("Trade interface unavailable");
+    const trade = window.GeoRiskTradeUi;
+    const payload = await fetchCountryDataJson(`./data/countries/trade/${encodeURIComponent(code)}.json?v=${APP_VERSION}`,
+      data => trade.isMerchandiseTrade(data, code), 20000, controller.signal);
+    if (isCurrent()) trade.mountTrade(root, payload, language, escapeHtml, window.GeoRiskSeriesCompare.lineSeriesPaths);
+  } catch {
+    if (isCurrent()) status.textContent = en ? "Could not load merchandise trade. Try again." : "No se pudo cargar el comercio de mercancías. Volvé a intentar.";
+  } finally {
+    button.disabled = false;
+    if (countryTradeRequest === request) countryTradeRequest = null;
+    if (controller.signal.aborted) status.textContent = "";
+  }
+}
+
 async function renderCountry(country, fallbackName) {
   const renderToken = ++countryPanelRenderToken;
   const loadedModules = await Promise.all([
@@ -6894,6 +6944,8 @@ async function renderCountry(country, fallbackName) {
   });
   if (!seriesPreserved) {
     panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
+    panel.querySelector("[data-load-country-trade]")?.addEventListener("click", event => void showCountryTrade(event.currentTarget, countryCode));
+    if (countryTradeRequest && !countryTradeRequest.root.isConnected) countryTradeRequest.controller.abort();
   }
 
   countryPanelUi.bindRelationExplorer?.(panel, {
@@ -11249,6 +11301,7 @@ function openCompareModal() {
     </div>
     <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
     <button type="button" class="panel-action-button" data-open-series-comparison>${currentLanguage === "en" ? "Compare historical series" : "Comparar series históricas"}</button>
+    <button type="button" class="panel-action-button" data-open-trade-comparison>${currentLanguage === "en" ? "Compare merchandise trade" : "Comparar comercio de mercancías"}</button>
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
   const initial = compareSelection.slice(0, 2);
@@ -11260,6 +11313,11 @@ function openCompareModal() {
     const codes = compareSelection.slice(0, 5);
     closeCompareModal();
     void openSeriesComparison(codes);
+  });
+  body.querySelector("[data-open-trade-comparison]").addEventListener("click", () => {
+    const codes = compareSelection.slice(0, 5);
+    closeCompareModal();
+    void openSeriesComparison(codes, true);
   });
   modal.hidden = false;
   syncModalOpenState();

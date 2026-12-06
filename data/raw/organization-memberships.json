@@ -1,0 +1,25 @@
+[
+  {
+    "id": "EU",
+    "name": "Unión Europea",
+    "abbreviation": "UE",
+    "aliases": ["European Union", "EU", "UE"],
+    "establishedOn": "1993-11-01",
+    "verifiedOn": "2026-12-06",
+    "source": "https://european-union.europa.eu/principles-countries-history/eu-enlargement_en",
+    "rosterSource": "https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en",
+    "foundingSource": "https://european-union.europa.eu/principles-countries-history/principles-and-values/founding-agreements_en",
+    "bloc": "economicBlocs",
+    "periods": [
+      { "since": "1958-01-01", "codes": ["BEL", "DEU", "FRA", "ITA", "LUX", "NLD"] },
+      { "since": "1973-01-01", "codes": ["DNK", "IRL"] },
+      { "since": "1973-01-01", "codes": ["GBR"], "until": "2020-01-31", "source": "https://european-union.europa.eu/principles-countries-history/history-eu/2020-today_en" },
+      { "since": "1981-01-01", "codes": ["GRC"] },
+      { "since": "1986-01-01", "codes": ["ESP", "PRT"] },
+      { "since": "1995-01-01", "codes": ["AUT", "FIN", "SWE"] },
+      { "since": "2004-05-01", "codes": ["CYP", "CZE", "EST", "HUN", "LTU", "LVA", "MLT", "POL", "SVK", "SVN"] },
+      { "since": "2007-01-01", "codes": ["BGR", "ROU"] },
+      { "since": "2013-07-01", "codes": ["HRV"] }
+    ]
+  }
+]

@@ -90,6 +90,8 @@ Una categoría sin registros indica que falta evidencia en el catálogo. Las coi
 
 ### Comparar series históricas
 
+Para exportaciones, importaciones y saldo de mercancías, elegí **Comparar comercio de mercancías** en el comparador. Podés usar hasta cinco países, seleccionar el período 2015–2025, cambiar entre gráfico y tabla y descargar CSV. El saldo admite valores absolutos y brechas. Los porcentajes e índices del saldo quedan desactivados por los ceros y cambios de signo. WDI reporta dólares corrientes y la vista conserva los años sin observaciones.
+
 Agregá de dos a cinco países en el comparador y abrí **Comparar series históricas**. Elegí el indicador, el año inicial y final, y si querés ver el gráfico, la tabla o ambos. Podés consultar población, PBI nominal, PBI por persona y esperanza de vida al nacer. El panel enumera los años con datos para todos los países.
 
 **Variación interanual** compara con el año calendario anterior. **Crecimiento acumulado** mide el cambio porcentual desde el año base. **Índice base 100** expresa cada observación en relación con ese mismo año. Podés elegir otro año base de los que tienen valores distintos de cero para todos los países. Si el intervalo carece de un año común, ampliá las fechas, cambiá de indicador o volvé al comparador y ajustá el conjunto de países. **Diferencia con el primer país** resta el valor de ese país en cada año. Las variaciones del PBI en dólares corrientes son nominales.
@@ -204,6 +206,10 @@ Se cierra:
 ## Ficha del pais: como leerla mejor
 
 En **Economía → Ver series históricas** podés consultar población total, PBI nominal y PBI per cápita del Banco Mundial. Elegí todo el período disponible o los últimos 10 o 20 años y abrí la tabla para leer cada valor con teclado o lector de pantalla. La fecha que acompaña a la fuente corresponde a la actualización del archivo. Cada fila usa su propio año. Los huecos quedan visibles y los archivos no distinguen estimaciones por observación. [Población](https://data.worldbank.org/indicator/SP.POP.TOTL) · [PBI nominal](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) · [PBI per cápita](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+En **Economía → Comercio de mercancías** elegí un año para consultar exportaciones, importaciones y saldo. El gráfico y la tabla muestran la evolución y cobertura. En **Comparación bilateral**, elegí Argentina y Brasil en cualquier orden y abrí **Ver comercio de mercancías de INDEC**. La tabla distingue exportaciones FOB, importaciones CIF y el saldo publicado de 2024 y 2025. Las participaciones usan los totales argentinos del mismo período y alcance. La perspectiva brasileña queda pendiente.
+
+En **Relaciones → Organizaciones registradas**, la Unión Europea indica vigencia, fechas y fuente institucional. Para el Reino Unido, la ficha conserva la membresía histórica y distingue la integración anterior en la Comunidad Económica Europea.
 
 ### Simbolos
 

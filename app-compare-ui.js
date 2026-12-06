@@ -254,7 +254,7 @@
 
   function mountBilateral(root, options) {
     const { countries, initial, language, loadCountry, compareOrganizations, escapeHtml: text, safeUrl,
-      formatNumber, openProfile, openAtlas, openStats, isCurrent } = options;
+      formatNumber, openProfile, openAtlas, openStats, isCurrent, loadTrade, signal } = options;
     const en = language === "en";
     const say = (es, english) => en ? english : es;
     const entries = Object.entries(countries).filter(([, profile]) => profile?.name)
@@ -276,9 +276,11 @@
     const list = records => records.length ? `<ul>${records.map(record => `<li>${text(record)}</li>`).join("")}</ul>` : `<p>${emptyRecord}</p>`;
     let request = 0;
     let displayed = null;
+    let tradeRequest;
     form.elements.left.value = names.has(initial[0]) ? initial[0] : "";
     form.elements.right.value = names.has(initial[1]) ? initial[1] : "";
     form.addEventListener("change", () => {
+      tradeRequest?.abort();
       request++;
       displayed = null;
       status.textContent = "";
@@ -286,6 +288,7 @@
     });
     form.addEventListener("submit", async event => {
       event.preventDefault();
+      tradeRequest?.abort();
       const codes = [form.elements.left.value, form.elements.right.value];
       if (!codes.every(code => names.has(code)) || codes[0] === codes[1]) {
         status.textContent = say("Elegí dos países distintos.", "Choose two different countries.");
@@ -339,9 +342,28 @@
                 <a href="${text(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text(source)}</a></p></li>`).join("")}</ul>` :
               `<p>${emptyRecord}</p>`}</details>`;
         }).join("")}
+        ${key === "ARG:BRA" && loadTrade ? `<div data-bilateral-trade><button type="button" class="panel-action-button" data-load-bilateral-trade>${say("Ver comercio de mercancías de INDEC", "View INDEC merchandise trade")}</button><p role="status"></p></div>` : ""}
         <p>${say("La cobertura bilateral curada es inicial. Consultá los enlaces para revisar el alcance y la vigencia de cada documento.",
           "The curated bilateral coverage is preliminary. Follow the sources for each document’s scope and current status.")}</p>`;
       output.querySelector("h3").focus();
+    });
+    output.addEventListener("click", async event => {
+      const button = event.target.closest("[data-load-bilateral-trade]");
+      if (!button || signal?.aborted) return;
+      const host = button.closest("[data-bilateral-trade]");
+      const status = host.querySelector("[role=status]");
+      tradeRequest?.abort();
+      tradeRequest = new AbortController();
+      const owner = signal ? AbortSignal.any([signal, tradeRequest.signal]) : tradeRequest.signal;
+      button.disabled = true;
+      status.textContent = say("Cargando datos de INDEC…", "Loading INDEC data…");
+      try {
+        if (!await loadTrade(host, owner) && !owner.aborted) throw new Error("INDEC data unavailable");
+      } catch {
+        if (!owner.aborted) status.textContent = say("No se pudo cargar INDEC. Volvé a intentar.", "Could not load INDEC data. Try again.");
+      } finally {
+        button.disabled = false;
+      }
     });
     output.addEventListener("click", event => {
       const button = event.target.closest("[data-bilateral-action]");

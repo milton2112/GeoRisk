@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-02T22:09:02.221Z",
+  "generatedAt": "2026-12-06T21:07:53.143Z",
   "purpose": "Auditoria interna/tecnica para priorizar curaduria. No forma parte del shell de produccion.",
   "weightSummary": {
     "totalCountries": 183,
-    "fullBytes": 13363757,
-    "duplicatedCountryFilesBytes": 1562837,
+    "fullBytes": 13369563,
+    "duplicatedCountryFilesBytes": 1568643,
     "countryConflictShardBytes": 462343,
     "tooLargeCount": 0,
     "largest": [
       {
         "code": "GBR",
         "name": "Reino Unido",
-        "bytes": 25037,
-        "inlineBytes": 1381567,
+        "bytes": 25295,
+        "inlineBytes": 1381825,
         "tooLarge": false,
         "counts": {
           "cities": 5,
@@ -27,7 +27,7 @@
         "metrics": {
           "sectionBytes": {
             "military": 11613,
-            "politics": 9502,
+            "politics": 9760,
             "metadata": 1952,
             "general": 1018,
             "history": 395,
@@ -43,7 +43,7 @@
             },
             {
               "section": "politics",
-              "bytes": 9502
+              "bytes": 9760
             },
             {
               "section": "metadata",
@@ -113,8 +113,8 @@
       {
         "code": "POL",
         "name": "Polonia",
-        "bytes": 21397,
-        "inlineBytes": 345689,
+        "bytes": 21592,
+        "inlineBytes": 345884,
         "tooLarge": false,
         "counts": {
           "cities": 4,
@@ -129,7 +129,7 @@
         "metrics": {
           "sectionBytes": {
             "military": 10806,
-            "politics": 7383,
+            "politics": 7578,
             "metadata": 1913,
             "general": 684,
             "religion": 297,
@@ -145,7 +145,7 @@
             },
             {
               "section": "politics",
-              "bytes": 7383
+              "bytes": 7578
             },
             {
               "section": "metadata",
@@ -164,8 +164,8 @@
       {
         "code": "FRA",
         "name": "Francia",
-        "bytes": 21334,
-        "inlineBytes": 1031601,
+        "bytes": 21561,
+        "inlineBytes": 1031828,
         "tooLarge": false,
         "counts": {
           "cities": 5,
@@ -180,7 +180,7 @@
         "metrics": {
           "sectionBytes": {
             "military": 9654,
-            "politics": 7898,
+            "politics": 8125,
             "metadata": 1952,
             "general": 933,
             "history": 390,
@@ -196,7 +196,7 @@
             },
             {
               "section": "politics",
-              "bytes": 7898
+              "bytes": 8125
             },
             {
               "section": "metadata",
@@ -215,8 +215,8 @@
       {
         "code": "DEU",
         "name": "Alemania",
-        "bytes": 20739,
-        "inlineBytes": 193697,
+        "bytes": 20966,
+        "inlineBytes": 193924,
         "tooLarge": false,
         "counts": {
           "cities": 5,
@@ -231,7 +231,7 @@
         "metrics": {
           "sectionBytes": {
             "military": 8865,
-            "politics": 8058,
+            "politics": 8285,
             "metadata": 1952,
             "general": 992,
             "history": 349,
@@ -247,7 +247,7 @@
             },
             {
               "section": "politics",
-              "bytes": 8058
+              "bytes": 8285
             },
             {
               "section": "metadata",
@@ -468,6 +468,57 @@
         }
       },
       {
+        "code": "DNK",
+        "name": "Dinamarca",
+        "bytes": 17999,
+        "inlineBytes": 178795,
+        "tooLarge": false,
+        "counts": {
+          "cities": 4,
+          "capitals": 1,
+          "languages": 1,
+          "religionGroups": 4,
+          "organizations": 37,
+          "rivals": 47,
+          "conflicts": 47,
+          "timelineEvents": 0
+        },
+        "metrics": {
+          "sectionBytes": {
+            "military": 8414,
+            "politics": 6459,
+            "metadata": 1913,
+            "general": 677,
+            "religion": 231,
+            "economy": 101,
+            "history": 81,
+            "name": 11,
+            "continent": 8
+          },
+          "largestSections": [
+            {
+              "section": "military",
+              "bytes": 8414
+            },
+            {
+              "section": "politics",
+              "bytes": 6459
+            },
+            {
+              "section": "metadata",
+              "bytes": 1913
+            },
+            {
+              "section": "general",
+              "bytes": 677
+            }
+          ],
+          "conflictsBytes": 10277,
+          "conflictShardBytes": 10278,
+          "averageConflictBytes": 219
+        }
+      },
+      {
         "code": "CHN",
         "name": "República Popular China",
         "bytes": 17951,
@@ -519,105 +570,54 @@
         }
       },
       {
-        "code": "DNK",
-        "name": "Dinamarca",
-        "bytes": 17772,
-        "inlineBytes": 178568,
+        "code": "ITA",
+        "name": "Italia",
+        "bytes": 16051,
+        "inlineBytes": 85333,
         "tooLarge": false,
         "counts": {
           "cities": 4,
           "capitals": 1,
-          "languages": 1,
-          "religionGroups": 4,
-          "organizations": 37,
-          "rivals": 47,
-          "conflicts": 47,
-          "timelineEvents": 0
+          "languages": 5,
+          "religionGroups": 5,
+          "organizations": 77,
+          "rivals": 45,
+          "conflicts": 14,
+          "timelineEvents": 4
         },
         "metrics": {
           "sectionBytes": {
-            "military": 8414,
-            "politics": 6232,
-            "metadata": 1913,
-            "general": 677,
-            "religion": 231,
-            "economy": 101,
-            "history": 81,
-            "name": 11,
-            "continent": 8
-          },
-          "largestSections": [
-            {
-              "section": "military",
-              "bytes": 8414
-            },
-            {
-              "section": "politics",
-              "bytes": 6232
-            },
-            {
-              "section": "metadata",
-              "bytes": 1913
-            },
-            {
-              "section": "general",
-              "bytes": 677
-            }
-          ],
-          "conflictsBytes": 10277,
-          "conflictShardBytes": 10278,
-          "averageConflictBytes": 219
-        }
-      },
-      {
-        "code": "SWE",
-        "name": "Suecia",
-        "bytes": 15839,
-        "inlineBytes": 610423,
-        "tooLarge": false,
-        "counts": {
-          "cities": 5,
-          "capitals": 1,
-          "languages": 1,
-          "religionGroups": 4,
-          "organizations": 50,
-          "rivals": 7,
-          "conflicts": 152,
-          "timelineEvents": 0
-        },
-        "metrics": {
-          "sectionBytes": {
-            "military": 8143,
-            "politics": 4479,
-            "metadata": 1914,
-            "general": 777,
-            "religion": 229,
-            "economy": 101,
-            "history": 76,
+            "politics": 8916,
+            "military": 3399,
+            "metadata": 1936,
+            "general": 828,
+            "history": 448,
+            "religion": 305,
+            "economy": 99,
             "name": 8,
             "continent": 8
           },
           "largestSections": [
             {
-              "section": "military",
-              "bytes": 8143
+              "section": "politics",
+              "bytes": 8916
             },
             {
-              "section": "politics",
-              "bytes": 4479
+              "section": "military",
+              "bytes": 3399
             },
             {
               "section": "metadata",
-              "bytes": 1914
+              "bytes": 1936
             },
             {
               "section": "general",
-              "bytes": 777
+              "bytes": 828
             }
           ],
-          "conflictsBytes": 33850,
-          "conflictShardBytes": 33851,
-          "averageConflictBytes": 223
+          "conflictsBytes": 3282,
+          "conflictShardBytes": 0,
+          "averageConflictBytes": 234
         }
       }
     ]
