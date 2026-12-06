@@ -40,7 +40,7 @@ function harness() {
     fetch: async (url, options) => { calls.push({ url, options }); return response(profile()); },
     setTimeout(fn, ms) { const id = ++timerId; timers.set(id, { fn, ms }); return id; },
     clearTimeout(id) { timers.delete(id); },
-    countryPanelRenderToken: 0, currentPanelState: {}, currentLanguage: "es", appStore: null,
+    countryPanelRenderToken: 0, countryTradeRequest: null, currentPanelState: {}, currentLanguage: "es", appStore: null,
     ensureDeferredUiModule: async () => true, timelineConflictUi: {},
     getCountryCodeByObject: country => country.code,
     document: { getElementById: id => id === "country-modal" ? modal : panel },

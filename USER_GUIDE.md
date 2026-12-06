@@ -82,7 +82,7 @@ El radar completo está disponible en **32 de 183 perfiles**. El componente econ
 
 ### Comparación bilateral
 
-Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las coincidencias y exclusividades institucionales se calculan sobre los nombres registrados en ambas fichas.
+Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las membresías verificadas se cruzan por identificador y vigencia. Los demás registros se cruzan por el nombre de cada organización.
 
 En **Relaciones directas y fuentes**, consultá los registros disponibles de historia, tratados, comercio, alianzas y disputas. La primera curaduría directa cubre Argentina–Brasil. Desde la vista podés abrir las dos fichas, sus exploradores de relaciones, el Atlas filtrado por país y la comparación estadística.
 

@@ -18,6 +18,7 @@ function harness() {
   const profiles = Object.fromEntries(["ARG", "ESP"].map(code => [code, { code, name: code, general: {}, military: {} }]));
   const state = {
     countryPanelRenderToken: 0,
+    countryTradeRequest: null,
     currentPanelState: { type: "country", code: "ARG", countryLoadedSections: ["country-section-general", "country-section-military"] },
     countriesData: profiles, currentLanguage: "es", countryPanelUi: {}, timelineConflictUi: {},
     appStore: { setState: () => effects.push("store") },
@@ -56,6 +57,15 @@ function harness() {
     country: () => state.renderCountry(profiles.ESP, "ESP")
   };
   return { state, panel, modal, effects, actions };
+}
+
+{
+  const { state, modal, actions } = harness();
+  const controller = new AbortController();
+  state.countryTradeRequest = { controller };
+  actions.close();
+  assert.equal(controller.signal.aborted, true, "closing the country panel cancels the trade request");
+  assert.equal(modal.hidden, true);
 }
 
 for (const type of ["continent", "religion", "group", "empty", "close", "country"]) {

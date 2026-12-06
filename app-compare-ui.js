@@ -327,8 +327,8 @@
           <ul><li>${text(a)} · ${metricValue(row.a)}</li><li>${text(b)} · ${metricValue(row.b)}</li>
           <li>${say("Diferencia", "Gap")} · ${metricValue(row.gap)}</li></ul></li>`).join("")}</ul>
         <h4>${say("Organizaciones registradas", "Recorded organizations")}</h4>
-        <p>${say("La clasificación compara nombres en las fichas. La vigencia, las variantes de nombre y la cobertura pueden diferir.",
-          "The grouping compares profile names. Dates, name variants and coverage can differ.")}</p>
+        <p>${say("Las membresías verificadas se cruzan por identificador y vigencia. Los demás registros usan el nombre de la ficha.",
+          "Verified memberships are matched by identifier and current status. Other records use the name in the profile.")}</p>
         ${organizations ? [[say("Compartidas", "Shared"), organizations.shared],
           [`${say("Solo", "Only")} ${a}`, organizations.leftOnly], [`${say("Solo", "Only")} ${b}`, organizations.rightOnly]]
           .map(([title, rows]) => `<details><summary>${text(title)} · ${rows.length}</summary>${list(rows)}</details>`).join("") :
