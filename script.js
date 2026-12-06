@@ -6938,15 +6938,19 @@ async function renderCountry(country, fallbackName) {
     }
   });
 
+  const previousTrade = panel.querySelector("[data-country-trade]");
   const seriesPreserved = countryPanelUi.replaceProfileContent(panel, profileHtml, {
     preserveNavigationFocus: sameOpenProfile,
     preserveSeries
   });
   if (!seriesPreserved) {
     panel.querySelector("[data-load-country-series]")?.addEventListener("click", event => void showCountrySeries(event.currentTarget, countryCode));
-    panel.querySelector("[data-load-country-trade]")?.addEventListener("click", event => void showCountryTrade(event.currentTarget, countryCode));
-    if (countryTradeRequest && !countryTradeRequest.root.isConnected) countryTradeRequest.controller.abort();
   }
+  const tradeRoot = panel.querySelector("[data-country-trade]");
+  if (tradeRoot && tradeRoot !== previousTrade) {
+    tradeRoot.querySelector("[data-load-country-trade]")?.addEventListener("click", event => void showCountryTrade(event.currentTarget, countryCode));
+  }
+  if (countryTradeRequest && !countryTradeRequest.root.isConnected) countryTradeRequest.controller.abort();
 
   countryPanelUi.bindRelationExplorer?.(panel, {
     language: currentLanguage,

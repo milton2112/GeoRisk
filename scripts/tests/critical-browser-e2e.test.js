@@ -4477,7 +4477,7 @@ async function testPagesBuild(browser) {
         await comparison.locator('select[name="mode"]').selectOption("index");
         await comparison.locator('select[name="indicator"]').selectOption("MERCH.BALANCE");
         assert.equal(await comparison.locator('select[name="mode"]').inputValue(), "level");
-        assert.equal(await comparison.locator('option[value="index"]').isDisabled(), true);
+        assert.equal(await comparison.locator('select[name="mode"] option[value="index"]').evaluate(option => option.disabled), true);
         assert.equal([...requests].filter(url => url.includes("/countries/trade/")).length, 5);
         await test.page.locator("#product-modal-close").click();
         await test.page.evaluate(() => openBilateralComparison(["BRA", "ARG"]));

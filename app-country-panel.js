@@ -68,11 +68,19 @@ function replaceProfileContent(panel, html, { preserveNavigationFocus = false, p
   const seriesButton = existingSeries?.querySelector("[data-load-country-series]");
   const keepSeries = existingSeries && (!seriesButton || seriesButton.disabled);
   const focusInSeries = keepSeries && focused && existingSeries.contains(focused);
+  const existingTrade = preserveSeries ? panel.querySelector("[data-country-trade]") : null;
+  const tradeButton = existingTrade?.querySelector("[data-load-country-trade]");
+  const keepTrade = existingTrade && (!tradeButton || tradeButton.disabled);
   panel.innerHTML = html;
   const placeholder = keepSeries ? panel.querySelector("[data-country-series]") : null;
   if (placeholder) {
     placeholder.replaceWith(existingSeries);
     if (focusInSeries) focused.focus({ preventScroll: true });
+  }
+  const tradePlaceholder = keepTrade ? panel.querySelector("[data-country-trade]") : null;
+  if (tradePlaceholder) {
+    tradePlaceholder.replaceWith(existingTrade);
+    if (focused && existingTrade.contains(focused)) focused.focus({ preventScroll: true });
   }
   if (section) {
     const replacement = [...panel.querySelectorAll("[data-country-nav]")]
