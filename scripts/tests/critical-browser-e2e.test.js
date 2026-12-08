@@ -2206,19 +2206,27 @@ async function testRequiredStartupData(browser, baseUrl) {
     });
     try {
       await failed.page.locator("#fatal-error-banner").waitFor({ state: "visible", timeout: APP_TIMEOUT_MS });
-      assert.equal(await failed.page.locator("#map-search-input").isVisible(), false, fixture.name);
       assert.equal(await failed.page.locator("#startup-status").isVisible(), false);
       assert.equal(await failed.page.evaluate(() => bootMetrics.completedAt), 0);
       assert.doesNotMatch(await failed.page.locator("#fatal-error-banner").innerText(), /\.json|\?v=/, "el aviso debe explicar el fallo sin mostrar rutas internas");
       assert.equal(await failed.page.locator("#fatal-error-banner").evaluate(element => element.scrollWidth <= element.clientWidth), true);
       assert.ok(!requests.some(url => /countries_full|conflict_details\.generated/.test(url)), "un fallo no habilita monolitos pesados");
+      if (fixture.name.startsWith("geometry")) {
+        await failed.page.locator("body.workspace-lite #map-search-input").waitFor();
+        assert.equal(await failed.page.locator("#map-mode-toggle").isVisible(), false, "la consulta liviana no reactiva el mapa");
+        await submitSearch(failed.page, "Argentina");
+        await waitForCountryPanel(failed.page, "Argentina");
+        await closeCountryPanel(failed.page);
+      } else {
+        assert.equal(await failed.page.locator("#map-search-input").isVisible(), false, fixture.name);
+      }
       await failed.page.screenshot({ path: "tmp/startup-failed-" + fixture.name + "-mobile.png" });
       if (fixture.timeout) {
         assert.match(await failed.page.locator("#fatal-error-banner").innerText(), /tardando demasiado/);
         releaseLate();
         await failed.page.waitForFunction(() => bootMetrics.steps.loadData?.end);
         assert.equal(await failed.page.evaluate(() => bootMetrics.completedAt), 0, "una llegada tardia no habilita una interfaz ya fallida");
-        assert.equal(await failed.page.locator("#map-search-input").isVisible(), false);
+        assert.equal(await failed.page.locator("#map-mode-toggle").isVisible(), false);
       }
       await failed.page.unroute(fixture.pattern);
       await failed.page.locator("#fatal-error-banner a").click();
@@ -4513,6 +4521,12 @@ async function testPagesBuild(browser) {
         assert.equal(await page.evaluate(() => currentPanelState.code), "ARG");
         assert.deepEqual(await page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
         assert.equal(await page.locator("#workspace-nav").evaluate(nav => nav.scrollWidth <= nav.clientWidth), true);
+        if (viewport === MOBILE_VIEWPORT) {
+          await page.setViewportSize({ ...viewport, width: 320 });
+          assert.equal(await page.locator("#workspace-nav").evaluate(nav => nav.scrollWidth <= nav.clientWidth), true,
+            "the full navigation and disclosure must fit at 320 CSS px");
+          await page.setViewportSize(viewport);
+        }
 
         requests.clear();
         await menu.press("Enter");

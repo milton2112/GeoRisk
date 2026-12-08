@@ -15570,11 +15570,15 @@ async function startDataWorkspace() {
   if (viewer) viewer.useDefaultRenderLoop = false;
   setStartupStatus(en ? "Preparing the data workspace." : "Preparando la consulta sin mapa.");
   try {
-    await loadData().catch(() => {
+    const indexReady = await loadData().then(() => true, () => false);
+    if (!indexReady) {
       if (document.getElementById("fatal-error-banner")?.hidden) showFatalError(en
         ? "The country index is unavailable. Reload when you have a connection."
         : "El índice de países no está disponible. Recargá cuando tengas conexión.");
-    });
+      if (window.GeoRiskDataOnly) addResearchAction(document.getElementById("fatal-error-banner"), () => openResearch(),
+        en ? "Open local research" : "Abrir investigaciones locales");
+      return;
+    }
     await setupWorkspaceUi(false);
     document.body.classList.add("workspace-lite");
     document.getElementById("workspace-map")?.removeAttribute("aria-current");
