@@ -4520,11 +4520,17 @@ async function testPagesBuild(browser) {
         await page.locator("#workspace-map").press("Enter");
         assert.equal(await page.evaluate(() => currentPanelState.code), "ARG");
         assert.deepEqual(await page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
-        assert.equal(await page.locator("#workspace-nav").evaluate(nav => nav.scrollWidth <= nav.clientWidth), true);
+        const navWidths = () => page.locator("#workspace-nav").evaluate(nav => ({
+          scroll: nav.scrollWidth, available: nav.clientWidth,
+          actions: [...nav.querySelectorAll(":scope > button, :scope > details > summary")].map(item => [item.id, item.clientWidth, item.scrollWidth])
+        }));
+        const sizes = await navWidths();
+        assert.ok(sizes.scroll <= sizes.available && sizes.actions.every(([, available, scroll]) => scroll <= available), JSON.stringify(sizes));
         if (viewport === MOBILE_VIEWPORT) {
           await page.setViewportSize({ ...viewport, width: 320 });
-          assert.equal(await page.locator("#workspace-nav").evaluate(nav => nav.scrollWidth <= nav.clientWidth), true,
-            "the full navigation and disclosure must fit at 320 CSS px");
+          const narrow = await navWidths();
+          assert.ok(narrow.scroll <= narrow.available && narrow.actions.every(([, available, scroll]) => scroll <= available),
+            "the full navigation and disclosure must fit at 320 CSS px: " + JSON.stringify(narrow));
           await page.setViewportSize(viewport);
         }
 
