@@ -14,7 +14,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 
 6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y conserva su PR independiente en borrador. 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada.
 
-6C.1 añade la biblioteca local de investigaciones y pasó los gates Windows y Chromium Linux. 6C.2 incorpora informes con vista previa, PDF, CSV y JSON, el panel personalizado y filtros guardados del Atlas. El ciclo 6.5 reúne estos cambios con 6A y 6B en [GeoRisk 1.9.0](RELEASE_NOTES_v1.9.0.md). El registro de progreso documenta la validación y la publicación. Los enlaces públicos, los experimentos del mapa y la cobertura estadística conservan su seguimiento en el backlog.
+6C.1 añade la biblioteca local de investigaciones y pasó los gates Windows y Chromium Linux. 6C.2 incorpora informes con vista previa, PDF, CSV y JSON, el panel personalizado y filtros guardados del Atlas. El ciclo 6.5 reúne estos cambios con 6A y 6B en [GeoRisk 1.9.0](RELEASE_NOTES_v1.9.0.md), publicado en [GitHub Pages](https://milton2112.github.io/GeoRisk/) y etiquetado en `be79c8f8`. El ciclo 7 parte de esta base y conserva el seguimiento de enlaces públicos, rendimiento del mapa y cobertura estadística en el backlog. El [registro de progreso](DEVELOPMENT_PROGRESS.md#ciclo-65--consolidación-de-georisk-190) conserva la evidencia de la publicación.
 
 ## Prioridad alta
 
