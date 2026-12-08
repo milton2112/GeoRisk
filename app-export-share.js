@@ -273,16 +273,24 @@ async function exportNode(node, filename, format, context = {}) {
   }
 }
 
-function exportCsv(content, filename, context = {}) {
-  const url = URL.createObjectURL(new Blob(["\ufeff", content], { type: "text/csv;charset=utf-8" }));
+function downloadFile(parts, type, extension, filename, context) {
+  const url = URL.createObjectURL(new Blob(parts, { type }));
   try {
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${buildExportFilename(filename, context)}.csv`;
+    link.download = `${buildExportFilename(filename, context)}.${extension}`;
     link.click();
   } finally {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+}
+
+function exportCsv(content, filename, context = {}) {
+  downloadFile(["\ufeff", content], "text/csv;charset=utf-8", "csv", filename, context);
+}
+
+function exportJson(content, filename, context = {}) {
+  downloadFile([content], "application/json;charset=utf-8", "json", filename, context);
 }
 
 async function exportNodeAsImage(node, filename, context = {}) {
@@ -326,6 +334,7 @@ async function shareText(title, text, context = {}) {
 
 window.GeoRiskExportShare = {
   exportCsv,
+  exportJson,
   ensureExportLibraries,
   exportNodeAsImage,
   exportNodeAsPdf,

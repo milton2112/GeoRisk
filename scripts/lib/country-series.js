@@ -7,27 +7,30 @@ import { writeJsonIfChanged } from "./resilient-fs.js";
 const inputs = [
   ["population.csv", "SP.POP.TOTL"],
   ["worldbank_gdp.csv", "NY.GDP.MKTP.CD"],
-  ["gdp_per_capita.csv", "NY.GDP.PCAP.CD"]
+  ["gdp_per_capita.csv", "NY.GDP.PCAP.CD"],
+  ["life_expectancy.csv", "SP.DYN.LE00.IN"]
 ];
 
-export async function readWdiIndicator(file, indicator, allowedCodes) {
+export async function readWdiIndicator(file, indicator, allowedCodes, { allowZero = false } = {}) {
   const bytes = await fs.readFile(file);
   const header = bytes.toString("utf8", 0, 1024);
   const updated = /^"Last Updated Date","(\d{4}-\d{2}-\d{2})"/m.exec(header)?.[1];
   if (!updated || !header.includes('"Data Source","World Development Indicators"')) throw new Error(`Unexpected WDI metadata: ${file}`);
   const countries = new Map();
+  const seen = new Set();
   const rows = Readable.from([bytes]).pipe(csvParser({ skipLines: 4 }));
   for await (const row of rows) {
     const code = row["Country Code"];
     if (row["Indicator Code"] !== indicator || !allowedCodes.has(code)) continue;
-    if (countries.has(code)) throw new Error(`Duplicate series ${indicator}/${code}`);
+    if (seen.has(code)) throw new Error(`Duplicate series ${indicator}/${code}`);
+    seen.add(code);
     const points = Object.keys(row).filter(key => /^\d{4}$/.test(key))
       .sort().flatMap(year => {
         const raw = row[year]?.trim();
         if (!raw) return [];
         const value = Number(raw);
         if (!Number.isFinite(value) || value < 0) throw new Error(`Invalid ${indicator}/${code}/${year}`);
-        return value > 0 ? [[Number(year), value]] : [];
+        return allowZero || value > 0 ? [[Number(year), value]] : [];
       });
     if (points.length) countries.set(code, { indicator, updated, points });
   }
@@ -60,8 +63,9 @@ function auditProfile(country, series) {
 }
 
 function compareLatestSharedObservation(series) {
-  if (series.length !== 3) return null;
-  const [population, gdp, perCapita] = series.map(item => new Map(item.points));
+  const entries = inputs.slice(0, 3).map(([, indicator]) => series.find(item => item.indicator === indicator));
+  if (entries.some(entry => !entry)) return null;
+  const [population, gdp, perCapita] = entries.map(item => new Map(item.points));
   for (const [year, value] of [...perCapita].reverse()) {
     if (!population.has(year) || !gdp.has(year)) continue;
     const difference = Math.abs(gdp.get(year) / population.get(year) - value) / value;

@@ -31,7 +31,8 @@ Ejemplos:
 
 ## Historial reciente
 
-- `v1.8.0` · candidata que reúne los bloques 5A, 5B y 5C. [Notas de lanzamiento](RELEASE_NOTES_v1.8.0.md) · [Guía de usuario](USER_GUIDE.md)
+- `v1.9.0` · comparación histórica y comercial, investigaciones locales e informes. [Notas de lanzamiento](RELEASE_NOTES_v1.9.0.md) · [Guía de usuario](USER_GUIDE.md)
+- `v1.8.0` · consolidación de los bloques 5A, 5B y 5C. [Notas de lanzamiento](RELEASE_NOTES_v1.8.0.md)
 - `v1.7.0` · versión estable publicada. [Notas de lanzamiento](RELEASE_NOTES_v1.7.0.md)
 - `v1.4.0`
   - curaduría fuerte del dataset y validación automática

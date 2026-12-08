@@ -4,7 +4,7 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 1.8.0. Para probar las funciones de la versión, abrí el editor de filtros desde una búsqueda, recorré períodos consecutivos en el Atlas o compará dos países desde **Relaciones**. Los accesos y los límites de cada vista se detallan abajo.
+Esta guía cubre GeoRisk 1.9.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Los accesos y los límites de cada vista se detallan abajo.
 
 Incluye:
 
@@ -20,6 +20,24 @@ Incluye:
 - salud del dataset y trazabilidad.
 
 ## Formas recomendadas de usarlo
+
+### Espacio de investigación
+
+1. Abrí **Investigación** desde las herramientas del mapa. En móvil, desplegá primero **Capas**. Poné un título a la investigación y creá una colección.
+2. Agregá países, territorios o indicadores desde la colección. Usá **Guardar en investigación** en el Atlas, las fichas y los comparadores para traer la referencia o la configuración que estás consultando. Volvé a la colección y elegí **Agregar referencia de la vista** cuando corresponda.
+3. Seleccioná de dos a cinco países y pulsá **Comparar países elegidos**. Abrí Series o Comercio según lo que quieras comparar. Al guardar, se conserva el orden de países, el indicador, el período y las opciones de la vista. Podés dedicar una nota a la investigación, a una referencia o a una comparación guardada.
+4. Volvé a **Investigación** para recuperar las colecciones, notas y comparaciones en el mismo navegador. Si una referencia se retiró o precisa datos todavía ausentes de la caché, el espacio avisa y conserva la referencia guardada.
+5. Usá **Exportar JSON** para guardar una copia. Marcá **Incluir notas privadas en el archivo** solo si querés que sus destinatarios puedan leerlas. Al importar, revisá la vista previa y creá una copia o confirmá el reemplazo de la investigación seleccionada. Para borrar, abrí **Duplicar o eliminar** y confirmá la operación.
+
+El almacenamiento admite hasta 20 investigaciones, 12 colecciones por investigación, 80 referencias por colección, y hasta 40 comparaciones y 80 notas por investigación. La biblioteca completa y cada archivo de intercambio tienen un límite de 384 KiB. El navegador puede aplicar una cuota menor. Los datos se guardan por perfil y origen del navegador. Si borrás el almacenamiento del sitio, también se borran las investigaciones. Para trabajar sin red, abrí el espacio y consultá las vistas necesarias con conexión antes de salir. Si el motor del mapa no arranca, usá **Investigación sin mapa** desde el aviso. **Recargar** permite reintentar el arranque cartográfico.
+
+### Informes personalizados
+
+1. En **Atlas histórico**, aplicá los filtros elegidos y usá **Guardar filtros en investigación** para conservar un contexto. En la investigación, abrí **Crear informe**.
+2. Seleccioná una colección, hasta cinco países y los contextos que querés reutilizar. Indicá los años, los indicadores y las secciones. Podés mover las secciones y elegir tablas o gráficos. Si la vista supera 1.800 filas, reducí el período o la selección.
+3. Pulsá **Previsualizar informe**. El documento muestra las fuentes, el corte disponible y los datos faltantes. Para incluir notas privadas o escenarios experimentales, marcá la opción correspondiente y generá una nueva vista previa.
+4. Elegí **Imprimir o guardar PDF** y seleccioná **Guardar como PDF** en el navegador, o usá **Exportar datos CSV**. **Guardar configuración del informe** conserva las opciones de hasta 20 informes por investigación. **Exportar configuración JSON** guarda las opciones y las referencias, que podés cargar en el editor mediante **Importar configuración JSON**. Las referencias locales necesitan estar disponibles en la investigación de destino.
+5. En **Panel personalizado**, seleccioná un atajo y pulsá **Fijar**. Podés fijar hasta 16 accesos por investigación. Los informes guardados recalculan los valores al generar una vista previa. Conservá el PDF y el CSV si precisás mantener una copia de los resultados de una fecha determinada.
 
 ### 1. Explorar rapido
 
@@ -82,11 +100,21 @@ El radar completo está disponible en **32 de 183 perfiles**. El componente econ
 
 ### Comparación bilateral
 
-Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las coincidencias y exclusividades institucionales se calculan sobre los nombres registrados en ambas fichas.
+Desde la comparación estadística, abrí **Comparación bilateral**. También podés elegir un segundo país en la sección **Relaciones** de una ficha y abrirla desde ahí. La vista compara población, PBI y PBI per cápita. La diferencia resta el segundo país al primero. Las membresías verificadas se cruzan por identificador y vigencia. Los demás registros se cruzan por el nombre de cada organización.
 
 En **Relaciones directas y fuentes**, consultá los registros disponibles de historia, tratados, comercio, alianzas y disputas. La primera curaduría directa cubre Argentina–Brasil. Desde la vista podés abrir las dos fichas, sus exploradores de relaciones, el Atlas filtrado por país y la comparación estadística.
 
 Una categoría sin registros indica que falta evidencia en el catálogo. Las coincidencias institucionales describen las membresías registradas en cada ficha, con la fecha o calidad que indiquen sus fuentes.
+
+### Comparar series históricas
+
+Para exportaciones, importaciones y saldo de mercancías, elegí **Comparar comercio de mercancías** en el comparador. Podés usar hasta cinco países, seleccionar el período 2015–2025, cambiar entre gráfico y tabla y descargar CSV. El saldo admite valores absolutos y brechas. Los porcentajes e índices del saldo quedan desactivados por los ceros y cambios de signo. WDI reporta dólares corrientes y la vista conserva los años sin observaciones.
+
+Agregá de dos a cinco países en el comparador y abrí **Comparar series históricas**. Elegí el indicador, el año inicial y final, y si querés ver el gráfico, la tabla o ambos. Podés consultar población, PBI nominal, PBI por persona y esperanza de vida al nacer. El panel enumera los años con datos para todos los países.
+
+**Variación interanual** compara con el año calendario anterior. **Crecimiento acumulado** mide el cambio porcentual desde el año base. **Índice base 100** expresa cada observación en relación con ese mismo año. Podés elegir otro año base de los que tienen valores distintos de cero para todos los países. Si el intervalo carece de un año común, ampliá las fechas, cambiá de indicador o volvé al comparador y ajustá el conjunto de países. **Diferencia con el primer país** resta el valor de ese país en cada año. Las variaciones del PBI en dólares corrientes son nominales.
+
+**Descargar CSV de series** incluye los datos observados, los valores calculados, las unidades, el año de referencia y las fuentes. Los años sin observación quedan vacíos. Las series y el comparador se guardan en caché al consultarlos y su disponibilidad offline depende de los recursos ya guardados.
 
 ### Consultas numéricas
 
@@ -196,6 +224,10 @@ Se cierra:
 ## Ficha del pais: como leerla mejor
 
 En **Economía → Ver series históricas** podés consultar población total, PBI nominal y PBI per cápita del Banco Mundial. Elegí todo el período disponible o los últimos 10 o 20 años y abrí la tabla para leer cada valor con teclado o lector de pantalla. La fecha que acompaña a la fuente corresponde a la actualización del archivo. Cada fila usa su propio año. Los huecos quedan visibles y los archivos no distinguen estimaciones por observación. [Población](https://data.worldbank.org/indicator/SP.POP.TOTL) · [PBI nominal](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD) · [PBI per cápita](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) · [Licencia CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+En **Economía → Comercio de mercancías** elegí un año para consultar exportaciones, importaciones y saldo. El gráfico y la tabla muestran la evolución y cobertura. En **Comparación bilateral**, elegí Argentina y Brasil en cualquier orden y abrí **Ver comercio de mercancías de INDEC**. La tabla distingue exportaciones FOB, importaciones CIF y el saldo publicado de 2024 y 2025. Las participaciones usan los totales argentinos del mismo período y alcance. La perspectiva brasileña queda pendiente.
+
+En **Relaciones → Organizaciones registradas**, la Unión Europea indica vigencia, fechas y fuente institucional. Para el Reino Unido, la ficha conserva la membresía histórica y distingue la integración anterior en la Comunidad Económica Europea.
 
 ### Simbolos
 

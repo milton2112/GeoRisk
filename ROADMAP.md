@@ -10,6 +10,12 @@ El ciclo 3 incorporó workers cartográficos locales, series históricas de tres
 
 La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit integrado. La rama del ciclo 5 incorpora edición de filtros numéricos, navegación entre períodos, entidades históricas, recorridos con fuentes y detalle del radar parcial. El primer bloque 5C suma la vista bilateral y los escenarios del radar, con evidencia inicial para Argentina–Brasil y una observación adicional de cobertura. El ciclo 6 podrá ampliar las series comparables y la curaduría de organizaciones sobre esas vistas. La búsqueda semántica externa, la sincronización y un backend propio siguen condicionados a una necesidad comprobada.
 
+## Ciclo 6
+
+6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y conserva su PR independiente en borrador. 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada.
+
+6C.1 añade la biblioteca local de investigaciones y pasó los gates Windows y Chromium Linux. 6C.2 incorpora informes con vista previa, PDF, CSV y JSON, el panel personalizado y filtros guardados del Atlas. El ciclo 6.5 reúne estos cambios con 6A y 6B en [GeoRisk 1.9.0](RELEASE_NOTES_v1.9.0.md). El registro de progreso documenta la validación y la publicación. Los enlaces públicos, los experimentos del mapa y la cobertura estadística conservan su seguimiento en el backlog.
+
 ## Prioridad alta
 
 - Seguir profundizando conflictos y batallas con mas detalle enciclopedico.

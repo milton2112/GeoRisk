@@ -1,4 +1,4 @@
-const CACHE_VERSION = "2026-12-03-release-1";
+const CACHE_VERSION = "2026-12-08-release-1";
 const APP_CACHE = `geo-risk-app-${CACHE_VERSION}`;
 const TILE_CACHE = `geo-risk-tiles-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `geo-risk-runtime-${CACHE_VERSION}`;
@@ -30,6 +30,7 @@ const HEAVY_RUNTIME_PATHS = [
 const RUNTIME_CACHEABLE_PATHS = [
   "/data/countries/",
   "/data/runtime_supplemental.json",
+  "/data/data_manifest.json",
   "/data/timeline_index.json",
   "/data/history/",
   "/vendor/cesium/Workers/",

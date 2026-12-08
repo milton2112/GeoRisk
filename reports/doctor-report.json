@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-06T20:56:57.016Z",
-  "packageVersion": "1.8.0",
+  "generatedAt": "2026-12-08T16:14:04.542Z",
+  "packageVersion": "1.9.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 5,
+    "totalFindings": 2,
     "bySeverity": {
-      "media": 5
+      "media": 2
     },
-    "startupBytes": 905044,
-    "scriptBytes": 597839,
-    "countriesIndexBytes": 144240,
+    "startupBytes": 922552,
+    "scriptBytes": 614746,
+    "countriesIndexBytes": 144100,
     "conflictAuditIssues": 0,
     "dataCounts": {
       "englishConflictNames": 0,
@@ -38,21 +38,6 @@
       "command": "npm run performance:snapshot -- --fresh"
     },
     {
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
@@ -63,28 +48,7 @@
       "severity": "media",
       "area": "performance",
       "title": "Rendimiento real por revisar",
-      "detail": "desktop: 31 tareas >200 ms; maxima 359 ms.",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
-      "severity": "media",
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "detail": "desktop: render activo 4.4 FPS, umbral 20.8 (objetivo 26).",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
-      "severity": "media",
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "detail": "mobile-emulated: 16 tareas >200 ms; maxima 645 ms.",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
-      "severity": "media",
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "detail": "mobile-emulated: render activo 1.6 FPS, umbral 17.6 (objetivo 22).",
+      "detail": "mobile-emulated: render activo 15.3 FPS, umbral 17.6 (objetivo 22).",
       "command": "npm run performance:snapshot -- --fresh"
     },
     {
@@ -100,6 +64,22 @@
       {
         "key": "countrySeries",
         "file": "app-country-series.js"
+      },
+      {
+        "key": "trade",
+        "file": "app-trade-ui.js"
+      },
+      {
+        "key": "research",
+        "file": "app-research-ui.js"
+      },
+      {
+        "key": "researchReport",
+        "file": "app-research-report.js"
+      },
+      {
+        "key": "seriesCompare",
+        "file": "app-series-compare.js"
       },
       {
         "key": "historyAtlas",

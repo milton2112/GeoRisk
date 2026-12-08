@@ -6,6 +6,7 @@ import {
   mergeConflictEntries
 } from "./lib/conflict-cleaning.js";
 import { buildStartupCountryIndex } from "./lib/startup-index.js";
+import { applyOrganizationMemberships } from "./lib/organization-memberships.js";
 import { repairMojibake as repairMojibakeShared } from "./lib/text-normalization.js";
 import { buildPublicCountryConflictRecord, buildPublicCountryRecord } from "./lib/public-country-record.js";
 import {
@@ -6326,6 +6327,7 @@ for (const country of Object.values(result)) {
 }
 
 const sanitizedResult = sanitizeDeep(result);
+applyOrganizationMemberships(sanitizedResult, fs.readJsonSync("./data/raw/organization-memberships.json"));
 
 writeJsonAtomicSync("./data/countries_full.json", sanitizedResult, { spaces: 2 });
 

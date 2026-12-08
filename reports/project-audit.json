@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-11-30T20:25:06.971Z",
+  "generatedAt": "2026-12-08T04:18:44.465Z",
   "status": "operativo",
   "startup": {
-    "critical": "879 KB",
-    "criticalBytes": 899919,
+    "critical": "901 KB",
+    "criticalBytes": 922552,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
-      "bytes": 3431444,
+      "bytes": 3433658,
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4331363,
-    "deferred": "3.64 MB",
+    "appCoreAndEngineBytes": 4356210,
+    "deferred": "3.68 MB",
     "estimatedRuntimeMemory": {
-      "countriesFullBytes": 13363359,
-      "countriesFullHuman": "12.74 MB",
-      "estimatedParsedBytes": 40090077,
-      "estimatedParsedHuman": "38.23 MB",
+      "countriesFullBytes": 13369563,
+      "countriesFullHuman": "12.75 MB",
+      "estimatedParsedBytes": 40108689,
+      "estimatedParsedHuman": "38.25 MB",
       "note": "Estimacion conservadora: JSON parseado puede ocupar alrededor de 3x el tamano del archivo en memoria."
     },
     "largestAssets": [
       {
         "path": "vendor/cesium/engine.js",
         "exists": true,
-        "bytes": 3431444,
+        "bytes": 3433658,
         "human": "3.27 MB",
         "startupCritical": false,
         "category": "startup-map-engine"
@@ -32,7 +32,7 @@
       {
         "path": "data/conflict_details.generated.json",
         "exists": true,
-        "bytes": 2679324,
+        "bytes": 2679348,
         "human": "2.56 MB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 593691,
-        "human": "580 KB",
+        "bytes": 614746,
+        "human": "600 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -72,7 +72,7 @@
       {
         "path": "data/countries_index.json",
         "exists": true,
-        "bytes": 144226,
+        "bytes": 144100,
         "human": "141 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -80,42 +80,42 @@
       {
         "path": "style.css",
         "exists": true,
-        "bytes": 85993,
-        "human": "84 KB",
+        "bytes": 87615,
+        "human": "86 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
       {
         "path": "app-country-panel.js",
         "exists": true,
-        "bytes": 52416,
-        "human": "51 KB",
+        "bytes": 55918,
+        "human": "55 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
       {
-        "path": "index.html",
+        "path": "app-history-atlas.js",
         "exists": true,
-        "bytes": 32804,
-        "human": "32 KB",
-        "startupCritical": true,
-        "category": "startup-app-core"
-      },
-      {
-        "path": "app-conflict-aliases.js",
-        "exists": true,
-        "bytes": 32188,
-        "human": "31 KB",
+        "bytes": 38749,
+        "human": "38 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
       {
         "path": "style-polish.css",
         "exists": true,
-        "bytes": 32073,
-        "human": "31 KB",
+        "bytes": 35284,
+        "human": "34 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
+      },
+      {
+        "path": "index.html",
+        "exists": true,
+        "bytes": 32886,
+        "human": "32 KB",
+        "startupCritical": true,
+        "category": "startup-app-core"
       }
     ]
   },
@@ -144,8 +144,8 @@
       {
         "path": "data/search_index.json",
         "exists": true,
-        "bytes": 191013,
-        "human": "187 KB"
+        "bytes": 190965,
+        "human": "186 KB"
       },
       {
         "path": "data/conflicts/details_index.json",
@@ -156,28 +156,28 @@
       {
         "path": "data/countries_index.json",
         "exists": true,
-        "bytes": 144226,
+        "bytes": 144100,
         "human": "141 KB"
       },
       {
         "path": "data/country_weights.json",
         "exists": true,
-        "bytes": 118297,
+        "bytes": 118293,
         "human": "116 KB"
       }
     ],
     "countryWeights": {
       "totalCountries": 183,
-      "fullBytes": 13363359,
-      "duplicatedCountryFilesBytes": 1562439,
+      "fullBytes": 13369563,
+      "duplicatedCountryFilesBytes": 1568643,
       "countryConflictShardBytes": 462343,
       "tooLargeCount": 0,
       "largest": [
         {
           "code": "GBR",
           "name": "Reino Unido",
-          "bytes": 25037,
-          "inlineBytes": 1381567,
+          "bytes": 25295,
+          "inlineBytes": 1381825,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -192,7 +192,7 @@
           "metrics": {
             "sectionBytes": {
               "military": 11613,
-              "politics": 9502,
+              "politics": 9760,
               "metadata": 1952,
               "general": 1018,
               "history": 395,
@@ -208,7 +208,7 @@
               },
               {
                 "section": "politics",
-                "bytes": 9502
+                "bytes": 9760
               },
               {
                 "section": "metadata",
@@ -278,8 +278,8 @@
         {
           "code": "POL",
           "name": "Polonia",
-          "bytes": 21397,
-          "inlineBytes": 345689,
+          "bytes": 21592,
+          "inlineBytes": 345884,
           "tooLarge": false,
           "counts": {
             "cities": 4,
@@ -294,7 +294,7 @@
           "metrics": {
             "sectionBytes": {
               "military": 10806,
-              "politics": 7383,
+              "politics": 7578,
               "metadata": 1913,
               "general": 684,
               "religion": 297,
@@ -310,7 +310,7 @@
               },
               {
                 "section": "politics",
-                "bytes": 7383
+                "bytes": 7578
               },
               {
                 "section": "metadata",
@@ -329,8 +329,8 @@
         {
           "code": "FRA",
           "name": "Francia",
-          "bytes": 21334,
-          "inlineBytes": 1031601,
+          "bytes": 21561,
+          "inlineBytes": 1031828,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -345,7 +345,7 @@
           "metrics": {
             "sectionBytes": {
               "military": 9654,
-              "politics": 7898,
+              "politics": 8125,
               "metadata": 1952,
               "general": 933,
               "history": 390,
@@ -361,7 +361,7 @@
               },
               {
                 "section": "politics",
-                "bytes": 7898
+                "bytes": 8125
               },
               {
                 "section": "metadata",
@@ -380,8 +380,8 @@
         {
           "code": "DEU",
           "name": "Alemania",
-          "bytes": 20739,
-          "inlineBytes": 193697,
+          "bytes": 20966,
+          "inlineBytes": 193924,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -396,7 +396,7 @@
           "metrics": {
             "sectionBytes": {
               "military": 8865,
-              "politics": 8058,
+              "politics": 8285,
               "metadata": 1952,
               "general": 992,
               "history": 349,
@@ -412,7 +412,7 @@
               },
               {
                 "section": "politics",
-                "bytes": 8058
+                "bytes": 8285
               },
               {
                 "section": "metadata",
@@ -633,6 +633,57 @@
           }
         },
         {
+          "code": "DNK",
+          "name": "Dinamarca",
+          "bytes": 17999,
+          "inlineBytes": 178795,
+          "tooLarge": false,
+          "counts": {
+            "cities": 4,
+            "capitals": 1,
+            "languages": 1,
+            "religionGroups": 4,
+            "organizations": 37,
+            "rivals": 47,
+            "conflicts": 47,
+            "timelineEvents": 0
+          },
+          "metrics": {
+            "sectionBytes": {
+              "military": 8414,
+              "politics": 6459,
+              "metadata": 1913,
+              "general": 677,
+              "religion": 231,
+              "economy": 101,
+              "history": 81,
+              "name": 11,
+              "continent": 8
+            },
+            "largestSections": [
+              {
+                "section": "military",
+                "bytes": 8414
+              },
+              {
+                "section": "politics",
+                "bytes": 6459
+              },
+              {
+                "section": "metadata",
+                "bytes": 1913
+              },
+              {
+                "section": "general",
+                "bytes": 677
+              }
+            ],
+            "conflictsBytes": 10277,
+            "conflictShardBytes": 10278,
+            "averageConflictBytes": 219
+          }
+        },
+        {
           "code": "CHN",
           "name": "República Popular China",
           "bytes": 17951,
@@ -684,105 +735,54 @@
           }
         },
         {
-          "code": "DNK",
-          "name": "Dinamarca",
-          "bytes": 17772,
-          "inlineBytes": 178568,
+          "code": "ITA",
+          "name": "Italia",
+          "bytes": 16051,
+          "inlineBytes": 85333,
           "tooLarge": false,
           "counts": {
             "cities": 4,
             "capitals": 1,
-            "languages": 1,
-            "religionGroups": 4,
-            "organizations": 37,
-            "rivals": 47,
-            "conflicts": 47,
-            "timelineEvents": 0
+            "languages": 5,
+            "religionGroups": 5,
+            "organizations": 77,
+            "rivals": 45,
+            "conflicts": 14,
+            "timelineEvents": 4
           },
           "metrics": {
             "sectionBytes": {
-              "military": 8414,
-              "politics": 6232,
-              "metadata": 1913,
-              "general": 677,
-              "religion": 231,
-              "economy": 101,
-              "history": 81,
-              "name": 11,
-              "continent": 8
-            },
-            "largestSections": [
-              {
-                "section": "military",
-                "bytes": 8414
-              },
-              {
-                "section": "politics",
-                "bytes": 6232
-              },
-              {
-                "section": "metadata",
-                "bytes": 1913
-              },
-              {
-                "section": "general",
-                "bytes": 677
-              }
-            ],
-            "conflictsBytes": 10277,
-            "conflictShardBytes": 10278,
-            "averageConflictBytes": 219
-          }
-        },
-        {
-          "code": "SWE",
-          "name": "Suecia",
-          "bytes": 15839,
-          "inlineBytes": 610423,
-          "tooLarge": false,
-          "counts": {
-            "cities": 5,
-            "capitals": 1,
-            "languages": 1,
-            "religionGroups": 4,
-            "organizations": 50,
-            "rivals": 7,
-            "conflicts": 152,
-            "timelineEvents": 0
-          },
-          "metrics": {
-            "sectionBytes": {
-              "military": 8143,
-              "politics": 4479,
-              "metadata": 1914,
-              "general": 777,
-              "religion": 229,
-              "economy": 101,
-              "history": 76,
+              "politics": 8916,
+              "military": 3399,
+              "metadata": 1936,
+              "general": 828,
+              "history": 448,
+              "religion": 305,
+              "economy": 99,
               "name": 8,
               "continent": 8
             },
             "largestSections": [
               {
-                "section": "military",
-                "bytes": 8143
+                "section": "politics",
+                "bytes": 8916
               },
               {
-                "section": "politics",
-                "bytes": 4479
+                "section": "military",
+                "bytes": 3399
               },
               {
                 "section": "metadata",
-                "bytes": 1914
+                "bytes": 1936
               },
               {
                 "section": "general",
-                "bytes": 777
+                "bytes": 828
               }
             ],
-            "conflictsBytes": 33850,
-            "conflictShardBytes": 33851,
-            "averageConflictBytes": 223
+            "conflictsBytes": 3282,
+            "conflictShardBytes": 0,
+            "averageConflictBytes": 234
           }
         }
       ]
@@ -800,7 +800,8 @@
         "data/world_countries_simplified.geo.json",
         "data/countries/*.json",
         "data/countries/conflicts/*.json",
-        "data/countries/series/*.json"
+        "data/countries/series/*.json",
+        "data/countries/trade/*.json"
       ],
       "prodExcludes": [
         "reports/*.json",
@@ -833,31 +834,37 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 593691,
-      "human": "580 KB"
+      "bytes": 614746,
+      "human": "600 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 494813,
-      "human": "483 KB"
+      "bytes": 501092,
+      "human": "489 KB"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 85993,
-      "human": "84 KB"
+      "bytes": 87615,
+      "human": "86 KB"
     },
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 42817,
-      "human": "42 KB"
+      "bytes": 44094,
+      "human": "43 KB"
+    },
+    {
+      "path": "style-polish.css",
+      "exists": true,
+      "bytes": 35284,
+      "human": "34 KB"
     },
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32804,
+      "bytes": 32886,
       "human": "32 KB"
     },
     {
@@ -867,16 +874,28 @@
       "human": "31 KB"
     },
     {
-      "path": "style-polish.css",
-      "exists": true,
-      "bytes": 32073,
-      "human": "31 KB"
-    },
-    {
       "path": "app-text.js",
       "exists": true,
       "bytes": 23701,
       "human": "23 KB"
+    },
+    {
+      "path": "app-compare-ui.js",
+      "exists": true,
+      "bytes": 23229,
+      "human": "23 KB"
+    },
+    {
+      "path": "USER_GUIDE.md",
+      "exists": true,
+      "bytes": 22528,
+      "human": "22 KB"
+    },
+    {
+      "path": "app-risk-radar-ui.js",
+      "exists": true,
+      "bytes": 19311,
+      "human": "19 KB"
     },
     {
       "path": "app-project-audit-ui.js",
@@ -891,22 +910,10 @@
       "human": "14 KB"
     },
     {
-      "path": "USER_GUIDE.md",
-      "exists": true,
-      "bytes": 13759,
-      "human": "13 KB"
-    },
-    {
       "path": "app-quiz-ui.js",
       "exists": true,
       "bytes": 13670,
       "human": "13 KB"
-    },
-    {
-      "path": "app-compare-ui.js",
-      "exists": true,
-      "bytes": 11804,
-      "human": "12 KB"
     },
     {
       "path": "app-conflict-audit-ui.js",
@@ -915,15 +922,9 @@
       "human": "9 KB"
     },
     {
-      "path": "app-risk-radar-ui.js",
-      "exists": true,
-      "bytes": 8731,
-      "human": "9 KB"
-    },
-    {
       "path": "package.json",
       "exists": true,
-      "bytes": 6909,
+      "bytes": 6908,
       "human": "7 KB"
     },
     {
@@ -982,8 +983,8 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 549,
-    "asyncFunctions": 55,
+    "functions": 560,
+    "asyncFunctions": 62,
     "consoleWarnings": 22,
     "consoleErrors": 10
   },
@@ -1083,8 +1084,11 @@
     "validate:data"
   ],
   "criticalIssues": [],
-  "warnings": [],
+  "warnings": [
+    "script.js sigue siendo el mayor bloque de mantenimiento."
+  ],
   "nextActions": [
-    "Mantener el nucleo de app por debajo de 1 MiB y medir el motor por separado en cada release."
+    "Mantener el nucleo de app por debajo de 1 MiB y medir el motor por separado en cada release.",
+    "Extraer mas render de ficha, comparador, quiz y auditorias a modulos diferidos."
   ]
 }

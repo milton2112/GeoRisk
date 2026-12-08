@@ -10,6 +10,7 @@ import { CRITICAL_BROWSER_FLOWS, criticalShardFlows, parseCriticalShard } from "
 import { externalCriticalEvidence, writeCriticalEvidence } from "../lib/critical-browser-evidence.js";
 import { getPerformanceInputHash } from "../lib/performance-inputs.js";
 import { installCountryRendererObserver } from "../lib/browser-country-renderer.js";
+import { verifyResearchOffline, verifyResearchWorkspace } from "./research-browser-flow.js";
 
 const APP_TIMEOUT_MS = Number(process.env.GEORISK_E2E_TIMEOUT_MS || 45000);
 const MAP_PICK_TIMEOUT_MS = Math.min(APP_TIMEOUT_MS, 8000);
@@ -4335,12 +4336,7 @@ async function testPagesBuild(browser) {
   const serve = publicServer.listeners("request")[0];
   publicServer.removeListener("request", serve);
   publicServer.on("request", (request, response) => {
-    if (!request.url.startsWith("/GeoRisk/")) {
-      response.writeHead(404);
-      response.end();
-      return;
-    }
-    request.url = request.url.slice("/GeoRisk".length);
+    if (request.url.startsWith("/GeoRisk/")) request.url = request.url.slice("/GeoRisk".length);
     void serve(request, response);
   });
   await new Promise(resolve => publicServer.listen(0, "127.0.0.1", resolve));
@@ -4410,13 +4406,99 @@ async function testPagesBuild(browser) {
           await renderedSeries.dispose();
         }
         assert.ok(requests.has("/GeoRisk/data/countries/series/ARG.json"));
+        assert.ok(!requests.has("/GeoRisk/app-series-compare.js") && !requests.has("/GeoRisk/data/countries/series/BRA.json"));
+        assert.ok(![...requests].some(url => url.includes("/countries/trade/") || url.endsWith("/app-trade-ui.js")));
+        await test.page.locator("[data-load-country-trade]").click();
+        await test.page.locator("[data-trade-year]").selectOption("2024");
+        assert.match(await test.page.locator("[data-trade-selected]").textContent(), /2024.*Saldo de mercancías/);
+        assert.equal(await test.page.locator("[data-country-trade] tbody tr").count(), 11);
+        assert.equal([...requests].filter(url => url.includes("/countries/trade/")).length, 1);
+        await closeCountryPanel(test.page);
+        await test.page.evaluate(() => {
+          compareSelection = ["ARG", "BRA", "CHL", "URY", "PRY"];
+          renderComparePanel();
+        });
+        await test.page.waitForFunction(() => typeof compareUi.serializeComparisonCsv === "function");
+        await test.page.evaluate(() => { renderComparePanel(); openCompareModal(); });
+        await test.page.locator("[data-open-series-comparison]").click();
+        const comparison = test.page.locator("#series-comparison");
+        await comparison.locator('select[name="mode"]').selectOption("index");
+        assert.ok(requests.has("/GeoRisk/app-series-compare.js") && requests.has("/GeoRisk/data/countries/series/BRA.json"));
+        assert.equal([...requests].filter(url => url.includes("/countries/series/")).length, 5);
+        const base = await comparison.locator('select[name="base"]').inputValue();
+        const row = comparison.locator("tbody tr").filter({ has: test.page.getByRole("rowheader", { name: base, exact: true }) });
+        assert.deepEqual(await row.locator("td").allTextContents(), ["100", "100", "100", "100", "100"]);
+        assert.ok(await comparison.locator(".series-comparison-chart polyline").count() >= 5);
+        const [download] = await Promise.all([
+          test.page.waitForEvent("download"), comparison.locator("[data-series-compare-export]").click()
+        ]);
+        const csv = await fs.readFile(await download.path(), "utf8");
+        assert.match(csv, /SP\.POP\.TOTL/);
+        assert.match(csv, /https:\/\/data\.worldbank\.org\/indicator\//);
+        await comparison.locator('select[name="indicator"]').selectOption("SP.DYN.LE00.IN");
+        await comparison.locator('select[name="mode"]').selectOption("level");
+        await comparison.locator('select[name="first"]').selectOption("2024");
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["77,54", "76,02", "81,36", "78,29", "73,98"]);
+        await comparison.locator('select[name="mode"]').selectOption("gap");
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["0", "-1,52", "3,82", "0,74", "-3,56"]);
+        await comparison.locator('select[name="mode"]').selectOption("cumulative");
+        assert.deepEqual(await comparison.locator("tbody td").allTextContents(), ["0", "0", "0", "0", "0"]);
+        assert.equal(await comparison.locator("[data-series-compare-result] a").evaluate(link => getComputedStyle(link).color), "rgb(140, 222, 243)");
+        assert.ok(await comparison.evaluate(node => node.scrollWidth <= node.clientWidth + 1));
         assert.deepEqual(failures, [], "El build bajo /GeoRisk/ no debe pedir archivos ausentes");
         assertHealthyPage(test.pageErrors, "Pages build");
         await test.page.screenshot({ path: `tmp/pages-${viewport.width}.png` });
+        await test.page.locator("#product-modal-close").click();
+        await test.page.evaluate(() => {
+          window.seriesCompareAborts = 0;
+          window.seriesCompareStarts = 0;
+          const originalFetch = window.fetch;
+          window.fetch = (input, init) => {
+            if (!String(input).includes("/countries/series/")) return originalFetch(input, init);
+            window.seriesCompareStarts++;
+            return new Promise((_, reject) => init.signal.addEventListener("abort", () => {
+              window.seriesCompareAborts++;
+              reject(init.signal.reason);
+            }, { once: true }));
+          };
+          openCompareModal();
+        });
+        await test.page.locator("[data-open-series-comparison]").click();
+        await test.page.waitForFunction(() => window.seriesCompareStarts === 5);
+        await test.page.locator("#product-modal-close").click();
+        assert.equal(await test.page.evaluate(() => window.seriesCompareAborts), 5);
+        assertHealthyPage(test.pageErrors, "Series comparison cancellation");
+        await test.page.evaluate(() => openCompareModal());
+        await test.page.locator("[data-open-trade-comparison]").click();
+        await comparison.locator('select[name="mode"]').selectOption("index");
+        await comparison.locator('select[name="indicator"]').selectOption("MERCH.BALANCE");
+        assert.equal(await comparison.locator('select[name="mode"]').inputValue(), "level");
+        assert.equal(await comparison.locator('select[name="mode"] option[value="index"]').evaluate(option => option.disabled), true);
+        assert.equal([...requests].filter(url => url.includes("/countries/trade/")).length, 5);
+        await test.page.locator("#product-modal-close").click();
+        await test.page.evaluate(() => openBilateralComparison(["BRA", "ARG"]));
+        await test.page.locator("[data-load-bilateral-trade]").click();
+        const bilateralTrade = test.page.locator("[data-bilateral-trade]");
+        await bilateralTrade.getByRole("heading", { name: /informante Argentina/ }).waitFor();
+        assert.match(await bilateralTrade.locator("tbody").textContent(), /18\.356\.845/);
+        assert.deepEqual(failures, []);
+        assertHealthyPage(test.pageErrors, "On-demand merchandise trade");
+        assert.ok(![...requests].some(url => url.includes("app-research-")));
+        await test.page.reload();
+        await waitForAppReady(test.page, { requireTiles: false });
+        await verifyResearchWorkspace(test.page, {
+          mobile: viewport === MOBILE_VIEWPORT,
+          waitReady: () => waitForAppReady(test.page, { requireTiles: false })
+        });
+        assert.deepEqual(failures, []);
+        assertHealthyPage(test.pageErrors, "Research workspace");
       } finally {
         await test.context.close();
       }
     }
+    const ready = page => waitForAppReady(page, { requireTiles: false });
+    await verifyResearchOffline(browser, base + "/index.html", ready);
+    await verifyResearchOffline(browser, new URL("/index.html", base).href, ready);
   } finally {
     await new Promise(resolve => publicServer.close(resolve));
   }

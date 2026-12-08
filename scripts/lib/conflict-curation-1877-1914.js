@@ -68,7 +68,7 @@ export const LATE_1800_CONFLICT_DETAIL_FIXES = {
     outcome: "Combate intenso sin decision estrategica definitiva.",
     consequences: "Formo parte de la campana que redujo gradualmente la movilidad apache en el suroeste."
   }),
-  "Batalla del Alto de la Alianza": makeCuratedBattle({
+  "Batalla del Alto de la Alianza": { ...makeCuratedBattle({
     parent: "Guerra del Pacifico",
     region: "Tacna",
     year: 1880,
@@ -76,7 +76,7 @@ export const LATE_1800_CONFLICT_DETAIL_FIXES = {
     sides: [{ side: "Chile", members: ["Chile"] }, { side: "Peru y Bolivia", members: ["Peru", "Bolivia"] }],
     outcome: "Victoria chilena decisiva.",
     consequences: "Dejo a Bolivia fuera de la guerra activa y permitio la ocupacion chilena de Tacna."
-  }),
+  }), startYear: 1880, endYear: 1880 },
   "Batalla de Fuzhou": makeCuratedBattle({
     parent: "Guerra franco-china",
     type: "batalla naval",

@@ -174,7 +174,7 @@
     `;
   }
 
-  function buildComparisonCsv(codes, countries, getBenchmark, language) {
+  function buildComparisonRows(codes, countries, getBenchmark, language) {
     const en = language === "en";
     const label = (es, english) => en ? english : es;
     const rows = [en
@@ -201,6 +201,14 @@
           quality?.sectionStatus?.[section] || unknown, status, reference.label, average, gap, gap === null ? null : gap / average * 100]);
       }
     }
+    return rows;
+  }
+
+  function buildComparisonCsv(codes, countries, getBenchmark, language) {
+    return serializeComparisonCsv(buildComparisonRows(codes, countries, getBenchmark, language));
+  }
+
+  function serializeComparisonCsv(rows) {
     function cell(value) {
       if (value === null || value === undefined) return "";
       if (typeof value === "number" && Number.isFinite(value)) return String(value);
@@ -250,7 +258,7 @@
 
   function mountBilateral(root, options) {
     const { countries, initial, language, loadCountry, compareOrganizations, escapeHtml: text, safeUrl,
-      formatNumber, openProfile, openAtlas, openStats, isCurrent } = options;
+      formatNumber, openProfile, openAtlas, openStats, isCurrent, loadTrade, signal, save } = options;
     const en = language === "en";
     const say = (es, english) => en ? english : es;
     const entries = Object.entries(countries).filter(([, profile]) => profile?.name)
@@ -272,9 +280,11 @@
     const list = records => records.length ? `<ul>${records.map(record => `<li>${text(record)}</li>`).join("")}</ul>` : `<p>${emptyRecord}</p>`;
     let request = 0;
     let displayed = null;
+    let tradeRequest;
     form.elements.left.value = names.has(initial[0]) ? initial[0] : "";
     form.elements.right.value = names.has(initial[1]) ? initial[1] : "";
     form.addEventListener("change", () => {
+      tradeRequest?.abort();
       request++;
       displayed = null;
       status.textContent = "";
@@ -282,6 +292,7 @@
     });
     form.addEventListener("submit", async event => {
       event.preventDefault();
+      tradeRequest?.abort();
       const codes = [form.elements.left.value, form.elements.right.value];
       if (!codes.every(code => names.has(code)) || codes[0] === codes[1]) {
         status.textContent = say("Elegí dos países distintos.", "Choose two different countries.");
@@ -297,8 +308,7 @@
       const [left, right] = profiles;
       const [a, b] = codes.map(code => names.get(code));
       const organizations = compareOrganizations(left, right);
-      const key = [...codes].sort().join(":");
-      const records = Object.hasOwn(bilateralEvidence, key) ? bilateralEvidence[key] : [];
+      const records = getBilateralEvidence(codes);
       const categories = [
         ["history", say("Vínculos históricos documentados", "Documented historical links")],
         ["agreements", say("Acuerdos bilaterales", "Bilateral agreements")],
@@ -313,6 +323,7 @@
         <p>${codes.map(code => action("profile", code, names.get(code))).join(" ")}
         ${codes.map(code => action("relations", code, `${say("Relaciones", "Relations")} · ${names.get(code)}`)).join(" ")}
         ${codes.map(code => action("atlas", code, `Atlas · ${names.get(code)}`)).join(" ")}
+        ${save ? action("save", "", say("Guardar en investigación", "Save to research")) : ""}
         ${action("statistics", "", say("Comparador estadístico", "Statistical comparison"))}</p>
         <h4>${say("Indicadores de las fichas", "Profile indicators")}</h4>
         <p>${say("La diferencia resta el segundo país al primero. Las fechas pueden diferir o faltar.", "The gap subtracts the second country from the first. Observation dates can differ or be missing.")}</p>
@@ -320,8 +331,8 @@
           <ul><li>${text(a)} · ${metricValue(row.a)}</li><li>${text(b)} · ${metricValue(row.b)}</li>
           <li>${say("Diferencia", "Gap")} · ${metricValue(row.gap)}</li></ul></li>`).join("")}</ul>
         <h4>${say("Organizaciones registradas", "Recorded organizations")}</h4>
-        <p>${say("La clasificación compara nombres en las fichas. La vigencia, las variantes de nombre y la cobertura pueden diferir.",
-          "The grouping compares profile names. Dates, name variants and coverage can differ.")}</p>
+        <p>${say("Las membresías verificadas se cruzan por identificador y vigencia. Los demás registros usan el nombre de la ficha.",
+          "Verified memberships are matched by identifier and current status. Other records use the name in the profile.")}</p>
         ${organizations ? [[say("Compartidas", "Shared"), organizations.shared],
           [`${say("Solo", "Only")} ${a}`, organizations.leftOnly], [`${say("Solo", "Only")} ${b}`, organizations.rightOnly]]
           .map(([title, rows]) => `<details><summary>${text(title)} · ${rows.length}</summary>${list(rows)}</details>`).join("") :
@@ -335,20 +346,45 @@
                 <a href="${text(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text(source)}</a></p></li>`).join("")}</ul>` :
               `<p>${emptyRecord}</p>`}</details>`;
         }).join("")}
+        ${loadTrade && codes.includes("ARG") && codes.includes("BRA") ? `<div data-bilateral-trade><button type="button" class="panel-action-button" data-load-bilateral-trade>${say("Ver comercio de mercancías de INDEC", "View INDEC merchandise trade")}</button><p role="status"></p></div>` : ""}
         <p>${say("La cobertura bilateral curada es inicial. Consultá los enlaces para revisar el alcance y la vigencia de cada documento.",
           "The curated bilateral coverage is preliminary. Follow the sources for each document’s scope and current status.")}</p>`;
       output.querySelector("h3").focus();
+    });
+    output.addEventListener("click", async event => {
+      const button = event.target.closest("[data-load-bilateral-trade]");
+      if (!button || signal?.aborted) return;
+      const host = button.closest("[data-bilateral-trade]");
+      const status = host.querySelector("[role=status]");
+      tradeRequest?.abort();
+      tradeRequest = new AbortController();
+      const owner = signal ? AbortSignal.any([signal, tradeRequest.signal]) : tradeRequest.signal;
+      button.disabled = true;
+      status.textContent = say("Cargando datos de INDEC…", "Loading INDEC data…");
+      try {
+        if (!await loadTrade(host, owner) && !owner.aborted) throw new Error("INDEC data unavailable");
+      } catch {
+        if (!owner.aborted) status.textContent = say("No se pudo cargar INDEC. Volvé a intentar.", "Could not load INDEC data. Try again.");
+      } finally {
+        button.disabled = false;
+      }
     });
     output.addEventListener("click", event => {
       const button = event.target.closest("[data-bilateral-action]");
       if (!button || !displayed) return;
       const { bilateralAction, code } = button.dataset;
       if (bilateralAction === "statistics") openStats(displayed);
+      else if (bilateralAction === "save") save?.([...displayed]);
       else if (!displayed.includes(code)) return;
       else if (bilateralAction === "atlas") openAtlas(code);
       else if (bilateralAction === "profile" || bilateralAction === "relations") openProfile(code, bilateralAction === "relations");
     });
     if (form.elements.left.value && form.elements.right.value && form.elements.left.value !== form.elements.right.value) form.requestSubmit();
+  }
+
+  function getBilateralEvidence(codes) {
+    const key = [...codes].sort().join(":");
+    return Object.hasOwn(bilateralEvidence, key) ? bilateralEvidence[key] : [];
   }
 
   window.GeoRiskCompareUI = {
@@ -357,10 +393,13 @@
     buildCountryCards,
     benchmarkMean,
     buildComparisonCsv,
+    serializeComparisonCsv,
+    buildComparisonRows,
     buildComparisonModel,
     buildProfessionalSections,
     getPresetCountries,
     buildBilateralMetrics,
+    getBilateralEvidence,
     mountBilateral
   };
 })();

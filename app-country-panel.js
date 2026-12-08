@@ -68,11 +68,19 @@ function replaceProfileContent(panel, html, { preserveNavigationFocus = false, p
   const seriesButton = existingSeries?.querySelector("[data-load-country-series]");
   const keepSeries = existingSeries && (!seriesButton || seriesButton.disabled);
   const focusInSeries = keepSeries && focused && existingSeries.contains(focused);
+  const existingTrade = preserveSeries ? panel.querySelector("[data-country-trade]") : null;
+  const tradeButton = existingTrade?.querySelector("[data-load-country-trade]");
+  const keepTrade = existingTrade && (!tradeButton || tradeButton.disabled);
   panel.innerHTML = html;
   const placeholder = keepSeries ? panel.querySelector("[data-country-series]") : null;
   if (placeholder) {
     placeholder.replaceWith(existingSeries);
     if (focusInSeries) focused.focus({ preventScroll: true });
+  }
+  const tradePlaceholder = keepTrade ? panel.querySelector("[data-country-trade]") : null;
+  if (tradePlaceholder) {
+    tradePlaceholder.replaceWith(existingTrade);
+    if (focused && existingTrade.contains(focused)) focused.focus({ preventScroll: true });
   }
   if (section) {
     const replacement = [...panel.querySelectorAll("[data-country-nav]")]
@@ -556,6 +564,7 @@ function renderProfile(options = {}) {
           <p><b>${escapeHtml(translate("gdpPerCapita"))}:</b> ${escapeHtml(economy.gdpPerCapita ? `US$ ${formatNumber(Math.round(economy.gdpPerCapita))}` : noData)}</p>
           <p><b>${escapeHtml(translate("inflation"))}:</b> ${escapeHtml(call("formatInflation", economy.inflation))}</p>
           <div data-country-series><button type="button" class="panel-action-button" data-load-country-series>${language === "en" ? "Load indicator history" : "Ver series históricas"}</button><p role="status" data-country-series-status></p></div>
+          <div data-country-trade><button type="button" class="panel-action-button" data-load-country-trade>${language === "en" ? "Merchandise trade" : "Comercio de mercancías"}</button><p role="status" data-trade-status></p></div>
           <p><b>${language === "en" ? "Economic snapshot" : "Pulso economico"}:</b></p>
           ${call("renderEconomyMiniMetrics", country)}
           <p><b>${language === "en" ? "Exports" : "Exportaciones"}:</b></p>
@@ -651,13 +660,14 @@ function relationOrganizations(country, normalizeText) {
   const seen = new Set();
   for (const entry of country?.politics?.organizations || []) {
     const name = typeof entry === "string" ? entry : entry?.name;
-    const key = normalizeText(name);
+    const key = entry?.id ? `organization:${entry.id}` : normalizeText(name);
     const start = Number.isInteger(entry?.startYear) && entry.startYear > 0 ? entry.startYear : null;
     const end = Number.isInteger(entry?.endYear) && entry.endYear > 0 ? entry.endYear : null;
     const recordKey = JSON.stringify([key, start, end]);
     if (!key || seen.has(recordKey)) continue;
     seen.add(recordKey);
-    rows.push({ name, key, start, end });
+    rows.push({ name, key, id: entry?.id, start, end, status: entry?.status, startOn: entry?.startOn,
+      endOn: entry?.endOn, predecessorSince: entry?.predecessorSince, verifiedOn: entry?.verifiedOn, source: entry?.source });
   }
   return rows;
 }
@@ -667,7 +677,9 @@ function compareRecordedOrganizations(country, peer, normalizeText) {
     !Array.isArray(country.politics?.organizations) || !Array.isArray(peer.politics?.organizations)) return null;
   const unique = profile => {
     const records = new Map();
-    for (const { key, name } of relationOrganizations(profile, normalizeText)) if (!records.has(key)) records.set(key, name);
+    for (const { key, name, status } of relationOrganizations(profile, normalizeText)) {
+      if (status !== "historical" && !records.has(key)) records.set(key, name);
+    }
     return records;
   };
   const left = unique(country);
@@ -726,13 +738,16 @@ function renderRelationExplorer({ country, countryCode, groups, countries, prefe
         ${categories.map(({ key, rows, title }) => `
           <details class="relation-network-group" data-relation-group="${key}">
             <summary>${title} (${rows.length})</summary>
-            <ul>${rows.map(({ name, start, end }) => {
+            <ul>${rows.map(({ name, id, start, end, status, startOn, endOn, predecessorSince, verifiedOn, source }) => {
               const target = ["organizations", "militaryBlocs", "economicBlocs", "diplomaticBlocs", "otherBlocs", "disputes"].includes(key)
                 ? null : countryKeys.get(normalizeText(name));
               return `<li>${target
                 ? `<button type="button" class="network-link" data-relation-target="${escapeHtml(target)}">${escapeHtml(name)}</button>`
                 : escapeHtml(name)}${key === "organizations"
-                ? ` <small>(${say("Ingreso", "Joined")}: ${start ?? noDate} · ${say("Salida", "Left")}: ${end ?? noDate})</small>`
+                ? ` <small>(${say("Ingreso", "Joined")}: ${escapeHtml(startOn || start || noDate)} · ${say("Salida", "Left")}: ${escapeHtml(endOn || end || (status === "current" ? say("vigente", "current") : noDate))})${status === "historical" ? ` · ${say("Membresía histórica", "Historical membership")}` : ""}
+                  ${predecessorSince ? ` · ${say("Integración previa", "Predecessor membership")}: ${escapeHtml(predecessorSince)}` : ""}
+                  ${typeof source === "string" && source.startsWith("https://") ? ` · <a href="${escapeHtml(source)}" rel="noopener noreferrer" target="_blank">${say("Fuente", "Source")}</a> · ${say("Verificado", "Verified")}: ${escapeHtml(verifiedOn)}</small>` : "</small>"}
+                  <button type="button" class="network-link" data-research-organization="${escapeHtml(`${countryCode}|${id || name}`)}" data-organization-label="${escapeHtml(name)}" aria-label="${escapeHtml(say("Guardar ", "Save ") + name)}">${say("Guardar", "Save")}</button>`
                 : ""}</li>`;
             }).join("")}</ul>
           </details>

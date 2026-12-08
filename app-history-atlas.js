@@ -167,9 +167,18 @@ export function searchHistoricalEntities(entities, query) {
   }));
 }
 
+export function atlasResearchReference(event) {
+  return {
+    kind: event.category === "conflict" ? "conflict" : "event",
+    id: event.id || JSON.stringify([event.year, event.endYear, event.title, event.category,
+      event.category === "conflict" ? null : event.countries[0]]),
+    label: event.title.slice(0, 200)
+  };
+}
+
 export function mountHistoryAtlas(root, rows, options) {
   const { countries, escapeHtml: text, year, continentLabel, language, openCountry, openConflict, highlight, canHighlight,
-    catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry } = options;
+      catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference, filters, saveFilters } = options;
   const en = language === "en";
   const label = (es, english) => en ? english : es;
   const localized = value => value?.[en ? "en" : "es"] || value?.es || "";
@@ -228,6 +237,7 @@ export function mountHistoryAtlas(root, rows, options) {
         ${Array.from(routes.values(), route => option(route.id, localized(route.title))).join("")}
       </select></label>
       <button class="panel-action-button" type="submit">${label("Aplicar filtros", "Apply filters")}</button>
+      ${saveFilters ? '<button type="button" class="panel-action-button" data-atlas-save-filters></button>' : ""}
     </form>
     <section data-atlas-route-context hidden></section>
     <div data-atlas-coverage hidden></div>
@@ -253,6 +263,7 @@ export function mountHistoryAtlas(root, rows, options) {
   let page = 0;
   let selected = null;
   let comparison = null;
+  let applied;
   let entityRequest = 0;
   let lastEntity = "";
   let entityReturn = null;
@@ -361,6 +372,9 @@ export function mountHistoryAtlas(root, rows, options) {
       (bounds ? fields.periodB : fields.period).focus();
       return;
     }
+    applied = { kind: "atlas", first: bounds ? { unit, start: Number(period), end: unit === "range" ? Number(fields.end.value) : null } : null,
+      second: second ? { unit: fields.unitB.value, start: Number(fields.periodB.value), end: fields.unitB.value === "range" ? Number(fields.endB.value) : null } : null,
+      continent: fields.continent.value, country: fields.country.value, category: fields.category.value, route: fields.route.value };
     const independence = fields.route.value === "independence";
     const route = routes.get(fields.route.value);
     if (independence && !independenceEvents) independenceEvents = atlanticIndependenceEvents(events);
@@ -422,6 +436,7 @@ export function mountHistoryAtlas(root, rows, options) {
       ${linked.map(code => button("country", code, countryName(code))).join(" ")}
       ${linked.some(canHighlight) ? button("map", "", label("Destacar en el mapa actual", "Highlight on modern map")) : ""}
       ${event.category === "conflict" ? button("conflict", "", label("Abrir ficha y fuentes del conflicto", "Open conflict record and sources")) : ""}
+      ${saveReference ? button("save-event", "", label("Guardar en investigación", "Save to research")) : ""}
       <p>${index >= 0 && !returnTo ? button("event", index - 1, label("Acontecimiento anterior", "Previous event"), index === 0) +
         button("event", index + 1, label("Acontecimiento siguiente", "Next event"), index + 1 >= filtered.length) : ""}
         ${button("back", index, returnTo ? label("Volver a la entidad", "Back to entity") : label("Volver a la cronología", "Back to timeline"))}</p></article>`;
@@ -474,6 +489,7 @@ export function mountHistoryAtlas(root, rows, options) {
         ${section(label("Acontecimientos relacionados", "Related events"), `<ul>${related.map(event =>
           `<li>${button("related-event", event.id, event.title)}</li>`).join("")}</ul>`)}
         ${section(label("Fuentes", "Sources"), sourceList(detail.sources))}
+        ${saveReference ? button("save-entity", entity.id, label("Guardar en investigación", "Save to research")) : ""}
         ${back}</article>`;
       if (entityPanel.open && document.activeElement === document.body) entityResults.querySelector("h3").focus();
     } catch {
@@ -493,7 +509,12 @@ export function mountHistoryAtlas(root, rows, options) {
     const trigger = event.target.closest("button");
     if (!trigger) return;
     const data = trigger.dataset;
-    if (data.atlasEntity) {
+    if (data.atlasSaveEntity && entities.has(data.atlasSaveEntity)) {
+      const item = entities.get(data.atlasSaveEntity);
+      saveReference?.({ kind: "entity", id: item.id, label: localized(item.name) });
+    } else if (selected && data.atlasSaveEvent !== undefined) {
+      saveReference?.(atlasResearchReference(selected));
+    } else if (data.atlasEntity) {
       void showEntity(data.atlasEntity, trigger);
     } else if (data.atlasEntityBack !== undefined) {
       const previous = lastEntity;
@@ -524,12 +545,61 @@ export function mountHistoryAtlas(root, rows, options) {
       openConflict(selected);
     }
   });
-  if (entries.includes(initialCountry)) {
+  const saveFilterButton = root.querySelector("[data-atlas-save-filters]");
+  if (saveFilterButton) {
+    saveFilterButton.textContent = label("Guardar filtros en investigación", "Save filters to research");
+    saveFilterButton.addEventListener("click", () => {
+      if (!applied) form.requestSubmit();
+      if (applied) saveFilters({ ...applied, group: comparison ? periodGroup.value : "first" });
+    });
+  }
+  if (filters) {
+    const fields = form.elements;
+    let missing = false;
+    for (const name of ["continent", "country", "category", "route"]) {
+      if (Array.from(fields[name].options).some(option => option.value === filters[name])) fields[name].value = filters[name];
+      else missing = true;
+    }
+    for (const [saved, suffix] of [[filters.first, ""], [filters.second, "B"]]) {
+      if (!saved) continue;
+      fields["unit" + suffix].value = saved.unit;
+      fields["period" + suffix].value = saved.start;
+      fields["end" + suffix].value = saved.end ?? "";
+    }
+    fields.compare.checked = Boolean(filters.second);
+    syncPeriodFields();
+    form.requestSubmit();
+    if (comparison) {
+      periodGroup.value = filters.group;
+      filtered = comparison[periodGroup.value];
+      renderPage();
+    }
+    if (missing) status.textContent += " " + label("Un filtro guardado ya no está disponible.", "A saved filter is unavailable.");
+  } else if (entries.includes(initialCountry)) {
     form.elements.country.value = initialCountry;
     form.requestSubmit();
   } else {
     renderPage();
   }
+  if (reference) {
+    if (reference.kind === "entity" && entities.has(reference.id)) {
+      void showEntity(reference.id);
+    } else {
+      const found = events.find(event => {
+        const item = atlasResearchReference(event);
+        return item.kind === reference.kind && item.id === reference.id;
+      });
+      if (found) renderEvent(found, filtered.indexOf(found));
+      else {
+        const status = document.createElement("p");
+        status.setAttribute("role", "status");
+        status.textContent = label("La referencia guardada ya no está disponible en el catálogo actual.",
+          "The saved reference is unavailable in the current catalogue.");
+        root.prepend(status);
+      }
+    }
+  }
 }
 
-if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity };
+if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity,
+  buildAtlasEvents, atlasResearchReference, periodBounds, filterAtlasEvents, compareAtlasPeriods, atlanticIndependenceEvents };

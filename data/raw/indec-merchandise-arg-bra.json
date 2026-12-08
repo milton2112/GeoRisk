@@ -1,0 +1,43 @@
+{
+  "table": "3.1.6",
+  "page": 39,
+  "unit": "1000 current USD",
+  "states": {
+    "2025": [
+      "estimated",
+      "provisional"
+    ],
+    "2024": [
+      "provisional",
+      "provisional"
+    ]
+  },
+  "scope": "merchandise, excluding free zones",
+  "originalSha256": "35874dc9e47df08aaa9a0bb7c7a9182d25ca3f371b784088e1ed815ddc6b8c52",
+  "data": {
+    "Total": {
+      "2025": {
+        "exports": 87076965,
+        "imports": 75791119,
+        "balance": 11285846
+      },
+      "2024": {
+        "exports": 79703207,
+        "imports": 60775572,
+        "balance": 18927635
+      }
+    },
+    "Brasil": {
+      "2025": {
+        "exports": 12760949,
+        "imports": 18356845,
+        "balance": -5595895
+      },
+      "2024": {
+        "exports": 13620061,
+        "imports": 14286097,
+        "balance": -666036
+      }
+    }
+  }
+}
