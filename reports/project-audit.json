@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T00:43:34.555Z",
+  "generatedAt": "2026-12-08T04:18:44.465Z",
   "status": "operativo",
   "startup": {
-    "critical": "898 KB",
-    "criticalBytes": 919436,
+    "critical": "901 KB",
+    "criticalBytes": 922552,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,7 +11,7 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4353094,
+    "appCoreAndEngineBytes": 4356210,
     "deferred": "3.68 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13369563,
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 611630,
-        "human": "597 KB",
+        "bytes": 614746,
+        "human": "600 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -96,8 +96,16 @@
       {
         "path": "app-history-atlas.js",
         "exists": true,
-        "bytes": 36647,
-        "human": "36 KB",
+        "bytes": 38749,
+        "human": "38 KB",
+        "startupCritical": false,
+        "category": "deferred-or-auxiliary"
+      },
+      {
+        "path": "style-polish.css",
+        "exists": true,
+        "bytes": 35284,
+        "human": "34 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
@@ -108,14 +116,6 @@
         "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
-      },
-      {
-        "path": "style-polish.css",
-        "exists": true,
-        "bytes": 32337,
-        "human": "32 KB",
-        "startupCritical": false,
-        "category": "deferred-or-auxiliary"
       }
     ]
   },
@@ -834,13 +834,13 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 611630,
-      "human": "597 KB"
+      "bytes": 614746,
+      "human": "600 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 500491,
+      "bytes": 501092,
       "human": "489 KB"
     },
     {
@@ -856,15 +856,15 @@
       "human": "43 KB"
     },
     {
+      "path": "style-polish.css",
+      "exists": true,
+      "bytes": 35284,
+      "human": "34 KB"
+    },
+    {
       "path": "index.html",
       "exists": true,
       "bytes": 32886,
-      "human": "32 KB"
-    },
-    {
-      "path": "style-polish.css",
-      "exists": true,
-      "bytes": 32337,
       "human": "32 KB"
     },
     {
@@ -882,19 +882,19 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 22911,
-      "human": "22 KB"
+      "bytes": 23229,
+      "human": "23 KB"
     },
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 21034,
-      "human": "21 KB"
+      "bytes": 22528,
+      "human": "22 KB"
     },
     {
       "path": "app-risk-radar-ui.js",
       "exists": true,
-      "bytes": 19299,
+      "bytes": 19311,
       "human": "19 KB"
     },
     {
@@ -983,8 +983,8 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 559,
-    "asyncFunctions": 61,
+    "functions": 560,
+    "asyncFunctions": 62,
     "consoleWarnings": 22,
     "consoleErrors": 10
   },
@@ -1084,8 +1084,11 @@
     "validate:data"
   ],
   "criticalIssues": [],
-  "warnings": [],
+  "warnings": [
+    "script.js sigue siendo el mayor bloque de mantenimiento."
+  ],
   "nextActions": [
-    "Mantener el nucleo de app por debajo de 1 MiB y medir el motor por separado en cada release."
+    "Mantener el nucleo de app por debajo de 1 MiB y medir el motor por separado en cada release.",
+    "Extraer mas render de ficha, comparador, quiz y auditorias a modulos diferidos."
   ]
 }

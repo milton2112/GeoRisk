@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T00:45:55.290Z",
+  "generatedAt": "2026-12-08T04:21:02.045Z",
   "packageVersion": "1.8.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 2,
+    "totalFindings": 1,
     "bySeverity": {
-      "media": 2
+      "media": 1
     },
-    "startupBytes": 919436,
-    "scriptBytes": 611630,
+    "startupBytes": 922552,
+    "scriptBytes": 614746,
     "countriesIndexBytes": 144100,
     "conflictAuditIssues": 0,
     "dataCounts": {
@@ -33,24 +33,12 @@
   },
   "topActions": [
     {
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
     }
   ],
   "findings": [
-    {
-      "severity": "media",
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "detail": "desktop: 1 tareas >200 ms; maxima 201 ms.",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
     {
       "severity": "media",
       "area": "datos",
@@ -72,6 +60,10 @@
       {
         "key": "research",
         "file": "app-research-ui.js"
+      },
+      {
+        "key": "researchReport",
+        "file": "app-research-report.js"
       },
       {
         "key": "seriesCompare",
