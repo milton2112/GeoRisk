@@ -11,7 +11,8 @@
 
 #workspace-nav :is(button, summary, a):hover,
 #workspace-tools[open] summary { background: #1c3643; }
-#workspace-tools summary::after { content: "⌄"; margin-inline-start: 5px; }
+#workspace-tools summary::after { content: "⌄"; flex: none; margin-inline-start: 5px; }
+#workspace-tools-text { min-width: 0; overflow-wrap: anywhere; }
 .workspace-tools-grid { max-height: calc(100dvh - 60px); overflow: auto; }
 #workspace-connection {
   position: fixed;
@@ -65,8 +66,9 @@ body.presentation-mode #workspace-tools { display: none; }
 }
 @media (max-width: 360px) {
   #workspace-nav {
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr) minmax(0, 2.1fr) minmax(0, 2.35fr);
+    grid-template-columns: minmax(0, 65fr) minmax(0, 38fr) minmax(0, 94fr) minmax(0, 115fr);
     font-size: .8125rem;
+    padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
   }
   #workspace-nav > button, #workspace-tools > summary { padding-inline: 4px; }
 }

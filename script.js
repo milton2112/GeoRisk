@@ -1069,7 +1069,7 @@ function updateWorkspaceText() {
   const labels = { profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
     relations: ["Relaciones", "Relations"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
   document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
-  document.getElementById("workspace-tools-label").textContent = en ? "Tools" : "Herramientas";
+  document.getElementById("workspace-tools-text").textContent = en ? "Tools" : "Herramientas";
   document.getElementById("workspace-data-link").textContent = en ? "Start without map" : "Iniciar sin mapa";
   uiPolish.syncNetworkStatus?.();
 }
