@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T21:30:58.840Z",
-  "startupBytes": 911964,
-  "startupHuman": "891 KB",
+  "generatedAt": "2026-12-08T00:43:36.711Z",
+  "startupBytes": 919436,
+  "startupHuman": "898 KB",
   "startupScope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
   "mapEngine": {
     "path": "vendor/cesium/engine.js",
@@ -9,11 +9,11 @@
     "human": "3.27 MB",
     "precached": false
   },
-  "appCoreAndEngineBytes": 4345622,
-  "appCoreAndEngineHuman": "4.14 MB",
+  "appCoreAndEngineBytes": 4353094,
+  "appCoreAndEngineHuman": "4.15 MB",
   "excludedStartupCosts": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size.",
-  "deferredBytes": 3852961,
-  "deferredHuman": "3.67 MB",
+  "deferredBytes": 3855622,
+  "deferredHuman": "3.68 MB",
   "estimatedRuntimeMemory": {
     "countriesFullBytes": 13369563,
     "countriesFullHuman": "12.75 MB",
@@ -41,8 +41,8 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 604358,
-      "human": "590 KB",
+      "bytes": 611630,
+      "human": "597 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
@@ -81,40 +81,40 @@
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 87497,
-      "human": "85 KB",
+      "bytes": 87615,
+      "human": "86 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "app-country-panel.js",
       "exists": true,
-      "bytes": 55622,
-      "human": "54 KB",
+      "bytes": 55918,
+      "human": "55 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
     {
       "path": "app-history-atlas.js",
       "exists": true,
-      "bytes": 35003,
-      "human": "34 KB",
+      "bytes": 36647,
+      "human": "36 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32804,
+      "bytes": 32886,
       "human": "32 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
-      "path": "app-conflict-aliases.js",
+      "path": "style-polish.css",
       "exists": true,
-      "bytes": 32188,
-      "human": "31 KB",
+      "bytes": 32337,
+      "human": "32 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     }
@@ -123,7 +123,7 @@
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32804,
+      "bytes": 32886,
       "human": "32 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -131,24 +131,24 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 604358,
-      "human": "590 KB",
+      "bytes": 611630,
+      "human": "597 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 87497,
-      "human": "85 KB",
+      "bytes": 87615,
+      "human": "86 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "style-polish.css",
       "exists": true,
-      "bytes": 32073,
-      "human": "31 KB",
+      "bytes": 32337,
+      "human": "32 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -179,8 +179,8 @@
     {
       "path": "app-country-panel.js",
       "exists": true,
-      "bytes": 55622,
-      "human": "54 KB",
+      "bytes": 55918,
+      "human": "55 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -203,8 +203,8 @@
     {
       "path": "app-history-atlas.js",
       "exists": true,
-      "bytes": 35003,
-      "human": "34 KB",
+      "bytes": 36647,
+      "human": "36 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -275,7 +275,7 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 22742,
+      "bytes": 22911,
       "human": "22 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -307,7 +307,7 @@
     {
       "path": "app-export-share.js",
       "exists": true,
-      "bytes": 13168,
+      "bytes": 13456,
       "human": "13 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:33:14.431Z",
+  "generatedAt": "2026-12-08T00:45:55.290Z",
   "packageVersion": "1.8.0",
   "status": "observacion",
   "summary": {
@@ -7,8 +7,8 @@
     "bySeverity": {
       "media": 2
     },
-    "startupBytes": 911964,
-    "scriptBytes": 604358,
+    "startupBytes": 919436,
+    "scriptBytes": 611630,
     "countriesIndexBytes": 144100,
     "conflictAuditIssues": 0,
     "dataCounts": {
@@ -48,7 +48,7 @@
       "severity": "media",
       "area": "performance",
       "title": "Rendimiento real por revisar",
-      "detail": "mobile-emulated: 2 tareas >200 ms; maxima 420 ms.",
+      "detail": "desktop: 1 tareas >200 ms; maxima 201 ms.",
       "command": "npm run performance:snapshot -- --fresh"
     },
     {
@@ -68,6 +68,10 @@
       {
         "key": "trade",
         "file": "app-trade-ui.js"
+      },
+      {
+        "key": "research",
+        "file": "app-research-ui.js"
       },
       {
         "key": "seriesCompare",

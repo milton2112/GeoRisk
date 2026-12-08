@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-06T21:30:56.835Z",
+  "generatedAt": "2026-12-08T00:43:34.555Z",
   "status": "operativo",
   "startup": {
-    "critical": "891 KB",
-    "criticalBytes": 911964,
+    "critical": "898 KB",
+    "criticalBytes": 919436,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,8 +11,8 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4345622,
-    "deferred": "3.67 MB",
+    "appCoreAndEngineBytes": 4353094,
+    "deferred": "3.68 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13369563,
       "countriesFullHuman": "12.75 MB",
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 604358,
-        "human": "590 KB",
+        "bytes": 611630,
+        "human": "597 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -80,40 +80,40 @@
       {
         "path": "style.css",
         "exists": true,
-        "bytes": 87497,
-        "human": "85 KB",
+        "bytes": 87615,
+        "human": "86 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
       {
         "path": "app-country-panel.js",
         "exists": true,
-        "bytes": 55622,
-        "human": "54 KB",
+        "bytes": 55918,
+        "human": "55 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
       {
         "path": "app-history-atlas.js",
         "exists": true,
-        "bytes": 35003,
-        "human": "34 KB",
+        "bytes": 36647,
+        "human": "36 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       },
       {
         "path": "index.html",
         "exists": true,
-        "bytes": 32804,
+        "bytes": 32886,
         "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
       {
-        "path": "app-conflict-aliases.js",
+        "path": "style-polish.css",
         "exists": true,
-        "bytes": 32188,
-        "human": "31 KB",
+        "bytes": 32337,
+        "human": "32 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
       }
@@ -834,20 +834,20 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 604358,
-      "human": "590 KB"
+      "bytes": 611630,
+      "human": "597 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 499870,
-      "human": "488 KB"
+      "bytes": 500491,
+      "human": "489 KB"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 87497,
-      "human": "85 KB"
+      "bytes": 87615,
+      "human": "86 KB"
     },
     {
       "path": "TECHNICAL.md",
@@ -858,19 +858,19 @@
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32804,
+      "bytes": 32886,
+      "human": "32 KB"
+    },
+    {
+      "path": "style-polish.css",
+      "exists": true,
+      "bytes": 32337,
       "human": "32 KB"
     },
     {
       "path": "app-conflict-aliases.js",
       "exists": true,
       "bytes": 32188,
-      "human": "31 KB"
-    },
-    {
-      "path": "style-polish.css",
-      "exists": true,
-      "bytes": 32073,
       "human": "31 KB"
     },
     {
@@ -882,20 +882,20 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 22742,
+      "bytes": 22911,
       "human": "22 KB"
     },
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 18929,
-      "human": "18 KB"
+      "bytes": 21034,
+      "human": "21 KB"
     },
     {
       "path": "app-risk-radar-ui.js",
       "exists": true,
-      "bytes": 18597,
-      "human": "18 KB"
+      "bytes": 19299,
+      "human": "19 KB"
     },
     {
       "path": "app-project-audit-ui.js",
@@ -983,8 +983,8 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 552,
-    "asyncFunctions": 58,
+    "functions": 559,
+    "asyncFunctions": 61,
     "consoleWarnings": 22,
     "consoleErrors": 10
   },
