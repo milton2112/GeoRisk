@@ -1052,9 +1052,94 @@ function openRankingsFromIntro() {
   if (!panel) {
     return;
   }
+  if (isMobileLayout()) openMobilePanel("left");
   panel.open = true;
   syncMobilePanelControlState();
   window.setTimeout(() => panel.querySelector("summary")?.focus({ preventScroll: true }), 0);
+}
+
+function updateWorkspaceText() {
+  const en = currentLanguage === "en";
+  document.getElementById("workspace-nav")?.setAttribute("aria-label", en ? "Main navigation" : "Navegación principal");
+  document.getElementById("search-bar")?.setAttribute("aria-label", en ? "Global search" : "Búsqueda global");
+  document.getElementById("map-search-input")?.setAttribute("aria-label", en
+    ? "Search by country, conflict, region or organization" : "Buscar país, conflicto, región u organización");
+  document.getElementById("workspace-map")?.setAttribute("aria-label", en ? "GeoRisk, map" : "GeoRisk, mapa");
+  document.getElementById("open-history-atlas-button")?.setAttribute("aria-label", en ? "Historical atlas" : "Atlas histórico");
+  const labels = { profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
+    relations: ["Relaciones", "Relations"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
+  document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
+  document.getElementById("workspace-tools-label").textContent = en ? "Tools" : "Herramientas";
+  document.getElementById("workspace-data-link").textContent = en ? "Start without map" : "Iniciar sin mapa";
+  uiPolish.syncNetworkStatus?.();
+}
+
+function setupWorkspaceNavigation() {
+  const nav = document.getElementById("workspace-nav");
+  const tools = document.getElementById("workspace-tools");
+  const summary = document.getElementById("workspace-tools-label");
+  const hint = document.getElementById("workspace-hint");
+  const search = document.getElementById("map-search-input");
+  const openProfile = async section => {
+    if (currentPanelState.type !== "country" || !countriesData[currentPanelState.code]) {
+      hint.textContent = currentLanguage === "en" ? "Search for a country to open its profile." : "Buscá un país para abrir su ficha.";
+      hint.hidden = false;
+      search.setAttribute("aria-describedby", hint.id);
+      focusSearchInput();
+      return;
+    }
+    openCountryModal();
+    if (section) await activateCountrySection(`country-section-${section}`);
+  };
+  const openHub = name => {
+    closeMobilePanels();
+    closeMobileHubPanels();
+    const panel = document.getElementById(`${name}-hub-panel`);
+    panel.open = true;
+    panel.querySelector("summary")?.focus({ preventScroll: true });
+  };
+  const actions = {
+    profile: () => openProfile(), compare: openCompareHubFromIntro, rankings: openRankingsFromIntro,
+    trade: () => compareSelection.length > 1 ? openSeriesComparison(compareSelection, true) : openProfile("economy"),
+    relations: () => openProfile("relations"), quiz: () => openHub("quiz"), news: () => openHub("news")
+  };
+  nav.addEventListener("click", event => {
+    const target = event.target.closest("button");
+    if (!target) return;
+    if (tools.contains(target)) {
+      tools.open = false;
+      summary.focus({ preventScroll: true });
+    }
+    if (target.id === "workspace-map") {
+      if (document.body.classList.contains("workspace-lite")) {
+        const mapUrl = new URL(location.href);
+        mapUrl.searchParams.delete("view");
+        location.assign(mapUrl.href);
+        return;
+      }
+      tools.open = false;
+      closeMobilePanels();
+      closeMobileHubPanels();
+      document.getElementById("map-toolbar").open = false;
+      document.getElementById("rankings-panel").open = false;
+      if (appMode === "presentation") applyAppMode("default");
+    }
+    actions[target.dataset.workspace]?.();
+  }, true);
+  nav.addEventListener("keydown", event => {
+    if (event.key === "Escape" && tools.open) {
+      event.stopPropagation();
+      tools.open = false;
+      summary.focus({ preventScroll: true });
+    }
+  });
+  nav.addEventListener("focusout", event => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) tools.open = false;
+  });
+  search.addEventListener("input", () => {
+    hint.hidden = true;
+    search.removeAttribute("aria-describedby");
+  });
 }
 
 function runIntroAction(action) {
@@ -9283,6 +9368,7 @@ function formatNewsDate(value, language = currentLanguage) {
 }
 
 function updateExtendedStaticText() {
+  updateWorkspaceText();
   const research = document.getElementById("open-research-button");
   if (research) research.textContent = currentLanguage === "en" ? "Research" : "Investigación";
   if (typeof textUi.applyExtendedStaticText !== "function") {
@@ -10314,6 +10400,7 @@ let pendingCountryLayerReadyPromise = null;
 let countrySelectionRequestId = 0;
 
 async function ensureCountryLayersReady() {
+  if (!viewer) return false;
   if (countryLayers.size) {
     return true;
   }
@@ -10334,6 +10421,7 @@ async function ensureCountryLayersReady() {
 }
 
 function selectCountryLayersWhenReady(code, fallbackName = "", options = {}) {
+  if (!viewer || document.body.classList.contains("workspace-lite")) return false;
   const requestId = ++countrySelectionRequestId;
   const applySelection = () => {
     if (requestId !== countrySelectionRequestId) {
@@ -11118,6 +11206,8 @@ function setupGlobalKeyboardShortcuts() {
     if (containModalKeyboardFocus(event)) {
       return;
     }
+    const awaitingWorkspace = document.body.classList.contains("globe-loading") && !document.body.classList.contains("workspace-lite");
+    if (awaitingWorkspace && (event.key !== "Escape" || !activeModalElement)) return;
 
     const targetTag = event.target?.tagName?.toLowerCase?.() || "";
     const isTyping = targetTag === "input" || targetTag === "textarea" || targetTag === "select";
@@ -15449,10 +15539,60 @@ async function registerServiceWorker() {
   }
 }
 
+async function setupWorkspaceUi(hasMap) {
+  const loaded = await Promise.all([ensureDeferredUiModule("text"), ensureDeferredUiModule("uiPolish")]);
+  if (!loaded.every(Boolean)) throw new Error("Required interface module unavailable");
+  const tasks = [
+    ["search events", setupSearchEvents], ["theme controls", setupThemeControls],
+    ["ranking groups", setupRankingGroups], ["extended static text", updateExtendedStaticText],
+    ["compare controls", setupCompareControls], ["quiz controls", setupQuizControls],
+    ["rankings panel", setupRankingsPanel], ["compare hub", setupCompareHubPanel],
+    ["quiz hub", setupQuizHubPanel], ["news hub", setupNewsHubPanel],
+    ["saved views", setupSavedViewControls],
+    ["mobile controls", setupMobilePanelControls], ["workspace navigation", setupWorkspaceNavigation],
+    ["ui polish", () => uiPolish.init()]
+  ];
+  if (hasMap) tasks.splice(2, 0, ["map mode control", setupMapModeControl]);
+  const failures = [];
+  for (const [name, task] of tasks) {
+    await yieldToMainThread("user-visible");
+    try { task(); }
+    catch (error) {
+      console.error(`No se pudo inicializar ${name}:`, error);
+      failures.push(name);
+    }
+  }
+  if (failures.length) throw new Error(`Interface setup failed: ${failures.join(", ")}`);
+}
+
+async function startDataWorkspace() {
+  const en = currentLanguage === "en";
+  if (viewer) viewer.useDefaultRenderLoop = false;
+  setStartupStatus(en ? "Preparing the data workspace." : "Preparando la consulta sin mapa.");
+  try {
+    await loadData().catch(() => {
+      if (document.getElementById("fatal-error-banner")?.hidden) showFatalError(en
+        ? "The country index is unavailable. Reload when you have a connection."
+        : "El índice de países no está disponible. Recargá cuando tengas conexión.");
+    });
+    await setupWorkspaceUi(false);
+    document.body.classList.add("workspace-lite");
+    document.getElementById("workspace-map")?.removeAttribute("aria-current");
+    uiPolish.syncNetworkStatus?.();
+    registerServiceWorker().catch(error => console.warn("No se pudo preparar el modo offline:", error));
+  } catch (error) {
+    console.error("No se pudo activar la consulta sin mapa:", error);
+    if (window.GeoRiskDataOnly) showFatalError(en ? "The workspace could not load. Reload to retry."
+      : "No se pudo abrir la consulta. Recargá para reintentar.");
+  } finally {
+    hideStartupStatus();
+  }
+}
+
 async function init() {
   try {
     bootMetrics.startedAt = performance.now();
-    startLongTaskObserver();
+    if (!window.GeoRiskDataOnly) startLongTaskObserver();
     const startupStatus = document.getElementById("startup-status");
     if (startupStatus) {
       startupStatus.hidden = false;
@@ -15470,10 +15610,15 @@ async function init() {
     closeIntroModal?.(false);
     closeProductModal?.();
     setupProductModalControls();
+    setupGlobalKeyboardShortcuts();
     loadSavedPreferences();
     const shouldStartCollapsed = true;
     currentTheme = "default";
     applyAppMode(appMode, false);
+    if (window.GeoRiskDataOnly) {
+      await startDataWorkspace();
+      return;
+    }
     await measureBootStep("mapEngine", () => window.GeoRiskMapEngineReady);
     // Let the loading state paint before constructing the WebGL scene.
     await yieldToMainThread("user-visible");
@@ -15556,47 +15701,7 @@ async function init() {
     const bootDeferredUi = () => {
       return measureBootStep("deferredUi", async () => {
         setStartupStatus(currentLanguage === "en" ? "Activating search, layers and panels." : "Activando buscador, capas y paneles.");
-        const failedTasks = [];
-        const safeUiTask = (name, task) => {
-          try {
-            task();
-          } catch (error) {
-            console.error(`No se pudo inicializar ${name}:`, error);
-            failedTasks.push(name);
-          }
-        };
-
-        const loadedModules = await Promise.all([
-          ensureDeferredUiModule("text"),
-          ensureDeferredUiModule("uiPolish")
-        ]);
-        if (loadedModules.some(loaded => !loaded)) {
-          throw new Error("Required interface module unavailable");
-        }
-        const uiTasks = [
-          ["search events", () => setupSearchEvents()],
-          ["theme controls", () => setupThemeControls()],
-          ["map mode control", () => setupMapModeControl()],
-          ["ranking groups", () => setupRankingGroups()],
-          ["extended static text", () => updateExtendedStaticText()],
-          ["compare controls", () => setupCompareControls()],
-          ["quiz controls", () => setupQuizControls()],
-          ["rankings panel", () => setupRankingsPanel()],
-          ["compare hub", () => setupCompareHubPanel()],
-          ["quiz hub", () => setupQuizHubPanel()],
-          ["news hub", () => setupNewsHubPanel()],
-          ["saved views", () => setupSavedViewControls()],
-          ["global shortcuts", () => setupGlobalKeyboardShortcuts()],
-          ["mobile controls", () => setupMobilePanelControls()],
-          ["ui polish", () => uiPolish.init()]
-        ];
-        for (const [name, task] of uiTasks) {
-          await yieldToMainThread("user-visible");
-          safeUiTask(name, task);
-        }
-        if (failedTasks.length) {
-          throw new Error(`Interface setup failed: ${failedTasks.join(", ")}`);
-        }
+        await setupWorkspaceUi(true);
       }).then(() => {
         document.body.classList.remove("globe-loading");
         hideStartupStatus();
@@ -15652,10 +15757,10 @@ async function init() {
       : `GeoRisk no pudo terminar de inicializarse: ${error?.message || error}`);
     const banner = document.getElementById("fatal-error-banner");
     if (banner) {
-      setupGlobalKeyboardShortcuts();
       addResearchAction(banner, () => openResearch(null, { loadIndex: true }),
         currentLanguage === "en" ? "Research without map" : "Investigación sin mapa");
     }
+    await startDataWorkspace();
   }
 }
 

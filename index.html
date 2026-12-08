@@ -30,12 +30,33 @@
 </div>
 
 <div id="top-controls">
-  <div id="search-bar">
-    <input id="map-search-input" type="text" placeholder="Buscar pa&iacute;s, conflicto, regi&oacute;n u organizaci&oacute;n" autocomplete="off">
+  <nav id="workspace-nav" aria-label="Navegación principal">
+    <button id="workspace-map" class="workspace-brand" type="button" aria-label="GeoRisk, mapa" aria-current="page">GeoRisk</button>
+    <button id="open-history-atlas-button" type="button">Atlas</button>
+    <button id="open-research-button" type="button">Investigación</button>
+    <details id="workspace-tools">
+      <summary id="workspace-tools-label">Herramientas</summary>
+      <div class="workspace-tools-grid">
+        <button type="button" data-workspace="profile">Enciclopedia</button>
+        <button type="button" data-workspace="compare">Comparador</button>
+        <button type="button" data-workspace="trade">Comercio</button>
+        <button type="button" data-workspace="relations">Relaciones</button>
+        <button id="open-risk-radar-button" type="button">Observatorio geopolítico</button>
+        <button type="button" data-workspace="rankings">Rankings</button>
+        <button type="button" data-workspace="quiz">Quiz</button>
+        <button type="button" data-workspace="news">Noticias</button>
+        <a id="workspace-data-link" href="?view=data">Iniciar sin mapa</a>
+      </div>
+    </details>
+    <span id="workspace-connection" role="status" hidden></span>
+  </nav>
+  <div id="search-bar" role="search" aria-label="Búsqueda global">
+    <input id="map-search-input" type="text" aria-label="Buscar país, conflicto, región u organización" placeholder="Buscar pa&iacute;s, conflicto, regi&oacute;n u organizaci&oacute;n" autocomplete="off">
     <button id="map-search-button" type="button">Buscar</button>
     <button id="save-search-button" type="button" title="Guardar busqueda">&#9733;</button>
     <div id="search-suggestions" hidden></div>
     <div id="search-query-chips" aria-live="polite" hidden></div>
+    <p id="workspace-hint" role="status" hidden></p>
     <div id="search-memory" hidden>
       <div class="search-memory-block">
         <strong id="search-history-title">Recientes</strong>
@@ -231,9 +252,6 @@
         <div class="filter-grid saved-view-grid">
           <button id="open-intro-button" type="button">Portada</button>
           <button id="open-health-button" type="button">Salud dataset</button>
-          <button id="open-risk-radar-button" type="button">Observatorio geopolítico</button>
-          <button id="open-history-atlas-button" type="button">Atlas histórico</button>
-          <button id="open-research-button" type="button">Investigación</button>
           <button id="open-conflict-audit-button" type="button">Calidad conflictos</button>
           <button id="open-project-audit-button" type="button">Estado proyecto</button>
           <button id="open-performance-button" type="button">Rendimiento</button>

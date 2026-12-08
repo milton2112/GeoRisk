@@ -442,7 +442,8 @@ assert.ok(viewerSetup.indexOf("currentMapMode = getDefaultMapMode()") < viewerSe
 assert.ok(viewerSetup.includes('sceneMode: currentMapMode === "2d" ? Cesium.SceneMode.SCENE2D : Cesium.SceneMode.SCENE3D'), "el constructor debe recibir la escena real");
 assert.ok(script.includes('await yieldToMainThread("user-visible")'), "el arranque debe ceder el hilo antes de construir WebGL");
 assert.match(indexHtml, /<body class="globe-loading">/, "la carga debe ser visible antes de descargar script.js");
-const uiNames = ["setupSearchEvents", "setupThemeControls", "setupMapModeControl", "setupRankingGroups", "updateExtendedStaticText", "setupCompareControls", "setupQuizControls", "setupRankingsPanel", "setupCompareHubPanel", "setupQuizHubPanel", "setupNewsHubPanel", "setupSavedViewControls", "setupGlobalKeyboardShortcuts", "setupMobilePanelControls"];
+const uiNames = ["setupSearchEvents", "setupThemeControls", "setupMapModeControl", "setupRankingGroups", "updateExtendedStaticText", "setupCompareControls", "setupQuizControls", "setupRankingsPanel", "setupCompareHubPanel", "setupQuizHubPanel", "setupNewsHubPanel", "setupSavedViewControls", "setupMobilePanelControls", "setupWorkspaceNavigation"];
+const workspaceUiSource = script.slice(script.indexOf("async function setupWorkspaceUi("), script.indexOf("async function startDataWorkspace("));
 const uiBootSource = script.slice(script.indexOf("const bootDeferredUi = () => {"), script.indexOf("const bootHeavyDataEnhancements ="));
 function startUiBoot({ modules = async () => true, failedTask = "", offline = async () => {}, storage = { getItem: () => null } } = {}) {
   const order = [];
@@ -467,7 +468,7 @@ function startUiBoot({ modules = async () => true, failedTask = "", offline = as
     if (name === failedTask) throw new Error("simulated control failure");
   };
   const storageHelpers = script.slice(script.indexOf("function readLocalPreference("), script.indexOf("function loadSavedPreferences("));
-  return { order, classes, done: vm.runInNewContext(storageHelpers + uiBootSource + "\nbootDeferredUi();", context) };
+  return { order, classes, done: vm.runInNewContext(storageHelpers + workspaceUiSource + uiBootSource + "\nbootDeferredUi();", context) };
 }
 const expectedUiOrder = [...uiNames, "uiPolish"].flatMap(name => ["yield", name]);
 const healthyUi = startUiBoot();

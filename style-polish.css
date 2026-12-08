@@ -9,6 +9,54 @@
   --ui-amber: #ffcf7a;
 }
 
+#workspace-nav :is(button, summary, a):hover,
+#workspace-tools[open] summary { background: #1c3643; }
+#workspace-tools summary::after { content: "⌄"; margin-inline-start: 5px; }
+.workspace-tools-grid { max-height: calc(100dvh - 60px); overflow: auto; }
+#workspace-connection {
+  position: fixed;
+  inset: auto 12px 72px auto;
+  padding: 6px 10px;
+  border: 1px solid #82633c;
+  border-radius: var(--workspace-radius);
+  background: #201b12;
+  color: #ffe0a6;
+}
+#workspace-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px;
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-surface);
+  color: var(--workspace-text);
+}
+
+body.workspace-lite #fatal-error-banner { bottom: 112px; max-width: 520px; }
+body.workspace-lite:has(#compare-hub-panel[open]) #fatal-error-banner,
+body.workspace-lite.mobile-left-open #fatal-error-banner { visibility: hidden; }
+body.presentation-mode #workspace-tools { display: none; }
+
+@media (min-width: 821px) {
+  #workspace-nav { justify-content: center; gap: 8px; }
+  #workspace-tools { margin-inline-start: 0; }
+  #workspace-nav .workspace-brand { position: absolute; inset-inline-start: 16px; font-size: 1.125rem; }
+  #left-panel { top: calc(var(--workspace-bar) + 16px); max-height: calc(100dvh - var(--workspace-bar) - 32px); }
+  #map-toolbar { top: calc(var(--workspace-bar) + 12px); max-height: calc(100dvh - var(--workspace-bar) - 26px); }
+  #rankings-panel[open] .left-panel-inner { max-height: calc(100dvh - var(--workspace-bar) - 100px); }
+}
+@media (max-width: 820px) {
+  #workspace-nav :is(button, summary, a) { padding-inline: 6px; }
+  #search-bar { width: calc(100% - 16px); }
+  #map-toolbar, #left-panel { top: calc(var(--workspace-bar) + 64px); }
+  #map-toolbar { max-height: calc(100dvh - 144px - var(--workspace-bar)); }
+  #map-toolbar .toolbar-content { max-height: calc(100dvh - 206px - var(--workspace-bar)); }
+  #rankings-panel[open] .left-panel-inner { max-height: calc(100dvh - 145px - var(--workspace-bar)); }
+  body.workspace-lite #mobile-panel-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (821px <= width <= 1100px) {
+  #search-bar { width: min(420px, calc(100vw - 510px)); }
+}
+
 /* Deferred component polish: no effect on the first map paint. */
 .audit-issue-list {
   display: grid;

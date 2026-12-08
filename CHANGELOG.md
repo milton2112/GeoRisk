@@ -8,7 +8,7 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Se documentaran aca los cambios posteriores a v1.9.0 antes de cerrar la siguiente version.
+- El bloque 7A incorpora una navegación compartida con accesos directos a Atlas e Investigación y un menú para las herramientas de consulta. Se mantienen los paneles existentes y el área del mapa. La opción **Iniciar sin mapa** permite usar el buscador, las fichas, los rankings, el comparador y la biblioteca local sin importar Cesium. El fallo de arranque ofrece el mismo acceso de consulta y conserva el reintento. Los recursos de datos siguen sujetos a la conexión o a su disponibilidad en caché.
 
 ## v1.9.0 - 2026-12-08
 

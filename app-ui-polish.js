@@ -115,8 +115,16 @@
 
   function syncNetworkStatus() {
     const status = document.getElementById("offline-status");
+    const workspaceStatus = document.getElementById("workspace-connection");
     const isOnline = navigator.onLine !== false;
     document.body.dataset.networkState = isOnline ? "online" : "offline";
+    if (workspaceStatus) {
+      const en = document.documentElement.lang === "en";
+      const lite = document.body.classList.contains("workspace-lite");
+      workspaceStatus.hidden = isOnline && !lite;
+      workspaceStatus.textContent = isOnline ? (en ? "Without map" : "Sin mapa")
+        : (en ? "Offline · cached resources only" : "Sin conexión · recursos en caché");
+    }
     if (!status) return;
     status.classList.add("offline-state-inline");
     status.dataset.networkState = isOnline ? "online" : "offline";

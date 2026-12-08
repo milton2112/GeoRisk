@@ -6,6 +6,12 @@ GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, hi
 
 Esta guía cubre GeoRisk 1.9.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Los accesos y los límites de cada vista se detallan abajo.
 
+### Navegación del bloque 7A
+
+**Atlas** e **Investigación** están en la barra superior. **Herramientas** abre la enciclopedia, el comparador, el comercio, las relaciones, el observatorio, los rankings, el quiz y las noticias. Buscá un país para consultar su ficha y, desde allí, sus indicadores y fuentes. Si ya seleccionaste un país, **Relaciones** abre su sección correspondiente. **GeoRisk** vuelve al mapa y conserva esa selección durante la sesión.
+
+En móvil, la franja inferior conserva los accesos a rankings, capas y ficha. Con teclado, Tab recorre la barra, Enter abre Herramientas y Escape vuelve a su control. Para consultar datos sin iniciar Cesium, elegí **Herramientas → Iniciar sin mapa**. Si el mapa falla durante el arranque, podés continuar con las herramientas de consulta o recargar para reintentar. Sin conexión, los datos externos y las fichas o series que todavía no estén en caché pueden faltar.
+
 Incluye:
 
 - mapa 2D y 3D;

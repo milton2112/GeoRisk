@@ -16,6 +16,12 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 
 6C.1 añade la biblioteca local de investigaciones y pasó los gates Windows y Chromium Linux. 6C.2 incorpora informes con vista previa, PDF, CSV y JSON, el panel personalizado y filtros guardados del Atlas. El ciclo 6.5 reúne estos cambios con 6A y 6B en [GeoRisk 1.9.0](RELEASE_NOTES_v1.9.0.md), publicado en [GitHub Pages](https://milton2112.github.io/GeoRisk/) y etiquetado en `be79c8f8`. El ciclo 7 parte de esta base y conserva el seguimiento de enlaces públicos, rendimiento del mapa y cobertura estadística en el backlog. El [registro de progreso](DEVELOPMENT_PROGRESS.md#ciclo-65--consolidación-de-georisk-190) conserva la evidencia de la publicación.
 
+## Ciclo 7
+
+- **7A** establece el shell, los accesos principales y la consulta sin mapa basada en los módulos existentes. La validación y la auditoría visual se registran en el progreso. [Sistema visual](DESIGN_SYSTEM.md) · [Progreso de 7A](DEVELOPMENT_PROGRESS.md#ciclo-7a--fundamentos-visuales-y-navegación).
+- **7B** parte de 7A validado para refinar controles cartográficos, fichas, Atlas, observatorio, relaciones, comparaciones y comercio. La presentación de visualizaciones, unidades, años y fuentes se revisará sobre los controles existentes.
+- **7C** integra la revisión de Investigación, los informes profesionales, los temas, los enlaces públicos y la validación final. DATA-01 y MAP-01 mantienen sus dependencias en el backlog.
+
 ## Prioridad alta
 
 - Seguir profundizando conflictos y batallas con mas detalle enciclopedico.
