@@ -64,6 +64,10 @@ body.presentation-mode #workspace-tools { display: none; }
   #search-bar { width: min(420px, calc(100vw - 510px)); }
 }
 @media (max-width: 360px) {
+  #workspace-nav {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr) minmax(0, 2.1fr) minmax(0, 2.35fr);
+    font-size: .8125rem;
+  }
   #workspace-nav > button, #workspace-tools > summary { padding-inline: 4px; }
 }
 
