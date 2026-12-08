@@ -1,6 +1,6 @@
 # Sistema visual de GeoRisk
 
-El shell de 7A reúne la navegación y la búsqueda sobre la superficie cartográfica. En escritorio conserva las capas y rankings a los lados. En pantallas de hasta 820 px, mantiene la navegación principal arriba y los controles del mapa y de la ficha en la franja inferior. El menú de herramientas usa el mismo marcado en todos los tamaños.
+El shell de 7A reúne la navegación y la búsqueda sobre la superficie cartográfica. En escritorio conserva las capas y rankings a los lados. En pantallas de hasta 820 px, una grilla mantiene la navegación principal arriba y deja los controles del mapa y de la ficha en la franja inferior. La grilla reserva más espacio para Herramientas y permite que la etiqueta se ajuste al tamaño del texto. El menú usa el mismo marcado en todos los tamaños.
 
 ## Navegación y componentes
 
