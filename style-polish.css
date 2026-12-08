@@ -1475,3 +1475,19 @@ body.mobile-more-open #toggle-more-panel {
   color: #8cdef3;
   overflow-wrap: anywhere;
 }
+
+.research-workspace {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.research-workspace form {
+  margin-block: 0.6rem;
+}
+
+.research-workspace textarea,
+.research-workspace input,
+.research-workspace select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

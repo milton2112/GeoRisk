@@ -54,7 +54,7 @@ export function lineSeriesPaths(rows, count) {
   return { low, high, paths };
 }
 
-export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv, trade }) {
+export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv, trade, restore, save }) {
   const en = language === "en";
   const l = (es, english) => en ? english : es;
   const indicators = trade?.tradeIndicators || window.GeoRiskCountrySeries.indicators;
@@ -80,7 +80,9 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
       <label data-base-label hidden>${l("Año base", "Base year")} <select name="base"></select></label>
       <label>${l("Visualización", "Display")} <select name="view">${options([["both", l("Gráfico y tabla", "Chart and table")], ["table", l("Tabla", "Table")], ["chart", l("Gráfico", "Chart")]])}</select></label>
     </form><p role="status" data-series-compare-status></p><div data-series-compare-result></div>
-    <button type="button" class="panel-action-button" data-series-compare-export hidden>${l("Descargar CSV de series", "Download series CSV")}</button>`;
+    <button type="button" class="panel-action-button" data-series-compare-export hidden>${l("Descargar CSV de series", "Download series CSV")}</button>
+    ${save ? `<button type="button" class="panel-action-button" data-series-save-research>${l("Guardar en investigación", "Save to research")}</button>` : ""}
+    ${restore ? '<p role="status" data-series-restore-status></p>' : ""}`;
   const form = root.querySelector("form");
   const fields = form.elements;
   const status = root.querySelector("[data-series-compare-status]");
@@ -100,7 +102,7 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
     fields.last.innerHTML = options(years, last);
   }
 
-  function render(changed) {
+  function render(changed, preferredBase = Number(fields.base.value)) {
     const id = fields.indicator.value;
     const entries = entriesFor();
     const isBalance = id === trade?.balanceIndicator;
@@ -120,7 +122,7 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
       else fields.last.value = fields.first.value;
     }
     const { rows, shared, baseYears, baseYear } = compareSeries(entries, {
-      first: Number(fields.first.value), last: Number(fields.last.value), base: Number(fields.base.value), mode
+      first: Number(fields.first.value), last: Number(fields.last.value), base: preferredBase, mode
     });
     fields.base.innerHTML = options(baseYears.map(year => [year, year]), baseYear);
     fields.base.disabled = !baseYears.length;
@@ -158,8 +160,26 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
     render(event.target.name);
   });
   download.addEventListener("click", () => exportCsv(serializeCsv(csvRows)));
+  const dateValue = name => fields[name].value ? Number(fields[name].value) : null;
+  root.querySelector("[data-series-save-research]")?.addEventListener("click", () => save({
+    indicator: fields.indicator.value, mode: fields.mode.value, view: fields.view.value, first: dateValue("first"),
+    last: dateValue("last"), base: ["index", "cumulative"].includes(fields.mode.value) ? dateValue("base") : null
+  }));
+  function select(name, value) {
+    if (value !== null && [...fields[name].options].some(option => !option.disabled && option.value === String(value))) {
+      fields[name].value = String(value);
+    }
+  }
+  if (restore) select("indicator", restore.indicator);
   resetRange();
-  render();
+  if (restore) for (const name of ["first", "last", "mode", "view"]) select(name, restore[name]);
+  render(undefined, restore?.base ?? undefined);
+  if (restore && (["indicator", "mode", "view"].some(name => fields[name].value !== restore[name]) ||
+    ["first", "last", "base"].some(name => restore[name] !== null && dateValue(name) !== restore[name]))) {
+    root.querySelector("[data-series-restore-status]").textContent = l(
+      "Una parte de la configuración guardada ya no está disponible. Revisá los controles actuales.",
+      "Part of the saved configuration is no longer available. Review the current controls.");
+  }
   fields.indicator.focus();
 }
 

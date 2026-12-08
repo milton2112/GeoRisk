@@ -666,7 +666,7 @@ function relationOrganizations(country, normalizeText) {
     const recordKey = JSON.stringify([key, start, end]);
     if (!key || seen.has(recordKey)) continue;
     seen.add(recordKey);
-    rows.push({ name, key, start, end, status: entry?.status, startOn: entry?.startOn,
+    rows.push({ name, key, id: entry?.id, start, end, status: entry?.status, startOn: entry?.startOn,
       endOn: entry?.endOn, predecessorSince: entry?.predecessorSince, verifiedOn: entry?.verifiedOn, source: entry?.source });
   }
   return rows;
@@ -738,7 +738,7 @@ function renderRelationExplorer({ country, countryCode, groups, countries, prefe
         ${categories.map(({ key, rows, title }) => `
           <details class="relation-network-group" data-relation-group="${key}">
             <summary>${title} (${rows.length})</summary>
-            <ul>${rows.map(({ name, start, end, status, startOn, endOn, predecessorSince, verifiedOn, source }) => {
+            <ul>${rows.map(({ name, id, start, end, status, startOn, endOn, predecessorSince, verifiedOn, source }) => {
               const target = ["organizations", "militaryBlocs", "economicBlocs", "diplomaticBlocs", "otherBlocs", "disputes"].includes(key)
                 ? null : countryKeys.get(normalizeText(name));
               return `<li>${target
@@ -746,7 +746,8 @@ function renderRelationExplorer({ country, countryCode, groups, countries, prefe
                 : escapeHtml(name)}${key === "organizations"
                 ? ` <small>(${say("Ingreso", "Joined")}: ${escapeHtml(startOn || start || noDate)} · ${say("Salida", "Left")}: ${escapeHtml(endOn || end || (status === "current" ? say("vigente", "current") : noDate))})${status === "historical" ? ` · ${say("Membresía histórica", "Historical membership")}` : ""}
                   ${predecessorSince ? ` · ${say("Integración previa", "Predecessor membership")}: ${escapeHtml(predecessorSince)}` : ""}
-                  ${typeof source === "string" && source.startsWith("https://") ? ` · <a href="${escapeHtml(source)}" rel="noopener noreferrer" target="_blank">${say("Fuente", "Source")}</a> · ${say("Verificado", "Verified")}: ${escapeHtml(verifiedOn)}</small>` : "</small>"}`
+                  ${typeof source === "string" && source.startsWith("https://") ? ` · <a href="${escapeHtml(source)}" rel="noopener noreferrer" target="_blank">${say("Fuente", "Source")}</a> · ${say("Verificado", "Verified")}: ${escapeHtml(verifiedOn)}</small>` : "</small>"}
+                  <button type="button" class="network-link" data-research-organization="${escapeHtml(`${countryCode}|${id || name}`)}" data-organization-label="${escapeHtml(name)}" aria-label="${escapeHtml(say("Guardar ", "Save ") + name)}">${say("Guardar", "Save")}</button>`
                 : ""}</li>`;
             }).join("")}</ul>
           </details>

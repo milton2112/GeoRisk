@@ -21,6 +21,7 @@ import "./curation-load-recovery.test.js";
 import "./history-atlas.test.js";
 import "./country-series.test.js";
 import "./merchandise-trade.test.js";
+import "./research-storage.test.js";
 
 const projectRoot = path.resolve(process.cwd());
 const full = await fs.readJson(path.join(projectRoot, "data", "countries_full.json"));

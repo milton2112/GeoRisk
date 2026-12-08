@@ -100,6 +100,7 @@ function createFallbackSearchCache() {
 const DEFERRED_UI_MODULES = {
   countrySeries: `./app-country-series.js?v=${APP_VERSION}`,
   trade: `./app-trade-ui.js?v=${APP_VERSION}`,
+  research: `./app-research-ui.js?v=${APP_VERSION}`,
   seriesCompare: `./app-series-compare.js?v=${APP_VERSION}`,
   historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
@@ -1163,9 +1164,10 @@ function closeProductModal() {
   document.getElementById("history-atlas")?.remove();
   document.getElementById("bilateral-comparison")?.remove();
   document.getElementById("series-comparison")?.remove();
+  document.getElementById("research-workspace")?.remove();
 }
 
-async function openSeriesComparison(codes, compareTrade = false) {
+async function openSeriesComparison(codes, compareTrade = false, restore = null) {
   const language = currentLanguage;
   const en = language === "en";
   const title = compareTrade ? (en ? "Compare merchandise trade" : "Comparar comercio de mercancías")
@@ -1180,7 +1182,7 @@ async function openSeriesComparison(codes, compareTrade = false) {
   const selected = [...new Set(codes)].filter(code => /^[A-Z]{3}$/.test(code) && Object.hasOwn(countriesData, code)).slice(0, 5);
   const ready = await Promise.all(["seriesCompare", compareTrade ? "trade" : "countrySeries", "compare"].map(ensureDeferredUiModule));
   if (signal.aborted) return;
-  const retry = () => openSeriesComparison(selected, compareTrade);
+  const retry = () => openSeriesComparison(selected, compareTrade, restore);
   if (!ready.every(Boolean) || !window.GeoRiskSeriesCompare) {
     root.innerHTML = `<p role="status">${en ? "Series unavailable." : "Series no disponibles."}</p><button type="button" class="panel-action-button">${en ? "Retry" : "Reintentar"}</button>`;
     const button = root.querySelector("button");
@@ -1202,7 +1204,8 @@ async function openSeriesComparison(codes, compareTrade = false) {
   }));
   if (signal.aborted) return;
   window.GeoRiskSeriesCompare.mountSeriesComparison(root, profiles, {
-    language, escapeHtml, retry, trade, serializeCsv: compareUi.serializeComparisonCsv,
+    language, escapeHtml, retry, trade, restore, serializeCsv: compareUi.serializeComparisonCsv,
+    save: fields => openResearch({ context: { kind: compareTrade ? "trade" : "historical", codes: selected, ...fields } }),
     exportCsv: async content => {
       if (await ensureDeferredUiModule("exportShare") && !signal.aborted) {
         exportShareUi.exportCsv(content, trade ? "georisk-merchandise" : "georisk-series", { language });
@@ -1217,6 +1220,7 @@ const historicalEntityRequests = new Map();
 
 async function openHistoricalAtlas(argument) {
   const initialCountry = typeof argument === "string" && Object.hasOwn(countriesData, argument) ? argument : "";
+  const reference = argument?.reference;
   const en = currentLanguage === "en";
   openProductModal(en ? "Historical atlas" : "Atlas histórico",
     `<div id="history-atlas"><p role="status">${en ? "Loading the timeline…" : "Cargando la cronología…"}</p></div>`);
@@ -1235,7 +1239,8 @@ async function openHistoricalAtlas(argument) {
     if (!isCurrent()) return;
     atlas.mountHistoryAtlas(root, rows, {
       countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
-      initialCountry, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(initialCountry),
+      initialCountry, reference, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(argument),
+      saveReference: item => openResearch({ reference: item }),
       loadEntity: id => {
         if (!catalogue?.entities.some(entry => entry.id === id)) return Promise.reject(new Error("Unknown historical entity"));
         if (!historicalEntityRequests.has(id)) {
@@ -1283,6 +1288,7 @@ async function openBilateralComparison(initial) {
     countries: countriesData, initial, language: currentLanguage, loadCountry: loadCountryDetail,
     compareOrganizations: (a, b) => countryPanelUi.compareRecordedOrganizations(a, b, normalizeText),
     escapeHtml, safeUrl: getSafeConflictSourceUrl, formatNumber, isCurrent,
+    save: codes => openResearch({ context: { kind: "bilateral", codes } }),
     signal: controller.signal,
     loadTrade: async (target, signal) => {
       if (!await ensureDeferredUiModule("trade") || signal.aborted) return false;
@@ -1309,6 +1315,117 @@ async function openBilateralComparison(initial) {
     }
   });
   if (!root.contains(document.activeElement)) root.querySelector("select")?.focus();
+}
+
+function researchCountry(code, profile = countriesData[code]) {
+  if (!profile?.name) return null;
+  return { kind: profile.metadata?.isTerritory || profile.general?.stateStructure?.type === "territorio" ||
+    ["ATF", "BMU", "FLK", "GUF", "PRI", "ATA"].includes(code) ? "territory" : "country", id: code, label: profile.name };
+}
+
+async function openResearch(pending = null, { loadIndex = false } = {}) {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Research workspace" : "Centro de investigación",
+    '<div id="research-workspace" class="research-workspace"><p role="status"></p></div>');
+  const root = document.getElementById("research-workspace");
+  const current = () => root?.isConnected && !document.getElementById("product-modal").hidden;
+  root.firstElementChild.textContent = en ? "Loading workspace…" : "Cargando el espacio de trabajo…";
+  const [loaded] = await Promise.all([ensureDeferredUiModule("research"),
+    loadIndex && !deferredDataStatus.countryIndex ? loadData().catch(() => {}) : null]);
+  if (!loaded || !window.GeoRiskResearch) {
+    if (current()) {
+      root.firstElementChild.textContent = en ? "The workspace could not load." : "El espacio de trabajo no se pudo cargar.";
+      addResearchAction(root, () => openResearch(pending, { loadIndex }), en ? "Retry" : "Reintentar");
+    }
+    return;
+  }
+  if (!current()) return;
+  root.replaceChildren();
+  const countryEntries = Object.entries(countriesData).flatMap(([code, profile]) => {
+    const ref = researchCountry(code, profile);
+    return ref ? [[code, ref]] : [];
+  }).sort((a, b) => a[1].label.localeCompare(b[1].label, currentLanguage));
+  window.GeoRiskResearch.mountResearch(root, {
+    language: currentLanguage,
+    countries: Object.fromEntries(countryEntries),
+    read: () => readLocalPreference(STORAGE_KEYS.research, false),
+    write: value => writeLocalPreference(STORAGE_KEYS.research, value, false),
+    legacyNote: code => readLocalPreference(countryPanelUi.getNotesStorageKey?.(code) || `geo-risk-country-notes:${code}`) || "",
+    download: async (data, title) => {
+      if (await ensureDeferredUiModule("exportShare") && current()) {
+        exportShareUi.exportJson(data, title, { language: currentLanguage });
+        return true;
+      }
+      return false;
+    },
+    openReference: (reference, codes) => restoreResearchReference(reference, codes, current),
+    openContext: context => restoreResearchContext(context, current)
+  }, pending);
+}
+
+function addResearchAction(root, run, label = currentLanguage === "en" ? "Save to research" : "Guardar en investigación") {
+  const control = document.createElement("button");
+  control.type = "button";
+  control.className = "panel-action-button";
+  control.dataset.saveResearch = "";
+  control.textContent = label;
+  control.addEventListener("click", run);
+  root.append(control);
+}
+
+async function restoreResearchContext(context, current) {
+  if (!context.codes.every(code => Object.hasOwn(countriesData, code))) return false;
+  if (context.kind === "radar") {
+    const country = await loadCountryDetail(context.codes[0]);
+    if (!country || !current()) return false;
+    await renderRiskRadarPanel({ country, weights: context.weights, current });
+  } else if (context.kind === "bilateral") {
+    await openBilateralComparison(context.codes);
+  } else if (context.kind === "historical" || context.kind === "trade") {
+    await openSeriesComparison(context.codes, context.kind === "trade", context);
+  } else {
+    if (!await ensureDeferredUiModule("compare") || !current()) return false;
+    closeProductModal();
+    compareSelection = [...context.codes];
+    compareBenchmarkMode = context.benchmark;
+    compareDataCache.clear();
+    renderComparePanel();
+    openCompareModal();
+  }
+  return true;
+}
+
+async function restoreResearchReference(reference, codes, current) {
+  if (["entity", "event", "conflict"].includes(reference.kind)) {
+    await openHistoricalAtlas({ reference });
+    return true;
+  }
+  if (reference.kind === "indicator") {
+    if (codes.length < 2) return false;
+    const kind = /^(?:T[XM]\.VAL|MERCH\.)/.test(reference.id) ? "trade" : "historical";
+    return restoreResearchContext({ kind, codes, indicator: reference.id, first: null, last: null,
+      base: null, mode: "level", view: "both" }, current);
+  }
+  const [code] = reference.id.split("|", 1);
+  if (!Object.hasOwn(countriesData, code)) return false;
+  if (reference.kind === "organization") {
+    const country = await loadCountryDetail(code);
+    if (!current() || !country?.politics?.organizations?.some(entry => organizationResearchId(code, entry) === reference.id)) return false;
+  }
+  closeProductModal();
+  const opened = await openCountryByCode(code);
+  if (opened && reference.kind === "organization" && currentPanelState.code === code) {
+    await activateCountrySection("country-section-relations");
+    const group = document.querySelector('[data-relation-group="organizations"]');
+    if (group) group.open = true;
+    [...group?.querySelectorAll("[data-research-organization]") || []]
+      .find(button => button.dataset.researchOrganization === reference.id)?.focus();
+  }
+  return opened;
+}
+
+function organizationResearchId(code, organization) {
+  return `${code}|${organization?.id || organization?.name || organization}`;
 }
 
 function formatApproxBytes(bytes) {
@@ -2966,6 +3083,7 @@ const STORAGE_KEYS = {
   language: "geo-risk-language",
   presentation: "geo-risk-presentation-mode",
   views: "geo-risk-saved-views",
+  research: "geo-risk-research",
   favorites: "geo-risk-favorite-views",
   helpSeen: "geo-risk-help-seen",
   introSeen: "geo-risk-intro-seen",
@@ -6967,6 +7085,13 @@ async function renderCountry(country, fallbackName) {
     },
     normalizeText
   });
+  for (const control of panel.querySelectorAll("[data-research-organization]")) {
+    control.addEventListener("click", () => {
+      closeCountryModal();
+      void openResearch({ reference: { kind: "organization", id: control.dataset.researchOrganization,
+        label: control.dataset.organizationLabel } });
+    });
+  }
 
   renderNewsHub(countryCode);
 
@@ -6993,6 +7118,10 @@ async function renderCountry(country, fallbackName) {
       if (notesStatus) {
         notesStatus.textContent = saved ? (currentLanguage === "en" ? "Notes saved." : "Notas guardadas.") : unsavedMessage;
       }
+    });
+    addResearchAction(notesInput.parentElement, () => {
+      closeCountryModal();
+      void openResearch({ reference: researchCountry(countryCode, country) });
     });
   }
 
@@ -9100,6 +9229,8 @@ function formatNewsDate(value, language = currentLanguage) {
 }
 
 function updateExtendedStaticText() {
+  const research = document.getElementById("open-research-button");
+  if (research) research.textContent = currentLanguage === "en" ? "Research" : "Investigación";
   if (typeof textUi.applyExtendedStaticText !== "function") {
     return false;
   }
@@ -10640,10 +10771,11 @@ async function renderPerformancePanel() {
   );
 }
 
-async function renderRiskRadarPanel() {
+async function renderRiskRadarPanel(restore) {
   const loaded = await ensureDeferredUiModule("riskRadar");
+  if (restore && !restore.current()) return;
   const en = currentLanguage === "en";
-  const selected = getCurrentThemeSelectedCountry();
+  const selected = restore?.country || getCurrentThemeSelectedCountry();
   const selectedComponents = selected ? getCountryRiskRadarComponents(selected) : null;
   const body = loaded && riskRadarUi.renderRiskRadarPanelContent
     ? riskRadarUi.renderRiskRadarPanelContent({
@@ -10656,7 +10788,10 @@ async function renderRiskRadarPanel() {
       })
     : `<p>${en ? "The radar could not load. Reopen it to retry." : "El radar no se pudo cargar. Volvé a abrirlo para reintentar."}</p>`;
   openProductModal(en ? "Geopolitical observatory" : "Observatorio geopolítico", body);
-  if (selectedComponents) riskRadarUi.bindRadarScenario?.(document.getElementById("product-modal-body"), selectedComponents, currentLanguage);
+  if (selectedComponents) riskRadarUi.bindRadarScenario?.(document.getElementById("product-modal-body"), selectedComponents, currentLanguage, {
+    weights: restore?.weights,
+    save: weights => openResearch({ context: { kind: "radar", codes: [getCountryCodeByObject(selected)], weights } })
+  });
 }
 
 async function renderConflictAuditPanel() {
@@ -10805,9 +10940,6 @@ function setupSavedViewControls() {
   const renderChip = document.getElementById("render-profile-chip");
   const helpModal = document.getElementById("help-modal");
   const helpClose = document.getElementById("help-modal-close");
-  const productModal = document.getElementById("product-modal");
-  const productClose = document.getElementById("product-modal-close");
-
   renderSavedViews();
   renderFavoriteViews();
 
@@ -10849,6 +10981,7 @@ function setupSavedViewControls() {
   healthButton?.addEventListener("click", () => renderDatasetHealthPanel());
   riskRadarButton?.addEventListener("click", () => renderRiskRadarPanel());
   document.getElementById("open-history-atlas-button")?.addEventListener("click", openHistoricalAtlas);
+  document.getElementById("open-research-button")?.addEventListener("click", () => openResearch());
   conflictAuditButton?.addEventListener("click", () => renderConflictAuditPanel());
   projectAuditButton?.addEventListener("click", () => renderProjectAuditPanel());
   performanceButton?.addEventListener("click", () => renderPerformancePanel());
@@ -10886,8 +11019,11 @@ function setupSavedViewControls() {
       closeHelpModal();
     }
   });
-  productClose?.addEventListener("click", () => closeProductModal());
-  productModal?.addEventListener("click", event => {
+}
+
+function setupProductModalControls() {
+  document.getElementById("product-modal-close")?.addEventListener("click", closeProductModal);
+  document.getElementById("product-modal")?.addEventListener("click", event => {
     if (event.target.closest("[data-close-product-modal='true']")) {
       closeProductModal();
     }
@@ -11322,6 +11458,10 @@ function openCompareModal() {
     const codes = compareSelection.slice(0, 5);
     closeCompareModal();
     void openSeriesComparison(codes, true);
+  });
+  addResearchAction(body, () => {
+    closeCompareModal();
+    void openResearch({ context: { kind: "statistical", codes: [...compareSelection], benchmark: compareBenchmarkMode } });
   });
   modal.hidden = false;
   syncModalOpenState();
@@ -15275,6 +15415,7 @@ async function init() {
     closeHelpModal?.();
     closeIntroModal?.(false);
     closeProductModal?.();
+    setupProductModalControls();
     loadSavedPreferences();
     const shouldStartCollapsed = true;
     currentTheme = "default";
@@ -15455,6 +15596,12 @@ async function init() {
     showFatalError(currentLanguage === "en"
       ? `GeoRisk could not finish starting: ${error?.message || error}`
       : `GeoRisk no pudo terminar de inicializarse: ${error?.message || error}`);
+    const banner = document.getElementById("fatal-error-banner");
+    if (banner) {
+      setupGlobalKeyboardShortcuts();
+      addResearchAction(banner, () => openResearch(null, { loadIndex: true }),
+        currentLanguage === "en" ? "Research without map" : "Investigación sin mapa");
+    }
   }
 }
 

@@ -21,6 +21,16 @@ Incluye:
 
 ## Formas recomendadas de usarlo
 
+### Espacio de investigación (en desarrollo, ciclo 6C.1)
+
+1. Abrí **Investigación** desde las herramientas del mapa. En móvil, desplegá primero **Capas**. Poné un título a la investigación y creá una colección.
+2. Agregá países, territorios o indicadores desde la colección. Usá **Guardar en investigación** en el Atlas, las fichas y los comparadores para traer la referencia o la configuración que estás consultando. Volvé a la colección y elegí **Agregar referencia de la vista** cuando corresponda.
+3. Seleccioná de dos a cinco países y pulsá **Comparar países elegidos**. Abrí Series o Comercio según lo que quieras comparar. Al guardar, se conserva el orden de países, el indicador, el período y las opciones de la vista. Podés dedicar una nota a la investigación, a una referencia o a una comparación guardada.
+4. Volvé a **Investigación** para recuperar las colecciones, notas y comparaciones en el mismo navegador. Si una referencia se retiró o precisa datos todavía ausentes de la caché, el espacio avisa y conserva la referencia guardada.
+5. Usá **Exportar JSON** para guardar una copia. Marcá **Incluir notas privadas en el archivo** solo si querés que sus destinatarios puedan leerlas. Al importar, revisá la vista previa y creá una copia o confirmá el reemplazo de la investigación seleccionada. Para borrar, abrí **Duplicar o eliminar** y confirmá la operación.
+
+El almacenamiento admite hasta 20 investigaciones, 12 colecciones por investigación, 80 referencias por colección, y hasta 40 comparaciones y 80 notas por investigación. La biblioteca completa y cada archivo de intercambio tienen un límite de 384 KiB. El navegador puede aplicar una cuota menor. Los datos se guardan por perfil y origen del navegador. Si borrás el almacenamiento del sitio, también se borran las investigaciones. Para trabajar sin red, abrí el espacio y consultá las vistas necesarias con conexión antes de salir. Si el motor del mapa no arranca, usá **Investigación sin mapa** desde el aviso. **Recargar** permite reintentar el arranque cartográfico.
+
 ### 1. Explorar rapido
 
 - Escribi un pais, continente, religion, sistema politico u organizacion en el buscador.

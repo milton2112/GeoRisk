@@ -10,6 +10,7 @@ import { CRITICAL_BROWSER_FLOWS, criticalShardFlows, parseCriticalShard } from "
 import { externalCriticalEvidence, writeCriticalEvidence } from "../lib/critical-browser-evidence.js";
 import { getPerformanceInputHash } from "../lib/performance-inputs.js";
 import { installCountryRendererObserver } from "../lib/browser-country-renderer.js";
+import { verifyResearchOffline, verifyResearchWorkspace } from "./research-browser-flow.js";
 
 const APP_TIMEOUT_MS = Number(process.env.GEORISK_E2E_TIMEOUT_MS || 45000);
 const MAP_PICK_TIMEOUT_MS = Math.min(APP_TIMEOUT_MS, 8000);
@@ -4335,12 +4336,7 @@ async function testPagesBuild(browser) {
   const serve = publicServer.listeners("request")[0];
   publicServer.removeListener("request", serve);
   publicServer.on("request", (request, response) => {
-    if (!request.url.startsWith("/GeoRisk/")) {
-      response.writeHead(404);
-      response.end();
-      return;
-    }
-    request.url = request.url.slice("/GeoRisk".length);
+    if (request.url.startsWith("/GeoRisk/")) request.url = request.url.slice("/GeoRisk".length);
     void serve(request, response);
   });
   await new Promise(resolve => publicServer.listen(0, "127.0.0.1", resolve));
@@ -4487,10 +4483,22 @@ async function testPagesBuild(browser) {
         assert.match(await bilateralTrade.locator("tbody").textContent(), /18\.356\.845/);
         assert.deepEqual(failures, []);
         assertHealthyPage(test.pageErrors, "On-demand merchandise trade");
+        assert.ok(![...requests].some(url => url.includes("app-research-")));
+        await test.page.reload();
+        await waitForAppReady(test.page, { requireTiles: false });
+        await verifyResearchWorkspace(test.page, {
+          mobile: viewport === MOBILE_VIEWPORT,
+          waitReady: () => waitForAppReady(test.page, { requireTiles: false })
+        });
+        assert.deepEqual(failures, []);
+        assertHealthyPage(test.pageErrors, "Research workspace");
       } finally {
         await test.context.close();
       }
     }
+    const ready = page => waitForAppReady(page, { requireTiles: false });
+    await verifyResearchOffline(browser, base + "/index.html", ready);
+    await verifyResearchOffline(browser, new URL("/index.html", base).href, ready);
   } finally {
     await new Promise(resolve => publicServer.close(resolve));
   }

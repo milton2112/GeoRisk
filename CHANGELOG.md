@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- El ciclo 6C.1 incorpora un espacio de investigación local. Permite organizar referencias, vincular notas y recuperar comparaciones o escenarios del radar. El intercambio JSON valida el esquema y permite revisar el archivo antes de crear o reemplazar una investigación. Las notas quedan fuera del archivo salvo selección expresa. Los módulos se solicitan al abrir el espacio de trabajo, reutilizan el caché existente y tienen límites de almacenamiento y cantidad. La reapertura sin conexión depende de los recursos consultados previamente. Los informes y el panel personalizado corresponden al siguiente bloque.
+
 - El ciclo 6B incorpora comercio de mercancías en Economía y en el comparador histórico de hasta cinco países. El importador conserva 3.796 observaciones WDI de 2015–2025. Los fragmentos, gráficos estáticos y tablas se cargan al consultar. El saldo requiere ambos flujos y admite valores absolutos y brechas. La vista bilateral Argentina–Brasil incorpora dos años desde la perspectiva argentina de INDEC. El núcleo local pasa de 908.557 a 911.964 bytes. Se reutiliza el gráfico del comparador y se mantiene el motor cartográfico existente.
 - Se curan 27 membresías vigentes de la Unión Europea por código de país y se distingue la pertenencia histórica del Reino Unido. La reconstrucción protege la campaña sudamericana de la batalla del Alto de la Alianza frente a la asignación homónima de la Segunda Guerra Mundial.
 

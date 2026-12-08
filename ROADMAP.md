@@ -12,7 +12,9 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 
 ## Ciclo 6
 
-6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y conserva su PR independiente en borrador. El primer bloque local de 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada. 6C queda planificado para colecciones, informes y análisis local. Los experimentos del mapa y la cobertura estadística avanzan con tareas independientes en el backlog.
+6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y conserva su PR independiente en borrador. 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada.
+
+6C.1 incorpora la biblioteca local de investigaciones, colecciones, notas vinculadas, comparaciones guardadas e intercambio JSON. El registro de progreso documenta su validación. 6C.2 queda planificado para informes con vista previa, PDF y CSV, panel personalizado, guardado de filtros del Atlas y enlaces viables. Los experimentos del mapa y la cobertura estadística avanzan con tareas independientes en el backlog.
 
 ## Prioridad alta
 

@@ -47,7 +47,7 @@
     </details>`;
   }
 
-  function bindRadarScenario(root, values, language) {
+  function bindRadarScenario(root, values, language, { weights, save } = {}) {
     const section = root.querySelector("[data-radar-scenario]");
     if (!section) return;
     const form = section.querySelector("form");
@@ -82,6 +82,23 @@
       show(read());
     });
     form.addEventListener("reset", () => show(evaluateRadarScenario(referenceWeights, values)));
+    if (evaluateRadarScenario(weights, values)) {
+      inputs.forEach((input, index) => { input.value = String(weights[index]); });
+      section.open = true;
+    }
+    if (save) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "panel-action-button";
+      button.dataset.saveResearchRadar = "";
+      button.textContent = say("Guardar escenario en investigación", "Save scenario to research");
+      button.addEventListener("click", () => {
+        const scenario = read();
+        if (scenario) save(inputs.map(input => input.valueAsNumber));
+        else show(null);
+      });
+      form.append(button);
+    }
     show(read());
   }
 
