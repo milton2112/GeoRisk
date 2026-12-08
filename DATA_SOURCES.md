@@ -101,3 +101,6 @@ La auditoría compara `NY.GDP.MKTP.CD / SP.POP.TOTL` con `NY.GDP.PCAP.CD`. La de
 - El proyecto cuenta con validacion local del dataset via `scripts/validateDataset.js`.
 - El build principal del dataset se realiza con `scripts/buildDataset.js`.
 - La aplicacion muestra dentro de la UI un resumen de calidad y origen de datos por pais.
+## Procedencia en los informes de investigación (6C.2)
+
+El generador reutiliza el manifiesto público y las fichas, series WDI, comercio de mercancías WDI/OMC, perspectiva argentina de INDEC, catálogo del Atlas y metodología del radar. Cada bloque identifica sus fuentes y fórmulas. Las series WDI conservan los huecos y la fecha de actualización del archivo de origen. Cuando la fuente carece de una marca por año, se indica que el carácter estimado queda sin clasificar. La superficie, cuando está disponible, corresponde a una estimación de la geometría actual en GeoRisk. El interés histórico de una entidad puede abarcar territorios cuyas fronteras actuales difieren.

@@ -101,6 +101,7 @@ const DEFERRED_UI_MODULES = {
   countrySeries: `./app-country-series.js?v=${APP_VERSION}`,
   trade: `./app-trade-ui.js?v=${APP_VERSION}`,
   research: `./app-research-ui.js?v=${APP_VERSION}`,
+  researchReport: `./app-research-report.js?v=${APP_VERSION}`,
   seriesCompare: `./app-series-compare.js?v=${APP_VERSION}`,
   historyAtlas: `./app-history-atlas.js?v=${APP_VERSION}`,
   news: `./app-news-ui.js?v=${APP_VERSION}`,
@@ -1165,6 +1166,7 @@ function closeProductModal() {
   document.getElementById("bilateral-comparison")?.remove();
   document.getElementById("series-comparison")?.remove();
   document.getElementById("research-workspace")?.remove();
+  document.getElementById("research-report")?.remove();
 }
 
 async function openSeriesComparison(codes, compareTrade = false, restore = null) {
@@ -1239,8 +1241,9 @@ async function openHistoricalAtlas(argument) {
     if (!isCurrent()) return;
     atlas.mountHistoryAtlas(root, rows, {
       countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
-      initialCountry, reference, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(argument),
+      initialCountry, reference, filters: argument?.filters, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(argument),
       saveReference: item => openResearch({ reference: item }),
+      saveFilters: filters => openResearch({ context: filters }),
       loadEntity: id => {
         if (!catalogue?.entities.some(entry => entry.id === id)) return Promise.reject(new Error("Unknown historical entity"));
         if (!historicalEntityRequests.has(id)) {
@@ -1323,7 +1326,7 @@ function researchCountry(code, profile = countriesData[code]) {
     ["ATF", "BMU", "FLK", "GUF", "PRI", "ATA"].includes(code) ? "territory" : "country", id: code, label: profile.name };
 }
 
-async function openResearch(pending = null, { loadIndex = false } = {}) {
+async function openResearch(pending = null, { loadIndex = false, projectId } = {}) {
   const en = currentLanguage === "en";
   openProductModal(en ? "Research workspace" : "Centro de investigación",
     '<div id="research-workspace" class="research-workspace"><p role="status"></p></div>');
@@ -1335,7 +1338,7 @@ async function openResearch(pending = null, { loadIndex = false } = {}) {
   if (!loaded || !window.GeoRiskResearch) {
     if (current()) {
       root.firstElementChild.textContent = en ? "The workspace could not load." : "El espacio de trabajo no se pudo cargar.";
-      addResearchAction(root, () => openResearch(pending, { loadIndex }), en ? "Retry" : "Reintentar");
+      addResearchAction(root, () => openResearch(pending, { loadIndex, projectId }), en ? "Retry" : "Reintentar");
     }
     return;
   }
@@ -1347,6 +1350,7 @@ async function openResearch(pending = null, { loadIndex = false } = {}) {
   }).sort((a, b) => a[1].label.localeCompare(b[1].label, currentLanguage));
   window.GeoRiskResearch.mountResearch(root, {
     language: currentLanguage,
+    initialProject: projectId,
     countries: Object.fromEntries(countryEntries),
     read: () => readLocalPreference(STORAGE_KEYS.research, false),
     write: value => writeLocalPreference(STORAGE_KEYS.research, value, false),
@@ -1359,8 +1363,54 @@ async function openResearch(pending = null, { loadIndex = false } = {}) {
       return false;
     },
     openReference: (reference, codes) => restoreResearchReference(reference, codes, current),
-    openContext: context => restoreResearchContext(context, current)
+    openContext: context => restoreResearchContext(context, current),
+    openReport: (project, report) => openResearchReport(project, report)
   }, pending);
+}
+
+async function openResearchReport(project, saved) {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Research report" : "Informe de investigación", '<div id="research-report" class="research-workspace"><p role="status"></p></div>');
+  const root = document.getElementById("research-report");
+  root.firstElementChild.textContent = en ? "Loading report editor…" : "Cargando el editor de informes…";
+  const current = () => root.isConnected && !document.getElementById("product-modal").hidden;
+  const loaded = await ensureDeferredUiModule("researchReport");
+  if (!current()) return;
+  if (!loaded || !window.GeoRiskResearchReport) {
+    root.firstElementChild.textContent = en ? "Report editor unavailable." : "El editor de informes no está disponible.";
+    addResearchAction(root, () => openResearchReport(project, saved), en ? "Retry" : "Reintentar");
+    return;
+  }
+  const report = window.GeoRiskResearchReport;
+  root.replaceChildren();
+  cancelProductWork = report.mountReport(root, {
+    project, saved, language: currentLanguage, countries: countriesData, appVersion: APP_VERSION,
+    back: () => openResearch(null, { projectId: project.id }),
+    save: (config, id) => {
+      const store = report.createResearchStore(() => readLocalPreference(STORAGE_KEYS.research, false),
+        value => writeLocalPreference(STORAGE_KEYS.research, value, false));
+      const { projects } = store.open();
+      const target = projects.find(item => item.id === project.id);
+      if (!target) throw new Error("Project missing");
+      const existing = target.reports.find(item => item.id === id);
+      if (id && !existing) throw new Error("Report missing");
+      if (existing) existing.config = config;
+      else { id = crypto.randomUUID(); target.reports.push({ id, config }); }
+      target.updated = new Date().toISOString();
+      store.save(projects);
+      return id;
+    },
+    download: async (type, content, title) => {
+      if (!await ensureDeferredUiModule("exportShare") || !current()) return;
+      if (type === "csv") exportShareUi.exportCsv(content, title, { language: currentLanguage });
+      else exportShareUi.exportJson(content, title, { language: currentLanguage });
+    },
+    load: (config, contexts, signal) => report.loadReportData(config, contexts, signal, {
+      project, countries: countriesData, language: currentLanguage, ensure: ensureDeferredUiModule,
+      getArea: getCountryApproxAreaKm2ByCode, getRadar: getCountryRiskRadarComponents, getBenchmark: getComparisonBenchmark,
+      fetch: (file, validate, signal) => fetchCountryDataJson(`./data/${file}?v=${APP_VERSION}`, validate, 20000, signal)
+    })
+  });
 }
 
 function addResearchAction(root, run, label = currentLanguage === "en" ? "Save to research" : "Guardar en investigación") {
@@ -1374,6 +1424,10 @@ function addResearchAction(root, run, label = currentLanguage === "en" ? "Save t
 }
 
 async function restoreResearchContext(context, current) {
+  if (context.kind === "atlas") {
+    await openHistoricalAtlas({ filters: context });
+    return true;
+  }
   if (!context.codes.every(code => Object.hasOwn(countriesData, code))) return false;
   if (context.kind === "radar") {
     const country = await loadCountryDetail(context.codes[0]);
@@ -15045,14 +15099,14 @@ function getCompareSelectionList(filterText = "") {
     .sort(([, a], [, b]) => String(a.name).localeCompare(String(b.name), "es"));
 }
 
-function getComparisonBenchmark(country) {
+function getComparisonBenchmark(country, mode = compareBenchmarkMode) {
   const world = getCountryValues();
-  const peers = compareBenchmarkMode === "continent" ? world.filter(item => item.continent === country.continent) : world;
+  const peers = mode === "continent" ? world.filter(item => item.continent === country.continent) : world;
   return {
     populationAvg: compareUi.benchmarkMean(peers, item => item.general?.population),
     gdpPcAvg: compareUi.benchmarkMean(peers, item => item.economy?.gdpPerCapita),
     populationUnit: currentLanguage === "en" ? "people" : "hab.",
-    label: compareBenchmarkMode === "continent"
+    label: mode === "continent"
       ? (currentLanguage === "en" ? "Continental benchmark" : "Benchmark continental")
       : (currentLanguage === "en" ? "World benchmark" : "Benchmark mundial")
   };

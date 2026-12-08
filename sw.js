@@ -30,6 +30,7 @@ const HEAVY_RUNTIME_PATHS = [
 const RUNTIME_CACHEABLE_PATHS = [
   "/data/countries/",
   "/data/runtime_supplemental.json",
+  "/data/data_manifest.json",
   "/data/timeline_index.json",
   "/data/history/",
   "/vendor/cesium/Workers/",

@@ -178,7 +178,7 @@ export function atlasResearchReference(event) {
 
 export function mountHistoryAtlas(root, rows, options) {
   const { countries, escapeHtml: text, year, continentLabel, language, openCountry, openConflict, highlight, canHighlight,
-    catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference } = options;
+      catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference, filters, saveFilters } = options;
   const en = language === "en";
   const label = (es, english) => en ? english : es;
   const localized = value => value?.[en ? "en" : "es"] || value?.es || "";
@@ -237,6 +237,7 @@ export function mountHistoryAtlas(root, rows, options) {
         ${Array.from(routes.values(), route => option(route.id, localized(route.title))).join("")}
       </select></label>
       <button class="panel-action-button" type="submit">${label("Aplicar filtros", "Apply filters")}</button>
+      ${saveFilters ? '<button type="button" class="panel-action-button" data-atlas-save-filters></button>' : ""}
     </form>
     <section data-atlas-route-context hidden></section>
     <div data-atlas-coverage hidden></div>
@@ -262,6 +263,7 @@ export function mountHistoryAtlas(root, rows, options) {
   let page = 0;
   let selected = null;
   let comparison = null;
+  let applied;
   let entityRequest = 0;
   let lastEntity = "";
   let entityReturn = null;
@@ -370,6 +372,9 @@ export function mountHistoryAtlas(root, rows, options) {
       (bounds ? fields.periodB : fields.period).focus();
       return;
     }
+    applied = { kind: "atlas", first: bounds ? { unit, start: Number(period), end: unit === "range" ? Number(fields.end.value) : null } : null,
+      second: second ? { unit: fields.unitB.value, start: Number(fields.periodB.value), end: fields.unitB.value === "range" ? Number(fields.endB.value) : null } : null,
+      continent: fields.continent.value, country: fields.country.value, category: fields.category.value, route: fields.route.value };
     const independence = fields.route.value === "independence";
     const route = routes.get(fields.route.value);
     if (independence && !independenceEvents) independenceEvents = atlanticIndependenceEvents(events);
@@ -540,7 +545,37 @@ export function mountHistoryAtlas(root, rows, options) {
       openConflict(selected);
     }
   });
-  if (entries.includes(initialCountry)) {
+  const saveFilterButton = root.querySelector("[data-atlas-save-filters]");
+  if (saveFilterButton) {
+    saveFilterButton.textContent = label("Guardar filtros en investigación", "Save filters to research");
+    saveFilterButton.addEventListener("click", () => {
+      if (!applied) form.requestSubmit();
+      if (applied) saveFilters({ ...applied, group: comparison ? periodGroup.value : "first" });
+    });
+  }
+  if (filters) {
+    const fields = form.elements;
+    let missing = false;
+    for (const name of ["continent", "country", "category", "route"]) {
+      if (Array.from(fields[name].options).some(option => option.value === filters[name])) fields[name].value = filters[name];
+      else missing = true;
+    }
+    for (const [saved, suffix] of [[filters.first, ""], [filters.second, "B"]]) {
+      if (!saved) continue;
+      fields["unit" + suffix].value = saved.unit;
+      fields["period" + suffix].value = saved.start;
+      fields["end" + suffix].value = saved.end ?? "";
+    }
+    fields.compare.checked = Boolean(filters.second);
+    syncPeriodFields();
+    form.requestSubmit();
+    if (comparison) {
+      periodGroup.value = filters.group;
+      filtered = comparison[periodGroup.value];
+      renderPage();
+    }
+    if (missing) status.textContent += " " + label("Un filtro guardado ya no está disponible.", "A saved filter is unavailable.");
+  } else if (entries.includes(initialCountry)) {
     form.elements.country.value = initialCountry;
     form.requestSubmit();
   } else {
@@ -566,4 +601,5 @@ export function mountHistoryAtlas(root, rows, options) {
   }
 }
 
-if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity };
+if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity,
+  buildAtlasEvents, atlasResearchReference, periodBounds, filterAtlasEvents, compareAtlasPeriods, atlanticIndependenceEvents };

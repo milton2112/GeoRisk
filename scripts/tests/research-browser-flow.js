@@ -93,10 +93,10 @@ export async function verifyResearchWorkspace(page, { mobile, waitReady }) {
   assert.deepEqual(await library(), saved);
   exported.project.collections[0].references.push({ kind: "country", id: "ZZZ", label: "Referencia retirada" });
   await upload(JSON.stringify(exported));
-  const preview = form("Crear desde JSON");
-  await preview.waitFor();
+  const importPreview = form("Crear desde JSON");
+  await importPreview.waitFor();
   assert.deepEqual(await library(), saved);
-  await submit(preview);
+  await submit(importPreview);
   await root.getByRole("button", { name: "Referencia retirada", exact: true }).click();
   await expect(status).toHaveText(/ya no está disponible/);
   assert.equal((await library()).projects.length, 2);
@@ -156,6 +156,91 @@ export async function verifyResearchWorkspace(page, { mobile, waitReady }) {
   assert.equal(await scenario.evaluate(details => details.open), true);
   await close();
   await root.waitFor({ state: "detached" });
+  const atlasButton = page.locator("#open-history-atlas-button");
+  if (!await atlasButton.isVisible()) await page.locator(mobile ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+  await atlasButton.click();
+  const atlas = page.locator("#history-atlas");
+  await atlas.locator('[name="unit"]').selectOption("decade");
+  await atlas.locator('[name="period"]').fill("1810");
+  await atlas.locator('[name="route"]').selectOption("argentine-independence");
+  await atlas.getByRole("button", { name: "Aplicar filtros" }).click();
+  await atlas.locator("[data-atlas-save-filters]").click();
+  const saveAtlas = form("Guardar configuración");
+  await saveAtlas.locator('input[name="title"]').fill("Atlas del Río de la Plata");
+  await submit(saveAtlas);
+  const dashboard = root.locator("details").filter({ has: page.getByText("Panel personalizado", { exact: true }) });
+  await dashboard.locator("summary").click();
+  await dashboard.getByLabel("Atajo").selectOption({ label: "Atlas del Río de la Plata" });
+  await dashboard.getByRole("button", { name: "Fijar", exact: true }).click();
+  await dashboard.locator("summary").click();
+  await dashboard.getByRole("button", { name: "Atlas del Río de la Plata", exact: true }).click();
+  await expect(atlas.locator('[name="unit"]')).toHaveValue("decade");
+  await expect(atlas.locator('[name="route"]')).toHaveValue("argentine-independence");
+  await close();
+  await open();
+  await root.getByRole("button", { name: "Crear informe", exact: true }).click();
+  const report = page.locator("#research-report");
+  await report.getByLabel("Título del informe").fill("Economía del Mercosur");
+  await report.getByLabel("Año inicial").fill("2020");
+  await report.getByLabel("Año final").fill("2023");
+  const started = performance.now();
+  await report.getByRole("button", { name: "Previsualizar informe" }).click();
+  const preview = report.locator(".research-report-preview");
+  await expect(preview.getByRole("heading", { name: "Economía del Mercosur" })).toBeVisible({ timeout: 45000 });
+  const reportPreviewMs = Math.round(performance.now() - started);
+  await expect(preview.getByRole("heading", { name: /PBI nominal/ }).last()).toBeVisible();
+  assert.ok(await preview.locator("table").count() >= 4);
+  assert.ok(!(await preview.textContent()).includes("Nota propia"));
+  const [csv] = await Promise.all([page.waitForEvent("download"), report.getByRole("button", { name: "Exportar datos CSV" }).click()]);
+  const contents = await fs.readFile(await csv.path(), "utf8");
+  assert.match(contents, /"ARG","NY\.GDP\.MKTP\.CD",2020,[\d.]+/);
+  const gdp = Number(contents.match(/"ARG","NY\.GDP\.MKTP\.CD",2020,([\d.]+)/)[1]);
+  const gdpHeading = preview.getByRole("heading", { name: /PBI nominal/ }).last();
+  const gdpTable = gdpHeading.locator("xpath=following-sibling::div[1]");
+  await expect(gdpTable.getByRole("cell", { name: new Intl.NumberFormat("es", { maximumFractionDigits: 8 }).format(gdp), exact: true }).first()).toBeVisible();
+  assert.ok(!contents.includes("Nota propia"));
+  await page.emulateMedia({ media: "print" });
+  await expect(report.getByRole("button", { name: "Exportar datos CSV" })).toBeHidden();
+  await expect(preview).toBeVisible();
+  const pdfStart = performance.now();
+  const pdf = await page.pdf({ preferCSSPageSize: true, tagged: true });
+  const reportPdfMs = Math.round(performance.now() - pdfStart);
+  assert.ok(pdf.length > 10000 && pdf.length < 2_000_000 && pdf.subarray(0, 4).toString() === "%PDF");
+  await fs.mkdir("tmp", { recursive: true });
+  await fs.writeFile(`tmp/research-report-${mobile ? "mobile" : "desktop"}.pdf`, pdf);
+  await page.emulateMedia({ media: "screen" });
+  await report.getByLabel("Incluir notas privadas en esta generación").check();
+  await report.getByRole("button", { name: "Previsualizar informe" }).click();
+  await expect(preview.getByText("<em>Nota propia</em>", { exact: true })).toBeVisible();
+  assert.equal(await preview.locator("em").count(), 0);
+  await report.getByLabel("Incluir notas privadas en esta generación").uncheck();
+  await report.getByRole("button", { name: "Guardar configuración del informe" }).click();
+  await expect(report.getByRole("status")).toHaveText(/Configuración guardada/);
+  await page.reload();
+  await waitReady();
+  await open();
+  await root.getByRole("button", { name: "Economía del Mercosur", exact: true }).click();
+  await expect(report.getByLabel("Año inicial")).toHaveValue("2020");
+  await expect(report.getByLabel("Incluir notas privadas en esta generación")).not.toBeChecked();
+  await page.evaluate(() => {
+    const original = window.fetch;
+    window.researchRequest = { held: 0, aborted: 0, restore: () => { window.fetch = original; } };
+    window.fetch = (input, options) => {
+      if (!String(input).includes("/countries/series/")) return original(input, options);
+      window.researchRequest.held++;
+      return new Promise((_, reject) => options.signal.addEventListener("abort", () => {
+        window.researchRequest.aborted++;
+        reject(options.signal.reason);
+      }, { once: true }));
+    };
+  });
+  await report.getByRole("button", { name: "Previsualizar informe" }).click();
+  await page.waitForFunction(() => window.researchRequest.held === 3);
+  await close();
+  await report.waitFor({ state: "detached" });
+  assert.equal(await page.evaluate(() => window.researchRequest.aborted), 3);
+  await page.evaluate(() => window.researchRequest.restore());
+  console.log("research report " + JSON.stringify({ mobile, reportPreviewMs, reportPdfMs, pdfBytes: pdf.length, csvBytes: contents.length }));
   console.log("research workspace " + JSON.stringify({ mobile, coldOpenMs, reopenMs, restoreMs }));
 }
 
@@ -166,6 +251,7 @@ export async function verifyResearchOffline(browser, url, waitReady) {
   const button = page.locator("#open-research-button");
   const fallback = page.getByRole("button", { name: "Investigación sin mapa", exact: true });
   const root = page.locator("#research-workspace");
+  const report = page.locator("#research-report");
   const open = async () => {
     if (await fallback.isVisible()) await fallback.click();
     else {
@@ -187,14 +273,37 @@ export async function verifyResearchOffline(browser, url, waitReady) {
       const ui = performance.getEntriesByType("resource").find(entry => entry.name.includes("app-research-ui.js"));
       return ui && await caches.match(ui.name) && await caches.match(new URL("app-research-store.js", location.href));
     });
+    const verifyReport = new URL(url).pathname.startsWith("/GeoRisk/");
+    const checkReportValues = async () => {
+      await report.getByRole("button", { name: "Previsualizar informe" }).click();
+      const preview = report.locator(".research-report-preview");
+      await expect(preview).toBeVisible({ timeout: 45000 });
+      await expect(preview.locator("table tbody td").last()).not.toHaveText("Sin dato");
+    };
+    if (verifyReport) {
+      await root.getByRole("button", { name: "Crear informe", exact: true }).click();
+      await report.getByLabel("Título del informe").fill("Informe consultado sin conexión");
+      await report.getByLabel("Países o territorios (hasta cinco)").selectOption(["ARG", "BRA"]);
+      await report.getByRole("listbox", { name: "Indicadores", exact: true }).selectOption(["SP.POP.TOTL"]);
+      await report.getByLabel("Secciones en orden").selectOption(["statistics"]);
+      await report.getByLabel("Año inicial").fill("2024");
+      await report.getByLabel("Año final").fill("2024");
+      await checkReportValues();
+      await report.getByRole("button", { name: "Guardar configuración del informe" }).click();
+    }
     await context.setOffline(true);
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector('#fatal-error-banner [data-save-research]') ||
       !document.body.classList.contains("globe-loading"));
     await open();
     assert.equal(await root.getByRole("textbox", { name: "Título", exact: true }).inputValue(), "Investigación disponible offline");
+    if (verifyReport) {
+      await root.getByRole("button", { name: "Informe consultado sin conexión", exact: true }).click();
+      await checkReportValues();
+    }
     await page.keyboard.press("Escape");
     await root.waitFor({ state: "detached" });
+    await report.waitFor({ state: "detached" });
     console.log(`research offline: ${new URL(url).pathname} ok`);
   } finally {
     await context.close();

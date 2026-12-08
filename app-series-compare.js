@@ -183,4 +183,4 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
   fields.indicator.focus();
 }
 
-if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison, lineSeriesPaths };
+if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison, compareSeries, lineSeriesPaths };

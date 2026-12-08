@@ -22,7 +22,7 @@ function makeSelect(entries, name) {
 }
 
 export function mountResearch(root, api, pending) {
-  const { language, countries, read, write, download, openReference, openContext, legacyNote } = api;
+  const { language, countries, read, write, download, openReference, openContext, legacyNote, openReport, initialProject } = api;
   const l = (es, en) => language === "en" ? en : es;
   if (!validReference(pending?.reference) && !validContext(pending?.context)) pending = null;
   let store = createResearchStore(read, write);
@@ -76,7 +76,7 @@ export function mountResearch(root, api, pending) {
     navigate(() => download(data, title));
   }
   function resetSelection() {
-    projectId = library.projects[0]?.id || "";
+    projectId = library.projects.find(project => project.id === initialProject)?.id || library.projects[0]?.id || "";
     collectionId = "";
   }
   function commit(projects, select = projectId, saved) {
@@ -120,9 +120,11 @@ export function mountResearch(root, api, pending) {
     event: l("Acontecimiento", "Event"), conflict: l("Conflicto", "Conflict"), organization: l("Organización", "Organization"),
     indicator: l("Indicador", "Indicator"), statistical: l("Comparación estadística", "Statistical comparison"),
     historical: l("Series históricas", "Historical series"), trade: l("Comercio", "Trade"),
-    bilateral: l("Comparación bilateral", "Bilateral comparison"), radar: l("Escenario del radar", "Radar scenario")
+    bilateral: l("Comparación bilateral", "Bilateral comparison"), radar: l("Escenario del radar", "Radar scenario"),
+    atlas: l("Contexto del Atlas", "Atlas context")
   };
   function contextLabel(context) {
+    if (context.kind === "atlas") return [kindNames.atlas, context.country, context.first?.start, context.route].filter(Boolean).join(" · ");
     return [kindNames[context.kind], context.indicator, context.codes.map(code => countryRef(code)?.label || code).join(" · ")]
       .filter(Boolean).join(" · ").slice(0, 100);
   }
@@ -225,7 +227,7 @@ export function mountResearch(root, api, pending) {
         const item = { id: crypto.randomUUID(), title: data.get("title").trim(), context: pending.context };
         edit(project, next => next.comparisons.push(item), () => { pending = null; });
       });
-      appendField(save, l("Título de comparación", "Comparison title"), textInput("title", contextLabel(pending.context), 100)).required = true;
+      appendField(save, l("Título de configuración", "Configuration title"), textInput("title", contextLabel(pending.context), 100)).required = true;
       save.append(submitButton(l("Guardar configuración", "Save configuration")));
       section.append(save);
     }
@@ -244,6 +246,50 @@ export function mountResearch(root, api, pending) {
       list.append(row);
     }
     section.append(list);
+  }
+  function renderReports(project, section) {
+    if (!openReport) return;
+    section.append(button(l("Crear informe", "Create report"), () => openReport(project)));
+    for (const report of project.reports) {
+      const row = element("p");
+      row.append(button(report.config.title, () => openReport(project, report)),
+        button(l("Eliminar informe", "Delete report"), () => {
+          if (confirm(l("¿Eliminar esta configuración de informe?", "Delete this report configuration?"))) attempt(() =>
+            edit(project, next => { next.reports = next.reports.filter(item => item.id !== report.id); }));
+        }));
+      section.append(row);
+    }
+  }
+  function renderDashboard(project) {
+    const dashboard = element("details", undefined, { class: "help-section" });
+    const controls = element("div");
+    dashboard.append(element("summary", l("Panel personalizado", "Personal dashboard")), controls);
+    content.append(dashboard);
+    dashboard.addEventListener("toggle", () => {
+      controls.replaceChildren();
+      if (!dashboard.open) return;
+      const refs = new Map(project.collections.flatMap(group => group.references).map(ref => [JSON.stringify([ref.kind, ref.id]), ref]));
+      const codes = [...refs.values()].filter(ref => ["country", "territory"].includes(ref.kind)).slice(0, 5).map(ref => ref.id);
+      const items = new Map([
+        ...[...library.projects].sort((a, b) => b.updated.localeCompare(a.updated)).map(p => ["project:" + p.id, [p.title, () => { projectId = p.id; collectionId = ""; render("project"); }]]),
+        ...[...refs].map(([key, ref]) => ["ref:" + key, [refName(ref), () => navigate(() => openReference(ref, codes))]]),
+        ...project.comparisons.map(item => ["comparison:" + item.id, [item.title, () => navigate(() => openContext(item.context))]]),
+        ...project.reports.map(item => ["report:" + item.id, [item.config.title, () => openReport(project, item)]])
+      ]);
+      const picker = form(l("Agregar acceso", "Add shortcut"), data => attempt(() => edit(project,
+        next => next.pins.push(data.get("pin")))));
+      appendField(picker, l("Atajo", "Shortcut"), makeSelect([...items].filter(([key]) => !project.pins.includes(key))
+        .map(([key, [title]]) => [key, title]), "pin")).required = true;
+      picker.append(submitButton(l("Fijar", "Pin")));
+      controls.append(picker);
+      for (const key of project.pins) {
+        const item = items.get(key);
+        const row = element("p");
+        row.append(item ? button(...item) : element("span", l("Acceso retirado", "Unavailable shortcut")),
+          button(l("Desfijar", "Unpin"), () => attempt(() => edit(project, next => { next.pins = next.pins.filter(id => id !== key); }))));
+        controls.append(row);
+      }
+    });
   }
   function renderNotes(project, section) {
     section.append(element("p", l("Contenido propio, guardado en este dispositivo.", "Your own content, stored on this device.")));
@@ -358,6 +404,8 @@ export function mountResearch(root, api, pending) {
           next.collections = candidate.collections;
           next.comparisons = candidate.comparisons;
           next.notes = candidate.notes;
+          next.reports = candidate.reports;
+          next.pins = candidate.pins;
         }, () => { importDraft = null; });
       });
     }));
@@ -393,9 +441,11 @@ export function mountResearch(root, api, pending) {
           }
         }, "delete"));
       content.append(management);
+      renderDashboard(project);
       renderCollections(project, section(l("Colecciones", "Collections")));
       renderComparisons(project, section(l("Comparaciones", "Comparisons")));
       renderNotes(project, section(l("Notas", "Notes")));
+      renderReports(project, section(l("Informes", "Reports")));
     }
     renderTransfer(project, section(l("Importar y exportar", "Import and export")));
     const local = element("details");

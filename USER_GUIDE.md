@@ -31,6 +31,14 @@ Incluye:
 
 El almacenamiento admite hasta 20 investigaciones, 12 colecciones por investigación, 80 referencias por colección, y hasta 40 comparaciones y 80 notas por investigación. La biblioteca completa y cada archivo de intercambio tienen un límite de 384 KiB. El navegador puede aplicar una cuota menor. Los datos se guardan por perfil y origen del navegador. Si borrás el almacenamiento del sitio, también se borran las investigaciones. Para trabajar sin red, abrí el espacio y consultá las vistas necesarias con conexión antes de salir. Si el motor del mapa no arranca, usá **Investigación sin mapa** desde el aviso. **Recargar** permite reintentar el arranque cartográfico.
 
+### Informes personalizados (en desarrollo, ciclo 6C.2)
+
+1. En **Atlas histórico**, aplicá los filtros elegidos y usá **Guardar filtros en investigación** para conservar un contexto. En la investigación, abrí **Crear informe**.
+2. Seleccioná una colección, hasta cinco países y los contextos que querés reutilizar. Indicá los años, los indicadores y las secciones. Podés mover las secciones y elegir tablas o gráficos. Si la vista supera 1.800 filas, reducí el período o la selección.
+3. Pulsá **Previsualizar informe**. El documento muestra las fuentes, el corte disponible y los datos faltantes. Para incluir notas privadas o escenarios experimentales, marcá la opción correspondiente y generá una nueva vista previa.
+4. Elegí **Imprimir o guardar PDF** y seleccioná **Guardar como PDF** en el navegador, o usá **Exportar datos CSV**. **Guardar configuración del informe** conserva las opciones de hasta 20 informes por investigación. **Exportar configuración JSON** guarda las opciones y las referencias, que podés cargar en el editor mediante **Importar configuración JSON**. Las referencias locales necesitan estar disponibles en la investigación de destino.
+5. En **Panel personalizado**, seleccioná un atajo y pulsá **Fijar**. Podés fijar hasta 16 accesos por investigación. Los informes guardados recalculan los valores al generar una vista previa. Conservá el PDF y el CSV si precisás mantener una copia de los resultados de una fecha determinada.
+
 ### 1. Explorar rapido
 
 - Escribi un pais, continente, religion, sistema politico u organizacion en el buscador.

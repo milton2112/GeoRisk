@@ -261,5 +261,5 @@
       </details>`;
   }
 
-  window.GeoRiskRiskRadarUi = { renderRiskRadarPanelContent, bindRadarScenario, evaluateRadarScenario };
+  window.GeoRiskRiskRadarUi = { renderRiskRadarPanelContent, bindRadarScenario, evaluateRadarScenario, components };
 })();

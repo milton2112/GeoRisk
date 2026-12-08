@@ -174,7 +174,7 @@
     `;
   }
 
-  function buildComparisonCsv(codes, countries, getBenchmark, language) {
+  function buildComparisonRows(codes, countries, getBenchmark, language) {
     const en = language === "en";
     const label = (es, english) => en ? english : es;
     const rows = [en
@@ -201,7 +201,11 @@
           quality?.sectionStatus?.[section] || unknown, status, reference.label, average, gap, gap === null ? null : gap / average * 100]);
       }
     }
-    return serializeComparisonCsv(rows);
+    return rows;
+  }
+
+  function buildComparisonCsv(codes, countries, getBenchmark, language) {
+    return serializeComparisonCsv(buildComparisonRows(codes, countries, getBenchmark, language));
   }
 
   function serializeComparisonCsv(rows) {
@@ -304,8 +308,7 @@
       const [left, right] = profiles;
       const [a, b] = codes.map(code => names.get(code));
       const organizations = compareOrganizations(left, right);
-      const key = [...codes].sort().join(":");
-      const records = Object.hasOwn(bilateralEvidence, key) ? bilateralEvidence[key] : [];
+      const records = getBilateralEvidence(codes);
       const categories = [
         ["history", say("Vínculos históricos documentados", "Documented historical links")],
         ["agreements", say("Acuerdos bilaterales", "Bilateral agreements")],
@@ -343,7 +346,7 @@
                 <a href="${text(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text(source)}</a></p></li>`).join("")}</ul>` :
               `<p>${emptyRecord}</p>`}</details>`;
         }).join("")}
-        ${key === "ARG:BRA" && loadTrade ? `<div data-bilateral-trade><button type="button" class="panel-action-button" data-load-bilateral-trade>${say("Ver comercio de mercancías de INDEC", "View INDEC merchandise trade")}</button><p role="status"></p></div>` : ""}
+        ${loadTrade && codes.includes("ARG") && codes.includes("BRA") ? `<div data-bilateral-trade><button type="button" class="panel-action-button" data-load-bilateral-trade>${say("Ver comercio de mercancías de INDEC", "View INDEC merchandise trade")}</button><p role="status"></p></div>` : ""}
         <p>${say("La cobertura bilateral curada es inicial. Consultá los enlaces para revisar el alcance y la vigencia de cada documento.",
           "The curated bilateral coverage is preliminary. Follow the sources for each document’s scope and current status.")}</p>`;
       output.querySelector("h3").focus();
@@ -379,6 +382,11 @@
     if (form.elements.left.value && form.elements.right.value && form.elements.left.value !== form.elements.right.value) form.requestSubmit();
   }
 
+  function getBilateralEvidence(codes) {
+    const key = [...codes].sort().join(":");
+    return Object.hasOwn(bilateralEvidence, key) ? bilateralEvidence[key] : [];
+  }
+
   window.GeoRiskCompareUI = {
     buildCompareChips,
     buildLightCards,
@@ -386,10 +394,12 @@
     benchmarkMean,
     buildComparisonCsv,
     serializeComparisonCsv,
+    buildComparisonRows,
     buildComparisonModel,
     buildProfessionalSections,
     getPresetCountries,
     buildBilateralMetrics,
+    getBilateralEvidence,
     mountBilateral
   };
 })();

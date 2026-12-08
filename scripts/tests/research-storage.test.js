@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { MAX_BYTES, newProject, validContext, validProject, parseLibrary, decodeProject, encodeProject, createResearchStore } from "../../app-research-store.js";
+import { MAX_BYTES, newProject, validContext, validProject, validReport, parseLibrary, decodeProject, encodeProject, decodeReport, createResearchStore } from "../../app-research-store.js";
 
 const historical = { kind: "historical", codes: ["ARG", "BRA", "CHL"], indicator: "SP.POP.TOTL",
   first: 2000, last: 2023, base: 2000, mode: "index", view: "table" };
@@ -20,9 +20,21 @@ project.notes.push({ id: "note", body: "<em>Nota local</em>", target: { kind: "c
 assert.ok(validProject(project));
 assert.deepEqual(decodeProject(encodeProject(project)), { ...project, notes: [] });
 assert.deepEqual(decodeProject(encodeProject(project, true)), project);
+const { reports, pins, ...oldProject } = project;
+assert.deepEqual(parseLibrary(JSON.stringify({ version: 1, projects: [oldProject] })).projects[0], project);
+assert.deepEqual(decodeProject(JSON.stringify({ format: "georisk-research", version: 1, project: oldProject })), project);
+const report = { title: "Economía", description: "", codes: ["ARG", "BRA"], sections: ["trade"],
+  indicators: ["MERCH.BALANCE"], first: 2022, last: 2025, contextIds: [], table: true, chart: true };
+assert.ok(validReport(report));
+assert.equal(validReport({ ...report, privateNotes: true }), false);
+assert.equal(validReport({ ...report, first: 1900 }), false);
+assert.deepEqual(decodeReport(JSON.stringify({ format: "georisk-report", version: 1, config: report })), report);
+assert.throws(() => decodeReport(JSON.stringify({ format: "georisk-report", version: 1, config: { ...report, rows: [] } })), /structure/);
+assert.ok(validContext({ kind: "atlas", first: { unit: "century", start: 19, end: null }, second: null,
+  continent: "", country: "ARG", category: "", route: "argentine-independence", group: "first" }));
 assert.throws(() => newProject([project], " cono sur "), /name/);
 assert.throws(() => decodeProject(encodeProject({ ...project, comparisons: [] }, true)), /structure/);
-assert.throws(() => decodeProject('{"format":"georisk-research","version":2,"project":{}}'), /version/);
+assert.throws(() => decodeProject('{"format":"georisk-research","version":3,"project":{}}'), /version/);
 assert.throws(() => decodeProject('{"format":"georisk-research","version":1,"project":{"extra":true}}'), /structure/);
 assert.throws(() => decodeProject("{"), /json/);
 assert.throws(() => decodeProject("á".repeat(MAX_BYTES / 2 + 1)), /size/);
@@ -45,7 +57,7 @@ assert.throws(() => store.save([]), /storage/);
 assert.throws(() => store.save([project, project]), /structure/);
 assert.deepEqual(parseLibrary(raw), saved);
 assert.deepEqual(store.open(), saved);
-raw = '{"version":2,"projects":[]}';
+raw = '{"version":3,"projects":[]}';
 const future = createResearchStore(read, write);
 assert.throws(() => future.open(), /version/);
 assert.equal(future.backup(), raw);
