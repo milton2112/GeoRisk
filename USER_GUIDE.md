@@ -4,7 +4,7 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 1.8.0. Para probar las funciones de la versión, abrí el editor de filtros desde una búsqueda, recorré períodos consecutivos en el Atlas o compará dos países desde **Relaciones**. Los accesos y los límites de cada vista se detallan abajo.
+Esta guía cubre GeoRisk 1.9.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Los accesos y los límites de cada vista se detallan abajo.
 
 Incluye:
 
@@ -21,7 +21,7 @@ Incluye:
 
 ## Formas recomendadas de usarlo
 
-### Espacio de investigación (en desarrollo, ciclo 6C.1)
+### Espacio de investigación
 
 1. Abrí **Investigación** desde las herramientas del mapa. En móvil, desplegá primero **Capas**. Poné un título a la investigación y creá una colección.
 2. Agregá países, territorios o indicadores desde la colección. Usá **Guardar en investigación** en el Atlas, las fichas y los comparadores para traer la referencia o la configuración que estás consultando. Volvé a la colección y elegí **Agregar referencia de la vista** cuando corresponda.
@@ -31,7 +31,7 @@ Incluye:
 
 El almacenamiento admite hasta 20 investigaciones, 12 colecciones por investigación, 80 referencias por colección, y hasta 40 comparaciones y 80 notas por investigación. La biblioteca completa y cada archivo de intercambio tienen un límite de 384 KiB. El navegador puede aplicar una cuota menor. Los datos se guardan por perfil y origen del navegador. Si borrás el almacenamiento del sitio, también se borran las investigaciones. Para trabajar sin red, abrí el espacio y consultá las vistas necesarias con conexión antes de salir. Si el motor del mapa no arranca, usá **Investigación sin mapa** desde el aviso. **Recargar** permite reintentar el arranque cartográfico.
 
-### Informes personalizados (en desarrollo, ciclo 6C.2)
+### Informes personalizados
 
 1. En **Atlas histórico**, aplicá los filtros elegidos y usá **Guardar filtros en investigación** para conservar un contexto. En la investigación, abrí **Crear informe**.
 2. Seleccioná una colección, hasta cinco países y los contextos que querés reutilizar. Indicá los años, los indicadores y las secciones. Podés mover las secciones y elegir tablas o gráficos. Si la vista supera 1.800 filas, reducí el período o la selección.

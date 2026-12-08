@@ -356,6 +356,12 @@ La ficha ahora propaga `datePrecision`, `curationNote` y `treaties`, escapa su t
 - Parte de las capas tematicas sigue usando proxies por falta de fuente dura local.
 - Noticias reales dentro de la app dependen de terceros y tienen fallbacks.
 
+## Investigación y actualización en GeoRisk 1.9.0
+
+El centro de investigación queda en módulos diferidos y conserva los proyectos bajo `geo-risk-research`. El esquema 2 lee bibliotecas y archivos de esquema 1. Los informes guardan configuraciones, referencias e intervalos, y consultan los datos disponibles para cada vista previa. El PDF usa el motor de impresión del navegador y el CSV reutiliza el serializador del comparador.
+
+El service worker separa el shell de los recursos consultados. Al aceptar una actualización, activa el nuevo sello y retira los cachés anteriores de la aplicación. Las investigaciones se guardan en el almacenamiento local del origen, de modo que la renovación de caché conserva las bibliotecas. Los recursos diferidos vuelven a quedar disponibles offline después de consultarlos con conexión.
+
 ## Siguiente paso tecnico recomendado
 
 La siguiente fase de arquitectura deberia extraer de `script.js` tres dominios todavia pesados:
