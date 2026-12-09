@@ -7262,7 +7262,10 @@ async function renderCountry(country, fallbackName) {
         notesStatus.textContent = saved ? (currentLanguage === "en" ? "Notes saved." : "Notas guardadas.") : unsavedMessage;
       }
     });
-    addResearchAction(panel.querySelector(".country-primary-actions") || notesInput.parentElement, () => {
+  }
+  const primaryActions = panel.querySelector(".country-primary-actions");
+  if (primaryActions && countryCode) {
+    addResearchAction(primaryActions, () => {
       closeCountryModal();
       void openResearch({ reference: researchCountry(countryCode, country) });
     });

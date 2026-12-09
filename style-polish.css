@@ -30,7 +30,7 @@
 
 .country-profile-header .country-title { margin: 0; }
 .country-profile-header .country-meta-strip { margin-block: .6rem; }
-.country-profile-header .country-overview-grid { margin-block: .5rem; }
+.country-profile .country-overview-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin-block: .5rem; }
 .country-overview-grid .overview-value { margin: 0; font-variant-numeric: tabular-nums; }
 .country-overview-note, .tool-source { color: var(--tool-muted); font-size: .875rem; overflow-wrap: anywhere; }
 .country-primary-actions, .country-secondary-actions, .tool-action-group { display: flex; flex-wrap: wrap; gap: .5rem; }

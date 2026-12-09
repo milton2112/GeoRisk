@@ -4395,6 +4395,11 @@ async function testPagesBuild(browser) {
         await submitSearch(test.page, "Argentina");
         await waitForCountryPanel(test.page, "Argentina");
         await test.page.waitForFunction(() => countriesData.ARG.metadata.isIndex !== true);
+        await test.page.locator(".country-profile-header [data-save-research]").waitFor();
+        assert.match(await test.page.locator("[data-profile-capital]").textContent(), /Buenos Aires/);
+        assert.ok(await test.page.locator(".country-primary-actions").evaluate(actions =>
+          actions.getBoundingClientRect().bottom <= actions.closest("[role=dialog]").getBoundingClientRect().bottom
+        ));
         assert.deepEqual(await test.page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
         assert.ok(requests.has("/GeoRisk/vendor/cesium/Workers/createGeometry.js"));
         assert.ok(![...requests].some(request => request.includes("/countries/series/") || request.endsWith("/app-country-series.js")));
