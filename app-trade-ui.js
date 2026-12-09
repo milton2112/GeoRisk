@@ -25,7 +25,7 @@ export function tradeAsSeries(payload) {
   });
 }
 
-export function mountTrade(root, payload, language, text, lineSeriesPaths) {
+export function mountTrade(root, payload, language, text, renderSeriesFigure) {
   const l = (es, en) => language === "en" ? en : es;
   const format = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
   const show = value => value === null ? l("Sin dato", "No data") : text(format.format(value));
@@ -33,17 +33,12 @@ export function mountTrade(root, payload, language, text, lineSeriesPaths) {
   const rows = payload.rows.map(([year, outbound, inbound]) => ({
     year, comparison: [outbound, inbound, balance(outbound, inbound)]
   }));
-  const chart = lineSeriesPaths(rows, 3);
-  const colors = ["#1686a5", "#b46214", "#8c65ad"];
-  const chartMarkup = chart ? `<figure class="series-comparison-chart"><svg viewBox="0 0 600 180" aria-hidden="true">${chart.paths.flatMap((segments, index) => segments.map(segment => {
-    const [x, y] = segment[0].split(" ");
-    return segment.length === 1 ? `<circle cx="${x}" cy="${y}" r="3" fill="${colors[index]}"/>` :
-      `<polyline points="${segment.join(" ")}" stroke="${colors[index]}" stroke-width="3" stroke-dasharray="${["", "7 4", "2 3"][index]}" fill="none"/>`;
-  })).join("")}</svg><figcaption>2015–2025 · ${show(chart.low)} – ${show(chart.high)} ${l("US$ corrientes", "current US$")}</figcaption>
-    <ul>${labels.map((label, index) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="${colors[index]}" stroke-width="2" stroke-dasharray="${["", "7 4", "2 3"][index]}"/></svg> ${text(label)}</li>`).join("")}</ul></figure>` : "";
-  root.innerHTML = `<h4>${l("Comercio de mercancías", "Merchandise trade")}</h4>
+  const chartMarkup = renderSeriesFigure(rows, labels, {
+    language, text, title: l("Evolución de mercancías", "Merchandise trends"), unit: l("US$ corrientes", "current US$")
+  });
+  root.innerHTML = `<h4>${l("Comercio de mercancías", "Merchandise trade")} · ${text(payload.code)}</h4>
     <label>${l("Año", "Year")} <select data-trade-year>${rows.map(({year}) => `<option value="${year}">${year}</option>`).join("")}</select></label>
-    <p role="status" data-trade-selected></p>${chartMarkup}
+    <p class="tool-stat-note" role="status" data-trade-selected></p>${chartMarkup}
     <div class="series-comparison-table" role="region" tabindex="0" aria-label="${l("Tabla de comercio", "Trade table")}">
       <table><caption>${l("Mercancías · US$ corrientes", "Merchandise · current US$")}</caption>
       <thead><tr><th scope="col">${l("Año", "Year")}</th>${labels.map(label => `<th scope="col">${text(label)}</th>`).join("")}</tr></thead>
@@ -51,7 +46,7 @@ export function mountTrade(root, payload, language, text, lineSeriesPaths) {
     </div>
     <p>${l("Años con exportaciones e importaciones", "Years with both exports and imports")}: ${rows.filter(row => row.comparison[2] !== null).length}/11.
       ${l("El saldo se calcula solo si existen ambos flujos. Las cifras son nominales. La fuente puede incluir estimaciones.", "Balance is calculated only when both flows exist. Figures are nominal. Source data may include estimates.")}</p>
-    <p><a href="https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT" target="_blank" rel="noopener noreferrer">${l("Exportaciones", "Exports")}</a> ·
+    <p class="tool-source"><a href="https://data.worldbank.org/indicator/TX.VAL.MRCH.CD.WT" target="_blank" rel="noopener noreferrer">${l("Exportaciones", "Exports")}</a> ·
       <a href="https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT" target="_blank" rel="noopener noreferrer">${l("Importaciones", "Imports")}</a> ·
       ${l("OMC vía WDI, Banco Mundial", "WTO via WDI, World Bank")} · ${text(payload.updated.filter(Boolean).join(" / ") || "—")} · CC BY 4.0.</p>`;
   const select = root.querySelector("[data-trade-year]");
@@ -89,7 +84,7 @@ export function mountBilateralTrade(root, payload, language, text) {
       <td>${format.format(row.exports)} · ${state(row.states[0])}</td><td>${format.format(row.imports)} · ${state(row.states[1])}</td>
       <td>${format.format(row.balance)}</td><td>${share(row.exportShare)}</td><td>${share(row.importShare)}</td></tr>`).join("")}</tbody></table></div>
     <p>${l("Las participaciones usan los totales argentinos del mismo cuadro y año. El redondeo puede afectar el saldo publicado. La perspectiva del informante brasileño está pendiente.", "Shares use Argentine totals for the same table and year. Rounding may affect the reported balance. The Brazilian reporter perspective is pending.")}</p>
-    <p><a href="https://biblioteca.indec.gob.ar/bases/minde/indec_informa_02_26.pdf#page=39" target="_blank" rel="noopener noreferrer">INDEC Informa · ${l("febrero de 2026, cuadro", "February 2026, table")} 3.1.6</a></p>`;
+    <p class="tool-source"><a href="https://biblioteca.indec.gob.ar/bases/minde/indec_informa_02_26.pdf#page=39" target="_blank" rel="noopener noreferrer">INDEC Informa · ${l("febrero de 2026, cuadro", "February 2026, table")} 3.1.6</a></p>`;
 }
 
 if (typeof window !== "undefined") window.GeoRiskTradeUi = {

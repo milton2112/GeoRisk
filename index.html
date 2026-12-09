@@ -129,6 +129,11 @@
         <strong id="layers-active-label">Vista politica</strong>
         <span id="layers-active-note">Base</span>
       </div>
+      <details id="map-layer-information" hidden>
+        <summary id="map-legend-label">Leyenda y cobertura</summary>
+        <div id="theme-legend" hidden></div>
+        <div id="theme-summary" hidden></div>
+      </details>
       <div class="toolbar-row">
         <label for="theme-filter-input">Buscar</label>
         <input id="theme-filter-input" type="search" placeholder="Filtrar capas">
@@ -159,8 +164,11 @@
         </select>
       </div>
       <div class="toolbar-row toolbar-row-stack">
-        <label>Vista 3D</label>
+        <strong id="map-camera-label">Vista del mapa</strong>
         <div class="filter-grid saved-view-grid toolbar-quick-actions">
+          <button id="map-zoom-in" type="button">Acercar</button>
+          <button id="map-zoom-out" type="button">Alejar</button>
+          <button id="map-orient-north" type="button">Orientar al norte</button>
           <button id="world-view-button" type="button">Volver al mundo</button>
           <button id="auto-rotate-button" type="button">Rotacion automatica</button>
         </div>
@@ -261,8 +269,6 @@
         </div>
       </div>
       <p id="semantic-helper">Ejemplos: monarquias constitucionales de Asia con islam mayoritario; paises de la OTAN rivales de Rusia; republicas presidenciales de America.</p>
-      <div id="theme-legend"></div>
-      <div id="theme-summary" hidden></div>
       <p id="offline-status">Cache offline en preparacion.</p>
       <p id="offline-cache-size">Cache offline: calculando tamano.</p>
       <div id="app-status-panel">

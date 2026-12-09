@@ -314,6 +314,14 @@ export function mountHistoryAtlas(root, rows, options) {
     return event.year < event.endYear ? label("Inicio y fin registrados por año.", "Start and end recorded by year.") :
       label("El índice muestra un solo año. La duración y la precisión pueden requerir consultar la fuente.", "The index shows one year. Consult the source for duration and date precision.");
   };
+  const dateKind = event => {
+    const kind = event.date?.kind;
+    if (event.year === null || kind === "unknown") return label("Sin fecha", "Undated");
+    if (kind === "disputed") return label("Disputada", "Disputed");
+    if (event.date?.start?.approximate || event.date?.end?.approximate) return label("Aproximada", "Approximate");
+    if (kind === "process") return label("Proceso", "Process");
+    return kind === "interval" || event.year < event.endYear ? label("Intervalo", "Span") : label("Puntual", "Single date");
+  };
 
   function renderPage() {
     const start = page * pageSize;
@@ -322,8 +330,7 @@ export function mountHistoryAtlas(root, rows, options) {
     eventReturn = null;
     status.textContent = filtered.length ? `${start + 1}–${start + visible.length} / ${filtered.length}` : label("No hay acontecimientos para estos filtros. Probá otro período o quitá un filtro.", "No events match. Try another period or remove a filter.");
     results.innerHTML = visible.length ? `<ol class="history-atlas-events" start="${start + 1}">${visible.map((event, index) => `<li><span>${text(dates(event))}</span>
-      ${event.date?.kind === "process" ? `<small>${label("Proceso", "Process")}</small>` :
-        event.date?.kind === "interval" || event.year < event.endYear && !event.date ? `<small>${label("Intervalo", "Span")}</small>` : ""}
+      <small class="tool-date-kind">${text(dateKind(event))}</small>
       ${button("event", start + index, event.title)}</li>`).join("")}</ol>
       ${button("page", page - 1, label("Anterior", "Previous"), page === 0)} ${button("page", page + 1, label("Siguiente", "Next"), start + pageSize >= filtered.length)}` : "";
   }

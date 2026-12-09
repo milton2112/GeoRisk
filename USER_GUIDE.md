@@ -27,6 +27,14 @@ Incluye:
 
 ## Formas recomendadas de usarlo
 
+### Controles y herramientas del bloque 7B
+
+Abrí **Cámara** para acercar, alejar, orientar al norte en 3D o restablecer la vista mundial. Después de elegir una capa, desplegá su leyenda para leer las categorías, los colores y la cobertura disponible. En las capas de PBI, **Sin datos** identifica los países sin una observación utilizable. Si el mapa deja de renderizar, elegí **Continuar sin mapa** para conservar en la sesión el país seleccionado y tu comparación. Podés reintentar el mapa con el control del aviso.
+
+En una ficha, el encabezado reúne **Comparar**, favoritos, **Fuentes** e **Investigación**. Usá el índice para pasar a Economía, Comercio u otra sección. En los gráficos de comparación y comercio, los estilos de línea y las etiquetas distinguen las series. Podés recorrer los valores en la tabla y, en la comparación internacional, exportarlos como CSV. Un hueco en la línea representa años sin observaciones. El comercio bilateral Argentina–Brasil de INDEC usa los datos declarados por Argentina y conserva las valoraciones FOB y CIF de la fuente.
+
+En el Atlas, la etiqueta de un acontecimiento aclara si su fecha es puntual, aproximada, disputada o desconocida, o si representa un período o proceso. En el observatorio, consultá por separado el índice de referencia y los componentes disponibles antes de modificar las ponderaciones. **Restaurar** recupera el escenario de referencia.
+
 ### Espacio de investigación
 
 1. Abrí **Investigación** desde las herramientas del mapa. En móvil, desplegá primero **Capas**. Poné un título a la investigación y creá una colección.

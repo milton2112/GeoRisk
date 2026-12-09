@@ -45,11 +45,12 @@ export function mountCountrySeries(root, payload, language, escapeHtml) {
     const first = data[0][0];
     const last = data.at(-1)[0];
     const missing = data.filter(([, value]) => value === null).length;
-    results.innerHTML = `<p aria-live="polite">${first}–${last} · ${escapeHtml(unit)} · ${label("Años sin dato", "Years without data")}: ${missing}</p>
+    const name = descriptions(entry)[en ? 1 : 0];
+    results.innerHTML = `<p class="tool-stat-note" aria-live="polite">${escapeHtml(name)} · ${first}–${last} · ${escapeHtml(unit)} · ${label("Años sin dato", "Years without data")}: ${missing}</p>
       <div class="country-series-chart" aria-hidden="true">${data.map(([year, value]) => `<span title="${year}: ${value === null ? "—" : escapeHtml(format.format(value))}" style="--series-height:${value === null ? 0 : value / max * 100}%"></span>`).join("")}</div>
       <details><summary>${label("Ver tabla de datos", "View data table")}</summary><table><caption>${escapeHtml(descriptions(entry)[en ? 1 : 0])} · ${escapeHtml(unit)}</caption>
       <thead><tr><th scope="col">${label("Año", "Year")}</th><th scope="col">${label("Valor", "Value")}</th></tr></thead><tbody>${data.map(([year, value]) => `<tr><th scope="row">${year}</th><td>${value === null ? label("Sin dato", "No data") : escapeHtml(format.format(value))}</td></tr>`).join("")}</tbody></table></details>
-      <p><a href="https://data.worldbank.org/indicator/${entry.indicator}" target="_blank" rel="noopener noreferrer">${label("Banco Mundial · World Development Indicators", "World Bank · World Development Indicators")}</a> · <time datetime="${entry.updated}">${entry.updated}</time></p>
+      <p class="tool-source"><a href="https://data.worldbank.org/indicator/${entry.indicator}" target="_blank" rel="noopener noreferrer">${label("Banco Mundial · World Development Indicators", "World Bank · World Development Indicators")}</a> · <time datetime="${entry.updated}">${entry.updated}</time></p>
       ${entry.indicator === "SP.DYN.LE00.IN" ? `<p>${label("World Population Prospects (ONU), oficinas nacionales de estadística y Eurostat. La esperanza de vida al nacer expresa los años esperados si persisten los patrones de mortalidad del período.", "World Population Prospects (UN), national statistical offices and Eurostat. Life expectancy at birth estimates years lived under the period's mortality patterns.")}</p>` : ""}
       <p>${label("La fecha corresponde al archivo fuente. La fuente puede incluir estimaciones y el archivo no las distingue por año. Los huecos quedan sin interpolar.", "The date is the source file update. The source may include estimates, and the file does not identify them by year. Missing years remain gaps.")}</p>`;
   }

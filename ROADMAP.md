@@ -19,7 +19,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 ## Ciclo 7
 
 - **7A** establece el shell, los accesos principales y la consulta sin mapa basada en los módulos existentes. Pasó los gates completos de Windows y Chromium Linux en `413a0b3`. La rama de desarrollo conserva el PR #45 en borrador. [Sistema visual](DESIGN_SYSTEM.md) · [Progreso de 7A](DEVELOPMENT_PROGRESS.md#ciclo-7a--fundamentos-visuales-y-navegación).
-- **7B** parte de 7A validado para refinar controles cartográficos, fichas, Atlas, observatorio, relaciones, comparaciones y comercio. La presentación de visualizaciones, unidades, años y fuentes se revisará sobre los controles existentes.
+- **7B** reorganiza los controles cartográficos y las fichas, unifica las gráficas de series y comercio y aclara precisión, cobertura y fuentes. Incorpora la continuidad sin mapa tras un fallo de renderizado y corrige el formato de años. El registro conserva la evidencia y el estado de los gates. [Progreso de 7B](DEVELOPMENT_PROGRESS.md#ciclo-7b--herramientas-mapa-y-visualización-de-datos).
 - **7C** integra la revisión de Investigación, los informes profesionales, los temas, los enlaces públicos y la validación final. DATA-01 y MAP-01 mantienen sus dependencias en el backlog.
 
 ## Prioridad alta

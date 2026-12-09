@@ -1,4 +1,4 @@
-const colors = ["#1686a5", "#b46214", "#8c65ad", "#23844c", "#ba447e"];
+const colors = ["#7ad9f2", "#ffc784", "#cfafff", "#8de6af", "#ffa3c8"];
 const dashes = ["", "7 4", "2 3", "10 3 2 3", "4 3 1 3"];
 
 export function compareSeries(entries, { first, last, base, mode }) {
@@ -54,6 +54,30 @@ export function lineSeriesPaths(rows, count) {
   return { low, high, paths };
 }
 
+export function renderSeriesFigure(rows, labels, { language, title, unit, text }) {
+  const chart = lineSeriesPaths(rows, labels.length);
+  if (!chart) return "";
+  const { low, high, paths } = chart;
+  const axis = new Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 2 });
+  const y = value => high === low ? 90 : 164 - (value - low) / (high - low) * 148;
+  const ticks = low === high ? [low] : [low, low < 0 && high > 0 ? 0 : low / 2 + high / 2, high];
+  const edges = rows.length === 1 ? [[300, rows[0].year]] : [[16, rows[0].year], [584, rows.at(-1).year]];
+  const lines = paths.flatMap((segments, i) => segments.map(segment => {
+    if (segment.length > 1) return `<polyline points="${segment.join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`;
+    const [cx, cy] = segment[0].split(" ");
+    return `<circle cx="${cx}" cy="${cy}" r="4" fill="${colors[i]}"/>`;
+  })).join("");
+  return `<figure class="series-comparison-chart tool-chart">
+    <figcaption><strong>${text(title)}</strong> · ${text(unit)}</figcaption>
+    <svg viewBox="-82 0 700 203" aria-hidden="true" focusable="false">
+      ${ticks.map(value => `<g><path class="tool-chart-grid${value === 0 ? " tool-chart-zero" : ""}" d="M16 ${y(value)}H584"/><text x="8" y="${y(value) + 5}" text-anchor="end">${text(axis.format(value))}</text></g>`).join("")}
+      ${edges.map(([x, year]) => `<text x="${x}" y="192" text-anchor="middle">${year}</text>`).join("")}
+      ${lines}
+    </svg>
+    <ul>${labels.map((label, i) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="${colors[i]}" stroke-width="2" stroke-dasharray="${dashes[i]}"/></svg> ${text(label)}</li>`).join("")}</ul>
+  </figure>`;
+}
+
 export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv, trade, restore, save }) {
   const en = language === "en";
   const l = (es, english) => en ? english : es;
@@ -70,7 +94,7 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
   const options = (values, selected) => values.map(([value, label]) =>
     `<option value="${text(String(value))}"${value === selected ? " selected" : ""}>${text(String(label))}</option>`).join("");
   const failed = profiles.filter(profile => profile.failed);
-  root.innerHTML = `<p>${profiles.map(profile => text(profile.name)).join(" · ")}</p>
+  root.innerHTML = `<ul class="tool-country-list" aria-label="${l("Países en la comparación", "Countries in the comparison")}">${profiles.map(profile => `<li><b>${text(profile.code)}</b> ${text(profile.name)}</li>`).join("")}</ul>
     ${failed.length ? `<p role="status">${l("No se pudieron cargar las series de", "Could not load series for")} ${failed.map(profile => text(profile.name)).join(", ")}.</p><button type="button" class="panel-action-button" data-series-retry>${l("Reintentar", "Retry")}</button>` : ""}
     <form class="country-series-controls" data-series-compare-form>
       <label>${l("Indicador", "Indicator")} <select name="indicator">${options(Object.entries(indicators).map(([id, info]) => [id, info[en ? 1 : 0]]))}</select></label>
@@ -132,19 +156,17 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
     status.textContent = usesBase && baseYear === null
       ? `${l("No hay un año base con valores distintos de cero para todos los países.", "No shared year has nonzero values for every country.")} ${extended}`
       : `${l("Años con datos de todos los países", "Years with data for every country")}: ${shared.length ? shared.join(", ") : l("ninguno", "none")}.`;
-    const chart = fields.view.value === "table" ? null : lineSeriesPaths(rows, profiles.length);
     const source = `https://data.worldbank.org/indicator/${isBalance ? "TX.VAL.MRCH.CD.WT" : id}`;
     const importsSource = isBalance ? "https://data.worldbank.org/indicator/TM.VAL.MRCH.CD.WT" : null;
     const providers = trade ? "WTO · CC BY 4.0" : id === "SP.DYN.LE00.IN" ? "World Population Prospects (UN), NSOs, Eurostat" : null;
-    const graph = chart ? `<figure class="series-comparison-chart"><svg viewBox="0 0 600 180" aria-hidden="true" focusable="false">${chart.paths.flatMap((segments, i) => segments.map(segment => segment.length === 1
-      ? `<circle cx="${segment[0].split(" ")[0]}" cy="${segment[0].split(" ")[1]}" r="3" fill="${colors[i]}"/>`
-      : `<polyline points="${segment.join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`)).join("")}</svg>
-      <figcaption>${rows[0].year}–${rows.at(-1).year} · ${text(indicator)} · ${text(format.format(chart.low))}–${text(format.format(chart.high))} ${text(resultUnit)}</figcaption><ul>${profiles.map((profile, i) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="${colors[i]}" stroke-width="2" stroke-dasharray="${dashes[i]}"/></svg> ${text(profile.name)}</li>`).join("")}</ul></figure>` : "";
+    const graph = fields.view.value === "table" ? "" : renderSeriesFigure(rows, profiles.map(profile => profile.name), {
+      language, title: `${indicator} · ${modeLabels[mode]}`, unit: resultUnit, text
+    });
     const table = `<div class="series-comparison-table" tabindex="0" role="region" aria-label="${l("Tabla de series", "Series table")}"><table><caption>${text(modeLabels[mode])} · ${text(resultUnit)}</caption>
       <thead><tr><th scope="col">${l("Año", "Year")}</th>${profiles.map(profile => `<th scope="col">${text(profile.name)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(({ year, comparison }) => `<tr><th scope="row">${year}</th>${comparison.map(value => `<td>${value === null ? l("Sin dato", "No data") : text(format.format(value))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     result.innerHTML = `${graph}${fields.view.value === "chart" ? `<details><summary>${l("Ver tabla de valores", "View value table")}</summary>${table}</details>` : table}
-      <p><a href="${source}" target="_blank" rel="noopener noreferrer">${sourceName}</a>${importsSource ? ` · <a href="${importsSource}" target="_blank" rel="noopener noreferrer">${l("Importaciones", "Imports")}</a>` : ""} · ${text(unit)}. ${l("Fechas de actualización", "Source update dates")}: ${profiles.map((profile, i) => `${text(profile.name)} ${text(entries[i]?.updated || "—")}`).join(" · ")}. ${providers ? text(providers) : ""}</p>
+      <p class="tool-source"><a href="${source}" target="_blank" rel="noopener noreferrer">${sourceName}</a>${importsSource ? ` · <a href="${importsSource}" target="_blank" rel="noopener noreferrer">${l("Importaciones", "Imports")}</a>` : ""} · ${text(unit)}. ${l("Fechas de actualización", "Source update dates")}: ${profiles.map((profile, i) => `${text(profile.name)} ${text(entries[i]?.updated || "—")}`).join(" · ")}. ${providers ? text(providers) : ""}</p>
       <p>${trade ? l("Comercio de mercancías en valores nominales. La fuente puede incluir estimaciones. Los huecos se conservan.", "Merchandise trade in nominal values. The source may include estimates. Gaps are preserved.") : l("Los huecos se conservan. La variación interanual exige el año anterior. El acumulado y el índice usan un mismo año base para todos. El PBI en dólares corrientes mide variación nominal. La fuente puede incluir estimaciones.", "Gaps are preserved. Year-over-year change requires the previous year. Cumulative growth and the index use a shared base year. GDP in current dollars measures nominal change. The source may include estimates.")}
       ${isBalance ? l("El saldo admite valores absolutos y brechas. Los porcentajes e índices quedan desactivados por los ceros y cambios de signo.", "Balances support absolute values and gaps. Percentages and indices are disabled because of zeros and sign changes.") : ""}</p>`;
     csvRows = [metadata, ...rows.flatMap(row => profiles.map((profile, i) => [profile.name, profile.code, id, row.year,
@@ -183,4 +205,4 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
   fields.indicator.focus();
 }
 
-if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison, compareSeries, lineSeriesPaths };
+if (typeof window !== "undefined") window.GeoRiskSeriesCompare = { mountSeriesComparison, compareSeries, lineSeriesPaths, renderSeriesFigure };

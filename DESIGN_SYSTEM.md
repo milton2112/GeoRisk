@@ -24,4 +24,11 @@ El shell de 7A reúne la navegación y la búsqueda sobre la superficie cartogr�
 
 Los controles principales tienen 44 px de altura mínima. La capa visual del shell carece de animaciones propias. La navegación reposiciona controles HTML por CSS y conserva las dimensiones del canvas. Las reglas de renderizado, calidad adaptativa, Save-Data y movimiento reducido siguen a cargo de los módulos existentes.
 
-La personalización integral de temas, los interiores de fichas y gráficos y la revisión de informes impresos conservan su planificación por bloques. [Hoja de ruta](ROADMAP.md)
+## Herramientas del bloque 7B
+
+- **Mapa** agrupa zoom, norte, vista mundial y rotación en Cámara. Cada capa temática acerca su leyenda a la selección. Las muestras de color acompañan etiquetas de texto y el resumen explica cobertura y procedencia cuando hay metadatos. Los controles 2D/3D conservan sus estados operativos y las dimensiones del canvas dependen del espacio disponible.
+- **Ficha** presenta la identidad y las acciones principales antes del índice de secciones. Los indicadores breves muestran sus unidades y aclaran cuando falta un año común. Las secciones extensas conservan su apertura bajo demanda.
+- **Series y comercio** comparten ejes, unidades, trazos diferenciados, eje cero cuando corresponde y la tabla con encabezados semánticos dentro de un contenedor desplazable. Los períodos sin datos abren un hueco en la línea. Las notas distinguen fuente, perspectiva del informante y cobertura. Los años calendario se escriben sin agrupación de miles.
+- Los tokens `--tool-*` de `style-polish.css` derivan de las superficies y el foco del shell. Los botones principales mantienen 44 px de altura. Atlas y observatorio reutilizan estas convenciones para precisión cronológica, cobertura y estados del cálculo.
+
+La personalización integral de temas y la revisión de Investigación e informes impresos quedan en la planificación de 7C. [Hoja de ruta](ROADMAP.md)

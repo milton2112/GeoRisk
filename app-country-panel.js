@@ -319,21 +319,25 @@ function renderQuickNav(items, activeSection, escapeHtml) {
 }
 
 function renderProfileOverview(options) {
-  const { country, countryCode, overviewStats, escapeHtml, translateContinentName, noData } = options;
+  const { country, countryCode, overviewStats, escapeHtml, translateContinentName, noData, language } = options;
+  const en = language === "en";
+  const capital = country.general?.capital || country.general?.capitals?.[0]?.name;
   return `
     <div class="country-meta-strip">
       <span class="country-code-badge">${escapeHtml(countryCode || "---")}</span>
       <span class="country-meta-pill">${escapeHtml(translateContinentName(country.continent || "Unknown"))}</span>
-      <span class="country-meta-pill">${escapeHtml(country.politics?.system || noData)}</span>
+      ${country.metadata?.isTerritory === true ? `<span class="country-meta-pill">${en ? "Territory" : "Territorio"}</span>` : ""}
+      ${capital ? `<span class="country-meta-pill"><b>${en ? "Capital" : "Capital"}</b> · ${escapeHtml(capital)}</span>` : ""}
     </div>
-    <div class="country-overview-grid">
+    <dl class="country-overview-grid">
       ${(overviewStats || []).map(item => `
         <div class="overview-card">
-          <span class="overview-label">${escapeHtml(item.label)}</span>
-          <strong class="overview-value">${escapeHtml(item.value)}</strong>
+          <dt class="overview-label">${escapeHtml(item.label)}</dt>
+          <dd class="overview-value">${escapeHtml(item.value)}</dd>
         </div>
       `).join("")}
-    </div>
+    </dl>
+    <p class="country-overview-note">${en ? "Profile indicators · observation years vary or are unavailable. See Economy for dated series." : "Indicadores de ficha · los años varían o no están informados. Consultá las series fechadas en Economía."}</p>
   `;
 }
 
@@ -497,6 +501,7 @@ function renderProfile(options = {}) {
 
   return `
     <div class="country-profile country-profile-mode-${escapeHtml(viewMode)}">
+      <header class="country-profile-header">
       <div class="country-title">
         ${call("renderFlagVisual", countryCode, profileName, "country-flag", options.symbolAssets?.flagSrc)}
         <div class="country-heading">
@@ -505,24 +510,28 @@ function renderProfile(options = {}) {
         </div>
         ${call("renderCoatVisual", countryCode, language === "en" ? `${profileName} coat of arms` : `${profileName} escudo`, options.symbolAssets?.coatSrc)}
       </div>
-      <div class="panel-actions-row">
+      ${renderProfileOverview({ country, countryCode, overviewStats: options.overviewStats, escapeHtml, translateContinentName, noData, language })}
+      <div class="panel-actions-row country-primary-actions">
         <button id="add-to-compare-button" class="panel-action-button" type="button" ${countryCode ? "" : "disabled"}>${escapeHtml(translate("addToCompare"))}</button>
         <button class="panel-action-button" type="button" data-country-favorite="${escapeHtml(countryCode)}">${language === "en" ? "Favorite" : "Favorito"}</button>
+        <button class="panel-action-button" type="button" data-country-load-section="country-section-sources">${language === "en" ? "Sources" : "Fuentes"}</button>
+      </div>
+      </header>
+      ${renderQuickNav(options.sectionDescriptors, activeSection, escapeHtml)}
+      <div class="panel-actions-row country-secondary-actions">
         <button class="panel-action-button" type="button" data-export-target="country-panel" data-export-format="png">${language === "en" ? "Export image" : "Exportar imagen"}</button>
         <button class="panel-action-button" type="button" data-export-target="country-panel" data-export-format="pdf">${language === "en" ? "Export PDF" : "Exportar PDF"}</button>
         <button class="panel-action-button" type="button" data-share-country="${escapeHtml(countryCode)}">${language === "en" ? "Share" : "Compartir"}</button>
       </div>
       <div class="country-mode-switch" role="group" aria-label="${language === "en" ? "Country profile mode" : "Modo de ficha"}">
-        ${(options.viewModes || []).map(mode => `<button type="button" class="timeline-filter${mode.key === viewMode ? " is-active" : ""}" data-country-view-mode="${escapeHtml(mode.key)}">${escapeHtml(mode.label)}</button>`).join("")}
+        ${(options.viewModes || []).map(mode => `<button type="button" class="timeline-filter${mode.key === viewMode ? " is-active" : ""}" aria-pressed="${mode.key === viewMode}" data-country-view-mode="${escapeHtml(mode.key)}">${escapeHtml(mode.label)}</button>`).join("")}
       </div>
       <div class="country-executive-summary">
         <span>${language === "en" ? "Executive summary" : "Resumen ejecutivo"}</span>
         <p>${escapeHtml(options.executiveSummary || "")}</p>
       </div>
-      ${renderProfileOverview({ country, countryCode, overviewStats: options.overviewStats, escapeHtml, translateContinentName, noData })}
       ${renderProfileMetaRibbon(country, options.conflictCount, sharedOptions)}
       ${renderCurationTodo(country, options.curationItems, options.curationActions, sharedOptions)}
-      ${renderQuickNav(options.sectionDescriptors, activeSection, escapeHtml)}
       ${section(
         translate("general"),
         `
@@ -754,6 +763,7 @@ function renderRelationExplorer({ country, countryCode, groups, countries, prefe
         `).join("") || `<p>${say("Sin vínculos catalogados para este perfil.", "No links catalogued for this profile.")}</p>`}
       </div>
       <div class="relation-group">
+        <h4>${say("Coincidencias institucionales", "Institutional overlap")}</h4>
         <label>${say("Organizaciones en común con", "Organizations shared with")}
           <select data-relation-peer>
             <option value="">${say("Elegí otro país", "Choose another country")}</option>

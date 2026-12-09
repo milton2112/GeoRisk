@@ -2098,6 +2098,11 @@ async function testRenderRecovery(browser, baseUrl) {
       assert.equal(await page.evaluate(() => window.__renderFixture.frames), stoppedFrames, "no reintentar indefinidamente un error persistente");
       assert.equal(await page.evaluate(() => viewer.useDefaultRenderLoop), false);
       await page.screenshot({ path: "tmp/map-render-failed-" + label + ".png" });
+      const contextBeforeFailure = await page.evaluate(() => [currentPanelState.code, ...compareSelection]);
+      await page.getByRole("button", { name: "Continuar sin mapa", exact: true }).click();
+      await page.locator("body.workspace-lite #map-search-input").waitFor();
+      assert.deepEqual(await page.evaluate(() => [currentPanelState.code, ...compareSelection]), contextBeforeFailure);
+      assert.equal(await page.evaluate(() => viewer.useDefaultRenderLoop), false);
       await page.locator("#fatal-error-banner a").click();
       await waitForAppReady(page);
       assert.equal(await page.evaluate(() => viewer.__geoRiskRenderRecovery.getState().attempts), 0);
@@ -4370,6 +4375,23 @@ async function testPagesBuild(browser) {
       });
       try {
         await waitForAppReady(test.page, { requireTiles: false });
+        const layerToggle = test.page.locator(viewport === MOBILE_VIEWPORT ? "#toggle-tools-panel" : "#map-toolbar > summary");
+        const cameraMeasure = () => test.page.evaluate(() => ({
+          size: [viewer.scene.canvas.width, viewer.scene.canvas.height],
+          zoom: currentMapMode === "2d" ? viewer.camera.getMagnitude() : viewer.camera.positionCartographic.height
+        }));
+        const initialCamera = await cameraMeasure();
+        await layerToggle.click();
+        await test.page.locator("#theme-select").selectOption("gdp");
+        await test.page.locator("#map-legend-label").press("Enter");
+        assert.match(await test.page.locator("#theme-legend").textContent(), /Sin datos?/i);
+        assert.match(await test.page.locator("#theme-summary").textContent(), /Fichas incluidas/);
+        await test.page.locator("#map-zoom-in").press("Enter");
+        const zoomed = await cameraMeasure();
+        assert.ok(zoomed.zoom < initialCamera.zoom);
+        assert.deepEqual(zoomed.size, initialCamera.size);
+        await test.page.locator("#theme-select").selectOption("default");
+        await test.page.evaluate(() => { closeMobilePanels(); document.getElementById("map-toolbar").open = false; });
         await submitSearch(test.page, "Argentina");
         await waitForCountryPanel(test.page, "Argentina");
         await test.page.waitForFunction(() => countriesData.ARG.metadata.isIndex !== true);

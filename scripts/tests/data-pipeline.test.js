@@ -22,6 +22,15 @@ const replayEntry = { name: "Conflicto afgano-iraní de 2021", source, startYear
 const curatedEntry = { ...replayEntry, name: "Conflicto afgano-Iraní de 2021" };
 assert.deepEqual(normalizeVisibleValue(replayEntry), curatedEntry);
 assert.deepEqual(normalizeVisibleValue(curatedEntry), curatedEntry);
+const joybar = { name: "Batalla de Joybar", startYear: 2011, endYear: 2011, region: "Kapisa, Afganistán",
+  war: "Guerra de Afganistán", chronology: [{ year: 2001, event: "Inicio registrado del conflicto o acción militar." }] };
+const correctedJoybar = { ...joybar, chronology: [{ ...joybar.chronology[0], year: 2011 }] };
+assert.deepEqual(normalizeVisibleValue(joybar), correctedJoybar);
+assert.deepEqual(normalizeVisibleValue(correctedJoybar), correctedJoybar);
+for (const entry of [{ ...joybar, name: "Otro episodio" }, { ...joybar, region: "Otra región" },
+  { ...joybar, chronology: [{ year: 2001, event: "Inicio documentado en una fuente." }] }]) {
+  assert.deepEqual(normalizeVisibleValue(entry), entry);
+}
 const timelineEntry = { country: "IRN", source: "military.conflicts", year: 2021, title: replayEntry.name };
 const replayRows = [{ ...timelineEntry, year: 2022 }, { ...timelineEntry, title: curatedEntry.name }];
 const curatedRows = [{ ...timelineEntry, title: curatedEntry.name }, { ...timelineEntry, title: curatedEntry.name, year: 2023 }];

@@ -2,6 +2,11 @@ import { MAX_BYTES, INDICATORS, REPORT_SECTIONS, createResearchStore, decodeRepo
 
 const headers = ["Sección", "País o entidad", "Indicador", "Año", "Valor", "Unidad", "Fuente", "Fecha de fuente", "Calidad", "Estimación", "Metodología"];
 const englishHeaders = ["Section", "Country or entity", "Indicator", "Year", "Value", "Unit", "Source", "Source date", "Quality", "Estimate", "Method"];
+
+export function formatReportCell(value, formatter, missing, calendarYear = false) {
+  if (value == null) return missing;
+  return calendarYear ? String(value) : typeof value === "number" ? formatter.format(value) : value;
+}
 const labels = {
   profile: ["Información general", "Country profiles"], statistics: ["Análisis estadístico", "Statistical analysis"],
   trade: ["Comercio internacional", "International trade"], history: ["Contexto histórico", "Historical context"],
@@ -364,14 +369,17 @@ export function mountReport(root, { project, saved, language, countries, appVers
   });
 
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 8 });
-  const rendered = value => typeof value === "number" ? number.format(value) : value ?? l("Sin dato", "Missing");
-  function renderTable(rows, columns) {
+  const rendered = (value, year = false) => formatReportCell(value, number, l("Sin dato", "Missing"), year);
+  function renderTable(rows, columns, yearColumn) {
     const wrapper = el("div"); wrapper.className = "series-comparison-table"; wrapper.tabIndex = 0;
     const tableNode = el("table");
     const head = tableNode.createTHead().insertRow();
     for (const name of columns) { const cell = el("th", name); cell.scope = "col"; head.append(cell); }
     const body = tableNode.createTBody();
-    for (const values of rows) { const row = body.insertRow(); for (const value of values) row.insertCell().textContent = rendered(value); }
+    for (const values of rows) {
+      const row = body.insertRow();
+      values.forEach((value, index) => { row.insertCell().textContent = rendered(value, index === yearColumn); });
+    }
     wrapper.append(tableNode); return wrapper;
   }
   async function generate() {
@@ -403,15 +411,15 @@ export function mountReport(root, { project, saved, language, countries, appVers
           area.append(el("h4", group.title));
           const graph = selected.chart ? graphFor(group, data.lineSeriesPaths(group.rows, group.codes.length), countryName) : null;
           if (graph) area.append(graph);
-          if (selected.table || !graph) area.append(renderTable(group.rows.map(row => [row.year, ...row.comparison]), [l("Año", "Year"), ...group.codes.map(countryName)]));
+          if (selected.table || !graph) area.append(renderTable(group.rows.map(row => [row.year, ...row.comparison]), [l("Año", "Year"), ...group.codes.map(countryName)], 0));
           const dates = [...new Set(group.values.map(row => row[7]).filter(Boolean))];
           area.append(el("p", group.values[0]?.[10]), ...group.sources.map(url => el("p", url)),
             el("p", `${l("Actualización de las fuentes", "Source updates")} · ${dates.join(" / ") || "—"}`));
         }
         if (sourceRows.length) {
           const columns = [1, 2, 3, 4, 5, 8, 10];
-          if (selected.table) area.append(renderTable(sourceRows.map(row => columns.map(index => row[index])), columns.map(i => (en ? englishHeaders : headers)[i])));
-          else for (const row of sourceRows) area.append(el("p", columns.map(i => rendered(row[i])).join(" · ")));
+          if (selected.table) area.append(renderTable(sourceRows.map(row => columns.map(index => row[index])), columns.map(i => (en ? englishHeaders : headers)[i]), columns.indexOf(3)));
+          else for (const row of sourceRows) area.append(el("p", columns.map(i => rendered(row[i], i === 3)).join(" · ")));
           const sectionSources = [...new Set(sourceRows.flatMap(row => (row[6] || "").split(" | ")).filter(Boolean))];
           if (sectionSources.length) {
             const paragraph = el("p", `${l("Fuentes de la sección", "Section sources")} · ${sectionSources.join(" · ")}`);

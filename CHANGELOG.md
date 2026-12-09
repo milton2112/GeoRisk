@@ -8,6 +8,10 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- 7B agrupa la cámara y la información de capas del mapa. Las capas de PBI distinguen un dato faltante del cero. Si el renderizado falla después del arranque, podés seguir consultando datos en la misma sesión.
+- Las fichas ponen la identificación, las acciones y el índice antes de los detalles. Series y comercio comparten gráficos con ejes, unidades, trazos identificables y tablas. El Atlas indica la precisión cronológica y el observatorio separa el índice de referencia de los componentes calculables. Los informes muestran los años calendario sin separador de miles en español e inglés.
+- El rediseño reutiliza la hoja diferida y los módulos existentes. El control estático deja `index.html` en 34.472 de 35.000 bytes. La disponibilidad offline sigue dependiendo de la caché y MAP-01 mantiene pendiente la optimización bajo SwiftShader.
+
 - El bloque 7A incorpora una navegación compartida con accesos directos a Atlas e Investigación y un menú para las herramientas de consulta. Se mantienen los paneles existentes y el área del mapa. La opción **Iniciar sin mapa** permite usar el buscador, las fichas, los rankings, el comparador y la biblioteca local sin importar Cesium. El fallo de arranque ofrece el mismo acceso de consulta y conserva el reintento. Los recursos de datos siguen sujetos a la conexión o a su disponibilidad en caché.
 
 ## v1.9.0 - 2026-12-08

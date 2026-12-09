@@ -2906,6 +2906,10 @@ function initializeViewer() {
         showFatalError(currentLanguage === "en"
           ? "The map stopped rendering. Reload the page to restart it."
           : "El mapa dejo de dibujarse. Recarga la pagina para reiniciarlo.");
+        if (bootMetrics.completedAt) {
+          addResearchAction(document.getElementById("fatal-error-banner"), activateDataWorkspace,
+            currentLanguage === "en" ? "Continue without map" : "Continuar sin mapa");
+        }
       }
     }
   });
@@ -3015,6 +3019,8 @@ function updateMapModeToggle() {
   button.title = currentLanguage === "en"
     ? `Switch to ${nextMode.toUpperCase()} map`
     : `Cambiar a mapa ${nextMode.toUpperCase()}`;
+  const north = document.getElementById("map-orient-north");
+  if (north) north.disabled = currentMapMode !== "3d";
 }
 
 function applyMapMode(mode, animate = true) {
@@ -4617,13 +4623,15 @@ function renderCities(general) {
   return renderList(dedupedCities);
 }
 
-function getCountryOverviewStats(country, countryCode) {
+function getCountryOverviewStats(country) {
+  const show = (value, unit = "") => Number.isFinite(value) && value >= 0
+    ? `${unit}${formatNumber(Math.round(value))}` : t("noData");
   return [
+    { label: t("population"), value: show(country.general?.population) },
+    { label: currentLanguage === "en" ? "Nominal GDP" : "PBI nominal", value: show(country.economy?.gdp, "US$ ") },
     {
       label: t("gdpPerCapita"),
-      value: country.economy?.gdpPerCapita
-        ? `US$ ${formatNumber(Math.round(country.economy.gdpPerCapita))}`
-        : t("noData")
+      value: show(country.economy?.gdpPerCapita, "US$ ")
     },
     {
       label: currentLanguage === "en" ? "Organizations" : "Organizaciones",
@@ -4640,10 +4648,6 @@ function getCountryOverviewStats(country, countryCode) {
     {
       label: currentLanguage === "en" ? "Religion groups" : "Grupos religiosos",
       value: formatNumber(getCountryReligionDiversity(country))
-    },
-    {
-      label: currentLanguage === "en" ? "Country code" : "Codigo",
-      value: countryCode || "---"
     }
   ];
 }
@@ -6976,7 +6980,7 @@ async function showCountryTrade(button, code) {
     const trade = window.GeoRiskTradeUi;
     const payload = await fetchCountryDataJson(`./data/countries/trade/${encodeURIComponent(code)}.json?v=${APP_VERSION}`,
       data => trade.isMerchandiseTrade(data, code), 20000, controller.signal);
-    if (isCurrent()) trade.mountTrade(root, payload, language, escapeHtml, window.GeoRiskSeriesCompare.lineSeriesPaths);
+    if (isCurrent()) trade.mountTrade(root, payload, language, escapeHtml, window.GeoRiskSeriesCompare.renderSeriesFigure);
   } catch {
     if (isCurrent()) status.textContent = en ? "Could not load merchandise trade. Try again." : "No se pudo cargar el comercio de mercancías. Volvé a intentar.";
   } finally {
@@ -7154,7 +7158,7 @@ async function renderCountry(country, fallbackName) {
     sectionDescriptors: countrySectionDescriptors,
     activeSection: countryActiveSection,
     loadedSections: countryLoadedSections,
-    overviewStats: getCountryOverviewStats(country, countryCode),
+    overviewStats: getCountryOverviewStats(country),
     curationItems: getCountryCurationTodoItems(country, conflictGroups, conflictCountHint),
     curationActions: getCountryCurationActions(country, conflictGroups, conflictCountHint),
     conflictCount: conflictCountHint,
@@ -7258,7 +7262,7 @@ async function renderCountry(country, fallbackName) {
         notesStatus.textContent = saved ? (currentLanguage === "en" ? "Notes saved." : "Notas guardadas.") : unsavedMessage;
       }
     });
-    addResearchAction(notesInput.parentElement, () => {
+    addResearchAction(panel.querySelector(".country-primary-actions") || notesInput.parentElement, () => {
       closeCountryModal();
       void openResearch({ reference: researchCountry(countryCode, country) });
     });
@@ -8408,12 +8412,14 @@ function buildCountryThemeStyle(code) {
   }
 
   if (currentTheme === "gdp") {
-    const fillColor = getBucketThemeInfo(country.economy?.gdp || 0, THEME_STYLES.gdp).color;
+    const value = country.economy?.gdp;
+    const fillColor = Number.isFinite(value) ? getBucketThemeInfo(value, THEME_STYLES.gdp).color : RISK_NO_DATA_COLOR;
     return adapt({ ...DEFAULT_STYLE, color: "#1b4332", fillColor, fillOpacity: 0.85 });
   }
 
   if (currentTheme === "gdpPerCapita") {
-    const fillColor = getBucketThemeInfo(country.economy?.gdpPerCapita || 0, THEME_STYLES.gdpPerCapita).color;
+    const value = country.economy?.gdpPerCapita;
+    const fillColor = Number.isFinite(value) ? getBucketThemeInfo(value, THEME_STYLES.gdpPerCapita).color : RISK_NO_DATA_COLOR;
     return adapt({ ...DEFAULT_STYLE, color: "#023047", fillColor, fillOpacity: 0.85 });
   }
 
@@ -8823,7 +8829,11 @@ function renderThemeLegend() {
     }));
   }
 
+  const disclosure = document.getElementById("map-layer-information");
+  if (currentTheme === "gdp" || currentTheme === "gdpPerCapita") items.push({ label: t("noData"), color: RISK_NO_DATA_COLOR });
+  if (disclosure) disclosure.hidden = !items.length && !getThemeMetricConfig();
   if (!items.length) {
+    container.hidden = true;
     container.innerHTML = "";
     return;
   }
@@ -8832,9 +8842,10 @@ function renderThemeLegend() {
     ? `<p class="legend-note">${currentLanguage === "en" ? "Estimated layer built from local indicators and derived proxies." : "Capa estimada armada con indicadores locales y proxies derivados."}</p>`
     : "";
 
-  container.innerHTML = `${items
-    .map(item => `<div class="legend-item"><span class="legend-swatch" style="background:${item.color}"></span>${item.label}</div>`)
-    .join("")}${proxyNote}`;
+  container.hidden = false;
+  container.innerHTML = `<strong>${currentLanguage === "en" ? "Legend" : "Leyenda"}</strong><ul class="map-legend-list">${items
+    .map(item => `<li class="legend-item"><span class="legend-swatch" aria-hidden="true" style="background:${item.color}"></span>${escapeHtml(item.label)}</li>`)
+    .join("")}</ul>${proxyNote}`;
 }
 
 function getCurrentThemeSelectedCountry() {
@@ -8844,7 +8855,26 @@ function getCurrentThemeSelectedCountry() {
 }
 
 function getThemeMetricConfig(theme = currentTheme) {
+  const en = currentLanguage === "en";
   const configs = {
+    gdp: {
+      title: en ? "Nominal GDP" : "PBI nominal",
+      description: en ? "GDP in current US dollars." : "PBI en dólares estadounidenses corrientes.",
+      getter: country => country.economy?.gdp,
+      formatter: value => `US$ ${compactNumber(value)}`
+    },
+    gdpPerCapita: {
+      title: en ? "GDP per capita" : "PBI por habitante",
+      description: en ? "Current US dollars per person." : "Dólares estadounidenses corrientes por persona.",
+      getter: country => country.economy?.gdpPerCapita,
+      formatter: value => `US$ ${formatNumber(Math.round(value))}`
+    },
+    politics: {
+      title: en ? "Political system" : "Sistema político",
+      description: en ? "Categories recorded in country profiles." : "Categorías registradas en las fichas de país.",
+      getter: country => country.politics?.system,
+      formatter: normalizeCategoryLabel
+    },
     density: {
       title: currentLanguage === "en" ? "Population density" : "Densidad de poblacion",
       description: currentLanguage === "en"
@@ -9039,7 +9069,8 @@ function renderThemeSummary() {
     return;
   }
 
-  const values = getCountryEntries()
+  const entries = getCountryEntries();
+  const values = entries
     .map(([code, country]) => ({
       code,
       country,
@@ -9055,9 +9086,8 @@ function renderThemeSummary() {
   }
 
   const numeric = values.every(item => typeof item.value === "number");
-  const leader = numeric
-    ? [...values].sort((a, b) => b.value - a.value)[0]
-    : values[0];
+  const ordered = numeric ? [...values].sort((a, b) => b.value - a.value) : null;
+  const leader = ordered?.[0];
   const average = numeric
     ? values.reduce((sum, item) => sum + item.value, 0) / Math.max(values.length, 1)
     : null;
@@ -9065,7 +9095,7 @@ function renderThemeSummary() {
   const selectedCode = selectedCountry ? getCountryCodeByObject(selectedCountry) : "";
   const selectedItem = selectedCode ? values.find(item => item.code === selectedCode) : null;
   const median = numeric
-    ? ([...values].sort((a, b) => a.value - b.value)[Math.floor(values.length / 2)]?.value ?? null)
+    ? ordered[Math.floor((values.length - 1) / 2)].value
     : null;
   const percentile = numeric && selectedItem
     ? Math.round((values.filter(item => item.value <= selectedItem.value).length / Math.max(values.length, 1)) * 100)
@@ -9078,7 +9108,8 @@ function renderThemeSummary() {
     average: average === null ? null : Math.round(average * 100) / 100,
     median: median === null ? null : Math.round(median * 100) / 100,
     percentile,
-    coverage: values.length
+    coverage: values.length,
+    total: entries.length
   });
   if (!container.hidden && lastThemeSummarySignature === summarySignature) {
     return;
@@ -9089,7 +9120,7 @@ function renderThemeSummary() {
     <p class="theme-summary-title">${escapeHtml(metric.title)}</p>
     <p class="theme-summary-description">${escapeHtml(metric.description)}</p>
     <div class="theme-summary-grid">
-      <div class="theme-summary-card">
+      ${numeric ? `<div class="theme-summary-card">
         <span class="theme-summary-label">${currentLanguage === "en" ? "Global leader" : "Lider global"}</span>
         <strong class="theme-summary-value">${leader ? `${escapeHtml(leader.country.name)} · ${escapeHtml(metric.formatter(leader.value))}` : t("noData")}</strong>
       </div>
@@ -9100,17 +9131,17 @@ function renderThemeSummary() {
       <div class="theme-summary-card">
         <span class="theme-summary-label">${currentLanguage === "en" ? "Median / baseline" : "Mediana / base"}</span>
         <strong class="theme-summary-value">${median === null ? (currentLanguage === "en" ? "Categorical layer" : "Capa categorica") : escapeHtml(metric.formatter(median))}</strong>
-      </div>
+      </div>` : ""}
       <div class="theme-summary-card">
-        <span class="theme-summary-label">${currentLanguage === "en" ? "Coverage" : "Cobertura"}</span>
-        <strong class="theme-summary-value">${formatNumber(values.length)} ${currentLanguage === "en" ? "countries" : "paises"}</strong>
+        <span class="theme-summary-label">${currentLanguage === "en" ? "Profiles in this summary" : "Fichas incluidas en el resumen"}</span>
+        <strong class="theme-summary-value">${formatNumber(values.length)} / ${formatNumber(entries.length)}</strong>
       </div>
       <div class="theme-summary-card">
         <span class="theme-summary-label">${currentLanguage === "en" ? "Selected country" : "Pais seleccionado"}</span>
-        <strong class="theme-summary-value">${selectedItem ? `${escapeHtml(selectedItem.country.name)} · ${escapeHtml(metric.formatter(selectedItem.value))}` : (currentLanguage === "en" ? "Select a country" : "Selecciona un pais")}</strong>
+        <strong class="theme-summary-value">${selectedItem ? `${escapeHtml(selectedItem.country.name)} · ${escapeHtml(metric.formatter(selectedItem.value))}` : selectedCountry ? escapeHtml(t("noData")) : (currentLanguage === "en" ? "Select a country" : "Selecciona un pais")}</strong>
       </div>
     </div>
-    <p class="theme-summary-note">${selectedItem && percentile !== null ? `${currentLanguage === "en" ? "Selected country percentile" : "Percentil del pais seleccionado"}: ${percentile}. ` : ""}${metric.estimated ? (currentLanguage === "en" ? "This thematic layer uses local estimates or proxies." : "Esta capa tematica usa estimaciones o proxies locales.") : (currentLanguage === "en" ? "This thematic layer is based on direct categorical data." : "Esta capa tematica se basa en datos categoricos directos.")}</p>
+    <p class="theme-summary-note">${selectedItem && percentile !== null ? `${currentLanguage === "en" ? "Selected country percentile" : "Percentil del pais seleccionado"}: ${percentile}. ` : ""}${metric.estimated ? (currentLanguage === "en" ? "Derived from local estimates or proxies." : "Derivada de estimaciones o proxies locales.") : (currentLanguage === "en" ? "Values from the local profiles." : "Valores de las fichas locales.")} ${currentLanguage === "en" ? "The layer has no common observation year." : "La capa carece de un año común de observación."}</p>
   `;
   lastThemeSummarySignature = summarySignature;
 }
@@ -9369,6 +9400,14 @@ function formatNewsDate(value, language = currentLanguage) {
 
 function updateExtendedStaticText() {
   updateWorkspaceText();
+  const en = currentLanguage === "en";
+  for (const [id, label] of [["map-camera-label", en ? "Map view" : "Vista del mapa"],
+    ["map-zoom-in", en ? "Zoom in" : "Acercar"], ["map-zoom-out", en ? "Zoom out" : "Alejar"],
+    ["map-orient-north", en ? "Orient north" : "Orientar al norte"],
+    ["map-legend-label", en ? "Legend and coverage" : "Leyenda y cobertura"]]) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = label;
+  }
   const research = document.getElementById("open-research-button");
   if (research) research.textContent = currentLanguage === "en" ? "Research" : "Investigación";
   if (typeof textUi.applyExtendedStaticText !== "function") {
@@ -11579,13 +11618,12 @@ function openCompareModal() {
   const modalMarkup = compareResults.innerHTML.replaceAll('data-export-target="compare-results"', 'data-export-target="compare-modal-content"')
     .replaceAll('data-share-target="compare-results"', 'data-share-target="compare-modal-content"');
   body.innerHTML = `
-    <div class="compare-modal-header-summary">
-      <strong>${currentLanguage === "en" ? "Comparison" : "Comparacion"}:</strong>
-      <span>${escapeHtml(compareSelection.map(code => countriesData[code]?.name || code).join(" · "))}</span>
-    </div>
+    <ul class="compare-modal-header-summary tool-country-list" aria-label="${currentLanguage === "en" ? "Selected countries" : "Países seleccionados"}">${compareSelection.map(code => `<li><b>${escapeHtml(code)}</b> ${escapeHtml(countriesData[code]?.name || code)}</li>`).join("")}</ul>
+    <div class="tool-action-group" role="group" aria-label="${currentLanguage === "en" ? "Comparison tools" : "Herramientas de comparación"}">
     <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
     <button type="button" class="panel-action-button" data-open-series-comparison>${currentLanguage === "en" ? "Compare historical series" : "Comparar series históricas"}</button>
     <button type="button" class="panel-action-button" data-open-trade-comparison>${currentLanguage === "en" ? "Compare merchandise trade" : "Comparar comercio de mercancías"}</button>
+    </div>
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
   const initial = compareSelection.slice(0, 2);
@@ -11603,7 +11641,7 @@ function openCompareModal() {
     closeCompareModal();
     void openSeriesComparison(codes, true);
   });
-  addResearchAction(body, () => {
+  addResearchAction(body.querySelector(".tool-action-group"), () => {
     closeCompareModal();
     void openResearch({ context: { kind: "statistical", codes: [...compareSelection], benchmark: compareBenchmarkMode } });
   });
@@ -15097,6 +15135,26 @@ function setupMapModeControl() {
 
   updateMapModeToggle();
   button.addEventListener("click", () => toggleMapMode());
+  const zoom = direction => {
+    if (!viewer?.useDefaultRenderLoop || cancelPendingMapTransition) return;
+    const camera = viewer.camera;
+    const magnitude = currentMapMode === "2d" ? camera.getMagnitude() : camera.positionCartographic.height;
+    if (!Number.isFinite(magnitude) || magnitude <= 0) return;
+    camera.cancelFlight();
+    const { minimumZoomDistance, maximumZoomDistance } = viewer.scene.screenSpaceCameraController;
+    const next = Math.min(maximumZoomDistance, Math.max(minimumZoomDistance, magnitude * (1 - direction * 0.18)));
+    camera.zoomIn(magnitude - next);
+    requestSceneRender();
+  };
+  document.getElementById("map-zoom-in").addEventListener("click", () => zoom(1));
+  document.getElementById("map-zoom-out").addEventListener("click", () => zoom(-1));
+  document.getElementById("map-orient-north").addEventListener("click", () => {
+    if (!viewer?.useDefaultRenderLoop || cancelPendingMapTransition || currentMapMode !== "3d") return;
+    const camera = viewer.camera;
+    camera.cancelFlight();
+    camera.setView({ orientation: { heading: 0, pitch: camera.pitch, roll: 0 } });
+    requestSceneRender();
+  });
 }
 
 function getExportContextLabel() {
@@ -15565,6 +15623,14 @@ async function setupWorkspaceUi(hasMap) {
   if (failures.length) throw new Error(`Interface setup failed: ${failures.join(", ")}`);
 }
 
+function activateDataWorkspace() {
+  closeMobilePanels();
+  document.getElementById("map-toolbar").open = false;
+  document.body.classList.add("workspace-lite");
+  document.getElementById("workspace-map")?.removeAttribute("aria-current");
+  uiPolish.syncNetworkStatus?.();
+}
+
 async function startDataWorkspace() {
   const en = currentLanguage === "en";
   if (viewer) viewer.useDefaultRenderLoop = false;
@@ -15580,9 +15646,7 @@ async function startDataWorkspace() {
       return;
     }
     await setupWorkspaceUi(false);
-    document.body.classList.add("workspace-lite");
-    document.getElementById("workspace-map")?.removeAttribute("aria-current");
-    uiPolish.syncNetworkStatus?.();
+    activateDataWorkspace();
     registerServiceWorker().catch(error => console.warn("No se pudo preparar el modo offline:", error));
   } catch (error) {
     console.error("No se pudo activar la consulta sin mapa:", error);
