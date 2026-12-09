@@ -4464,6 +4464,14 @@ async function testPagesBuild(browser) {
         const row = comparison.locator("tbody tr").filter({ has: test.page.getByRole("rowheader", { name: base, exact: true }) });
         assert.deepEqual(await row.locator("td").allTextContents(), ["100", "100", "100", "100", "100"]);
         assert.ok(await comparison.locator(".series-comparison-chart polyline").count() >= 5);
+        const chartLabels = await comparison.locator(".tool-chart-values span").evaluateAll(labels => ({
+          count: labels.length,
+          sizes: labels.map(label => Number.parseFloat(getComputedStyle(label).fontSize)),
+          positions: labels.map(label => Math.round(label.getBoundingClientRect().top))
+        }));
+        assert.equal(chartLabels.count, 3);
+        assert.ok(chartLabels.sizes.every(size => size >= 12.5));
+        assert.equal(new Set(chartLabels.positions).size, 3);
         const [download] = await Promise.all([
           test.page.waitForEvent("download"), comparison.locator("[data-series-compare-export]").click()
         ]);

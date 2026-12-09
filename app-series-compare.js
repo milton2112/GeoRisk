@@ -60,8 +60,11 @@ export function renderSeriesFigure(rows, labels, { language, title, unit, text }
   const { low, high, paths } = chart;
   const axis = new Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 2 });
   const y = value => high === low ? 90 : 164 - (value - low) / (high - low) * 148;
-  const ticks = low === high ? [low] : [low, low < 0 && high > 0 ? 0 : low / 2 + high / 2, high];
-  const edges = rows.length === 1 ? [[300, rows[0].year]] : [[16, rows[0].year], [584, rows.at(-1).year]];
+  const crossesZero = low < 0 && high > 0;
+  const middle = crossesZero && y(0) >= 45 && y(0) <= 135 ? 0 : low / 2 + high / 2;
+  const ticks = low === high ? [low] : [low, middle, high];
+  const grid = crossesZero && middle !== 0 ? [...ticks, 0] : ticks;
+  const years = rows.length === 1 ? [rows[0].year] : [rows[0].year, rows.at(-1).year];
   const lines = paths.flatMap((segments, i) => segments.map(segment => {
     if (segment.length > 1) return `<polyline points="${segment.join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`;
     const [cx, cy] = segment[0].split(" ");
@@ -69,11 +72,14 @@ export function renderSeriesFigure(rows, labels, { language, title, unit, text }
   })).join("");
   return `<figure class="series-comparison-chart tool-chart">
     <figcaption><strong>${text(title)}</strong> · ${text(unit)}</figcaption>
-    <svg viewBox="-82 0 700 203" aria-hidden="true" focusable="false">
-      ${ticks.map(value => `<g><path class="tool-chart-grid${value === 0 ? " tool-chart-zero" : ""}" d="M16 ${y(value)}H584"/><text x="8" y="${y(value) + 5}" text-anchor="end">${text(axis.format(value))}</text></g>`).join("")}
-      ${edges.map(([x, year]) => `<text x="${x}" y="192" text-anchor="middle">${year}</text>`).join("")}
-      ${lines}
-    </svg>
+    <div class="tool-chart-axes" aria-hidden="true">
+      <div class="tool-chart-values">${ticks.map(value => `<span style="--axis-y:${y(value) / 1.8}%">${text(axis.format(value))}</span>`).join("")}</div>
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none" focusable="false">
+        ${grid.map(value => `<path class="tool-chart-grid${value === 0 ? " tool-chart-zero" : ""}" d="M16 ${y(value)}H584"/>`).join("")}
+        ${lines}
+      </svg>
+      <div class="tool-chart-years">${years.map(year => `<span>${year}</span>`).join("")}</div>
+    </div>
     <ul>${labels.map((label, i) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="${colors[i]}" stroke-width="2" stroke-dasharray="${dashes[i]}"/></svg> ${text(label)}</li>`).join("")}</ul>
   </figure>`;
 }
