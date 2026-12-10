@@ -178,7 +178,7 @@ export function atlasResearchReference(event) {
 
 export function mountHistoryAtlas(root, rows, options) {
   const { countries, escapeHtml: text, year, continentLabel, language, openCountry, openConflict, highlight, canHighlight,
-      catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference, filters, saveFilters } = options;
+      catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference, filters, saveFilters, shareFilters } = options;
   const en = language === "en";
   const label = (es, english) => en ? english : es;
   const localized = value => value?.[en ? "en" : "es"] || value?.es || "";
@@ -238,6 +238,7 @@ export function mountHistoryAtlas(root, rows, options) {
       </select></label>
       <button class="panel-action-button" type="submit">${label("Aplicar filtros", "Apply filters")}</button>
       ${saveFilters ? '<button type="button" class="panel-action-button" data-atlas-save-filters></button>' : ""}
+      ${shareFilters ? `<button type="button" class="panel-action-button" data-atlas-share-filters>${label("Compartir contexto", "Share context")}</button>` : ""}
     </form>
     <section data-atlas-route-context hidden></section>
     <div data-atlas-coverage hidden></div>
@@ -552,13 +553,15 @@ export function mountHistoryAtlas(root, rows, options) {
       openConflict(selected);
     }
   });
+  const useFilters = callback => {
+    if (!applied) form.requestSubmit();
+    if (applied) callback({ ...applied, group: comparison ? periodGroup.value : "first" });
+  };
+  root.querySelector("[data-atlas-share-filters]")?.addEventListener("click", () => useFilters(shareFilters));
   const saveFilterButton = root.querySelector("[data-atlas-save-filters]");
   if (saveFilterButton) {
     saveFilterButton.textContent = label("Guardar filtros en investigación", "Save filters to research");
-    saveFilterButton.addEventListener("click", () => {
-      if (!applied) form.requestSubmit();
-      if (applied) saveFilters({ ...applied, group: comparison ? periodGroup.value : "first" });
-    });
+    saveFilterButton.addEventListener("click", () => useFilters(saveFilters));
   }
   if (filters) {
     const fields = form.elements;

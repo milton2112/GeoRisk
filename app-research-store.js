@@ -54,6 +54,36 @@ export function validContext(value) {
     ["level", "annual", "cumulative", "index", "gap"].includes(value.mode) && ["both", "chart", "table"].includes(value.view);
 }
 
+const publicPrefix = "#context=";
+const publicLimit = 1500;
+
+function validPublicContext(value, layers) {
+  if (!strict(value, ["version", "layer", "selection"]) || value.version !== 1 || !layers.includes(value.layer)) return false;
+  const selection = value.selection;
+  if (selection === null) return true;
+  if (selection?.kind === "country") return strict(selection, ["kind", "code"]) && isCode(selection.code);
+  if (!validContext(selection)) return false;
+  if (selection.kind === "statistical") return true;
+  if (selection.kind === "atlas") return /^[A-Za-z -]{0,40}$/.test(selection.continent);
+  return ["historical", "trade"].includes(selection.kind) && INDICATORS.includes(selection.indicator) &&
+    (selection.kind === "trade") === INDICATORS.slice(4).includes(selection.indicator);
+}
+
+export function publicContextFragment(selection, layer, layers) {
+  const value = { version: 1, layer, selection };
+  if (!validPublicContext(value, layers)) return null;
+  const fragment = publicPrefix + encodeURIComponent(JSON.stringify(value));
+  return fragment.length <= publicLimit ? fragment : null;
+}
+
+export function decodePublicContext(fragment, layers) {
+  if (typeof fragment !== "string" || !fragment.startsWith(publicPrefix) || fragment.length > publicLimit) return null;
+  try {
+    const value = JSON.parse(decodeURIComponent(fragment.slice(publicPrefix.length)));
+    return validPublicContext(value, layers) ? value : null;
+  } catch { return null; }
+}
+
 const date = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value));
 const referenceKey = ref => JSON.stringify([ref.kind, ref.id]);
 const nameKey = value => value.trim().normalize("NFKC").toLowerCase();

@@ -31,6 +31,7 @@ export function mountResearch(root, api, pending) {
   let collectionId = "";
   let importDraft = null;
   let importRequest = 0;
+  let dashboardOpen = false;
   const status = element("p", "", { role: "status", "data-research-status": "" });
   const content = element("div");
   const textInput = (name, value, maxLength, rows) => {
@@ -263,9 +264,11 @@ export function mountResearch(root, api, pending) {
   function renderDashboard(project) {
     const dashboard = element("details", undefined, { class: "help-section" });
     const controls = element("div");
+    dashboard.open = dashboardOpen;
     dashboard.append(element("summary", l("Panel personalizado", "Personal dashboard")), controls);
     content.append(dashboard);
     dashboard.addEventListener("toggle", () => {
+      dashboardOpen = dashboard.open;
       controls.replaceChildren();
       if (!dashboard.open) return;
       const refs = new Map(project.collections.flatMap(group => group.references).map(ref => [JSON.stringify([ref.kind, ref.id]), ref]));
@@ -281,12 +284,17 @@ export function mountResearch(root, api, pending) {
       appendField(picker, l("Atajo", "Shortcut"), makeSelect([...items].filter(([key]) => !project.pins.includes(key))
         .map(([key, [title]]) => [key, title]), "pin")).required = true;
       picker.append(submitButton(l("Fijar", "Pin")));
+      if (!project.pins.length) controls.append(element("p", l("Fijá un proyecto, una referencia, una comparación o un informe.",
+        "Pin a project, reference, comparison or report.")));
       controls.append(picker);
-      for (const key of project.pins) {
+      for (const [index, key] of project.pins.entries()) {
         const item = items.get(key);
-        const row = element("p");
+        const row = element("div", undefined, { class: "research-shortcut" });
         row.append(item ? button(...item) : element("span", l("Acceso retirado", "Unavailable shortcut")),
           button(l("Desfijar", "Unpin"), () => attempt(() => edit(project, next => { next.pins = next.pins.filter(id => id !== key); }))));
+        if (index > 0) row.append(button(l("Subir acceso", "Move shortcut up"), () => attempt(() => edit(project, next => {
+          [next.pins[index - 1], next.pins[index]] = [next.pins[index], next.pins[index - 1]];
+        }))));
         controls.append(row);
       }
     });
@@ -419,11 +427,23 @@ export function mountResearch(root, api, pending) {
   function render(focus) {
     const restoreFocus = content.contains(document.activeElement);
     content.replaceChildren();
-    const selector = appendField(content, l("Investigación", "Project"), makeSelect(
+    const header = element("header", undefined, { class: "research-library-header" });
+    header.append(element("h3", l("Biblioteca local", "Local library")));
+    content.append(header);
+    const selector = appendField(header, l("Investigación", "Project"), makeSelect(
       [["", l("Nueva investigación", "New project")], ...library.projects.map(p => [p.id, p.title])], "project"));
     selector.value = projectId;
     selector.addEventListener("change", () => { projectId = selector.value; collectionId = ""; render("project"); });
     const project = library.projects.find(p => p.id === projectId);
+    if (project) {
+      header.append(element("h4", project.title), element("p", [
+        `${project.collections.length} ${l("colecciones", "collections")}`,
+        `${project.comparisons.length} ${l("comparaciones", "comparisons")}`,
+        `${project.notes.length} ${l("notas", "notes")}`,
+        `${project.reports.length} ${l("informes", "reports")}`
+      ].join(" · ")));
+    } else if (!library.projects.length) header.append(element("p", l("Creá una investigación para guardar fuentes y preparar informes desde este dispositivo.",
+      "Create a project to save sources and prepare reports on this device.")));
     if (pending) content.append(element("p", pending.reference ? refName(pending.reference) : contextLabel(pending.context), { "data-research-pending": "" }));
     content.append(projectForm(project));
     if (project) {
@@ -442,10 +462,10 @@ export function mountResearch(root, api, pending) {
         }, "delete"));
       content.append(management);
       renderDashboard(project);
+      renderReports(project, section(l("Informes", "Reports")));
       renderCollections(project, section(l("Colecciones", "Collections")));
       renderComparisons(project, section(l("Comparaciones", "Comparisons")));
       renderNotes(project, section(l("Notas", "Notes")));
-      renderReports(project, section(l("Informes", "Reports")));
     }
     renderTransfer(project, section(l("Importar y exportar", "Import and export")));
     const local = element("details");

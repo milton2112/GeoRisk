@@ -1071,6 +1071,12 @@ function updateWorkspaceText() {
   document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
   document.getElementById("workspace-tools-text").textContent = en ? "Tools" : "Herramientas";
   document.getElementById("workspace-data-link").textContent = en ? "Start without map" : "Iniciar sin mapa";
+  document.getElementById("workspace-share").textContent = en ? "Share context" : "Compartir contexto";
+  document.getElementById("workspace-appearance-label").textContent = en ? "Appearance" : "Apariencia";
+  const appearance = document.getElementById("workspace-appearance");
+  [en ? "Dark" : "Oscura", en ? "Light" : "Clara", en ? "System" : "Del sistema"].forEach((label, index) => {
+    appearance.options[index].textContent = label;
+  });
   uiPolish.syncNetworkStatus?.();
 }
 
@@ -1080,6 +1086,14 @@ function setupWorkspaceNavigation() {
   const summary = document.getElementById("workspace-tools-label");
   const hint = document.getElementById("workspace-hint");
   const search = document.getElementById("map-search-input");
+  const appearance = document.getElementById("workspace-appearance");
+  appearance.value = window.GeoRiskTheme.getAppearance();
+  appearance.addEventListener("change", () => {
+    if (!window.GeoRiskTheme.setAppearance(appearance.value)) {
+      hint.textContent = currentLanguage === "en" ? "Appearance changed for this session." : "La apariencia cambió para esta sesión.";
+      hint.hidden = false;
+    }
+  });
   const openProfile = async section => {
     if (currentPanelState.type !== "country" || !countriesData[currentPanelState.code]) {
       hint.textContent = currentLanguage === "en" ? "Search for a country to open its profile." : "Buscá un país para abrir su ficha.";
@@ -1103,6 +1117,11 @@ function setupWorkspaceNavigation() {
     trade: () => compareSelection.length > 1 ? openSeriesComparison(compareSelection, true) : openProfile("economy"),
     relations: () => openProfile("relations"), quiz: () => openHub("quiz"), news: () => openHub("news")
   };
+  document.getElementById("workspace-share").addEventListener("click", () => {
+    const code = currentPanelState.type === "country" ? currentPanelState.code : "";
+    void showPublicContext(code ? { kind: "country", code } : null);
+  });
+  window.addEventListener("hashchange", () => { void restorePublicContext(); });
   nav.addEventListener("click", event => {
     const target = event.target.closest("button");
     if (!target) return;
@@ -1293,6 +1312,7 @@ async function openSeriesComparison(codes, compareTrade = false, restore = null)
   window.GeoRiskSeriesCompare.mountSeriesComparison(root, profiles, {
     language, escapeHtml, retry, trade, restore, serializeCsv: compareUi.serializeComparisonCsv,
     save: fields => openResearch({ context: { kind: compareTrade ? "trade" : "historical", codes: selected, ...fields } }),
+    share: fields => showPublicContext({ kind: compareTrade ? "trade" : "historical", codes: selected, ...fields }, root),
     exportCsv: async content => {
       if (await ensureDeferredUiModule("exportShare") && !signal.aborted) {
         exportShareUi.exportCsv(content, trade ? "georisk-merchandise" : "georisk-series", { language });
@@ -1329,6 +1349,7 @@ async function openHistoricalAtlas(argument) {
       initialCountry, reference, filters: argument?.filters, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(argument),
       saveReference: item => openResearch({ reference: item }),
       saveFilters: filters => openResearch({ context: filters }),
+      shareFilters: filters => showPublicContext(filters, root),
       loadEntity: id => {
         if (!catalogue?.entities.some(entry => entry.id === id)) return Promise.reject(new Error("Unknown historical entity"));
         if (!historicalEntityRequests.has(id)) {
@@ -1532,6 +1553,69 @@ async function restoreResearchContext(context, current) {
     openCompareModal();
   }
   return true;
+}
+
+const publicLayers = () => Array.from(document.getElementById("theme-select").options, option => option.value);
+const loadPublicContextCodec = () => import(`./app-research-store.js?v=${APP_VERSION}`);
+
+async function showPublicContext(selection, container) {
+  const en = currentLanguage === "en";
+  const notice = document.getElementById("workspace-hint");
+  try {
+    const codec = await loadPublicContextCodec();
+    if (container && !container.isConnected) return;
+    const fragment = codec.publicContextFragment(selection, currentTheme, publicLayers());
+    if (!fragment) throw new Error("unsupported context");
+    const url = new URL(location.pathname, location.origin);
+    if (document.body.classList.contains("workspace-lite")) url.searchParams.set("view", "data");
+    url.hash = fragment;
+    const preview = `<div class="public-context"><p id="public-context-summary"></p><label>${en ? "Public link" : "Enlace público"}<input id="public-context-url" readonly></label>
+      <button class="panel-action-button" id="public-context-copy" type="button">${en ? "Copy link" : "Copiar enlace"}</button><p id="public-context-status" role="status"></p></div>`;
+    document.querySelector(".public-context")?.remove();
+    if (container) container.insertAdjacentHTML("beforeend", preview);
+    else openProductModal(en ? "Share public context" : "Compartir contexto público", preview);
+    const summary = document.getElementById("public-context-summary");
+    const value = document.getElementById("public-context-url");
+    const layer = document.querySelector("#theme-select").selectedOptions[0].textContent;
+    const labels = selection?.codes?.map(code => countriesData[code]?.name || code) || (selection?.code ? [countriesData[selection.code]?.name || selection.code] : []);
+    const atlasPeriod = period => [period.start, period.end].filter(Number.isInteger).join("–");
+    const atlas = selection?.kind === "atlas" ? [en ? "Atlas filters" : "Filtros del Atlas",
+      ...[selection.first, selection.second].filter(Boolean).map(atlasPeriod), selection.country, selection.category, selection.route] : [];
+    summary.textContent = [layer, ...labels, selection?.indicator, [selection?.first, selection?.last].filter(Number.isInteger).join("–"),
+      ...atlas,
+      url.search ? (en ? "Without map" : "Sin mapa") : ""].filter(Boolean).join(" · ");
+    value.value = url.href;
+    value.focus();
+    document.getElementById("public-context-copy").addEventListener("click", async () => {
+      const status = document.getElementById("public-context-status");
+      try { await navigator.clipboard.writeText(value.value); status.textContent = en ? "Link copied." : "Enlace copiado."; }
+      catch { value.focus(); value.select(); status.textContent = en ? "Copy the selected link." : "Copiá el enlace seleccionado."; }
+    });
+  } catch {
+    notice.textContent = en ? "This context cannot be shared." : "Este contexto no se puede compartir.";
+    notice.hidden = false;
+  }
+}
+
+async function restorePublicContext() {
+  const fragment = location.hash;
+  if (!fragment.startsWith("#context=")) return;
+  try {
+    const codec = await loadPublicContextCodec();
+    const context = codec.decodePublicContext(fragment, publicLayers());
+    if (!context) throw new Error("invalid link");
+    const selection = context.selection;
+    const codes = selection?.codes || (selection?.code ? [selection.code] : selection?.country ? [selection.country] : []);
+    if (codes.some(code => !Object.hasOwn(countriesData, code))) throw new Error("retired reference");
+    setTheme(context.layer);
+    document.getElementById("theme-select").value = context.layer;
+    if (selection?.kind === "country") await openCountryByCode(selection.code);
+    else if (selection) await restoreResearchContext(selection, () => location.hash === fragment);
+  } catch {
+    const hint = document.getElementById("workspace-hint");
+    hint.textContent = currentLanguage === "en" ? "This public link is invalid or no longer available." : "Este enlace público es inválido o ya no está disponible.";
+    hint.hidden = false;
+  }
 }
 
 async function restoreResearchReference(reference, codes, current) {
@@ -11626,10 +11710,13 @@ function openCompareModal() {
     <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
     <button type="button" class="panel-action-button" data-open-series-comparison>${currentLanguage === "en" ? "Compare historical series" : "Comparar series históricas"}</button>
     <button type="button" class="panel-action-button" data-open-trade-comparison>${currentLanguage === "en" ? "Compare merchandise trade" : "Comparar comercio de mercancías"}</button>
+    <button type="button" class="panel-action-button" data-share-compare-context>${currentLanguage === "en" ? "Share context" : "Compartir contexto"}</button>
     </div>
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
   const initial = compareSelection.slice(0, 2);
+  body.querySelector("[data-share-compare-context]").addEventListener("click", () =>
+    showPublicContext({ kind: "statistical", codes: [...compareSelection], benchmark: compareBenchmarkMode }, body.querySelector(".tool-action-group")));
   body.querySelector("[data-open-bilateral]").addEventListener("click", () => {
     closeCompareModal();
     void openBilateralComparison(initial);
@@ -15650,6 +15737,7 @@ async function startDataWorkspace() {
     }
     await setupWorkspaceUi(false);
     activateDataWorkspace();
+    if (window.location?.hash?.startsWith("#context=")) void restorePublicContext();
     registerServiceWorker().catch(error => console.warn("No se pudo preparar el modo offline:", error));
   } catch (error) {
     console.error("No se pudo activar la consulta sin mapa:", error);
@@ -15781,7 +15869,9 @@ async function init() {
         if (window.GEORISK_DEBUG_BOOT === true || readLocalPreference("georisk.debugBoot") === "true") {
           console.info("GeoRisk boot profile", getBootProfileSummary(), bootMetrics.steps);
         }
-        if (readLocalPreference(STORAGE_KEYS.introSeen) !== "true") {
+        if (window.location?.hash?.startsWith("#context=")) {
+          void restorePublicContext();
+        } else if (readLocalPreference(STORAGE_KEYS.introSeen) !== "true") {
           openIntroModal();
         }
         // Offline setup must not delay controls that are already connected.

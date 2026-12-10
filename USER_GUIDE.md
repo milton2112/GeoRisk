@@ -37,6 +37,12 @@ En el Atlas, la etiqueta de un acontecimiento aclara si su fecha es puntual, apr
 
 ### Espacio de investigación
 
+La cabecera de **Investigación** muestra el proyecto activo y los recuentos de sus contenidos. En **Panel personalizado**, fijá accesos a proyectos, referencias, comparaciones o informes. Usá **Subir acceso** para cambiar su orden.
+
+Al crear un informe, revisá la identificación, el período, los países y las secciones. **Previsualizar informe** calcula los datos disponibles. **Imprimir o guardar PDF** usa esa vista, **Exportar datos CSV** descarga sus filas y el JSON exporta la configuración. Para incluir notas privadas, marcá la opción antes de cada vista previa.
+
+En **Herramientas → Apariencia** elegí clara, oscura o del sistema. **Compartir contexto** muestra el enlace antes de copiarlo. Desde una comparación o el Atlas, usá el botón de esa herramienta para incluir su selección pública. El enlace puede conservar la capa y `?view=data`. La biblioteca local se puede recuperar por los mecanismos de exportación de Investigación.
+
 1. Abrí **Investigación** desde las herramientas del mapa. En móvil, desplegá primero **Capas**. Poné un título a la investigación y creá una colección.
 2. Agregá países, territorios o indicadores desde la colección. Usá **Guardar en investigación** en el Atlas, las fichas y los comparadores para traer la referencia o la configuración que estás consultando. Volvé a la colección y elegí **Agregar referencia de la vista** cuando corresponda.
 3. Seleccioná de dos a cinco países y pulsá **Comparar países elegidos**. Abrí Series o Comercio según lo que quieras comparar. Al guardar, se conserva el orden de países, el indicador, el período y las opciones de la vista. Podés dedicar una nota a la investigación, a una referencia o a una comparación guardada.

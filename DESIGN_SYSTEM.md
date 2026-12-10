@@ -31,4 +31,9 @@ Los controles principales tienen 44 px de altura mínima. La capa visual del she
 - **Series y comercio** comparten ejes, unidades, trazos diferenciados, eje cero cuando corresponde y la tabla con encabezados semánticos dentro de un contenedor desplazable. Las etiquetas HTML conservan su tamaño cuando el gráfico se ajusta al ancho disponible. Los períodos sin datos abren un hueco en la línea. Las notas distinguen fuente, perspectiva del informante y cobertura. Los años calendario se escriben sin agrupación de miles.
 - Los tokens `--tool-*` de `style-polish.css` derivan de las superficies y el foco del shell. Los botones principales mantienen 44 px de altura. Atlas y observatorio reutilizan estas convenciones para precisión cronológica, cobertura y estados del cálculo.
 
-La personalización integral de temas y la revisión de Investigación e informes impresos quedan en la planificación de 7C. [Hoja de ruta](ROADMAP.md)
+## Investigación, apariencia y enlaces de 7C
+
+- La cabecera de la biblioteca reúne el selector, el título y los recuentos del proyecto activo. Los accesos fijados se cargan al abrir el panel y se ordenan con controles explícitos. Los informes se ofrecen antes de las secciones de contenido.
+- El constructor usa grupos con leyenda para identificación, selección y contenido. La vista previa recibe el foco al terminar y conserva las tablas semánticas. La hoja de impresión nativa usa A4, contraste sobre blanco, encabezados de tabla repetibles y numeración de página.
+- Apariencia usa las superficies, texto, focos y trazos de los tokens `--workspace-*`, `--tool-*` y `--series-*`. Oscura conserva la presentación anterior. Clara usa superficies claras y tinta propia. Del sistema responde al cambio del sistema operativo si es la opción elegida. Las capas geográficas mantienen su significado.
+- La revisión toma WCAG 2.2 AA como objetivo. Los controles principales tienen 44 px y las verificaciones específicas se registran por recorrido. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Progreso](DEVELOPMENT_PROGRESS.md).

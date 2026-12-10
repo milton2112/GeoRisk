@@ -66,9 +66,10 @@ export function renderSeriesFigure(rows, labels, { language, title, unit, text }
   const grid = crossesZero && middle !== 0 ? [...ticks, 0] : ticks;
   const years = rows.length === 1 ? [rows[0].year] : [rows[0].year, rows.at(-1).year];
   const lines = paths.flatMap((segments, i) => segments.map(segment => {
-    if (segment.length > 1) return `<polyline points="${segment.join(" ")}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`;
+    const color = `var(--series-${i}, ${colors[i]})`;
+    if (segment.length > 1) return `<polyline points="${segment.join(" ")}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dashes[i]}"/>`;
     const [cx, cy] = segment[0].split(" ");
-    return `<circle cx="${cx}" cy="${cy}" r="4" fill="${colors[i]}"/>`;
+    return `<circle cx="${cx}" cy="${cy}" r="4" fill="${color}"/>`;
   })).join("");
   return `<figure class="series-comparison-chart tool-chart">
     <figcaption><strong>${text(title)}</strong> · ${text(unit)}</figcaption>
@@ -80,11 +81,11 @@ export function renderSeriesFigure(rows, labels, { language, title, unit, text }
       </svg>
       <div class="tool-chart-years">${years.map(year => `<span>${year}</span>`).join("")}</div>
     </div>
-    <ul>${labels.map((label, i) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="${colors[i]}" stroke-width="2" stroke-dasharray="${dashes[i]}"/></svg> ${text(label)}</li>`).join("")}</ul>
+    <ul>${labels.map((label, i) => `<li><svg viewBox="0 0 24 4" aria-hidden="true"><path d="M0 2H24" stroke="var(--series-${i}, ${colors[i]})" stroke-width="2" stroke-dasharray="${dashes[i]}"/></svg> ${text(label)}</li>`).join("")}</ul>
   </figure>`;
 }
 
-export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv, trade, restore, save }) {
+export function mountSeriesComparison(root, profiles, { language, escapeHtml: text, retry, serializeCsv, exportCsv, trade, restore, save, share }) {
   const en = language === "en";
   const l = (es, english) => en ? english : es;
   const indicators = trade?.tradeIndicators || window.GeoRiskCountrySeries.indicators;
@@ -112,6 +113,7 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
     </form><p role="status" data-series-compare-status></p><div data-series-compare-result></div>
     <button type="button" class="panel-action-button" data-series-compare-export hidden>${l("Descargar CSV de series", "Download series CSV")}</button>
     ${save ? `<button type="button" class="panel-action-button" data-series-save-research>${l("Guardar en investigación", "Save to research")}</button>` : ""}
+    ${share ? `<button type="button" class="panel-action-button" data-series-share-context>${l("Compartir contexto", "Share context")}</button>` : ""}
     ${restore ? '<p role="status" data-series-restore-status></p>' : ""}`;
   const form = root.querySelector("form");
   const fields = form.elements;
@@ -189,10 +191,12 @@ export function mountSeriesComparison(root, profiles, { language, escapeHtml: te
   });
   download.addEventListener("click", () => exportCsv(serializeCsv(csvRows)));
   const dateValue = name => fields[name].value ? Number(fields[name].value) : null;
-  root.querySelector("[data-series-save-research]")?.addEventListener("click", () => save({
+  const selectedContext = () => ({
     indicator: fields.indicator.value, mode: fields.mode.value, view: fields.view.value, first: dateValue("first"),
     last: dateValue("last"), base: ["index", "cumulative"].includes(fields.mode.value) ? dateValue("base") : null
-  }));
+  });
+  root.querySelector("[data-series-save-research]")?.addEventListener("click", () => save(selectedContext()));
+  root.querySelector("[data-series-share-context]")?.addEventListener("click", () => share(selectedContext()));
   function select(name, value) {
     if (value !== null && [...fields[name].options].some(option => !option.disabled && option.value === String(value))) {
       fields[name].value = String(value);

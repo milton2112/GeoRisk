@@ -172,7 +172,7 @@ export async function verifyResearchWorkspace(page, { mobile, waitReady }) {
   await dashboard.locator("summary").click();
   await dashboard.getByLabel("Atajo").selectOption({ label: "Atlas del Río de la Plata" });
   await dashboard.getByRole("button", { name: "Fijar", exact: true }).click();
-  await dashboard.locator("summary").click();
+  await expect(dashboard).toHaveAttribute("open", "");
   await dashboard.getByRole("button", { name: "Atlas del Río de la Plata", exact: true }).click();
   await expect(atlas.locator('[name="unit"]')).toHaveValue("decade");
   await expect(atlas.locator('[name="route"]')).toHaveValue("argentine-independence");
@@ -213,7 +213,10 @@ export async function verifyResearchWorkspace(page, { mobile, waitReady }) {
   await report.getByRole("button", { name: "Previsualizar informe" }).click();
   await expect(preview.getByText("<em>Nota propia</em>", { exact: true })).toBeVisible();
   assert.equal(await preview.locator("em").count(), 0);
-  await report.getByLabel("Incluir notas privadas en esta generación").uncheck();
+  await expect(report.getByLabel("Incluir notas privadas en esta generación")).not.toBeChecked();
+  await report.getByRole("button", { name: "Previsualizar informe" }).click();
+  await expect(preview).toBeVisible();
+  await expect(preview.getByText("<em>Nota propia</em>", { exact: true })).toHaveCount(0);
   await report.getByRole("button", { name: "Guardar configuración del informe" }).click();
   await expect(report.getByRole("status")).toHaveText(/Configuración guardada/);
   await page.reload();

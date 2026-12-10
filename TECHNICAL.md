@@ -373,3 +373,8 @@ La siguiente fase de arquitectura deberia extraer de `script.js` tres dominios t
 Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandiendo producto y dataset.
 
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
+## Investigación y contexto público en 7C
+
+La biblioteca conserva el esquema 2 y el límite de 384 KiB. La autorización para imprimir o exportar notas vive en la generación actual y se consume al solicitar la vista previa. El PDF usa el documento HTML y la impresión nativa. El CSV se construye con las filas de esa misma generación y el JSON conserva la configuración versionada.
+
+Los enlaces creados por la interfaz conservan la ruta de despliegue. Usan el parámetro `view=data` para la consulta sin mapa y un fragmento `#context=` de hasta 1.500 caracteres con versión, capa y selección pública. El normalizador acepta combinaciones conocidas de país, comparación estadística, series o Atlas y valida las claves y referencias. El cliente restaura la selección al abrir el enlace o al cambiar el fragmento.

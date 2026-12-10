@@ -2033,6 +2033,12 @@ async function testRenderRecovery(browser, baseUrl) {
     try {
       await waitForAppReady(page);
       await page.waitForFunction(() => !isCameraNavigating);
+      await context.setOffline(true);
+      await page.locator('body[data-network-state="offline"]').waitFor();
+      assert.equal(await page.evaluate(() => viewer.__geoRiskRenderRecovery.getState().phase), "healthy");
+      assert.equal(await page.locator("#fatal-error-banner").isVisible(), false);
+      await context.setOffline(false);
+      await page.locator('body[data-network-state="online"]').waitFor();
       await page.evaluate(() => {
         setCountrySelection(countryLayers.get("ESP"));
         window.__renderFixture = {
@@ -4392,6 +4398,15 @@ async function testPagesBuild(browser) {
         assert.deepEqual(zoomed.size, initialCamera.size);
         await test.page.locator("#theme-select").selectOption("default");
         await test.page.evaluate(() => { closeMobilePanels(); document.getElementById("map-toolbar").open = false; });
+        const appearanceMenu = test.page.locator("#workspace-tools-label");
+        await appearanceMenu.press("Enter");
+        const appearance = test.page.locator("#workspace-appearance");
+        await appearance.selectOption("light");
+        assert.equal(await test.page.locator("html").getAttribute("data-appearance"), "light");
+        assert.equal(await test.page.evaluate(() => localStorage.getItem("geo-risk-appearance")), "light");
+        assert.deepEqual((await cameraMeasure()).size, initialCamera.size);
+        await appearance.selectOption("dark");
+        await appearanceMenu.press("Escape");
         await submitSearch(test.page, "Argentina");
         await waitForCountryPanel(test.page, "Argentina");
         await test.page.waitForFunction(() => countriesData.ARG.metadata.isIndex !== true);
@@ -4587,6 +4602,17 @@ async function testPagesBuild(browser) {
         if (!await page.locator("#compare-modal").isVisible()) await page.locator("#open-compare-modal-button").click();
         await page.locator("[data-open-series-comparison]").click();
         await page.locator("#series-comparison tbody tr").first().waitFor();
+        const researchBeforeLink = await page.evaluate(() => localStorage.getItem("geo-risk-research"));
+        await page.locator("[data-series-share-context]").click();
+        const publicLink = new URL(await page.locator("#public-context-url").inputValue());
+        assert.equal(publicLink.pathname, "/GeoRisk/index.html");
+        assert.equal(publicLink.search, "?view=data");
+        assert.match(publicLink.hash, /^#context=/);
+        assert.doesNotMatch(decodeURIComponent(publicLink.hash), /note|Mercosur|project|title/);
+        await page.locator("#product-modal-close").click();
+        await page.goto(publicLink.href, { waitUntil: "domcontentloaded" });
+        await page.locator("#series-comparison tbody tr").first().waitFor();
+        assert.equal(await page.evaluate(() => localStorage.getItem("geo-risk-research")), researchBeforeLink);
         await page.locator("#product-modal-close").click();
         await page.locator("#open-research-button").press("Enter");
         await page.locator("#research-workspace").getByRole("button", { name: "Economía del Mercosur", exact: true }).click();
