@@ -2034,11 +2034,12 @@ async function testRenderRecovery(browser, baseUrl) {
       await waitForAppReady(page);
       await page.waitForFunction(() => !isCameraNavigating);
       await context.setOffline(true);
-      await page.locator('body[data-network-state="offline"]').waitFor();
+      await page.locator('body[data-network-state="offline"]').waitFor({ state: "attached" });
+      assert.match(await page.locator("#workspace-connection").innerText(), /Sin conexión/);
       assert.equal(await page.evaluate(() => viewer.__geoRiskRenderRecovery.getState().phase), "healthy");
       assert.equal(await page.locator("#fatal-error-banner").isVisible(), false);
       await context.setOffline(false);
-      await page.locator('body[data-network-state="online"]').waitFor();
+      await page.locator('body[data-network-state="online"]').waitFor({ state: "attached" });
       await page.evaluate(() => {
         setCountrySelection(countryLayers.get("ESP"));
         window.__renderFixture = {
