@@ -22,7 +22,25 @@ const replayEntry = { name: "Conflicto afgano-iraní de 2021", source, startYear
 const curatedEntry = { ...replayEntry, name: "Conflicto afgano-Iraní de 2021" };
 assert.deepEqual(normalizeVisibleValue(replayEntry), curatedEntry);
 assert.deepEqual(normalizeVisibleValue(curatedEntry), curatedEntry);
+const joybar = { name: "Batalla de Joybar", startYear: 2011, endYear: 2011, region: "Kapisa, Afganistán",
+  war: "Guerra de Afganistán", chronology: [{ year: 2001, event: "Inicio registrado del conflicto o acción militar." }] };
+const correctedJoybar = { ...joybar, chronology: [{ ...joybar.chronology[0], year: 2011 }] };
+assert.deepEqual(normalizeVisibleValue(joybar), correctedJoybar);
+assert.deepEqual(normalizeVisibleValue(correctedJoybar), correctedJoybar);
+for (const entry of [{ ...joybar, name: "Otro episodio" }, { ...joybar, region: "Otra región" },
+  { ...joybar, chronology: [{ year: 2001, event: "Inicio documentado en una fuente." }] }]) {
+  assert.deepEqual(normalizeVisibleValue(entry), entry);
+}
 const timelineEntry = { country: "IRN", source: "military.conflicts", year: 2021, title: replayEntry.name };
+const khaz = { ...joybar, name: "Batalla de Khaz Oruzgan", region: "Uruzgan, Afganistán", startYear: 2008, endYear: 2008,
+  chronology: [{ ...joybar.chronology[0], year: 2010 }] };
+const correctedKhaz = { ...khaz, chronology: [{ ...khaz.chronology[0], year: 2008 }] };
+assert.deepEqual(normalizeVisibleValue(khaz), correctedKhaz);
+assert.deepEqual(normalizeVisibleValue(correctedKhaz), correctedKhaz);
+for (const entry of [{ ...khaz, region: "Kapisa, Afganistán" }, { ...khaz, endYear: 2009 },
+  { ...khaz, chronology: [...khaz.chronology, { event: "Evento independiente", year: 2011 }] }]) {
+  assert.deepEqual(normalizeVisibleValue(entry), entry);
+}
 const replayRows = [{ ...timelineEntry, year: 2022 }, { ...timelineEntry, title: curatedEntry.name }];
 const curatedRows = [{ ...timelineEntry, title: curatedEntry.name }, { ...timelineEntry, title: curatedEntry.name, year: 2023 }];
 const [changedYear, changedName] = compareReplayFile("timeline_index.json", curatedRows, replayRows).sort((a, b) => b.field.localeCompare(a.field));

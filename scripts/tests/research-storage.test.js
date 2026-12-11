@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { MAX_BYTES, newProject, validContext, validProject, validReport, parseLibrary, decodeProject, encodeProject, decodeReport, createResearchStore } from "../../app-research-store.js";
+import { MAX_BYTES, newProject, validContext, validProject, validReport, parseLibrary, decodeProject, encodeProject, decodeReport, createResearchStore,
+  publicContextFragment, decodePublicContext } from "../../app-research-store.js";
 
 const historical = { kind: "historical", codes: ["ARG", "BRA", "CHL"], indicator: "SP.POP.TOTL",
   first: 2000, last: 2023, base: 2000, mode: "index", view: "table" };
@@ -7,6 +8,16 @@ const contexts = [historical, { ...historical, kind: "trade", indicator: "MERCH.
   { kind: "statistical", codes: ["ARG", "BRA"], benchmark: "continent" },
   { kind: "bilateral", codes: ["BRA", "ARG"] }, { kind: "radar", codes: ["ARG"], weights: [10, 0, 20, 30, 40] }];
 assert.ok(contexts.every(validContext));
+const allowedLayers = ["default", "gdp"];
+const fragment = publicContextFragment(historical, "gdp", allowedLayers);
+assert.deepEqual(decodePublicContext(fragment, allowedLayers), { version: 1, layer: "gdp", selection: historical });
+assert.equal(publicContextFragment({ ...historical, title: "private" }, "gdp", allowedLayers), null);
+assert.equal(publicContextFragment({ ...historical, indicator: "UNKNOWN.INDICATOR" }, "gdp", allowedLayers), null);
+assert.equal(publicContextFragment(contexts.at(-1), "gdp", allowedLayers), null);
+assert.equal(publicContextFragment(historical, "unknown", allowedLayers), null);
+assert.equal(decodePublicContext(fragment + "x".repeat(1500), allowedLayers), null);
+assert.equal(decodePublicContext("#context=%E0%A4%A", allowedLayers), null);
+assert.equal(decodePublicContext(fragment.replace("%3A1", "%3A2"), allowedLayers), null);
 assert.equal(validContext({ ...historical, codes: ["ARG", "ARG"] }), false);
 assert.equal(validContext({ ...historical, first: 2025 }), false);
 assert.equal(validContext({ ...contexts.at(-1), weights: [0, 0, 0, 0, 0] }), false);

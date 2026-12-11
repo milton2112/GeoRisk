@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T16:14:04.542Z",
-  "packageVersion": "1.9.0",
+  "generatedAt": "2026-12-11T21:42:28.545Z",
+  "packageVersion": "2.0.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 2,
+    "totalFindings": 1,
     "bySeverity": {
-      "media": 2
+      "media": 1
     },
-    "startupBytes": 922552,
-    "scriptBytes": 614746,
+    "startupBytes": 943045,
+    "scriptBytes": 630708,
     "countriesIndexBytes": 144100,
     "conflictAuditIssues": 0,
     "dataCounts": {
@@ -33,24 +33,12 @@
   },
   "topActions": [
     {
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
-    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
     }
   ],
   "findings": [
-    {
-      "severity": "media",
-      "area": "performance",
-      "title": "Rendimiento real por revisar",
-      "detail": "mobile-emulated: render activo 15.3 FPS, umbral 17.6 (objetivo 22).",
-      "command": "npm run performance:snapshot -- --fresh"
-    },
     {
       "severity": "media",
       "area": "datos",
@@ -156,7 +144,8 @@
       "data-intro-action",
       "data-intro-target",
       "data-mobile-hub-target",
-      "data-share-target"
+      "data-share-target",
+      "data-workspace"
     ]
   },
   "dataAuditActionPlan": [

@@ -31,6 +31,7 @@ Ejemplos:
 
 ## Historial reciente
 
+- `v2.0.0` · navegación integrada, consulta sin mapa, investigación, informes y contextos compartibles. [Notas de lanzamiento](RELEASE_NOTES_v2.0.0.md) · [Guía de usuario](USER_GUIDE.md)
 - `v1.9.0` · comparación histórica y comercial, investigaciones locales e informes. [Notas de lanzamiento](RELEASE_NOTES_v1.9.0.md) · [Guía de usuario](USER_GUIDE.md)
 - `v1.8.0` · consolidación de los bloques 5A, 5B y 5C. [Notas de lanzamiento](RELEASE_NOTES_v1.8.0.md)
 - `v1.7.0` · versión estable publicada. [Notas de lanzamiento](RELEASE_NOTES_v1.7.0.md)

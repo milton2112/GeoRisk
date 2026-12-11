@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { reportSeries } from "../../app-research-report.js";
+import { formatReportCell, reportSeries } from "../../app-research-report.js";
 import { compareSeries } from "../../app-series-compare.js";
 import { indicators } from "../../app-country-series.js";
 import { tradeAsSeries, tradeIndicators } from "../../app-trade-ui.js";
+
+for (const language of ["es-AR", "en-US"]) {
+  const formatter = new Intl.NumberFormat(language);
+  assert.equal(formatReportCell(2025, formatter, "—", true), "2025");
+  assert.equal(formatReportCell(2025, formatter, "—"), language === "en-US" ? "2,025" : "2.025");
+  assert.equal(formatReportCell(null, formatter, "—", true), "—");
+}
 
 const read = file => JSON.parse(fs.readFileSync(new URL(`../../data/countries/${file}.json`, import.meta.url), "utf8"));
 const codes = ["ARG", "BRA", "CHL"];

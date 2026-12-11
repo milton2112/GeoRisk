@@ -178,7 +178,7 @@ export function atlasResearchReference(event) {
 
 export function mountHistoryAtlas(root, rows, options) {
   const { countries, escapeHtml: text, year, continentLabel, language, openCountry, openConflict, highlight, canHighlight,
-      catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference, filters, saveFilters } = options;
+      catalogue, loadEntity, retryCatalogue, safeUrl, initialCountry, reference, saveReference, filters, saveFilters, shareFilters } = options;
   const en = language === "en";
   const label = (es, english) => en ? english : es;
   const localized = value => value?.[en ? "en" : "es"] || value?.es || "";
@@ -238,6 +238,7 @@ export function mountHistoryAtlas(root, rows, options) {
       </select></label>
       <button class="panel-action-button" type="submit">${label("Aplicar filtros", "Apply filters")}</button>
       ${saveFilters ? '<button type="button" class="panel-action-button" data-atlas-save-filters></button>' : ""}
+      ${shareFilters ? `<button type="button" class="panel-action-button" data-atlas-share-filters>${label("Compartir contexto", "Share context")}</button>` : ""}
     </form>
     <section data-atlas-route-context hidden></section>
     <div data-atlas-coverage hidden></div>
@@ -314,6 +315,14 @@ export function mountHistoryAtlas(root, rows, options) {
     return event.year < event.endYear ? label("Inicio y fin registrados por año.", "Start and end recorded by year.") :
       label("El índice muestra un solo año. La duración y la precisión pueden requerir consultar la fuente.", "The index shows one year. Consult the source for duration and date precision.");
   };
+  const dateKind = event => {
+    const kind = event.date?.kind;
+    if (event.year === null || kind === "unknown") return label("Sin fecha", "Undated");
+    if (kind === "disputed") return label("Disputada", "Disputed");
+    if (event.date?.start?.approximate || event.date?.end?.approximate) return label("Aproximada", "Approximate");
+    if (kind === "process") return label("Proceso", "Process");
+    return kind === "interval" || event.year < event.endYear ? label("Intervalo", "Span") : label("Puntual", "Single date");
+  };
 
   function renderPage() {
     const start = page * pageSize;
@@ -322,8 +331,7 @@ export function mountHistoryAtlas(root, rows, options) {
     eventReturn = null;
     status.textContent = filtered.length ? `${start + 1}–${start + visible.length} / ${filtered.length}` : label("No hay acontecimientos para estos filtros. Probá otro período o quitá un filtro.", "No events match. Try another period or remove a filter.");
     results.innerHTML = visible.length ? `<ol class="history-atlas-events" start="${start + 1}">${visible.map((event, index) => `<li><span>${text(dates(event))}</span>
-      ${event.date?.kind === "process" ? `<small>${label("Proceso", "Process")}</small>` :
-        event.date?.kind === "interval" || event.year < event.endYear && !event.date ? `<small>${label("Intervalo", "Span")}</small>` : ""}
+      <small class="tool-date-kind">${text(dateKind(event))}</small>
       ${button("event", start + index, event.title)}</li>`).join("")}</ol>
       ${button("page", page - 1, label("Anterior", "Previous"), page === 0)} ${button("page", page + 1, label("Siguiente", "Next"), start + pageSize >= filtered.length)}` : "";
   }
@@ -545,13 +553,15 @@ export function mountHistoryAtlas(root, rows, options) {
       openConflict(selected);
     }
   });
+  const useFilters = callback => {
+    if (!applied) form.requestSubmit();
+    if (applied) callback({ ...applied, group: comparison ? periodGroup.value : "first" });
+  };
+  root.querySelector("[data-atlas-share-filters]")?.addEventListener("click", () => useFilters(shareFilters));
   const saveFilterButton = root.querySelector("[data-atlas-save-filters]");
   if (saveFilterButton) {
     saveFilterButton.textContent = label("Guardar filtros en investigación", "Save filters to research");
-    saveFilterButton.addEventListener("click", () => {
-      if (!applied) form.requestSubmit();
-      if (applied) saveFilters({ ...applied, group: comparison ? periodGroup.value : "first" });
-    });
+    saveFilterButton.addEventListener("click", () => useFilters(saveFilters));
   }
   if (filters) {
     const fields = form.elements;

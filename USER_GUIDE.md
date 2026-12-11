@@ -4,7 +4,13 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 1.9.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Los accesos y los límites de cada vista se detallan abajo.
+Esta guía cubre GeoRisk 2.0.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 1.9.0 se conservan en el mismo navegador, perfil y dirección del sitio.
+
+### Navegación del bloque 7A
+
+**Atlas** e **Investigación** están en la barra superior. **Herramientas** abre la enciclopedia, el comparador, el comercio, las relaciones, el observatorio, los rankings, el quiz y las noticias. Buscá un país para consultar su ficha y, desde allí, sus indicadores y fuentes. Si ya seleccionaste un país, **Relaciones** abre su sección correspondiente. **GeoRisk** vuelve al mapa y conserva esa selección durante la sesión.
+
+En móvil, la franja inferior conserva los accesos a rankings, capas y ficha. Con teclado, Tab recorre la barra, Enter abre Herramientas y Escape vuelve a su control. Para consultar datos sin iniciar Cesium, elegí **Herramientas → Iniciar sin mapa**. Si el mapa falla durante el arranque, podés continuar con las herramientas de consulta o recargar para reintentar. Sin conexión, los datos externos y las fichas o series que todavía no estén en caché pueden faltar.
 
 Incluye:
 
@@ -21,7 +27,21 @@ Incluye:
 
 ## Formas recomendadas de usarlo
 
+### Controles y herramientas del bloque 7B
+
+Abrí **Cámara** para acercar, alejar, orientar al norte en 3D o restablecer la vista mundial. Después de elegir una capa, desplegá su leyenda para leer las categorías, los colores y la cobertura disponible. En las capas de PBI, **Sin datos** identifica los países sin una observación utilizable. Si el mapa deja de renderizar, elegí **Continuar sin mapa** para conservar en la sesión el país seleccionado y tu comparación. Podés reintentar el mapa con el control del aviso.
+
+En una ficha, el encabezado reúne **Comparar**, favoritos, **Fuentes** e **Investigación**. Usá el índice para pasar a Economía, Comercio u otra sección. En los gráficos de comparación y comercio, los estilos de línea y las etiquetas distinguen las series. Podés recorrer los valores en la tabla y, en la comparación internacional, exportarlos como CSV. Un hueco en la línea representa años sin observaciones. El comercio bilateral Argentina–Brasil de INDEC usa los datos declarados por Argentina y conserva las valoraciones FOB y CIF de la fuente.
+
+En el Atlas, la etiqueta de un acontecimiento aclara si su fecha es puntual, aproximada, disputada o desconocida, o si representa un período o proceso. En el observatorio, consultá por separado el índice de referencia y los componentes disponibles antes de modificar las ponderaciones. **Restaurar** recupera el escenario de referencia.
+
 ### Espacio de investigación
+
+La cabecera de **Investigación** muestra el proyecto activo y los recuentos de sus contenidos. En **Panel personalizado**, fijá accesos a proyectos, referencias, comparaciones o informes. Usá **Subir acceso** para cambiar su orden.
+
+Al crear un informe, revisá la identificación, el período, los países y las secciones. **Previsualizar informe** calcula los datos disponibles. **Imprimir o guardar PDF** usa esa vista, **Exportar datos CSV** descarga sus filas y el JSON exporta la configuración. Para incluir notas privadas, marcá la opción antes de cada vista previa.
+
+En **Herramientas → Apariencia** elegí clara, oscura o del sistema. **Compartir contexto** muestra el enlace antes de copiarlo. Desde una comparación o el Atlas, usá el botón de esa herramienta para incluir su selección pública. El enlace puede conservar la capa y `?view=data`. La biblioteca local se puede recuperar por los mecanismos de exportación de Investigación.
 
 1. Abrí **Investigación** desde las herramientas del mapa. En móvil, desplegá primero **Capas**. Poné un título a la investigación y creá una colección.
 2. Agregá países, territorios o indicadores desde la colección. Usá **Guardar en investigación** en el Atlas, las fichas y los comparadores para traer la referencia o la configuración que estás consultando. Volvé a la colección y elegí **Agregar referencia de la vista** cuando corresponda.

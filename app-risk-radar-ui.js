@@ -208,9 +208,11 @@
         </div>
         <div class="help-section">
           <h3>${say("Desglose del radar", "Radar breakdown")}</h3>
-          <p>${say("Componentes calculables", "Calculable components")} ${selectedComponents.coverage}/5 ·
-            ${selectedComponents.risk === null ? say("Cobertura insuficiente para el total", "Insufficient coverage for a total") : `${formatNumber(Math.round(selectedComponents.risk))}/100`}
-          </p>
+          <div class="tool-stat-note">
+            <strong>${say("Resultado de referencia", "Reference result")} · ${selectedComponents.risk === null
+              ? say("Cobertura insuficiente para el total", "Insufficient coverage for a total") : `${formatNumber(Math.round(selectedComponents.risk))}/100`}</strong>
+            <div>${say("Componentes calculables", "Calculable components")} ${selectedComponents.coverage}/5</div>
+          </div>
           <ul data-radar-components>${components.map(([key, es, english, max]) => {
             const value = selectedComponents[key];
             return `<li data-radar-component="${key}"><strong>${say(es, english)}</strong> · ${value === null

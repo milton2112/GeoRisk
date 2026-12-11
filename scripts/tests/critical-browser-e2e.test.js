@@ -524,8 +524,8 @@ async function testMapEngineStartup(browser, baseUrl) {
         await page.locator("#fatal-error-banner").waitFor({ state: "visible", timeout: APP_TIMEOUT_MS });
         assert.equal(await page.locator("#startup-status").isVisible(), false);
         assert.equal(await page.locator("#fatal-error-banner a").isVisible(), true);
-        assert.equal(await page.locator("#map-search-input").isVisible(), false);
         if (scenario === "early-failure") {
+          assert.equal(await page.locator("#map-search-input").isVisible(), false);
           assert.equal(await page.evaluate(() => typeof init), "undefined", "la recuperacion no debe depender de script.js");
           releaseMain();
           await page.waitForFunction(() => typeof bootMetrics !== "undefined" && Boolean(bootMetrics.steps.mapEngine?.error));
@@ -539,6 +539,12 @@ async function testMapEngineStartup(browser, baseUrl) {
           assert.equal(await page.evaluate(() => typeof window.Cesium), "undefined");
         }
         if (scenario === "no-frame") assert.match(await page.locator("#fatal-error-banner").innerText(), /mapa no pudo mostrarse/);
+        if (scenario === "failure") {
+          await page.locator("body.workspace-lite #map-search-input").waitFor();
+          await submitSearch(page, "Argentina");
+          await waitForCountryPanel(page, "Argentina");
+          await closeCountryPanel(page);
+        }
         assert.equal(engineRequests, scenario === "loader-missing" ? 0 : 1, "un intento no duplica la descarga");
         await captureStartupState(page, "tmp/startup-engine-" + scenario + "-mobile.png");
         recover = true;
@@ -2027,6 +2033,13 @@ async function testRenderRecovery(browser, baseUrl) {
     try {
       await waitForAppReady(page);
       await page.waitForFunction(() => !isCameraNavigating);
+      await context.setOffline(true);
+      await page.locator('body[data-network-state="offline"]').waitFor({ state: "attached" });
+      assert.match(await page.locator("#workspace-connection").innerText(), /Sin conexión/);
+      assert.equal(await page.evaluate(() => viewer.__geoRiskRenderRecovery.getState().phase), "healthy");
+      assert.equal(await page.locator("#fatal-error-banner").isVisible(), false);
+      await context.setOffline(false);
+      await page.locator('body[data-network-state="online"]').waitFor({ state: "attached" });
       await page.evaluate(() => {
         setCountrySelection(countryLayers.get("ESP"));
         window.__renderFixture = {
@@ -2092,6 +2105,11 @@ async function testRenderRecovery(browser, baseUrl) {
       assert.equal(await page.evaluate(() => window.__renderFixture.frames), stoppedFrames, "no reintentar indefinidamente un error persistente");
       assert.equal(await page.evaluate(() => viewer.useDefaultRenderLoop), false);
       await page.screenshot({ path: "tmp/map-render-failed-" + label + ".png" });
+      const contextBeforeFailure = await page.evaluate(() => [currentPanelState.code, ...compareSelection]);
+      await page.getByRole("button", { name: "Continuar sin mapa", exact: true }).click();
+      await page.locator("body.workspace-lite #map-search-input").waitFor();
+      assert.deepEqual(await page.evaluate(() => [currentPanelState.code, ...compareSelection]), contextBeforeFailure);
+      assert.equal(await page.evaluate(() => viewer.useDefaultRenderLoop), false);
       await page.locator("#fatal-error-banner a").click();
       await waitForAppReady(page);
       assert.equal(await page.evaluate(() => viewer.__geoRiskRenderRecovery.getState().attempts), 0);
@@ -2200,19 +2218,27 @@ async function testRequiredStartupData(browser, baseUrl) {
     });
     try {
       await failed.page.locator("#fatal-error-banner").waitFor({ state: "visible", timeout: APP_TIMEOUT_MS });
-      assert.equal(await failed.page.locator("#map-search-input").isVisible(), false, fixture.name);
       assert.equal(await failed.page.locator("#startup-status").isVisible(), false);
       assert.equal(await failed.page.evaluate(() => bootMetrics.completedAt), 0);
       assert.doesNotMatch(await failed.page.locator("#fatal-error-banner").innerText(), /\.json|\?v=/, "el aviso debe explicar el fallo sin mostrar rutas internas");
       assert.equal(await failed.page.locator("#fatal-error-banner").evaluate(element => element.scrollWidth <= element.clientWidth), true);
       assert.ok(!requests.some(url => /countries_full|conflict_details\.generated/.test(url)), "un fallo no habilita monolitos pesados");
+      if (fixture.name.startsWith("geometry")) {
+        await failed.page.locator("body.workspace-lite #map-search-input").waitFor();
+        assert.equal(await failed.page.locator("#map-mode-toggle").isVisible(), false, "la consulta liviana no reactiva el mapa");
+        await submitSearch(failed.page, "Argentina");
+        await waitForCountryPanel(failed.page, "Argentina");
+        await closeCountryPanel(failed.page);
+      } else {
+        assert.equal(await failed.page.locator("#map-search-input").isVisible(), false, fixture.name);
+      }
       await failed.page.screenshot({ path: "tmp/startup-failed-" + fixture.name + "-mobile.png" });
       if (fixture.timeout) {
         assert.match(await failed.page.locator("#fatal-error-banner").innerText(), /tardando demasiado/);
         releaseLate();
         await failed.page.waitForFunction(() => bootMetrics.steps.loadData?.end);
         assert.equal(await failed.page.evaluate(() => bootMetrics.completedAt), 0, "una llegada tardia no habilita una interfaz ya fallida");
-        assert.equal(await failed.page.locator("#map-search-input").isVisible(), false);
+        assert.equal(await failed.page.locator("#map-mode-toggle").isVisible(), false);
       }
       await failed.page.unroute(fixture.pattern);
       await failed.page.locator("#fatal-error-banner a").click();
@@ -3020,7 +3046,6 @@ async function testBackgroundPanels(browser, baseUrl) {
       await closeCountryPanel(page);
 
       assert.deepEqual(atlasRequests, { module: 0, timeline: 0, catalogue: 0, entities: 0 }, "atlas must stay out of startup and regular search");
-      await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
       await page.locator("#open-history-atlas-button").press("Enter");
       const atlas = page.locator("#history-atlas");
       await atlas.locator("[name=route]").selectOption("independence");
@@ -3131,7 +3156,7 @@ async function testBackgroundPanels(browser, baseUrl) {
       assert.equal(peerProfiles, 1, "map navigation reuses the downloaded peer profile");
       await closeCountryPanel(page);
       if (!await page.locator("#open-risk-radar-button").isVisible()) {
-        await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+        await page.locator("#workspace-tools-label").click();
       }
       const radar = page.locator("#open-risk-radar-button");
       await radar.press("Enter");
@@ -3174,7 +3199,7 @@ async function testBackgroundPanels(browser, baseUrl) {
       await page.locator("#product-modal-close").click();
       await page.evaluate(() => openCountryByCode("CZE"));
       await closeCountryPanel(page);
-      if (!await radar.isVisible()) await page.locator(label === "mobile" ? "#toggle-tools-panel" : "#map-toolbar > summary").click();
+      if (!await radar.isVisible()) await page.locator("#workspace-tools-label").click();
       await radar.press("Enter");
       await observatory.getByText(/Cobertura insuficiente para el total/).waitFor();
       const personnel = observatory.locator('[data-radar-component="militaryPressure"]');
@@ -4357,9 +4382,40 @@ async function testPagesBuild(browser) {
       });
       try {
         await waitForAppReady(test.page, { requireTiles: false });
+        const layerToggle = test.page.locator(viewport === MOBILE_VIEWPORT ? "#toggle-tools-panel" : "#map-toolbar > summary");
+        const cameraMeasure = () => test.page.evaluate(() => ({
+          size: [viewer.scene.canvas.width, viewer.scene.canvas.height],
+          zoom: currentMapMode === "2d" ? viewer.camera.getMagnitude() : viewer.camera.positionCartographic.height
+        }));
+        const initialCamera = await cameraMeasure();
+        await layerToggle.click();
+        await test.page.locator("#theme-select").selectOption("gdp");
+        await test.page.locator("#map-legend-label").press("Enter");
+        assert.match(await test.page.locator("#theme-legend").textContent(), /Sin datos?/i);
+        assert.match(await test.page.locator("#theme-summary").textContent(), /Fichas incluidas/);
+        await test.page.locator("#map-zoom-in").press("Enter");
+        const zoomed = await cameraMeasure();
+        assert.ok(zoomed.zoom < initialCamera.zoom);
+        assert.deepEqual(zoomed.size, initialCamera.size);
+        await test.page.locator("#theme-select").selectOption("default");
+        await test.page.evaluate(() => { closeMobilePanels(); document.getElementById("map-toolbar").open = false; });
+        const appearanceMenu = test.page.locator("#workspace-tools-label");
+        await appearanceMenu.press("Enter");
+        const appearance = test.page.locator("#workspace-appearance");
+        await appearance.selectOption("light");
+        assert.equal(await test.page.locator("html").getAttribute("data-appearance"), "light");
+        assert.equal(await test.page.evaluate(() => localStorage.getItem("geo-risk-appearance")), "light");
+        assert.deepEqual((await cameraMeasure()).size, initialCamera.size);
+        await appearance.selectOption("dark");
+        await appearanceMenu.press("Escape");
         await submitSearch(test.page, "Argentina");
         await waitForCountryPanel(test.page, "Argentina");
         await test.page.waitForFunction(() => countriesData.ARG.metadata.isIndex !== true);
+        await test.page.locator(".country-profile-header [data-save-research]").waitFor();
+        assert.match(await test.page.locator("[data-profile-capital]").textContent(), /Buenos Aires/);
+        assert.ok(await test.page.locator(".country-primary-actions").evaluate(actions =>
+          actions.getBoundingClientRect().bottom <= actions.closest("[role=dialog]").getBoundingClientRect().bottom
+        ));
         assert.deepEqual(await test.page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
         assert.ok(requests.has("/GeoRisk/vendor/cesium/Workers/createGeometry.js"));
         assert.ok(![...requests].some(request => request.includes("/countries/series/") || request.endsWith("/app-country-series.js")));
@@ -4429,6 +4485,14 @@ async function testPagesBuild(browser) {
         const row = comparison.locator("tbody tr").filter({ has: test.page.getByRole("rowheader", { name: base, exact: true }) });
         assert.deepEqual(await row.locator("td").allTextContents(), ["100", "100", "100", "100", "100"]);
         assert.ok(await comparison.locator(".series-comparison-chart polyline").count() >= 5);
+        const chartLabels = await comparison.locator(".tool-chart-values span").evaluateAll(labels => ({
+          count: labels.length,
+          sizes: labels.map(label => Number.parseFloat(getComputedStyle(label).fontSize)),
+          positions: labels.map(label => Math.round(label.getBoundingClientRect().top))
+        }));
+        assert.equal(chartLabels.count, 3);
+        assert.ok(chartLabels.sizes.every(size => size >= 12.5));
+        assert.equal(new Set(chartLabels.positions).size, 3);
         const [download] = await Promise.all([
           test.page.waitForEvent("download"), comparison.locator("[data-series-compare-export]").click()
         ]);
@@ -4490,6 +4554,71 @@ async function testPagesBuild(browser) {
           mobile: viewport === MOBILE_VIEWPORT,
           waitReady: () => waitForAppReady(test.page, { requireTiles: false })
         });
+        const page = test.page;
+        const menu = page.locator("#workspace-tools-label");
+        await submitSearch(page, "Argentina");
+        await waitForCountryPanel(page, "Argentina");
+        await page.locator('[data-country-nav="country-section-economy"]').first().press("Enter");
+        await closeCountryPanel(page);
+        await menu.press("Enter");
+        await page.locator('[data-workspace="relations"]').press("Enter");
+        await page.locator("#country-section-relations").waitFor({ state: "visible" });
+        await closeCountryPanel(page);
+        assert.equal(await menu.evaluate(item => item === document.activeElement), true, "focus returns to the tools disclosure");
+        await page.locator("#open-history-atlas-button").press("Enter");
+        await page.locator("#history-atlas select").first().waitFor();
+        await page.locator("#product-modal-close").click();
+        await page.locator("#workspace-map").press("Enter");
+        assert.equal(await page.evaluate(() => currentPanelState.code), "ARG");
+        assert.deepEqual(await page.evaluate(() => selectedLayers.map(layer => layer.code)), ["ARG"]);
+        const navWidths = () => page.locator("#workspace-nav").evaluate(nav => ({
+          scroll: nav.scrollWidth, available: nav.clientWidth,
+          actions: [...nav.querySelectorAll(":scope > button, :scope > details > summary")].map(item => [item.id, item.clientWidth, item.scrollWidth])
+        }));
+        const sizes = await navWidths();
+        assert.ok(sizes.scroll <= sizes.available && sizes.actions.every(([, available, scroll]) => scroll <= available), JSON.stringify(sizes));
+        if (viewport === MOBILE_VIEWPORT) {
+          await page.setViewportSize({ ...viewport, width: 320 });
+          const narrow = await navWidths();
+          assert.ok(narrow.scroll <= narrow.available && narrow.actions.every(([, available, scroll]) => scroll <= available),
+            "the full navigation and disclosure must fit at 320 CSS px: " + JSON.stringify(narrow));
+          await page.setViewportSize(viewport);
+        }
+
+        requests.clear();
+        await menu.press("Enter");
+        await page.locator("#workspace-data-link").click();
+        await page.locator("body.workspace-lite #map-search-input").waitFor();
+        assert.equal(await page.evaluate(() => viewer), null);
+        assert.ok(![...requests].some(url => url.includes("/vendor/cesium/")), "data-only navigation must not fetch Cesium or its workers");
+        await submitSearch(page, "Argentina");
+        await waitForCountryPanel(page, "Argentina");
+        await closeCountryPanel(page);
+        await menu.press("Enter");
+        await page.locator('[data-workspace="compare"]').press("Enter");
+        for (const code of ["ARG", "BRA"]) {
+          await page.locator("#compare-country-select").selectOption(code);
+          await page.locator("#compare-add-button").click();
+        }
+        if (!await page.locator("#compare-modal").isVisible()) await page.locator("#open-compare-modal-button").click();
+        await page.locator("[data-open-series-comparison]").click();
+        await page.locator("#series-comparison tbody tr").first().waitFor();
+        const researchBeforeLink = await page.evaluate(() => localStorage.getItem("geo-risk-research"));
+        await page.locator("[data-series-share-context]").click();
+        const publicLink = new URL(await page.locator("#public-context-url").inputValue());
+        assert.equal(publicLink.pathname, "/GeoRisk/index.html");
+        assert.equal(publicLink.search, "?view=data");
+        assert.match(publicLink.hash, /^#context=/);
+        assert.doesNotMatch(decodeURIComponent(publicLink.hash), /note|Mercosur|project|title/);
+        await page.locator("#product-modal-close").click();
+        await page.goto(publicLink.href, { waitUntil: "domcontentloaded" });
+        await page.locator("#series-comparison tbody tr").first().waitFor();
+        assert.equal(await page.evaluate(() => localStorage.getItem("geo-risk-research")), researchBeforeLink);
+        await page.locator("#product-modal-close").click();
+        await page.locator("#open-research-button").press("Enter");
+        await page.locator("#research-workspace").getByRole("button", { name: "Economía del Mercosur", exact: true }).click();
+        await page.locator("#research-report").waitFor();
+        await page.locator("#product-modal-close").click();
         assert.deepEqual(failures, []);
         assertHealthyPage(test.pageErrors, "Research workspace");
       } finally {

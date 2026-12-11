@@ -12,9 +12,16 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 
 ## Ciclo 6
 
-6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y conserva su PR independiente en borrador. 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada.
+6A reúne comparación de series, exportación estadística y reconciliación de la base curada. Pasó los gates Windows y Chromium Linux y se integró con el conjunto acumulado de 1.9.0. 6B incorpora mercancías WDI, comparación temporal, una perspectiva bilateral de INDEC y curaduría de la Unión Europea. Ampliar países informantes y organizaciones depende de datos comparables y reutilización confirmada.
 
-6C.1 añade la biblioteca local de investigaciones y pasó los gates Windows y Chromium Linux. 6C.2 incorpora informes con vista previa, PDF, CSV y JSON, el panel personalizado y filtros guardados del Atlas. El ciclo 6.5 reúne estos cambios con 6A y 6B en [GeoRisk 1.9.0](RELEASE_NOTES_v1.9.0.md). El registro de progreso documenta la validación y la publicación. Los enlaces públicos, los experimentos del mapa y la cobertura estadística conservan su seguimiento en el backlog.
+6C.1 añade la biblioteca local de investigaciones y pasó los gates Windows y Chromium Linux. 6C.2 incorpora informes con vista previa, PDF, CSV y JSON, el panel personalizado y filtros guardados del Atlas. El ciclo 6.5 reúne estos cambios con 6A y 6B en [GeoRisk 1.9.0](RELEASE_NOTES_v1.9.0.md), publicado en [GitHub Pages](https://milton2112.github.io/GeoRisk/) y etiquetado en `be79c8f8`. El ciclo 7 parte de esta base y conserva el seguimiento de enlaces públicos, rendimiento del mapa y cobertura estadística en el backlog. El [registro de progreso](DEVELOPMENT_PROGRESS.md#ciclo-65--consolidación-de-georisk-190) conserva la evidencia de la publicación.
+
+## Ciclo 7
+
+- **7A** establece el shell, los accesos principales y la consulta sin mapa basada en los módulos existentes. Pasó los gates completos de Windows y Chromium Linux en `413a0b3`. La rama de desarrollo conserva el PR #45 en borrador. [Sistema visual](DESIGN_SYSTEM.md) · [Progreso de 7A](DEVELOPMENT_PROGRESS.md#ciclo-7a--fundamentos-visuales-y-navegación).
+- **7B** reorganiza los controles cartográficos y las fichas, unifica las gráficas de series y comercio y aclara precisión, cobertura y fuentes. Incorpora la continuidad sin mapa tras un fallo de renderizado y corrige el formato de años. El registro conserva la evidencia y el estado de los gates. [Progreso de 7B](DEVELOPMENT_PROGRESS.md#ciclo-7b--herramientas-mapa-y-visualización-de-datos).
+- **7C** integra la revisión de Investigación e informes, temas y enlaces públicos. El registro documenta las comprobaciones y la propuesta de consolidación de 2.0.0. DATA-01 y MAP-01 mantienen tareas abiertas. [Progreso de 7C](DEVELOPMENT_PROGRESS.md#ciclo-7c--investigación-apariencia-y-contexto-público).
+- **7.5** consolida los tres bloques en la revisión candidata de 2.0.0 mediante el PR acumulado #47. La revisión, el despliegue y el etiquetado se registran en el progreso cuando sus controles concluyen. [Notas de lanzamiento](RELEASE_NOTES_v2.0.0.md) · [Progreso de 7.5](DEVELOPMENT_PROGRESS.md#ciclo-75--consolidación-de-georisk-200).
 
 ## Prioridad alta
 

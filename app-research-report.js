@@ -2,6 +2,11 @@ import { MAX_BYTES, INDICATORS, REPORT_SECTIONS, createResearchStore, decodeRepo
 
 const headers = ["Sección", "País o entidad", "Indicador", "Año", "Valor", "Unidad", "Fuente", "Fecha de fuente", "Calidad", "Estimación", "Metodología"];
 const englishHeaders = ["Section", "Country or entity", "Indicator", "Year", "Value", "Unit", "Source", "Source date", "Quality", "Estimate", "Method"];
+
+export function formatReportCell(value, formatter, missing, calendarYear = false) {
+  if (value == null) return missing;
+  return calendarYear ? String(value) : typeof value === "number" ? formatter.format(value) : value;
+}
 const labels = {
   profile: ["Información general", "Country profiles"], statistics: ["Análisis estadístico", "Statistical analysis"],
   trade: ["Comercio internacional", "International trade"], history: ["Contexto histórico", "Historical context"],
@@ -272,8 +277,12 @@ export function mountReport(root, { project, saved, language, countries, appVers
   };
   const editor = el("form");
   editor.className = "research-report-editor";
+  let fields;
+  const group = (es, en) => {
+    fields = el("fieldset"); fields.append(el("legend", l(es, en))); editor.append(fields);
+  };
   const field = (label, control) => {
-    const wrapper = el("label", label + " "); wrapper.append(control); editor.append(wrapper); return control;
+    const wrapper = el("label", label + " "); wrapper.append(control); fields.append(wrapper); return control;
   };
   const textField = (label, tag, max) => {
     const input = field(label, el(tag)); input.maxLength = max; return input;
@@ -286,8 +295,10 @@ export function mountReport(root, { project, saved, language, countries, appVers
   };
   const list = select => Array.from(select.selectedOptions, item => item.value);
   const pick = (select, values) => { for (const option of select.options) option.selected = values.includes(option.value); };
+  group("Identificación", "Identification");
   const title = textField(l("Título del informe", "Report title"), "input", 100); title.required = true;
   const description = textField(l("Descripción", "Description"), "textarea", 1400);
+  group("Países, indicadores y período", "Countries, indicators and period");
   const refCodes = refs => [...new Set(refs.filter(ref => ["country", "territory"].includes(ref.kind)).map(ref => ref.id))].slice(0, 5);
   const collection = field(l("Selección de países", "Country selection"), chooser([["", l("Selección manual o de toda la investigación", "Manual or whole project")],
     ...project.collections.map(group => [group.id, group.title])]));
@@ -297,9 +308,10 @@ export function mountReport(root, { project, saved, language, countries, appVers
   const indicators = field(l("Indicadores", "Indicators"), chooser(INDICATORS.map(id => [id, id]), true));
   const first = yearField(l("Año inicial", "First year"));
   const last = yearField(l("Año final", "Last year"));
+  group("Contenido y privacidad", "Contents and privacy");
   const sections = field(l("Secciones en orden", "Sections in order"), chooser(REPORT_SECTIONS.map(id => [id, sectionName(id)]), true));
   for (const [delta, name] of [[-1, l("Subir sección", "Move section up")], [1, l("Bajar sección", "Move section down")]]) {
-    editor.append(button(name, () => {
+    fields.append(button(name, () => {
       const selected = sections.selectedOptions[0];
       const other = selected && sections.options[selected.index + delta];
       if (other) sections.insertBefore(delta < 0 ? selected : other, delta < 0 ? other : selected);
@@ -315,6 +327,7 @@ export function mountReport(root, { project, saved, language, countries, appVers
   const status = el("p"); status.setAttribute("role", "status");
   const preview = el("article"); preview.className = "research-report-preview"; preview.hidden = true;
   const actions = el("div"); actions.hidden = true;
+  actions.className = "research-report-actions";
   let reportId = saved?.id;
   let generation;
   let controller;
@@ -364,14 +377,17 @@ export function mountReport(root, { project, saved, language, countries, appVers
   });
 
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 8 });
-  const rendered = value => typeof value === "number" ? number.format(value) : value ?? l("Sin dato", "Missing");
-  function renderTable(rows, columns) {
+  const rendered = (value, year = false) => formatReportCell(value, number, l("Sin dato", "Missing"), year);
+  function renderTable(rows, columns, yearColumn) {
     const wrapper = el("div"); wrapper.className = "series-comparison-table"; wrapper.tabIndex = 0;
     const tableNode = el("table");
     const head = tableNode.createTHead().insertRow();
     for (const name of columns) { const cell = el("th", name); cell.scope = "col"; head.append(cell); }
     const body = tableNode.createTBody();
-    for (const values of rows) { const row = body.insertRow(); for (const value of values) row.insertCell().textContent = rendered(value); }
+    for (const values of rows) {
+      const row = body.insertRow();
+      values.forEach((value, index) => { row.insertCell().textContent = rendered(value, index === yearColumn); });
+    }
     wrapper.append(tableNode); return wrapper;
   }
   async function generate() {
@@ -380,6 +396,7 @@ export function mountReport(root, { project, saved, language, countries, appVers
     invalidate();
     const owner = new AbortController(); controller = owner;
     const includeNotes = privateNotes.checked;
+    privateNotes.checked = false;
     status.textContent = l("Preparando vista previa…", "Preparing preview…");
     try {
       const chosen = project.comparisons.filter(item => selected.contextIds.includes(item.id) && (item.context.kind !== "radar" || experimental.checked));
@@ -393,9 +410,13 @@ export function mountReport(root, { project, saved, language, countries, appVers
         return;
       }
       const sources = [...new Set(rows.flatMap(row => (row[6] || "").split(" | ")).filter(Boolean))];
-      preview.append(el("h2", selected.title), el("p", selected.description), el("p",
+      const cover = el("header"); cover.className = "research-report-cover";
+      cover.append(el("h2", selected.title));
+      if (selected.description) cover.append(el("p", selected.description));
+      cover.append(el("p",
         `${new Date().toLocaleString(language)} · GeoRisk ${appVersion} · ${l("Datos", "Data")} ${data.revision || l("sin revisión disponible", "revision unavailable")}`),
         el("p", `${selected.codes.map(countryName).join(" · ")} · ${selected.first}–${selected.last}`));
+      preview.append(cover);
       for (const section of selected.sections) {
         const area = el("section"); area.append(el("h3", sectionName(section)));
         const sourceRows = data.rows.filter(row => row[0] === section);
@@ -403,15 +424,15 @@ export function mountReport(root, { project, saved, language, countries, appVers
           area.append(el("h4", group.title));
           const graph = selected.chart ? graphFor(group, data.lineSeriesPaths(group.rows, group.codes.length), countryName) : null;
           if (graph) area.append(graph);
-          if (selected.table || !graph) area.append(renderTable(group.rows.map(row => [row.year, ...row.comparison]), [l("Año", "Year"), ...group.codes.map(countryName)]));
+          if (selected.table || !graph) area.append(renderTable(group.rows.map(row => [row.year, ...row.comparison]), [l("Año", "Year"), ...group.codes.map(countryName)], 0));
           const dates = [...new Set(group.values.map(row => row[7]).filter(Boolean))];
           area.append(el("p", group.values[0]?.[10]), ...group.sources.map(url => el("p", url)),
             el("p", `${l("Actualización de las fuentes", "Source updates")} · ${dates.join(" / ") || "—"}`));
         }
         if (sourceRows.length) {
           const columns = [1, 2, 3, 4, 5, 8, 10];
-          if (selected.table) area.append(renderTable(sourceRows.map(row => columns.map(index => row[index])), columns.map(i => (en ? englishHeaders : headers)[i])));
-          else for (const row of sourceRows) area.append(el("p", columns.map(i => rendered(row[i])).join(" · ")));
+          if (selected.table) area.append(renderTable(sourceRows.map(row => columns.map(index => row[index])), columns.map(i => (en ? englishHeaders : headers)[i]), columns.indexOf(3)));
+          else for (const row of sourceRows) area.append(el("p", columns.map(i => rendered(row[i], i === 3)).join(" · ")));
           const sectionSources = [...new Set(sourceRows.flatMap(row => (row[6] || "").split(" | ")).filter(Boolean))];
           if (sectionSources.length) {
             const paragraph = el("p", `${l("Fuentes de la sección", "Section sources")} · ${sectionSources.join(" · ")}`);
@@ -450,7 +471,9 @@ export function mountReport(root, { project, saved, language, countries, appVers
   }));
   actions.append(button(l("Imprimir o guardar PDF", "Print or save PDF"), () => { if (generation) window.print(); }),
     button(l("Exportar datos CSV", "Export CSV data"), () => { if (generation) void download("csv", generation.serializeCsv(generation.rows), generation.title); }));
-  root.append(button(l("Volver a la investigación", "Back to project"), back), editor, status, actions, preview);
+  root.append(button(l("Volver a la investigación", "Back to project"), back), el("p", `${l("Investigación", "Project")} · ${project.title}`),
+    el("p", l("El PDF imprime la vista previa y el CSV exporta sus filas. El JSON guarda la configuración. Las notas requieren permiso para cada generación.",
+      "PDF prints the preview and CSV exports its rows. JSON saves the configuration. Notes require permission for each generation.")), editor, status, actions, preview);
   title.focus();
   return () => invalidate();
 }

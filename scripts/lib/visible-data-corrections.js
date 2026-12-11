@@ -547,9 +547,17 @@ export function normalizeVisibleValue(value, path = []) {
     return normalizeTechnicalNamedObject(value);
   }
   const normalizedObject = normalizeVisibleOrganizationEntry(value);
-  return Object.fromEntries(
+  const visible = Object.fromEntries(
     Object.entries(normalizedObject)
       .map(([key, item]) => [key, normalizeVisibleValue(item, path.concat(key))])
       .filter(([, item]) => item !== null)
   );
+  const oldStart = visible.chronology?.length === 1 ? visible.chronology[0]?.year : null;
+  const joybar = visible.name === "Batalla de Joybar" && visible.region === "Kapisa, Afganistán" && visible.startYear === 2011 && oldStart === 2001;
+  const khaz = visible.name === "Batalla de Khaz Oruzgan" && visible.region === "Uruzgan, Afganistán" && visible.startYear === 2008 && oldStart === 2010;
+  if ((joybar || khaz) && visible.startYear === visible.endYear && visible.war === "Guerra de Afganistán" &&
+      visible.chronology[0].event === "Inicio registrado del conflicto o acción militar.") {
+    visible.chronology[0].year = visible.startYear;
+  }
+  return visible;
 }

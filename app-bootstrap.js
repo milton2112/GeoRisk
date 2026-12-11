@@ -1,6 +1,7 @@
 (() => {
   window.CESIUM_BASE_URL = "https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/";
-  window.GeoRiskMapEngineReady = window.GeoRiskMapEngine
+  window.GeoRiskDataOnly = new URLSearchParams(window.location.search).get("view") === "data";
+  window.GeoRiskMapEngineReady = window.GeoRiskDataOnly ? null : window.GeoRiskMapEngine
     ? window.GeoRiskMapEngine.load({ onSlow() {
       const text = document.getElementById("startup-status-text");
       if (text) text.textContent = window.GeoRiskMapEngine.language() === "en"
@@ -9,7 +10,7 @@
     } })
     : Promise.reject(new Error("No se pudo cargar el inicio del mapa. Revisa tu conexion y recarga."));
   // Handle early rejection while script.js is loading; init still receives the failure.
-  window.GeoRiskMapEngineReady.catch(error => {
+  window.GeoRiskMapEngineReady?.catch(error => {
     const status = document.getElementById("startup-status");
     if (status) status.hidden = true;
     const banner = document.getElementById("fatal-error-banner");
