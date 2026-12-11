@@ -4,7 +4,7 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 1.9.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Los accesos y los límites de cada vista se detallan abajo.
+Esta guía cubre GeoRisk 2.0.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 1.9.0 se conservan en el mismo navegador, perfil y dirección del sitio.
 
 ### Navegación del bloque 7A
 

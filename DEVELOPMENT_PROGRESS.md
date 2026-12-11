@@ -307,6 +307,12 @@ Commit de producto `cdc73105`.
 - **Preparación de 2.0.0.** El alcance propuesto es el shell de 7A, las herramientas de 7B y la experiencia de 7C. Se conserva el esquema de biblioteca, los CSV/JSON existentes y la instalación estática en Pages. La convención local admite una versión mayor para un cambio amplio y también permite un incremento menor cuando se preservan los contratos. La propuesta mantiene 2.0.0 como decisión de producto para la consolidación. Antes de publicar, resolver la estrategia del único PR acumulado, decidir la versión, congelar sus entradas públicas y ejecutar el protocolo protegido sobre la revisión definitiva. MAP-01 y DATA-01 conservan sus limitaciones documentadas.
 - [Propuesta de consolidación y notas de lanzamiento](RELEASE_PROPOSAL_2.0.0.md).
 
+## Ciclo 7.5 · consolidación de GeoRisk 2.0.0
+
+- Se verificó `origin/main` en `be79c8f8f17c93b5b169e09554e52804d374610b`, la etiqueta `v1.9.0` y los heads de los PR #45, #46 y #47. Los commits de #45 y #46 son ancestros de #47. Se conserva el cierre documental `1a145413` y se verificaron por SHA-256 el `HANDOFF.md` y los 20 archivos del prototipo.
+- La versión mayor corresponde al alcance del rediseño. Conserva los contratos de almacenamiento, configuraciones e intercambio existentes. `npm run release:prepare -- --version 2.0.0 --date 2026-12-11 --stamp 2026-12-11-release-1 --skip-measure` sincronizó la versión y el caché antes de las pruebas. El control oficial midió 34.788 de 35.000 bytes para el HTML. La huella pública congelada es `f8628bbe64f8af5d218fd688f8f15a45ad9bc6a3082739015950ec8fa9154a1d`. [Notas de 2.0.0](RELEASE_NOTES_v2.0.0.md) · [PR acumulado](https://github.com/milton2112/GeoRisk/pull/47).
+- El gate de 7C conserva su evidencia histórica. La candidata de 7.5 requiere sus propios gates de Windows y Chromium Linux, la prueba de actualización desde 1.9.0 y la verificación directa del despliegue. El recorrido manual con lector de pantalla y el teclado virtual móvil siguen pendientes de un entorno que permita observarlos.
+
 ## Continuidad de la evidencia
 
 - `4da8825b`, `c1a67157` y `78012381` están presentes y forman parte del historial actual, junto con la base de terceros de `origin/main` registrada localmente. Antes de consolidar, los únicos elementos sin seguimiento eran `HANDOFF.md` y `reports/presentation-prototype/`. Ambos están presentes, y el directorio del prototipo contiene 20 archivos. Git no acredita la antigüedad de contenido que nunca se versionó.

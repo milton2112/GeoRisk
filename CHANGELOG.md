@@ -8,14 +8,19 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- Se documentaran aca los cambios posteriores a v2.0.0 antes de cerrar la siguiente version.
+
+## v2.0.0 - 2026-12-11
+
 - 7C reorganiza la biblioteca local y el constructor de informes. Identifica el proyecto activo, permite ordenar los accesos fijados y separa configuración, vista previa y exportación. La impresión nativa agrega una cabecera editorial y conserva texto seleccionable. Cada vista previa pide una decisión nueva para incluir notas privadas.
 - La apariencia clara, oscura o del sistema se elige en Herramientas y cambia por CSS sin recrear el visor. Los enlaces públicos recuperan capas, países, comparaciones, series y filtros del Atlas bajo un esquema acotado. Las preferencias de apariencia y la biblioteca conservan sus almacenamientos independientes. Las herramientas usan las hojas y módulos existentes.
 - La cronología interna de Khaz Oruzgan alinea su año de inicio con el registro de 2008 en cuatro representaciones del mismo acontecimiento. El control aislado reduce cuatro diferencias frente al replay comparable. [Australian War Memorial](https://www.awm.gov.au/visit/exhibitions/against-all-odds/troy-simmonds).
 - 7B agrupa la cámara y la información de capas del mapa. Las capas de PBI distinguen un dato faltante del cero. Si el renderizado falla después del arranque, podés seguir consultando datos en la misma sesión.
 - Las fichas ponen la identificación, las acciones y el índice antes de los detalles. Series y comercio comparten gráficos con ejes, unidades, trazos identificables y tablas. El Atlas indica la precisión cronológica y el observatorio separa el índice de referencia de los componentes calculables. Los informes muestran los años calendario sin separador de miles en español e inglés.
-- El rediseño reutiliza la hoja diferida y los módulos existentes. El control estático deja `index.html` en 34.472 de 35.000 bytes. La disponibilidad offline sigue dependiendo de la caché y MAP-01 mantiene pendiente la optimización bajo SwiftShader.
+- El rediseño consolida la navegación, las fichas y las herramientas de investigación en GeoRisk 2.0.0. Reutiliza la hoja diferida y los módulos existentes. Los proyectos, notas, preferencias y configuraciones conservan sus formatos. La disponibilidad offline depende de la caché consultada y MAP-01 mantiene pendiente la investigación bajo SwiftShader.
 
 - El bloque 7A incorpora una navegación compartida con accesos directos a Atlas e Investigación y un menú para las herramientas de consulta. Se mantienen los paneles existentes y el área del mapa. La opción **Iniciar sin mapa** permite usar el buscador, las fichas, los rankings, el comparador y la biblioteca local sin importar Cesium. El fallo de arranque ofrece el mismo acceso de consulta y conserva el reintento. Los recursos de datos siguen sujetos a la conexión o a su disponibilidad en caché.
+- Actualiza `APP_VERSION` y `CACHE_VERSION` a `2026-12-11-release-1`.
 
 ## v1.9.0 - 2026-12-08
 

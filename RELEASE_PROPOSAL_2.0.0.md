@@ -1,6 +1,6 @@
 # Propuesta de consolidación de GeoRisk 2.0.0
 
-La propuesta reúne los ciclos 7A, 7B y 7C del [PR acumulado #47](https://github.com/milton2112/GeoRisk/pull/47). El proyecto sigue publicado como 1.9.0. La convención de GeoRisk admite una versión mayor por un cambio de alcance amplio. Los flujos compatibles preservados también permiten un incremento menor. La decisión de numeración queda para el inicio de la preparación formal de la release.
+La propuesta reúne los ciclos 7A, 7B y 7C en el PR acumulado #47. GeoRisk adopta 2.0.0 por el alcance del rediseño de navegación, consulta e investigación, conforme a su convención para cambios grandes. Se conservan los contratos existentes de almacenamiento y exportación. [PR acumulado #47](https://github.com/milton2112/GeoRisk/pull/47).
 
 La revisión de producto `60e9ef877dd0d2200daf14de643d6a42fc65e07f` aprobó los gates de Windows y Chromium Linux con 27 recorridos y 10 controles de artefactos por entorno. La numeración, los metadatos y la validación de la eventual revisión de publicación siguen pendientes. [Gate remoto](https://github.com/milton2112/GeoRisk/actions/runs/48662436261) · [Estado del ciclo 7C](DEVELOPMENT_PROGRESS.md#ciclo-7c--investigación-apariencia-y-contexto-público).
 

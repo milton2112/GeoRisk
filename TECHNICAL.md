@@ -375,6 +375,8 @@ Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandi
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
 ## Investigación y contexto público en 7C
 
+GeoRisk 2.0.0 conserva el esquema 2 y el límite de 384 KiB de la biblioteca de 1.9.0. Mantiene las claves de almacenamiento, los formatos CSV y JSON y las configuraciones guardadas. Los enlaces públicos de contexto usan un contrato versionado propio. El cambio de sello actualiza el service worker y sus cachés de aplicación y datos. El almacenamiento local de investigaciones y preferencias permanece separado de esas cachés.
+
 La biblioteca conserva el esquema 2 y el límite de 384 KiB. La autorización para imprimir o exportar notas vive en la generación actual y se consume al solicitar la vista previa. El PDF usa el documento HTML y la impresión nativa. El CSV se construye con las filas de esa misma generación y el JSON conserva la configuración versionada.
 
 Los enlaces creados por la interfaz conservan la ruta de despliegue. Usan el parámetro `view=data` para la consulta sin mapa y un fragmento `#context=` de hasta 1.500 caracteres con versión, capa y selección pública. El normalizador acepta combinaciones conocidas de país, comparación estadística, series o Atlas y valida las claves y referencias. El cliente restaura la selección al abrir el enlace o al cambiar el fragmento.

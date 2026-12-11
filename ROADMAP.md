@@ -21,6 +21,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 - **7A** establece el shell, los accesos principales y la consulta sin mapa basada en los módulos existentes. Pasó los gates completos de Windows y Chromium Linux en `413a0b3`. La rama de desarrollo conserva el PR #45 en borrador. [Sistema visual](DESIGN_SYSTEM.md) · [Progreso de 7A](DEVELOPMENT_PROGRESS.md#ciclo-7a--fundamentos-visuales-y-navegación).
 - **7B** reorganiza los controles cartográficos y las fichas, unifica las gráficas de series y comercio y aclara precisión, cobertura y fuentes. Incorpora la continuidad sin mapa tras un fallo de renderizado y corrige el formato de años. El registro conserva la evidencia y el estado de los gates. [Progreso de 7B](DEVELOPMENT_PROGRESS.md#ciclo-7b--herramientas-mapa-y-visualización-de-datos).
 - **7C** integra la revisión de Investigación e informes, temas y enlaces públicos. El registro documenta las comprobaciones y la propuesta de consolidación de 2.0.0. DATA-01 y MAP-01 mantienen tareas abiertas. [Progreso de 7C](DEVELOPMENT_PROGRESS.md#ciclo-7c--investigación-apariencia-y-contexto-público).
+- **7.5** consolida los tres bloques en la revisión candidata de 2.0.0 mediante el PR acumulado #47. La revisión, el despliegue y el etiquetado se registran en el progreso cuando sus controles concluyen. [Notas de lanzamiento](RELEASE_NOTES_v2.0.0.md) · [Progreso de 7.5](DEVELOPMENT_PROGRESS.md#ciclo-75--consolidación-de-georisk-200).
 
 ## Prioridad alta
 
