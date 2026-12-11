@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T04:18:46.281Z",
-  "startupBytes": 922552,
-  "startupHuman": "901 KB",
+  "generatedAt": "2026-12-11T21:40:12.361Z",
+  "startupBytes": 943045,
+  "startupHuman": "921 KB",
   "startupScope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
   "mapEngine": {
     "path": "vendor/cesium/engine.js",
@@ -9,11 +9,11 @@
     "human": "3.27 MB",
     "precached": false
   },
-  "appCoreAndEngineBytes": 4356210,
-  "appCoreAndEngineHuman": "4.15 MB",
+  "appCoreAndEngineBytes": 4376703,
+  "appCoreAndEngineHuman": "4.17 MB",
   "excludedStartupCosts": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size.",
-  "deferredBytes": 3860989,
-  "deferredHuman": "3.68 MB",
+  "deferredBytes": 3874146,
+  "deferredHuman": "3.69 MB",
   "estimatedRuntimeMemory": {
     "countriesFullBytes": 13369563,
     "countriesFullHuman": "12.75 MB",
@@ -41,8 +41,8 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 614746,
-      "human": "600 KB",
+      "bytes": 630708,
+      "human": "616 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
@@ -81,40 +81,40 @@
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 87615,
-      "human": "86 KB",
+      "bytes": 89229,
+      "human": "87 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "app-country-panel.js",
       "exists": true,
-      "bytes": 55918,
-      "human": "55 KB",
-      "startupCritical": false,
-      "category": "deferred-or-auxiliary"
-    },
-    {
-      "path": "app-history-atlas.js",
-      "exists": true,
-      "bytes": 38749,
-      "human": "38 KB",
+      "bytes": 57126,
+      "human": "56 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
     {
       "path": "style-polish.css",
       "exists": true,
-      "bytes": 35284,
-      "human": "34 KB",
+      "bytes": 45949,
+      "human": "45 KB",
+      "startupCritical": false,
+      "category": "deferred-or-auxiliary"
+    },
+    {
+      "path": "app-history-atlas.js",
+      "exists": true,
+      "bytes": 39455,
+      "human": "39 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32886,
-      "human": "32 KB",
+      "bytes": 34788,
+      "human": "34 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     }
@@ -123,32 +123,32 @@
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32886,
-      "human": "32 KB",
+      "bytes": 34788,
+      "human": "34 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 614746,
-      "human": "600 KB",
+      "bytes": 630708,
+      "human": "616 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "style.css",
       "exists": true,
-      "bytes": 87615,
-      "human": "86 KB",
+      "bytes": 89229,
+      "human": "87 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
     {
       "path": "style-polish.css",
       "exists": true,
-      "bytes": 35284,
-      "human": "34 KB",
+      "bytes": 45949,
+      "human": "45 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -163,8 +163,8 @@
     {
       "path": "app-theme.js",
       "exists": true,
-      "bytes": 338,
-      "human": "338 B",
+      "bytes": 1225,
+      "human": "1 KB",
       "startupCritical": true,
       "category": "startup-app-core"
     },
@@ -179,15 +179,15 @@
     {
       "path": "app-country-panel.js",
       "exists": true,
-      "bytes": 55918,
-      "human": "55 KB",
+      "bytes": 57126,
+      "human": "56 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
     {
       "path": "app-country-series.js",
       "exists": true,
-      "bytes": 5360,
+      "bytes": 5476,
       "human": "5 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -203,8 +203,8 @@
     {
       "path": "app-history-atlas.js",
       "exists": true,
-      "bytes": 38749,
-      "human": "38 KB",
+      "bytes": 39455,
+      "human": "39 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -299,7 +299,7 @@
     {
       "path": "app-ui-polish.js",
       "exists": true,
-      "bytes": 5906,
+      "bytes": 6368,
       "human": "6 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -395,7 +395,7 @@
     {
       "path": "app-bootstrap.js",
       "exists": true,
-      "bytes": 1839,
+      "bytes": 1967,
       "human": "2 KB",
       "startupCritical": true,
       "category": "startup-app-core"
