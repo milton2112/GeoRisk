@@ -8,7 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Se documentaran aca los cambios posteriores a v2.0.0 antes de cerrar la siguiente version.
+- El HTML inicial usa sangría compacta y caracteres UTF-8. Recupera 2.283 bytes del presupuesto estático y conserva los controles, sus nombres accesibles y las referencias a los mismos recursos. En la comprobación focalizada ambas variantes pidieron los mismos 24 recursos y el mismo árbol de elementos. La primera apertura se midió en el modo de consulta sin mapa.
+- La reconstrucción de datos conserva la cronología de Joybar y utiliza 1778 en la entrada de inicio del combate Junon–Fox, según su identificación histórica. Se corrigieron ocho representaciones del agregado en dos acontecimientos. El control reproducible registra 22 archivos con 1.470 diferencias, separa el timestamp de pesos y señala cualquier divergencia nueva frente a la referencia. [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-155981).
 
 ## v2.0.0 - 2026-12-11
 

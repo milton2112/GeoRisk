@@ -104,3 +104,7 @@ La auditoría compara `NY.GDP.MKTP.CD / SP.POP.TOTL` con `NY.GDP.PCAP.CD`. La de
 ## Procedencia en los informes de investigación (6C.2)
 
 El generador reutiliza el manifiesto público y las fichas, series WDI, comercio de mercancías WDI/OMC, perspectiva argentina de INDEC, catálogo del Atlas y metodología del radar. Cada bloque identifica sus fuentes y fórmulas. Las series WDI conservan los huecos y la fecha de actualización del archivo de origen. Cuando la fuente carece de una marca por año, se indica que el carácter estimado queda sin clasificar. La superficie, cuando está disponible, corresponde a una estimación de la geometría actual en GeoRisk. El interés histórico de una entidad puede abarcar territorios cuyas fronteras actuales difieren.
+
+## Conciliación del combate Junon–Fox
+
+Royal Museums Greenwich identifica a la Fox de 1773 y a la Junon francesa en el combate de septiembre de 1778. La narración naval catalogada por la Biblioteca del Congreso también sitúa el combate en 1778. La regla restaura el año de la entrada sintética de inicio en las dos representaciones francesas del agregado que conservaban 1809. Mantiene la precisión de año y el resto de los campos. [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-155981) · [Biblioteca del Congreso](https://tile.loc.gov/storage-services/public/gdcmassbookdig/narrativeofjohnb01blat/narrativeofjohnb01blat.pdf#page=64).

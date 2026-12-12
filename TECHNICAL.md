@@ -373,6 +373,14 @@ La siguiente fase de arquitectura deberia extraer de `script.js` tres dominios t
 Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandiendo producto y dataset.
 
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
+## Presupuesto HTML y reconstrucción en 7.6A
+
+El HTML inicial usa tabulaciones que representan dos espacios de sangría y caracteres directamente en UTF-8. Los diálogos, IDs, atributos y nodos de texto visible se conservan. El experimento de primera apertura sirvió ambas variantes con los mismos activos, en contextos de Chrome limpios con caché del service worker desactivada. La reducción de 2.283 bytes de HTML recupera margen sin cargar módulos o recursos adicionales. [Resultados](DEVELOPMENT_PROGRESS.md#ciclo-76a--presupuestos-y-reproducibilidad).
+
+Para revisar un cambio del generador, exportá `data`, `assets`, `scripts`, `package.json` y `package-lock.json` de `v2.0.0` con `git archive`. Extraé el archivo en dos directorios nuevos y mantené la revisión curada como entrada separada. Usá Node 22 con las dependencias del lockfile. En cada copia aplicá únicamente las reglas que se están evaluando y ejecutá `npm run build:data` desde esa copia. Verificá que el árbol de fuentes y el de símbolos correspondan a la [referencia versionada](reports/data-replay-baseline.json).
+
+Compará después cada reconstrucción con `node scripts/compareDataReplay.js data <copia>/data <informe-nuevo.json> --baseline reports/data-replay-baseline.json`. El comando conserva en el informe los valores antes y después, las categorías y el timestamp válido de pesos. Rechaza diferencias nuevas, incluidos duplicados adicionales de una huella conocida. Las diferencias resueltas se informan por separado. Contrastá también ambos replays entre sí para verificar determinismo. La referencia se revisa junto con la evidencia histórica de cada cambio y queda fuera del artefacto público.
+
 ## Investigación y contexto público en 7C
 
 GeoRisk 2.0.0 conserva el esquema 2 y el límite de 384 KiB de la biblioteca de 1.9.0. Mantiene las claves de almacenamiento, los formatos CSV y JSON y las configuraciones guardadas. Los enlaces públicos de contexto usan un contrato versionado propio. El cambio de sello actualiza el service worker y sus cachés de aplicación y datos. El almacenamiento local de investigaciones y preferencias permanece separado de esas cachés.

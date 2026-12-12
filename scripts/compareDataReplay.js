@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
@@ -115,10 +116,49 @@ export async function compareDataReplay(curated, replay) {
   return { filesCompared: new Set([...a, ...b]).size, files };
 }
 
+function sortedJson(value) {
+  if (Array.isArray(value)) return value.map(sortedJson);
+  if (!objects(value)) return value;
+  return Object.fromEntries(Object.keys(value).sort().map(key => [key, sortedJson(value[key])]));
+}
+
+export function replayDifferenceFingerprints(report) {
+  return report.files.flatMap(({ file, changes }) => changes
+    .filter(change => change.category !== "build-timestamp")
+    .map(change => ({ file, field: change.field, fingerprint: createHash("sha256")
+      .update(JSON.stringify([file, sortedJson(change)])).digest("hex") })));
+}
+
+export function checkReplayBaseline(report, baseline) {
+  if (baseline.version !== 1 || baseline.filesCompared !== report.filesCompared ||
+      !Array.isArray(baseline.knownDifferences) || !baseline.knownDifferences.every(value => /^[a-f0-9]{64}$/.test(value))) {
+    throw new Error("La referencia de reconstrucción no corresponde al alcance comparado");
+  }
+  const remaining = new Map();
+  for (const hash of baseline.knownDifferences) remaining.set(hash, (remaining.get(hash) ?? 0) + 1);
+  const unexpected = [];
+  for (const entry of replayDifferenceFingerprints(report)) {
+    const count = remaining.get(entry.fingerprint) ?? 0;
+    if (count === 0) unexpected.push(entry);
+    else remaining.set(entry.fingerprint, count - 1);
+  }
+  return { unexpected, resolved: [...remaining.values()].reduce((sum, count) => sum + count, 0) };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [curated, replay, report] = process.argv.slice(2);
-  if (!curated || !replay || !report) throw new Error("Uso: node scripts/compareDataReplay.js <datos-curados> <datos-replay> <informe-nuevo.json>");
+  const [curated, replay, report, option, baselinePath, ...extra] = process.argv.slice(2);
+  if (!curated || !replay || !report || extra.length || (option !== undefined && (option !== "--baseline" || !baselinePath))) {
+    throw new Error("Uso: node scripts/compareDataReplay.js <datos-curados> <datos-replay> <informe-nuevo.json> [--baseline <referencia.json>]");
+  }
   const summary = await compareDataReplay(curated, replay);
   await fs.writeFile(report, JSON.stringify(summary, null, 2) + "\n", { flag: "wx" });
   console.log(`${summary.filesCompared} archivos comparados, ${summary.files.filter(file => !file.formatOnly).length} con diferencias semánticas.`);
+  if (baselinePath) {
+    const result = checkReplayBaseline(summary, JSON.parse(await fs.readFile(baselinePath, "utf8")));
+    console.log(`Referencia: ${result.resolved} diferencias reconciliadas; ${result.unexpected.length} diferencias nuevas.`);
+    if (result.unexpected.length) {
+      for (const { file, field } of result.unexpected.slice(0, 10)) console.error(`${file}: ${field}`);
+      process.exitCode = 1;
+    }
+  }
 }
