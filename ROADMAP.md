@@ -24,6 +24,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 - **7.5** consolidó los tres bloques de GeoRisk 2.0.0, publicado y etiquetado desde `8c36e1ae`. [Notas de lanzamiento](RELEASE_NOTES_v2.0.0.md) · [Progreso de 7.5](DEVELOPMENT_PROGRESS.md#ciclo-75--consolidación-de-georisk-200).
 - **7.6A** recupera margen del HTML y establece un control reproducible para DATA-01. El bloque 7.6B conserva la investigación cartográfica, memoria con el mapa activo y offline por recurso. [Progreso de 7.6A](DEVELOPMENT_PROGRESS.md#ciclo-76a--presupuestos-y-reproducibilidad).
 - **7.6B** amplía la verificación offline por recurso, corrige el fallo temporal del shell y completa el arranque offline sin mapa tras instalar el worker. Incluye el control de memoria con el mapa activo y el diagnóstico SwiftShader separado del gate obligatorio. [Progreso de 7.6B](DEVELOPMENT_PROGRESS.md#ciclo-76b--cartografía-memoria-y-offline).
+- **7.6C** fija la procedencia de los replays, reconcilia 12 divergencias del agregado y verifica cobertura y accesibilidad del observatorio. El paquete de mantenimiento propuesto es 2.0.1 e incluye la línea acumulada de 7.6. [Progreso de 7.6C](DEVELOPMENT_PROGRESS.md#ciclo-76c--reproducibilidad-curaduría-y-accesibilidad).
 
 ## Prioridad alta
 

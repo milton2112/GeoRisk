@@ -373,6 +373,14 @@ La siguiente fase de arquitectura deberia extraer de `script.js` tres dominios t
 Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandiendo producto y dataset.
 
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
+## Reconstrucción reproducible de datos
+
+`npm run audit:data-replay -- <informe-nuevo.json>` comprueba la referencia de `reports/data-replay-baseline.json` con Node 22.21.0 y las dependencias de `package-lock.json`. El comando toma `data/` y `assets/` del commit, ejecuta las etapas de `build:data` en un árbol temporal y deja el conjunto curado en su lugar. Fija la base, los árboles de insumos y recursos, el lockfile, las etapas, las bibliotecas de generación, el comparador y el ejecutor. El informe registra revisiones, archivos, campos y huellas. `country_weights.json.generatedAt` se conserva en el informe y queda fuera de la huella cuando contiene un timestamp válido.
+
+Para revisar un cambio deliberado, primero se incorpora la modificación a un commit de trabajo y se genera un informe mediante `--inventory`. Ese modo registra la procedencia nueva y sigue rechazando divergencias fuera de la referencia. La revisión documenta qué huellas se reconciliaron, compara dos salidas y revisa por separado los cambios de metodología. La referencia se actualiza en un commit revisable y se vuelve a ejecutar el comando en modo estricto. El workflow Data Replay ejecuta ese control en los PR que modifican las entradas del pipeline.
+
+`country_weights.json` mide bytes por perfil, sección y fragmento, además de duplicación de recursos generados. Sus consumidores inspeccionados son las auditorías de proyecto y datos. El radar calcula sus propios componentes y pesos en el navegador.
+
 ## Disponibilidad offline por recurso en 7.6B
 
 El service worker consulta el caché del shell ante un fallo de conexión y ante un HTTP 502, 503 o 504 de un recurso del propio shell. En ese último caso conserva la respuesta original si falta la entrada. La consulta sin mapa necesita apariencia, textos y controles. Apariencia sigue a los scripts iniciales en el shell. Tras la primera carga de la interfaz, los textos y controles que se descargaron antes de que el worker tomara el control se guardan en el caché de runtime. Se reutiliza el caché HTTP cuando es posible. Con Save-Data, esta preparación solo recupera copias ya existentes en el navegador. El reintento explícito de datos con `cache: reload` sigue consultando al origen para sustituir un fragmento inválido.

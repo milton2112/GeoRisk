@@ -1,5 +1,12 @@
 # GeoRisk Data Sources
 
+## Revisión de procedencia en 7.6C
+
+- Los años curados de Joybar (Kapisa, 2011), Khaz Oruzgan (2008) y Junon–Fox (1778) se usan también en los avisos sintéticos de cierre. El texto mantiene el carácter pendiente del cierre histórico. [ECPAD](https://webdocs.ecpad.fr/afghanistan/inmemoriam/mplf-69---69) · [Anzac Portal](https://anzacportal.dva.gov.au/stories/biographies/mark-gregor-strang-donaldson) · [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-155981).
+- La ficha provisional «Batalla de Vinh» carece de fecha y participantes que permitan enlazarla con el registro independiente de Vĩnh Yên. El ejército estadounidense y el archivo militar francés identifican el episodio de Vĩnh Yên, y queda pendiente la fuente del registro breve. [U.S. Army](https://www.govinfo.gov/content/pkg/GOVPUB-D114-PURL-gpo79699/pdf/GOVPUB-D114-PURL-gpo79699.pdf#page=157) · [Service historique de la Défense](https://www.servicehistorique.sga.defense.gouv.fr/ark/489725).
+- La entrada provisional «Operación Batalla por la Restauración de la Dignidad» figura bajo Siria sin fecha ni actores. La operación Dignidad de la ONU corresponde a Libia y Restore Democracy a Gambia. La similitud de los nombres deja pendiente la identificación del registro sirio. [Informe de la ONU sobre Libia](https://digitallibrary.un.org/record/825582/files/A_HRC_31_47-ES.pdf#page=5) · [Estudio sobre la operación en Gambia](https://journals.sagepub.com/doi/10.1177/000203971705200104).
+- Se evaluó WDI `MS.MIL.TOTL.P1` para cubrir personal activo. Su última observación disponible es de 2020 y su definición incluye fuerzas paramilitares. Las cifras francesas consultadas usan equivalentes de tiempo completo y alcances institucionales específicos. El radar conserva la definición de personas activas y sus datos publicados. [Metadatos del Banco Mundial](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1) · [Informe social del Ministerio francés](https://www.defense.gouv.fr/sites/default/files/sga/Rapport%20social%20unique%202024.pdf#page=77).
+
 ## Base principal
 
 - `data/countries_full.json`: dataset consolidado del proyecto.

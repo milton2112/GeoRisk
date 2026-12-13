@@ -1,68 +1,86 @@
 {
-  "version": 1,
+  "version": 2,
   "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
-  "rawTree": "237c667ff0083ba6600e8566463dceef9eaff378",
-  "assetsTree": "90282bf41329fa5fffe0a33a8bfd3b7ba58dd8a0",
-  "originalScriptsTree": "25ae369ba977358de576e97e2e2eaca7eed0adba",
-  "node": "v22.21.0",
-  "comparator": "98bcda8b368dac01e796394eaf805e425b5d172cd9c2e7ea6ffa1e5de25f3e41",
-  "correctedRule": "6bea5f6da033edef659c214de75bf869e432c22e5a2ebe8c8d0954f9d0902e81",
+  "provenance": {
+    "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
+    "curatedTree": "5420180d290bdf1393695b39a4acec7f31d1d898",
+    "rawTree": "237c667ff0083ba6600e8566463dceef9eaff378",
+    "assetsTree": "90282bf41329fa5fffe0a33a8bfd3b7ba58dd8a0",
+    "lockfile": "3190d8d76d1a1e62ffc96a65f70d523b07923be3",
+    "pipeline": [
+      {
+        "file": "scripts/buildDataset.js",
+        "blob": "9248b2785d5b2c0d4acd9164ac27aa0af5d7b633"
+      },
+      {
+        "file": "scripts/applyConflictAutofix.js",
+        "blob": "25794537d876f8afc38e6c43ca5b35a99947f279"
+      },
+      {
+        "file": "scripts/applyVisibleDataCorrections.js",
+        "blob": "194b376467722fe7610355b9e0b02599b1b84ea3"
+      },
+      {
+        "file": "scripts/compactStartupIndex.js",
+        "blob": "c08ad2fd44ac2f20093a99025f02db81ca97c859"
+      },
+      {
+        "file": "scripts/buildDataIndexes.js",
+        "blob": "965b68f8ee98d5e1d0bad698c0b31e6f6128cbff"
+      }
+    ],
+    "libraries": "fce58d1d5f0a97a45c0a67fe104ab5f91b4df791",
+    "comparator": "0abd23c33f8b0a89aa49026c2eb31d476a4c079b",
+    "runner": "553225a2c5db989befa4c6409f6103b428d0bb28",
+    "node": "v22.21.0"
+  },
+  "referenceOutputHash": "6921deadfa91cc432f3fe8610ff9fa80c5632a51d285cde13709ac63fa52af66",
+  "priorReference": {
+    "revision": "f8f67d77",
+    "version": 1,
+    "counts": {
+      "before": {
+        "files": 22,
+        "fields": 1478
+      },
+      "after": {
+        "files": 22,
+        "fields": 1470
+      }
+    },
+    "byLayer": {
+      "agregado": 1202,
+      "detalle": 68,
+      "otros": 163,
+      "perfil": 22,
+      "índice": 15
+    }
+  },
   "filesCompared": 1760,
   "counts": {
     "before": {
       "files": 22,
-      "fields": 1478
+      "fields": 1470
     },
     "after": {
       "files": 22,
-      "fields": 1470
+      "fields": 1458
     }
   },
-  "scope": "JSON bajo data/ sin raw/. Los replays se ejecutan desde el tag con los dos árboles completos y únicamente la regla de normalización modificada.",
-  "rationale": "Las diferencias restantes son deuda explícita y requieren revisión por fuente. La referencia detecta huellas nuevas sin resolver las existentes. Solo se separa generatedAt válido en country_weights.json.",
+  "scope": "JSON bajo data/ sin raw/. Se conserva el conjunto comparable de 7.6A. Cada ejecución reconstruye una copia de data y assets extraída del commit.",
+  "rationale": "Se conciliaron avisos sintéticos de cierre de Joybar, Khaz Oruzgan y Junon–Fox. Las divergencias restantes quedan pendientes y únicamente se separa el timestamp válido de country_weights.json.",
   "byLayer": {
-    "agregado": 1202,
+    "agregado": 1190,
     "detalle": 68,
     "otros": 163,
     "perfil": 22,
     "índice": 15
-  },
-  "byCategory": {
-    "build-timestamp": 1,
-    "content": 1377,
-    "curation": 80,
-    "source": 12
-  },
-  "byFile": {
-    "conflicts_index.json": 15,
-    "countries/AFG.json": 1,
-    "countries/AUS.json": 1,
-    "countries/CAN.json": 3,
-    "countries/COL.json": 2,
-    "countries/DNK.json": 1,
-    "countries/KOR.json": 5,
-    "countries/MEX.json": 1,
-    "countries/NLD.json": 1,
-    "countries/NZL.json": 1,
-    "countries/PRK.json": 3,
-    "countries/THA.json": 3,
-    "countries/conflicts/AUS.json": 3,
-    "countries/conflicts/CAN.json": 4,
-    "countries/conflicts/DNK.json": 1,
-    "countries/conflicts/FRA.json": 3,
-    "countries/conflicts/GBR.json": 20,
-    "countries/conflicts/POL.json": 1,
-    "countries/conflicts/SWE.json": 3,
-    "countries/conflicts/USA.json": 33,
-    "countries_full.json": 1202,
-    "country_weights.json": 163
   },
   "knownDifferences": [
     "003ec1d79db94e975d4d2dc35751b032a6fee3bbfd7f06235a2c0e174e8c7e3c",
     "0049386510b9450c1cba53854bcbea412178d0b25cbba45d28b4a4215b8affc3",
     "00bdebd1c5e2a8e4b5bfd8e6d6c6601de3f907a63aeade6f7e191e81500fabe0",
     "00cba0223e4e38cf2701a9ed0c7d42fef97d6ba22fa601966b5c1c914c620087",
-    "00cf537914fc317b86d8ed98f5a50b680c8116c387d436d61113c491438a9ae5",
     "00d87d9964a99615a79345fe415265ebcbc04d3795baa1b62f074302fcf8230b",
     "010e77c6d4b397e2b0f8ab43da5a42f0321e9b4642f9dfa40c9d66d96f72bdea",
     "011b9e4f45c456f53e65b472cbb2366087ea45e34d16c3bb4e2f5b53a5096c19",
@@ -264,7 +282,6 @@
     "2641d4556d7de61a3d2c4f323e890538335549a221c9439b56908358d03e3c8e",
     "264524fb2d61eeaf3842996d7c9f397be266186d3f75359bc42885e7d566f6ee",
     "267908aa840489c5e5ee8366413736ba5d1898131557b6710c4b9086c359d7bb",
-    "26afa307fb0c843353046ebf57edcd383c201fe1a0bfc6c5091f401fc7412257",
     "26e7996f96ba4706f8e95203dd55f1fc87c209a5844a24d1a3a763a42195e65a",
     "26f6bdd45c2290d57f15899f3b5abbdd5bbb8e930fe221334ad93868525fd947",
     "2701d713f4302f6146b4e017a59dc1bf6e2729d32dca18c7b7f6e86b88799a6c",
@@ -461,7 +478,6 @@
     "480a8092700a76a9a99a70b2dcfc183cebfbb7d2b8e1c3bd931ea1365125ecff",
     "480f25a67f9442fde186cd59887dea98b93b56a1ebbe3bdc26fa03ebc6066154",
     "486bdad9d31e9f6706461b529466bdf7660716a9d46e6087ac239a5f9cf8f2a3",
-    "48ab4357024d2bf3ee74cb7969a502db0207f0694110f87f311e4acb19de4beb",
     "48b130aadfd24be6b77083ebd158279f539929f8ed99e1a2de762e7ae91be8ed",
     "48b4643f2d8d6fba310a97f4997e85219747708eec5a05648200676cff08997b",
     "48d40425f00131928261237eeb60842028744f9713121220b667e64a0a675fa2",
@@ -693,7 +709,6 @@
     "6a03ed0c3a7be42461621e6763c5b2150c6f6bf2bb207defb4b6264bb684f592",
     "6a0be5385d4ce0e356f4135bf9099774944a86e4fb023c044516bfcde3acec99",
     "6a6161b1f2fcb3bde21b49761608f893e2b8ec7933b09dafd12f9b63793d39d1",
-    "6a87f345beadf67b4608803a5bd5338a31629e8b01a629f79fc9765ccf081025",
     "6a88f6c5d978467720fc50a86ab6292fdb96d807566a4c325c8bb680fb5a5944",
     "6ab00d9d64216dda04b638c61691b1116a5c603943c0a89fcd1bf74021c0fe44",
     "6ae853f9478a5292789f315889462196c87d8dfbaacb65898d1eaec94068dd3e",
@@ -748,7 +763,6 @@
     "73593e5834fe83902988b919476630f49e5660274a5d0716b2d190d79e2f0565",
     "7391bdec9a80dec4cee716b55397dab2cc286dce07e8b10453ff7d557349b857",
     "739665e420c67c0e67a9e964fe17653dbb82588d0e7a49f5c908cdb1008dd90b",
-    "73b738cb81fd93b25581f204e0b2716b537b2cc8276d7cfa3d3a28b4ef0c7d28",
     "73b802455e205273421541a6442ca8a22a2fc4267035a6170bab99fd96f89fa7",
     "73c9fff81c91c2ffed0cd6f0241556b51ad9784f9c6cda4738bf176add647372",
     "740163dafd284a86c32c03a7cb38801f805ff550967369b2cc61e5b4ac3307c7",
@@ -916,7 +930,6 @@
     "9124ece1e42ae5e707e3b9748b82f33fe5ce2cd14ec39da6a14c55ff35a90f14",
     "912b86e5ac0a7891971a21589bdb86185dcaa8178d2b4435606c1d425e1075c7",
     "913cf74c8c92096fd11ef64b947a067ed5784db43a3b78e35c9e0f6ff59cc5c7",
-    "914b1944c9e72959836501f03f8be1b1cf07879438b717a0748c3545c2f63af5",
     "9151f7f273ad5ccf0c7de6a4bd05ff991a65889fc7a5626a67d04a5691d23f2d",
     "9175dfe472964a7f8a624e38f2e7106ab5aa9b5658ae31f228fe6985b4399a5d",
     "91b87e16052d5c48a49312daa0c3c9c968538a76085d05e0b0d831ffd3007708",
@@ -970,7 +983,6 @@
     "9afa87dcb6d342949312541f482f6b3d8804dfeaf1819ed9022ce50a400711a8",
     "9b11e6735430f126b24f639a6fb673eb62a29c90f8afa14f115d337fc37962b3",
     "9b66a37485525c03b765d960ff6a3191882bcea5cfb8242d8ef96bf3f68eec64",
-    "9b94eb6c55ba4bff4578c682aa96b7bd6c02c882b89ca75e930d5670d8426d5d",
     "9baff56239a61e87cc70dd1169b480ee3ee1da704b5fb8041875719f50be4368",
     "9bb52ba1dd6e213ad66eb7bf2f54713358a59b044b47973a0feb40ad11898f21",
     "9bc4334357da66529217e8bc55960ec76e2cca700104059ec7ffee682a37d8c7",
@@ -1159,7 +1171,6 @@
     "c0abc6dfbfeeab980f6361c6d3eaba126bf7f28c22c9f08f62c100a42782bf24",
     "c0df8269c93dd2db25a062c50ed79489eded6cb343250f8aba6b8ebe27f02f54",
     "c0f99232c3509aae3311a7cae05df3b8a630e67d1952aacb9f37cf923906d0a2",
-    "c13aa8edc8eced137bb2026a6bbb6c5fd4ade0eafdf417f1fed58cade3ddfa6e",
     "c147fb2ef3bce613b712736e6d551b6f6c061bc2238c3c2451f1dfbeb768370c",
     "c1563d0e982514b453acb34acc7cca16207afc2d25a4085f9d0ff6d8dbcd3425",
     "c18346c29459fc547ad49841e741073091b9d4cedd20193af20fa9367cf9777b",
@@ -1197,7 +1208,6 @@
     "c735faeb8c857905198bf8d6a48427edef2d6bd223179c09ff8008129679c210",
     "c745977b3c0310f69c1747f1aebd1f0f2a585d8b061d34a53ed60010f48b78bf",
     "c75092e2ecaabfb936c3731d2dcc00ea4ccc59633bafa1f05eaf6efc291f3ef6",
-    "c77ee53b2eac815ab3225e4f348f48c4667e422457f46cfb7511b9e025f9a925",
     "c7c965709179f137a8e5843bb9d44749cda4e771d034f6d0e8c4b296f475c619",
     "c849d434ff50a3320998ec99827c75398181f330f332f66088213b706c83ffcc",
     "c8668dd31ae5d2a7d91318f64a3631d4a2358a2da0854c746bee0e2ac3028514",
@@ -1275,7 +1285,6 @@
     "d377424a332540a0b79633392d1c183c7f53aa2f227c638a06c8ff85bfc02de7",
     "d3a72363ac4a1c5b744a901ec3659b8f21659826582b55f4eae54d2b961e42c1",
     "d3aed1e373d76143a228e91771fe39984c036a9157e00ea2c7c3673b884e1bb0",
-    "d3b60771f8e6c7fcf8ed5e0c1dccd065f3b35599fdc025a0f5f0e7b2c545d924",
     "d3d5ea119986d25637108c6c43b2f786d70b2b17f8b48b612830d72643a984d6",
     "d3e0d89e3f6dcab96b5a37cb6899eb84678135f29336914fd43ea26a83eb6b76",
     "d3e8c68c421e7f827023b6a482db955d47d218a0d1e7b57c9fc49fa199d99992",
@@ -1412,7 +1421,6 @@
     "eb2d5adb4cd51f7fbbd06fa2101be59d68023dd66c4ad9474ae953c272347dfe",
     "eb37638b78109551611eac432a51618c188e0aa91b9a6fe4e2bd25c8f0e7cc16",
     "eb43961bbb5da0456cdb75eb908876051ceb026d704dea8333982bd74096fee3",
-    "eb6a97246bc6da0bbf164bca9498e83838c886756eda86a3955053d7871d6f32",
     "eb8956f0def0877abc3fe1683e26c7a7c2cb4f74767f97ba66dba5a30c14c1c6",
     "ebba640a63418737cd7cd3110cc8c61536955591d6fcf36495721a45affd5ebb",
     "ec0bb75448c1930e6aac4407b58218fbbbadf2ea65c189427cffd3d1057050d8",
@@ -1478,7 +1486,6 @@
     "f735810d4f12779f57fa308f28e2544382dce2abc5f66e65b5f8bfd271c12018",
     "f763ed9478acd48d99d31efc2782a56711a69a404e9c6480b24321676308ab94",
     "f79db20ee7a4e50e3277769d6f7a5f744d931dd66d88ddee2224358af84d5938",
-    "f7a47a0d44d916d8f35769b21d6715c5299db15e7a1a798224ea4caf197833cf",
     "f7be8ead1c86b22a754a6ed004c1b1fa647b08045adfb448d9ec28e04f1a51db",
     "f80281f818ea6a15534c40e605dc19667f62a54225912940a9d69d255991d1cc",
     "f80e86848d144c94f882a3184cc22473b7aa5e87980426576cab60afe8be3f95",
