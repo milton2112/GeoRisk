@@ -102,28 +102,67 @@ try {
         assert.ok(geometryBytes>0);
         assert.ok(observation.fixed.frames>0&&observation.moving.frames>0);
         assert.deepEqual(observation.pixels,observation.afterPixels);
+        if (trial===0) {
+          const screenshot = await page.evaluate(async variant => {
+            const scene = viewer.scene;
+            const scale = variant === 'resolution' ? 0.38 : 0.6;
+            viewer.resolutionScale = scale;
+            viewer.forceResize();
+            const remove = scene.preUpdate.addEventListener(() => {
+              if (viewer.resolutionScale !== scale) {
+                viewer.resolutionScale = scale;
+                viewer.forceResize();
+              }
+            });
+            window.releaseScreenshotScale = remove;
+            viewer.camera.setView({ destination: Cesium.Cartesian3.fromDegrees(-60,-30,11000000) });
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            isCameraNavigating = false;
+            renderMapLabels();
+            await new Promise(resolve => {
+              const done = scene.postRender.addEventListener(() => { done(); resolve(); });
+              scene.requestRender();
+            });
+            return { pixels:[scene.canvas.width,scene.canvas.height], labelsVisible:labelEntities.filter(label=>label.show).length,
+              camera:Cesium.Cartesian3.clone(viewer.camera.positionWC) };
+          }, factor);
+          assert.deepEqual(screenshot.pixels, observation.pixels);
+          observation.screenshot = screenshot;
+          await page.screenshot({path:`reports/map-experiments-${factor}.png`});
+          await page.evaluate(() => { window.releaseScreenshotScale(); delete window.releaseScreenshotScale; });
+        }
         if (factor==='control'&&trial===0) {
           const layout=await page.evaluate(async()=>{
             const canvas=viewer.scene.canvas;
             const dimensions=()=>[canvas.width,canvas.height];
             const settled=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-            const before=dimensions(), events=[];
+            const events=[];
             const observe=new ResizeObserver(()=>events.push(dimensions()));
             observe.observe(canvas);
-            openCountryByCode('ARG');
             await settled();
-            const opened=dimensions();
-            closeCountryModal();
-            await settled();
-            observe.disconnect();
-            return {before,opened,closed:dimensions(),observerEvents:events};
+            const before=dimensions(), measures=[];
+            const layoutStep=async (name, action) => {
+              const eventStart=events.length;
+              const started=performance.now();
+              let frames=0;
+              const stop=viewer.scene.postRender.addEventListener(()=>frames++);
+              try { await action(); await settled(); }
+              finally { stop(); }
+              measures.push({name,pixels:dimensions(),observer:events.slice(eventStart),frames,elapsedMs:performance.now()-started});
+            };
+            try {
+              await layoutStep('country-open',()=>openCountryByCode('ARG'));
+              await layoutStep('country-close',()=>closeCountryModal());
+              await layoutStep('tools-open',()=>document.querySelector('#map-toolbar > summary').click());
+              await layoutStep('tools-close',()=>document.querySelector('#map-toolbar > summary').click());
+              return {before,measures};
+            } finally { observe.disconnect(); }
           });
           report.resize=layout;
         }
         const sample={trial,factor,geometryBytes,heap,...observation};
         report.samples.push(sample);
         console.log(JSON.stringify(sample));
-        if (trial===0) await page.screenshot({path:`reports/map-experiments-${factor}.png`});
       } finally { await context.close(); }
     }
   }
