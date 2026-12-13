@@ -50,15 +50,15 @@ jobs:
       - name: Build public site
         run: npm run build:prod
       - name: Bounded diagnostic
-        run: node scripts/runMapDiagnostic.js
+        run: timeout 300s node scripts/map-experiments.mjs
       - name: Upload diagnostic only
         if: always() && steps.security-scan.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: geo-risk-map-diagnostic-${{ github.run_attempt }}
+          name: geo-risk-map-experiments-${{ github.run_attempt }}
           path: |
-            reports/startup-profile.json
-            reports/map-diagnostic-cpu.json
+            reports/map-experiments.json
+            reports/map-experiments-*.png
             reports/map-diagnostic-trace.json
           if-no-files-found: error
           retention-days: 7
