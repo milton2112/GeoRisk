@@ -4,13 +4,15 @@
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 2.0.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 1.9.0 se conservan en el mismo navegador, perfil y dirección del sitio.
+Esta guía cubre GeoRisk 2.0.1. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.0.0 se conservan en el mismo navegador, perfil y dirección del sitio.
 
 ### Navegación del bloque 7A
 
 **Atlas** e **Investigación** están en la barra superior. **Herramientas** abre la enciclopedia, el comparador, el comercio, las relaciones, el observatorio, los rankings, el quiz y las noticias. Buscá un país para consultar su ficha y, desde allí, sus indicadores y fuentes. Si ya seleccionaste un país, **Relaciones** abre su sección correspondiente. **GeoRisk** vuelve al mapa y conserva esa selección durante la sesión.
 
 En móvil, la franja inferior conserva los accesos a rankings, capas y ficha. Con teclado, Tab recorre la barra, Enter abre Herramientas y Escape vuelve a su control. Para consultar datos sin iniciar Cesium, elegí **Herramientas → Iniciar sin mapa**. Si el mapa falla durante el arranque, podés continuar con las herramientas de consulta o recargar para reintentar. Sin conexión, los datos externos y las fichas o series que todavía no estén en caché pueden faltar.
+
+Cuando aparezca **Actualización lista**, elegí **Actualizar** para aplicar el nuevo caché. Después de preparar el caché, podés volver a abrir la consulta sin mapa. Para usar fichas, series e informes offline, abrilos primero con conexión y dejá que se carguen los datos que necesitás. Con ahorro de datos, los módulos de consulta pueden requerir una visita previa controlada por el service worker.
 
 Incluye:
 

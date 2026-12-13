@@ -1,668 +1,668 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval' https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Workers/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/; img-src 'self' data: blob: https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Assets/ https://services.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/ https://services.arcgisonline.com https://tile.openstreetmap.org https://api.gdeltproject.org; worker-src 'self' blob: https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Workers/; frame-src 'self'; font-src 'self' data:; manifest-src 'self'">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>GeoRisk</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval' https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Workers/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/; img-src 'self' data: blob: https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Assets/ https://services.arcgisonline.com https://tile.openstreetmap.org; connect-src 'self' https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/ https://services.arcgisonline.com https://tile.openstreetmap.org https://api.gdeltproject.org; worker-src 'self' blob: https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Workers/; frame-src 'self'; font-src 'self' data:; manifest-src 'self'">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>GeoRisk</title>
+	<link rel="icon" href="favicon.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="style.css?v=2026-12-11-release-1">
+	<link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.127/Build/Cesium/Widgets/widgets.css">
+	<link rel="stylesheet" href="style.css?v=2026-12-13-release-1">
 </head>
 <body class="globe-loading">
 
 <div id="map"></div>
 <div id="fatal-error-banner" role="alert" hidden></div>
 <aside id="offline-update-notice" role="status" aria-live="polite" hidden>
-  <strong id="offline-update-title">Actualizacion lista</strong>
-  <div class="offline-update-actions">
-    <button id="offline-update-apply" type="button" title="Recargar para aplicar la actualizacion">Actualizar</button>
-    <button id="offline-update-dismiss" type="button">Mas tarde</button>
-  </div>
+	<strong id="offline-update-title">Actualizacion lista</strong>
+	<div class="offline-update-actions">
+		<button id="offline-update-apply" type="button" title="Recargar para aplicar la actualizacion">Actualizar</button>
+		<button id="offline-update-dismiss" type="button">Mas tarde</button>
+	</div>
 </aside>
 <div id="startup-status" role="status" aria-live="polite">
-  <strong id="startup-status-title">Preparando GeoRisk</strong>
-  <span id="startup-status-text">Cargando mapa liviano y controles basicos.</span>
-  <div class="startup-progress" aria-hidden="true"><span></span></div>
+	<strong id="startup-status-title">Preparando GeoRisk</strong>
+	<span id="startup-status-text">Cargando mapa liviano y controles basicos.</span>
+	<div class="startup-progress" aria-hidden="true"><span></span></div>
 </div>
 
 <div id="top-controls">
-  <nav id="workspace-nav" aria-label="Navegación principal">
-    <button id="workspace-map" class="workspace-brand" type="button" aria-label="GeoRisk, mapa" aria-current="page">GeoRisk</button>
-    <button id="open-history-atlas-button" type="button">Atlas</button>
-    <button id="open-research-button" type="button">Investigación</button>
-    <details id="workspace-tools">
-      <summary id="workspace-tools-label"><span id="workspace-tools-text">Herramientas</span></summary>
-      <div class="workspace-tools-grid">
-        <button type="button" data-workspace="profile">Enciclopedia</button>
-        <button type="button" data-workspace="compare">Comparador</button>
-        <button type="button" data-workspace="trade">Comercio</button>
-        <button type="button" data-workspace="relations">Relaciones</button>
-        <button id="open-risk-radar-button" type="button">Observatorio geopolítico</button>
-        <button type="button" data-workspace="rankings">Rankings</button>
-        <button type="button" data-workspace="quiz">Quiz</button>
-        <button type="button" data-workspace="news">Noticias</button>
-        <a id="workspace-data-link" href="?view=data">Iniciar sin mapa</a>
-        <button id="workspace-share" type="button">Compartir contexto</button>
-        <label><span id="workspace-appearance-label">Apariencia</span><select id="workspace-appearance"><option value="dark">Oscura</option><option value="light">Clara</option><option value="system">Del sistema</option></select></label>
-      </div>
-    </details>
-    <span id="workspace-connection" role="status" hidden></span>
-  </nav>
-  <div id="search-bar" role="search" aria-label="Búsqueda global">
-    <input id="map-search-input" type="text" aria-label="Buscar país, conflicto, región u organización" placeholder="Buscar pa&iacute;s, conflicto, regi&oacute;n u organizaci&oacute;n" autocomplete="off">
-    <button id="map-search-button" type="button">Buscar</button>
-    <button id="save-search-button" type="button" title="Guardar busqueda">&#9733;</button>
-    <div id="search-suggestions" hidden></div>
-    <div id="search-query-chips" aria-live="polite" hidden></div>
-    <p id="workspace-hint" role="status" hidden></p>
-    <div id="search-memory" hidden>
-      <div class="search-memory-block">
-        <strong id="search-history-title">Recientes</strong>
-        <div id="search-history-list" class="search-chip-list"></div>
-      </div>
-      <div class="search-memory-block">
-        <strong id="saved-search-title">Guardadas</strong>
-        <div id="saved-search-list" class="search-chip-list"></div>
-      </div>
-    </div>
-  </div>
+	<nav id="workspace-nav" aria-label="Navegación principal">
+		<button id="workspace-map" class="workspace-brand" type="button" aria-label="GeoRisk, mapa" aria-current="page">GeoRisk</button>
+		<button id="open-history-atlas-button" type="button">Atlas</button>
+		<button id="open-research-button" type="button">Investigación</button>
+		<details id="workspace-tools">
+			<summary id="workspace-tools-label"><span id="workspace-tools-text">Herramientas</span></summary>
+			<div class="workspace-tools-grid">
+				<button type="button" data-workspace="profile">Enciclopedia</button>
+				<button type="button" data-workspace="compare">Comparador</button>
+				<button type="button" data-workspace="trade">Comercio</button>
+				<button type="button" data-workspace="relations">Relaciones</button>
+				<button id="open-risk-radar-button" type="button">Observatorio geopolítico</button>
+				<button type="button" data-workspace="rankings">Rankings</button>
+				<button type="button" data-workspace="quiz">Quiz</button>
+				<button type="button" data-workspace="news">Noticias</button>
+				<a id="workspace-data-link" href="?view=data">Iniciar sin mapa</a>
+				<button id="workspace-share" type="button">Compartir contexto</button>
+				<label><span id="workspace-appearance-label">Apariencia</span><select id="workspace-appearance"><option value="dark">Oscura</option><option value="light">Clara</option><option value="system">Del sistema</option></select></label>
+			</div>
+		</details>
+		<span id="workspace-connection" role="status" hidden></span>
+	</nav>
+	<div id="search-bar" role="search" aria-label="Búsqueda global">
+		<input id="map-search-input" type="text" aria-label="Buscar país, conflicto, región u organización" placeholder="Buscar país, conflicto, región u organización" autocomplete="off">
+		<button id="map-search-button" type="button">Buscar</button>
+		<button id="save-search-button" type="button" title="Guardar busqueda">&#9733;</button>
+		<div id="search-suggestions" hidden></div>
+		<div id="search-query-chips" aria-live="polite" hidden></div>
+		<p id="workspace-hint" role="status" hidden></p>
+		<div id="search-memory" hidden>
+			<div class="search-memory-block">
+				<strong id="search-history-title">Recientes</strong>
+				<div id="search-history-list" class="search-chip-list"></div>
+			</div>
+			<div class="search-memory-block">
+				<strong id="saved-search-title">Guardadas</strong>
+				<div id="saved-search-list" class="search-chip-list"></div>
+			</div>
+		</div>
+	</div>
 
-  <details id="map-toolbar">
-    <summary>
-      <span id="layers-summary-title">Capas tematicas</span>
-      <small id="layers-summary-active">Vista politica</small>
-    </summary>
-    <div class="toolbar-content">
-      <div class="toolbar-lead">
-        <strong id="layers-panel-title">Mapa tematico</strong>
-        <span id="layers-panel-hint">Eleg&iacute; el dato que colorea el mapa. Los proxies aparecen marcados.</span>
-      </div>
-      <div class="toolbar-row">
-        <label for="theme-select">Capa</label>
-        <select id="theme-select">
-          <option value="default">Vista politica</option>
-          <option value="continent">Continentes</option>
-          <option value="religion">Religion mayoritaria</option>
-          <option value="politics">Sistema politico</option>
-          <option value="population">Poblacion</option>
-          <option value="density">Densidad de poblacion</option>
-          <option value="urbanization">Urbanizacion (est.)</option>
-          <option value="lifeExpectancy">Esperanza de vida (est.)</option>
-          <option value="populationGrowth">Crecimiento demografico</option>
-          <option value="gdp">PBI</option>
-          <option value="gdpPerCapita">PBI per capita</option>
-          <option value="gdpPpp">PBI PPC (est.)</option>
-          <option value="inflation">Inflacion</option>
-          <option value="inflationHistory">Inflacion historica (proxy)</option>
-          <option value="unemployment">Desempleo (est.)</option>
-          <option value="debt">Deuda (est.)</option>
-          <option value="militaryActive">Personal militar activo</option>
-          <option value="militarySpending">Gasto militar (est.)</option>
-          <option value="formationYear">Año de formacion</option>
-          <option value="religionBranch">Rama religiosa dominante</option>
-          <option value="exMetropole">Ex metropoli</option>
-          <option value="bloc">Bloques y alianzas</option>
-          <option value="conflicts">Conflictos</option>
-          <option value="organizations">Organizaciones</option>
-          <option value="rivals">Rivales</option>
-          <option value="religionDiversity">Diversidad religiosa</option>
-          <option value="historyType">Tipo historico</option>
-          <option value="exportBreadth">Diversidad exportadora</option>
-          <option value="exportVolume">Volumen exportador (est.)</option>
-          <option value="industryBreadth">Diversidad industrial</option>
-          <option value="capitalShare">Peso demografico de la capital</option>
-          <option value="naturalResources">Recursos naturales</option>
-          <option value="geopoliticalIndex">&Iacute;ndice geopol&iacute;tico</option>
-          <option value="riskRadar">Radar de riesgo multiparam&eacute;trico</option>
-          <option value="riskMilitary">Riesgo militar</option>
-          <option value="riskEconomic">Riesgo econ&oacute;mico</option>
-          <option value="riskDiplomatic">Riesgo diplom&aacute;tico</option>
-          <option value="riskTerritorial">Riesgo territorial</option>
-          <option value="qualityScore">Calidad del dataset</option>
-          <option value="languageDiversity">Diversidad ling&uuml;&iacute;stica</option>
-          <option value="diplomaticReach">Alcance diplom&aacute;tico</option>
-        </select>
-      </div>
-      <div id="layers-active-context" class="toolbar-state-card" aria-live="polite">
-        <strong id="layers-active-label">Vista politica</strong>
-        <span id="layers-active-note">Base</span>
-      </div>
-      <details id="map-layer-information" hidden>
-        <summary id="map-legend-label">Leyenda y cobertura</summary>
-        <div id="theme-legend" hidden></div>
-        <div id="theme-summary" hidden></div>
-      </details>
-      <div class="toolbar-row">
-        <label for="theme-filter-input">Buscar</label>
-        <input id="theme-filter-input" type="search" placeholder="Filtrar capas">
-      </div>
-      <div id="theme-quick-grid" aria-label="Capas tematicas rapidas"></div>
-      <div class="toolbar-row">
-        <label for="language-select">Idioma</label>
-        <select id="language-select">
-          <option value="es">Español</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-      <div class="toolbar-row">
-        <label for="quality-preset-select">Render</label>
-        <select id="quality-preset-select">
-          <option value="auto">Autom&aacute;tico</option>
-          <option value="high">Alta calidad</option>
-          <option value="balanced">Balanceado</option>
-          <option value="performance">Rendimiento</option>
-        </select>
-      </div>
-      <div class="toolbar-row">
-        <label for="label-mode-select">Etiquetas</label>
-        <select id="label-mode-select">
-          <option value="none">Sin etiquetas</option>
-          <option value="countries">Paises</option>
-          <option value="full">Paises y mundo</option>
-        </select>
-      </div>
-      <div class="toolbar-row toolbar-row-stack">
-        <strong id="map-camera-label">Vista del mapa</strong>
-        <div class="filter-grid saved-view-grid toolbar-quick-actions">
-          <button id="map-zoom-in" type="button">Acercar</button>
-          <button id="map-zoom-out" type="button">Alejar</button>
-          <button id="map-orient-north" type="button">Orientar al norte</button>
-          <button id="world-view-button" type="button">Volver al mundo</button>
-          <button id="auto-rotate-button" type="button">Rotacion automatica</button>
-        </div>
-      </div>
-      <div class="toolbar-row toolbar-row-stack">
-        <label for="filter-continent-select">Filtros</label>
-        <div class="filter-grid">
-          <select id="filter-continent-select">
-            <option value="">Continente</option>
-            <option value="America">America</option>
-            <option value="Europe">Europa</option>
-            <option value="Asia">Asia</option>
-            <option value="Africa">Africa</option>
-            <option value="Oceania">Oceania</option>
-            <option value="Antarctica">Antartida</option>
-          </select>
-          <select id="filter-religion-select">
-            <option value="">Religion mayoritaria</option>
-          </select>
-          <select id="filter-system-select">
-            <option value="">Sistema politico</option>
-          </select>
-          <select id="filter-organization-select">
-            <option value="">Organizacion</option>
-          </select>
-          <select id="filter-history-type-select">
-            <option value="">Tipo historico</option>
-          </select>
-          <select id="filter-origin-select">
-            <option value="">Origen historico</option>
-          </select>
-          <select id="filter-rival-select">
-            <option value="">Rival</option>
-          </select>
-          <select id="filter-population-select">
-            <option value="">Poblacion minima</option>
-            <option value="1000000">1 millon</option>
-            <option value="10000000">10 millones</option>
-            <option value="20000000">20 millones</option>
-            <option value="50000000">50 millones</option>
-            <option value="100000000">100 millones</option>
-          </select>
-        </div>
-      </div>
-      <div class="toolbar-row">
-        <button id="apply-filters-button" type="button">Aplicar filtros</button>
-      </div>
-      <div class="toolbar-row">
-        <button id="save-filters-button" type="button">Guardar filtros</button>
-      </div>
-      <div class="toolbar-row">
-        <select id="saved-filters-select">
-          <option value="">Filtros guardados</option>
-        </select>
-      </div>
-      <div class="toolbar-row">
-        <button id="reset-view-button" type="button">Resetear vista</button>
-      </div>
-      <div class="toolbar-row">
-        <button id="presentation-mode-button" type="button">Modo presentacion</button>
-      </div>
-      <div class="toolbar-row toolbar-row-stack">
-        <label for="saved-views-select">Vistas guardadas</label>
-        <div class="filter-grid saved-view-grid">
-          <button id="save-view-button" type="button">Guardar vista</button>
-          <select id="saved-views-select">
-            <option value="">Vistas guardadas</option>
-          </select>
-          <button id="open-help-button" type="button">Guia</button>
-        </div>
-      </div>
-      <div class="toolbar-row toolbar-row-stack">
-        <label for="app-mode-select">Modo de producto</label>
-        <div class="filter-grid saved-view-grid">
-          <select id="app-mode-select">
-            <option value="default">Exploracion</option>
-            <option value="analysis">Analisis geopolitico</option>
-            <option value="encyclopedia">Enciclopedia</option>
-            <option value="presentation">Presentacion</option>
-          </select>
-          <button id="save-favorite-button" type="button">Guardar favorito</button>
-          <select id="favorite-views-select">
-            <option value="">Favoritos</option>
-          </select>
-        </div>
-      </div>
-      <div class="toolbar-row toolbar-row-stack">
-        <label>Proyecto</label>
-        <div class="filter-grid saved-view-grid">
-          <button id="open-intro-button" type="button">Portada</button>
-          <button id="open-health-button" type="button">Salud dataset</button>
-          <button id="open-conflict-audit-button" type="button">Calidad conflictos</button>
-          <button id="open-project-audit-button" type="button">Estado proyecto</button>
-          <button id="open-performance-button" type="button">Rendimiento</button>
-          <button id="open-changelog-button" type="button">Changelog</button>
-          <button id="open-docs-button" type="button">Documentaci&oacute;n</button>
-          <button id="clear-local-cache-button" type="button">Limpiar cache offline</button>
-        </div>
-      </div>
-      <p id="semantic-helper">Ejemplos: monarquias constitucionales de Asia con islam mayoritario; paises de la OTAN rivales de Rusia; republicas presidenciales de America.</p>
-      <p id="offline-status">Cache offline en preparacion.</p>
-      <p id="offline-cache-size">Cache offline: calculando tamano.</p>
-      <div id="app-status-panel">
-        <button class="status-chip" id="render-profile-chip" type="button">Perfil de render: balanceado</button>
-        <button class="status-chip" id="dataset-health-chip" type="button">Dataset: validado</button>
-      </div>
-    </div>
-  </details>
+	<details id="map-toolbar">
+		<summary>
+			<span id="layers-summary-title">Capas tematicas</span>
+			<small id="layers-summary-active">Vista politica</small>
+		</summary>
+		<div class="toolbar-content">
+			<div class="toolbar-lead">
+				<strong id="layers-panel-title">Mapa tematico</strong>
+				<span id="layers-panel-hint">Elegí el dato que colorea el mapa. Los proxies aparecen marcados.</span>
+			</div>
+			<div class="toolbar-row">
+				<label for="theme-select">Capa</label>
+				<select id="theme-select">
+					<option value="default">Vista politica</option>
+					<option value="continent">Continentes</option>
+					<option value="religion">Religion mayoritaria</option>
+					<option value="politics">Sistema politico</option>
+					<option value="population">Poblacion</option>
+					<option value="density">Densidad de poblacion</option>
+					<option value="urbanization">Urbanizacion (est.)</option>
+					<option value="lifeExpectancy">Esperanza de vida (est.)</option>
+					<option value="populationGrowth">Crecimiento demografico</option>
+					<option value="gdp">PBI</option>
+					<option value="gdpPerCapita">PBI per capita</option>
+					<option value="gdpPpp">PBI PPC (est.)</option>
+					<option value="inflation">Inflacion</option>
+					<option value="inflationHistory">Inflacion historica (proxy)</option>
+					<option value="unemployment">Desempleo (est.)</option>
+					<option value="debt">Deuda (est.)</option>
+					<option value="militaryActive">Personal militar activo</option>
+					<option value="militarySpending">Gasto militar (est.)</option>
+					<option value="formationYear">Año de formacion</option>
+					<option value="religionBranch">Rama religiosa dominante</option>
+					<option value="exMetropole">Ex metropoli</option>
+					<option value="bloc">Bloques y alianzas</option>
+					<option value="conflicts">Conflictos</option>
+					<option value="organizations">Organizaciones</option>
+					<option value="rivals">Rivales</option>
+					<option value="religionDiversity">Diversidad religiosa</option>
+					<option value="historyType">Tipo historico</option>
+					<option value="exportBreadth">Diversidad exportadora</option>
+					<option value="exportVolume">Volumen exportador (est.)</option>
+					<option value="industryBreadth">Diversidad industrial</option>
+					<option value="capitalShare">Peso demografico de la capital</option>
+					<option value="naturalResources">Recursos naturales</option>
+					<option value="geopoliticalIndex">Índice geopolítico</option>
+					<option value="riskRadar">Radar de riesgo multiparamétrico</option>
+					<option value="riskMilitary">Riesgo militar</option>
+					<option value="riskEconomic">Riesgo económico</option>
+					<option value="riskDiplomatic">Riesgo diplomático</option>
+					<option value="riskTerritorial">Riesgo territorial</option>
+					<option value="qualityScore">Calidad del dataset</option>
+					<option value="languageDiversity">Diversidad lingüística</option>
+					<option value="diplomaticReach">Alcance diplomático</option>
+				</select>
+			</div>
+			<div id="layers-active-context" class="toolbar-state-card" aria-live="polite">
+				<strong id="layers-active-label">Vista politica</strong>
+				<span id="layers-active-note">Base</span>
+			</div>
+			<details id="map-layer-information" hidden>
+				<summary id="map-legend-label">Leyenda y cobertura</summary>
+				<div id="theme-legend" hidden></div>
+				<div id="theme-summary" hidden></div>
+			</details>
+			<div class="toolbar-row">
+				<label for="theme-filter-input">Buscar</label>
+				<input id="theme-filter-input" type="search" placeholder="Filtrar capas">
+			</div>
+			<div id="theme-quick-grid" aria-label="Capas tematicas rapidas"></div>
+			<div class="toolbar-row">
+				<label for="language-select">Idioma</label>
+				<select id="language-select">
+					<option value="es">Español</option>
+					<option value="en">English</option>
+				</select>
+			</div>
+			<div class="toolbar-row">
+				<label for="quality-preset-select">Render</label>
+				<select id="quality-preset-select">
+					<option value="auto">Automático</option>
+					<option value="high">Alta calidad</option>
+					<option value="balanced">Balanceado</option>
+					<option value="performance">Rendimiento</option>
+				</select>
+			</div>
+			<div class="toolbar-row">
+				<label for="label-mode-select">Etiquetas</label>
+				<select id="label-mode-select">
+					<option value="none">Sin etiquetas</option>
+					<option value="countries">Paises</option>
+					<option value="full">Paises y mundo</option>
+				</select>
+			</div>
+			<div class="toolbar-row toolbar-row-stack">
+				<strong id="map-camera-label">Vista del mapa</strong>
+				<div class="filter-grid saved-view-grid toolbar-quick-actions">
+					<button id="map-zoom-in" type="button">Acercar</button>
+					<button id="map-zoom-out" type="button">Alejar</button>
+					<button id="map-orient-north" type="button">Orientar al norte</button>
+					<button id="world-view-button" type="button">Volver al mundo</button>
+					<button id="auto-rotate-button" type="button">Rotacion automatica</button>
+				</div>
+			</div>
+			<div class="toolbar-row toolbar-row-stack">
+				<label for="filter-continent-select">Filtros</label>
+				<div class="filter-grid">
+					<select id="filter-continent-select">
+						<option value="">Continente</option>
+						<option value="America">America</option>
+						<option value="Europe">Europa</option>
+						<option value="Asia">Asia</option>
+						<option value="Africa">Africa</option>
+						<option value="Oceania">Oceania</option>
+						<option value="Antarctica">Antartida</option>
+					</select>
+					<select id="filter-religion-select">
+						<option value="">Religion mayoritaria</option>
+					</select>
+					<select id="filter-system-select">
+						<option value="">Sistema politico</option>
+					</select>
+					<select id="filter-organization-select">
+						<option value="">Organizacion</option>
+					</select>
+					<select id="filter-history-type-select">
+						<option value="">Tipo historico</option>
+					</select>
+					<select id="filter-origin-select">
+						<option value="">Origen historico</option>
+					</select>
+					<select id="filter-rival-select">
+						<option value="">Rival</option>
+					</select>
+					<select id="filter-population-select">
+						<option value="">Poblacion minima</option>
+						<option value="1000000">1 millon</option>
+						<option value="10000000">10 millones</option>
+						<option value="20000000">20 millones</option>
+						<option value="50000000">50 millones</option>
+						<option value="100000000">100 millones</option>
+					</select>
+				</div>
+			</div>
+			<div class="toolbar-row">
+				<button id="apply-filters-button" type="button">Aplicar filtros</button>
+			</div>
+			<div class="toolbar-row">
+				<button id="save-filters-button" type="button">Guardar filtros</button>
+			</div>
+			<div class="toolbar-row">
+				<select id="saved-filters-select">
+					<option value="">Filtros guardados</option>
+				</select>
+			</div>
+			<div class="toolbar-row">
+				<button id="reset-view-button" type="button">Resetear vista</button>
+			</div>
+			<div class="toolbar-row">
+				<button id="presentation-mode-button" type="button">Modo presentacion</button>
+			</div>
+			<div class="toolbar-row toolbar-row-stack">
+				<label for="saved-views-select">Vistas guardadas</label>
+				<div class="filter-grid saved-view-grid">
+					<button id="save-view-button" type="button">Guardar vista</button>
+					<select id="saved-views-select">
+						<option value="">Vistas guardadas</option>
+					</select>
+					<button id="open-help-button" type="button">Guia</button>
+				</div>
+			</div>
+			<div class="toolbar-row toolbar-row-stack">
+				<label for="app-mode-select">Modo de producto</label>
+				<div class="filter-grid saved-view-grid">
+					<select id="app-mode-select">
+						<option value="default">Exploracion</option>
+						<option value="analysis">Analisis geopolitico</option>
+						<option value="encyclopedia">Enciclopedia</option>
+						<option value="presentation">Presentacion</option>
+					</select>
+					<button id="save-favorite-button" type="button">Guardar favorito</button>
+					<select id="favorite-views-select">
+						<option value="">Favoritos</option>
+					</select>
+				</div>
+			</div>
+			<div class="toolbar-row toolbar-row-stack">
+				<label>Proyecto</label>
+				<div class="filter-grid saved-view-grid">
+					<button id="open-intro-button" type="button">Portada</button>
+					<button id="open-health-button" type="button">Salud dataset</button>
+					<button id="open-conflict-audit-button" type="button">Calidad conflictos</button>
+					<button id="open-project-audit-button" type="button">Estado proyecto</button>
+					<button id="open-performance-button" type="button">Rendimiento</button>
+					<button id="open-changelog-button" type="button">Changelog</button>
+					<button id="open-docs-button" type="button">Documentación</button>
+					<button id="clear-local-cache-button" type="button">Limpiar cache offline</button>
+				</div>
+			</div>
+			<p id="semantic-helper">Ejemplos: monarquias constitucionales de Asia con islam mayoritario; paises de la OTAN rivales de Rusia; republicas presidenciales de America.</p>
+			<p id="offline-status">Cache offline en preparacion.</p>
+			<p id="offline-cache-size">Cache offline: calculando tamano.</p>
+			<div id="app-status-panel">
+				<button class="status-chip" id="render-profile-chip" type="button">Perfil de render: balanceado</button>
+				<button class="status-chip" id="dataset-health-chip" type="button">Dataset: validado</button>
+			</div>
+		</div>
+	</details>
 </div>
 
 <div id="mobile-panel-controls">
-  <button id="toggle-left-panel" type="button" aria-controls="left-panel" aria-expanded="false">Rankings</button>
-  <button id="toggle-tools-panel" type="button" aria-controls="map-toolbar" aria-expanded="false">Capas</button>
-  <button id="toggle-country-panel" type="button" aria-controls="country-modal" aria-expanded="false" aria-disabled="true" disabled>Ficha</button>
-  <button id="toggle-more-panel" type="button" aria-label="Abrir herramientas rapidas" aria-controls="mobile-more-menu" aria-expanded="false" aria-haspopup="true">Mas</button>
+	<button id="toggle-left-panel" type="button" aria-controls="left-panel" aria-expanded="false">Rankings</button>
+	<button id="toggle-tools-panel" type="button" aria-controls="map-toolbar" aria-expanded="false">Capas</button>
+	<button id="toggle-country-panel" type="button" aria-controls="country-modal" aria-expanded="false" aria-disabled="true" disabled>Ficha</button>
+	<button id="toggle-more-panel" type="button" aria-label="Abrir herramientas rapidas" aria-controls="mobile-more-menu" aria-expanded="false" aria-haspopup="true">Mas</button>
 </div>
 
 <div id="mobile-more-menu" role="toolbar" aria-label="Herramientas rapidas" hidden>
-  <button type="button" data-mobile-hub-target="compare-hub-panel"><span aria-hidden="true">&#8644;</span><span id="mobile-compare-label">Comparar</span></button>
-  <button type="button" data-mobile-hub-target="quiz-hub-panel"><span aria-hidden="true">?</span><span id="mobile-quiz-label">Quiz</span></button>
-  <button type="button" data-mobile-hub-target="news-hub-panel"><span aria-hidden="true">&#9638;</span><span id="mobile-news-label">Noticias</span></button>
+	<button type="button" data-mobile-hub-target="compare-hub-panel"><span aria-hidden="true">&#8644;</span><span id="mobile-compare-label">Comparar</span></button>
+	<button type="button" data-mobile-hub-target="quiz-hub-panel"><span aria-hidden="true">?</span><span id="mobile-quiz-label">Quiz</span></button>
+	<button type="button" data-mobile-hub-target="news-hub-panel"><span aria-hidden="true">&#9638;</span><span id="mobile-news-label">Noticias</span></button>
 </div>
 
 <div id="left-panel">
-  <details id="rankings-panel">
-    <summary id="rankings-summary">Rankings globales</summary>
-    <div class="left-panel-inner">
-      <div class="compare-toolbar">
-        <button type="button" class="panel-action-button" data-export-target="left-panel" data-export-format="png">Exportar imagen</button>
-        <button type="button" class="panel-action-button" data-export-target="left-panel" data-export-format="pdf">Exportar PDF</button>
-        <button type="button" class="panel-action-button" data-share-target="left-panel">Compartir</button>
-      </div>
-      <div class="ranking-filter-row">
-        <select id="rankings-continent-filter" aria-label="Filtrar rankings por continente">
-          <option value="">Todos los continentes</option>
-        </select>
-        <select id="rankings-population-filter" aria-label="Filtrar rankings por poblacion">
-          <option value="">Todas las poblaciones</option>
-          <option value="1000000">Mas de 1M</option>
-          <option value="10000000">Mas de 10M</option>
-          <option value="50000000">Mas de 50M</option>
-        </select>
-      </div>
-      <div id="ranking-active-summary" class="ranking-active-summary" aria-live="polite">
-        <span id="ranking-active-kicker">Seleccion actual</span>
-        <strong id="ranking-active-label">Sin seleccion activa</strong>
-      </div>
-      <details class="ranking-group" open>
-        <summary><span id="world-population-title">Poblacion mundial</span></summary>
-        <div class="ranking-group-content">
-          <p id="world-population-total"></p>
-        </div>
-      </details>
-      <details class="ranking-group" open>
-        <summary><span id="top-population-title">Top poblacion</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-population"></ul>
-        </div>
-      </details>
+	<details id="rankings-panel">
+		<summary id="rankings-summary">Rankings globales</summary>
+		<div class="left-panel-inner">
+			<div class="compare-toolbar">
+				<button type="button" class="panel-action-button" data-export-target="left-panel" data-export-format="png">Exportar imagen</button>
+				<button type="button" class="panel-action-button" data-export-target="left-panel" data-export-format="pdf">Exportar PDF</button>
+				<button type="button" class="panel-action-button" data-share-target="left-panel">Compartir</button>
+			</div>
+			<div class="ranking-filter-row">
+				<select id="rankings-continent-filter" aria-label="Filtrar rankings por continente">
+					<option value="">Todos los continentes</option>
+				</select>
+				<select id="rankings-population-filter" aria-label="Filtrar rankings por poblacion">
+					<option value="">Todas las poblaciones</option>
+					<option value="1000000">Mas de 1M</option>
+					<option value="10000000">Mas de 10M</option>
+					<option value="50000000">Mas de 50M</option>
+				</select>
+			</div>
+			<div id="ranking-active-summary" class="ranking-active-summary" aria-live="polite">
+				<span id="ranking-active-kicker">Seleccion actual</span>
+				<strong id="ranking-active-label">Sin seleccion activa</strong>
+			</div>
+			<details class="ranking-group" open>
+				<summary><span id="world-population-title">Poblacion mundial</span></summary>
+				<div class="ranking-group-content">
+					<p id="world-population-total"></p>
+				</div>
+			</details>
+			<details class="ranking-group" open>
+				<summary><span id="top-population-title">Top poblacion</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-population"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="continents-title">Continentes</span></summary>
-        <div class="ranking-group-content">
-          <ul id="continents"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="continents-title">Continentes</span></summary>
+				<div class="ranking-group-content">
+					<ul id="continents"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="religions-title">Religiones</span></summary>
-        <div class="ranking-group-content">
-          <ul id="religions"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="religions-title">Religiones</span></summary>
+				<div class="ranking-group-content">
+					<ul id="religions"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="gdp-title">Top PBI</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-gdp"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="gdp-title">Top PBI</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-gdp"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="inflation-title">Top inflacion</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-inflation"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="inflation-title">Top inflacion</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-inflation"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="systems-title">Sistemas politicos</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-systems"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="systems-title">Sistemas politicos</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-systems"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="gdp-per-capita-title">Top PBI per capita</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-gdp-per-capita"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="gdp-per-capita-title">Top PBI per capita</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-gdp-per-capita"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="organizations-top-title">Top organizaciones</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-organizations-count"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="organizations-top-title">Top organizaciones</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-organizations-count"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="conflicts-top-title">Top conflictos</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-conflicts-count"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="conflicts-top-title">Top conflictos</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-conflicts-count"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="military-top-title">Top personal militar</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-military-active"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="military-top-title">Top personal militar</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-military-active"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="diversity-top-title">Top diversidad religiosa</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-religion-diversity"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="diversity-top-title">Top diversidad religiosa</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-religion-diversity"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="organizations-reach-title">Organizaciones mas extendidas</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-organizations-reach"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="organizations-reach-title">Organizaciones mas extendidas</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-organizations-reach"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="rivalries-top-title">Rivalidades mas repetidas</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-rivalries"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="rivalries-top-title">Rivalidades mas repetidas</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-rivalries"></ul>
+				</div>
+			</details>
 
-      <details class="ranking-group">
-        <summary><span id="blocs-top-title">Bloques mas extendidos</span></summary>
-        <div class="ranking-group-content">
-          <ul id="top-blocs"></ul>
-        </div>
-      </details>
+			<details class="ranking-group">
+				<summary><span id="blocs-top-title">Bloques mas extendidos</span></summary>
+				<div class="ranking-group-content">
+					<ul id="top-blocs"></ul>
+				</div>
+			</details>
 
-      <h3 id="metropoles-top-title">Ex metrópolis</h3>
-      <ul id="top-metropoles"></ul>
+			<h3 id="metropoles-top-title">Ex metrópolis</h3>
+			<ul id="top-metropoles"></ul>
 
-      <h3 id="history-types-top-title">Tipos historicos</h3>
-      <ul id="top-history-types"></ul>
-    </div>
-  </details>
+			<h3 id="history-types-top-title">Tipos historicos</h3>
+			<ul id="top-history-types"></ul>
+		</div>
+	</details>
 </div>
 
 <button id="map-mode-toggle" type="button" title="Cambiar vista de mapa">2D</button>
 
 <div id="country-modal" hidden>
-  <div class="country-modal-backdrop" data-close-country-modal="true"></div>
-  <div class="country-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="country-panel-title" tabindex="-1">
-    <button id="country-modal-close" type="button" aria-label="Cerrar ficha">×</button>
-    <div id="country-panel">
-      <h2 id="country-panel-title">Selecciona un pais</h2>
-    </div>
-  </div>
+	<div class="country-modal-backdrop" data-close-country-modal="true"></div>
+	<div class="country-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="country-panel-title" tabindex="-1">
+		<button id="country-modal-close" type="button" aria-label="Cerrar ficha">×</button>
+		<div id="country-panel">
+			<h2 id="country-panel-title">Selecciona un pais</h2>
+		</div>
+	</div>
 </div>
 
 <details id="compare-hub-panel">
-  <summary title="Comparador" aria-label="Abrir comparador">
-    <span class="hub-summary-icon" aria-hidden="true">&#8644;</span>
-    <span class="hub-summary-label" id="compare-hub-label">Comparar</span>
-  </summary>
-  <div class="compare-hub-content">
-    <h3 id="compare-title">Comparador</h3>
-    <p id="compare-empty">Agrega hasta 5 paises desde la ficha o el buscador.</p>
-    <select id="compare-preset-select">
-      <option value="">Preset de comparacion</option>
-      <option value="south_america">Cono Sur / Sudamerica</option>
-      <option value="powers">Potencias globales</option>
-      <option value="conflicts">Focos de conflicto</option>
-      <option value="teachers">Modo docente base</option>
-    </select>
-    <input id="compare-country-search" type="text" placeholder="Filtrar paises para comparar">
-    <div class="compare-picker-row">
-      <select id="compare-country-select">
-        <option value="">Seleccionar pais</option>
-      </select>
-      <button id="compare-add-button" type="button">Agregar</button>
-    </div>
-    <div id="compare-chips"></div>
-    <div class="compare-toolbar compare-toolbar-secondary">
-      <button id="compare-benchmark-world" type="button" class="panel-action-button">Vs mundo</button>
-      <button id="compare-benchmark-continent" type="button" class="panel-action-button">Vs continente</button>
-    </div>
-    <div class="compare-toolbar">
-      <button id="open-compare-modal-button" type="button" class="panel-action-button">Ver comparacion</button>
-      <button id="clear-compare-button" type="button" class="panel-action-button">Limpiar</button>
-    </div>
-    <div id="compare-results" hidden></div>
-  </div>
+	<summary title="Comparador" aria-label="Abrir comparador">
+		<span class="hub-summary-icon" aria-hidden="true">&#8644;</span>
+		<span class="hub-summary-label" id="compare-hub-label">Comparar</span>
+	</summary>
+	<div class="compare-hub-content">
+		<h3 id="compare-title">Comparador</h3>
+		<p id="compare-empty">Agrega hasta 5 paises desde la ficha o el buscador.</p>
+		<select id="compare-preset-select">
+			<option value="">Preset de comparacion</option>
+			<option value="south_america">Cono Sur / Sudamerica</option>
+			<option value="powers">Potencias globales</option>
+			<option value="conflicts">Focos de conflicto</option>
+			<option value="teachers">Modo docente base</option>
+		</select>
+		<input id="compare-country-search" type="text" placeholder="Filtrar paises para comparar">
+		<div class="compare-picker-row">
+			<select id="compare-country-select">
+				<option value="">Seleccionar pais</option>
+			</select>
+			<button id="compare-add-button" type="button">Agregar</button>
+		</div>
+		<div id="compare-chips"></div>
+		<div class="compare-toolbar compare-toolbar-secondary">
+			<button id="compare-benchmark-world" type="button" class="panel-action-button">Vs mundo</button>
+			<button id="compare-benchmark-continent" type="button" class="panel-action-button">Vs continente</button>
+		</div>
+		<div class="compare-toolbar">
+			<button id="open-compare-modal-button" type="button" class="panel-action-button">Ver comparacion</button>
+			<button id="clear-compare-button" type="button" class="panel-action-button">Limpiar</button>
+		</div>
+		<div id="compare-results" hidden></div>
+	</div>
 </details>
 
 <details id="quiz-hub-panel">
-  <summary title="Quiz educativo" aria-label="Abrir quiz educativo">
-    <span class="hub-summary-icon" aria-hidden="true">?</span>
-    <span class="hub-summary-label" id="quiz-hub-label">Quiz</span>
-  </summary>
-  <div class="quiz-hub-content">
-    <h3 id="quiz-title">Modo educativo</h3>
-    <div id="quiz-panel">
-      <div class="quiz-toolbar">
-        <select id="quiz-category">
-          <option value="capital">Capitales</option>
-          <option value="map">Mapa</option>
-          <option value="religion">Religi&oacute;n mayoritaria</option>
-          <option value="continent">Continente</option>
-          <option value="system">Sistema pol&iacute;tico</option>
-          <option value="flag">Banderas</option>
-          <option value="history">Historia</option>
-          <option value="economy">Economia</option>
-          <option value="organization">Organizaciones</option>
-          <option value="rival">Rivales</option>
-          <option value="language">Idiomas</option>
-          <option value="bloc">Bloques</option>
-          <option value="conflict">Conflictos</option>
-        </select>
-        <select id="quiz-difficulty">
-          <option value="easy">F&aacute;cil</option>
-          <option value="medium">Media</option>
-          <option value="hard">Dif&iacute;cil</option>
-        </select>
-        <select id="quiz-mode">
-          <option value="classic">Clasico</option>
-          <option value="timed">Contra reloj</option>
-          <option value="practice">Practica</option>
-          <option value="exam">Examen</option>
-          <option value="teacher">Docente</option>
-        </select>
-        <button id="quiz-start-button" type="button">Iniciar quiz</button>
-      </div>
-      <div id="quiz-status"></div>
-      <div id="quiz-meta"></div>
-      <div id="quiz-question"></div>
-      <div id="quiz-feedback"></div>
-      <div id="quiz-options"></div>
-      <div class="quiz-toolbar">
-        <button id="quiz-next-button" type="button" hidden>Siguiente</button>
-        <button id="quiz-reset-button" type="button" hidden>Reiniciar</button>
-        <button id="quiz-export-button" type="button" hidden>Exportar resultado</button>
-      </div>
-    </div>
-  </div>
+	<summary title="Quiz educativo" aria-label="Abrir quiz educativo">
+		<span class="hub-summary-icon" aria-hidden="true">?</span>
+		<span class="hub-summary-label" id="quiz-hub-label">Quiz</span>
+	</summary>
+	<div class="quiz-hub-content">
+		<h3 id="quiz-title">Modo educativo</h3>
+		<div id="quiz-panel">
+			<div class="quiz-toolbar">
+				<select id="quiz-category">
+					<option value="capital">Capitales</option>
+					<option value="map">Mapa</option>
+					<option value="religion">Religión mayoritaria</option>
+					<option value="continent">Continente</option>
+					<option value="system">Sistema político</option>
+					<option value="flag">Banderas</option>
+					<option value="history">Historia</option>
+					<option value="economy">Economia</option>
+					<option value="organization">Organizaciones</option>
+					<option value="rival">Rivales</option>
+					<option value="language">Idiomas</option>
+					<option value="bloc">Bloques</option>
+					<option value="conflict">Conflictos</option>
+				</select>
+				<select id="quiz-difficulty">
+					<option value="easy">Fácil</option>
+					<option value="medium">Media</option>
+					<option value="hard">Difícil</option>
+				</select>
+				<select id="quiz-mode">
+					<option value="classic">Clasico</option>
+					<option value="timed">Contra reloj</option>
+					<option value="practice">Practica</option>
+					<option value="exam">Examen</option>
+					<option value="teacher">Docente</option>
+				</select>
+				<button id="quiz-start-button" type="button">Iniciar quiz</button>
+			</div>
+			<div id="quiz-status"></div>
+			<div id="quiz-meta"></div>
+			<div id="quiz-question"></div>
+			<div id="quiz-feedback"></div>
+			<div id="quiz-options"></div>
+			<div class="quiz-toolbar">
+				<button id="quiz-next-button" type="button" hidden>Siguiente</button>
+				<button id="quiz-reset-button" type="button" hidden>Reiniciar</button>
+				<button id="quiz-export-button" type="button" hidden>Exportar resultado</button>
+			</div>
+		</div>
+	</div>
 </details>
 
 <details id="news-hub-panel">
-  <summary title="Hub de noticias" aria-label="Abrir noticias">
-    <span class="hub-summary-icon" aria-hidden="true">&#9638;</span>
-    <span class="hub-summary-label" id="news-hub-label">Noticias</span>
-  </summary>
-  <div class="news-hub-content">
-    <h3>Hub de noticias</h3>
-    <p id="news-hub-note">Cobertura del dia por pais. Abre la fuente mas relevante disponible.</p>
-    <div class="news-toolbar">
-      <select id="news-topic-select">
-        <option value="general">Panorama general</option>
-        <option value="politics">Politica</option>
-        <option value="economy">Economia</option>
-        <option value="conflict">Guerra y seguridad</option>
-        <option value="diplomacy">Diplomacia</option>
-      </select>
-    </div>
-    <input id="news-country-filter" type="text" placeholder="Filtrar pais en noticias">
-    <div id="news-hub-selected"></div>
-    <div id="news-hub-article"></div>
-    <div id="news-hub-list"></div>
-  </div>
+	<summary title="Hub de noticias" aria-label="Abrir noticias">
+		<span class="hub-summary-icon" aria-hidden="true">&#9638;</span>
+		<span class="hub-summary-label" id="news-hub-label">Noticias</span>
+	</summary>
+	<div class="news-hub-content">
+		<h3>Hub de noticias</h3>
+		<p id="news-hub-note">Cobertura del dia por pais. Abre la fuente mas relevante disponible.</p>
+		<div class="news-toolbar">
+			<select id="news-topic-select">
+				<option value="general">Panorama general</option>
+				<option value="politics">Politica</option>
+				<option value="economy">Economia</option>
+				<option value="conflict">Guerra y seguridad</option>
+				<option value="diplomacy">Diplomacia</option>
+			</select>
+		</div>
+		<input id="news-country-filter" type="text" placeholder="Filtrar pais en noticias">
+		<div id="news-hub-selected"></div>
+		<div id="news-hub-article"></div>
+		<div id="news-hub-list"></div>
+	</div>
 </details>
 
 <div id="compare-modal" hidden>
-  <div class="compare-modal-backdrop" data-close-compare-modal="true"></div>
-  <div class="compare-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" tabindex="-1">
-    <button id="compare-modal-close" type="button" aria-label="Cerrar">×</button>
-    <div id="compare-modal-body"></div>
-  </div>
+	<div class="compare-modal-backdrop" data-close-compare-modal="true"></div>
+	<div class="compare-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" tabindex="-1">
+		<button id="compare-modal-close" type="button" aria-label="Cerrar">×</button>
+		<div id="compare-modal-body"></div>
+	</div>
 </div>
 
 <div id="conflict-modal" hidden>
-  <div class="conflict-modal-backdrop" data-close-conflict-modal="true"></div>
-  <div class="conflict-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="conflict-modal-title" tabindex="-1">
-    <button id="conflict-modal-close" type="button" aria-label="Cerrar">&times;</button>
-    <div id="conflict-modal-body"></div>
-  </div>
+	<div class="conflict-modal-backdrop" data-close-conflict-modal="true"></div>
+	<div class="conflict-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="conflict-modal-title" tabindex="-1">
+		<button id="conflict-modal-close" type="button" aria-label="Cerrar">×</button>
+		<div id="conflict-modal-body"></div>
+	</div>
 </div>
 
 <div id="timeline-modal" hidden>
-  <div class="conflict-modal-backdrop" data-close-timeline-modal="true"></div>
-  <div class="conflict-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="timeline-modal-title" tabindex="-1">
-    <button id="timeline-modal-close" type="button" aria-label="Cerrar">&times;</button>
-    <div id="timeline-modal-body"></div>
-  </div>
+	<div class="conflict-modal-backdrop" data-close-timeline-modal="true"></div>
+	<div class="conflict-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="timeline-modal-title" tabindex="-1">
+		<button id="timeline-modal-close" type="button" aria-label="Cerrar">×</button>
+		<div id="timeline-modal-body"></div>
+	</div>
 </div>
 
 <div id="help-modal" hidden>
-  <div class="help-modal-backdrop" data-close-help-modal="true"></div>
-  <div class="help-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" tabindex="-1">
-    <button id="help-modal-close" type="button" aria-label="Cerrar">&times;</button>
-    <div id="help-modal-body">
-      <h2 id="help-modal-title">Guia rapida</h2>
-      <div class="help-section"><p>Preparando guia...</p></div>
-    </div>
-  </div>
+	<div class="help-modal-backdrop" data-close-help-modal="true"></div>
+	<div class="help-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" tabindex="-1">
+		<button id="help-modal-close" type="button" aria-label="Cerrar">×</button>
+		<div id="help-modal-body">
+			<h2 id="help-modal-title">Guia rapida</h2>
+			<div class="help-section"><p>Preparando guia...</p></div>
+		</div>
+	</div>
 </div>
 
 <div id="intro-modal" hidden>
-  <div class="help-modal-backdrop" data-close-intro-modal="true"></div>
-  <div class="help-modal-dialog product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="intro-modal-title" tabindex="-1">
-    <button id="intro-modal-close" type="button" aria-label="Cerrar">&times;</button>
-    <div id="intro-modal-body">
-      <header class="product-intro-header">
-        <span class="product-eyebrow">Atlas geopol&iacute;tico interactivo</span>
-        <h2 id="intro-modal-title">GeoRisk</h2>
-        <p class="product-lead">Explor&aacute; pa&iacute;ses, conflictos, historia y relaciones internacionales desde un mapa pensado para investigar, comparar y ense&ntilde;ar.</p>
-        <div class="product-intro-actions">
-          <button id="intro-start-button" type="button" data-modal-initial-focus>Explorar el mapa</button>
-          <button type="button" class="product-secondary-action" data-intro-target="intro-modes">Elegir un modo</button>
-        </div>
-      </header>
-      <div class="product-start-grid" aria-label="Acciones iniciales">
-        <button type="button" class="product-start-card" data-intro-action="search"><span>1</span><strong>Buscar o tocar</strong><small>Abre una ficha desde buscador o mapa.</small></button>
-        <button type="button" class="product-start-card" data-intro-action="risk"><span>2</span><strong>Ver riesgos</strong><small>Colorea el mapa por radar de riesgo.</small></button>
-        <button type="button" class="product-start-card" data-intro-action="compare"><span>3</span><strong>Comparar</strong><small>Prepara una comparacion entre paises.</small></button>
-        <button type="button" class="product-start-card" data-intro-action="conflicts"><span>4</span><strong>Conflictos</strong><small>Muestra la capa de conflictos.</small></button>
-      </div>
-      <div class="product-trust-strip" aria-label="Estado de confianza del producto"><span>Datos auditados</span><span>Fuentes por seccion</span><span>Campos estimados marcados</span><span>Modo offline parcial</span></div>
-      <div class="product-summary-grid product-runtime-grid" id="intro-runtime-grid" aria-live="polite">
-        <div class="overview-card"><span class="overview-label">Carga inicial</span><strong class="overview-value" id="intro-boot-state">Midiendo...</strong></div>
-        <div class="overview-card"><span class="overview-label">Dataset</span><strong class="overview-value" id="intro-data-state">Indice liviano</strong></div>
-        <div class="overview-card"><span class="overview-label">Offline</span><strong class="overview-value" id="intro-offline-state">Preparando cache</strong></div>
-        <div class="overview-card"><span class="overview-label">Render</span><strong class="overview-value" id="intro-render-state">Automatico</strong></div>
-      </div>
-      <div class="product-summary-grid product-data-grid" id="intro-data-grid" aria-label="Cobertura actual del dataset">
-        <div class="overview-card"><span class="overview-label">Pa&iacute;ses y territorios</span><strong class="overview-value" id="intro-country-count">Cargando...</strong></div>
-        <div class="overview-card"><span class="overview-label">Conflictos enlazados</span><strong class="overview-value" id="intro-conflict-count">Cargando...</strong></div>
-        <div class="overview-card"><span class="overview-label">Capas tem&aacute;ticas</span><strong class="overview-value" id="intro-layer-count">Cargando...</strong></div>
-        <div class="overview-card"><span class="overview-label">Entidades especiales</span><strong class="overview-value" id="intro-special-count">Cargando...</strong></div>
-      </div>
-      <div class="product-insight-strip">
-        <span>Recomendado: empez&aacute; con el buscador, abr&iacute; una ficha y salt&aacute; desde ah&iacute; a conflictos, timeline o comparador.</span>
-      </div>
-      <div class="product-mode-grid" id="intro-modes">
-        <button type="button" class="product-mode-card" data-app-mode-choice="analysis">
-          <strong>An&aacute;lisis geopol&iacute;tico</strong>
-          <span>Capas, rankings, rivalidades, bloques y lectura comparada del sistema internacional.</span>
-        </button>
-        <button type="button" class="product-mode-card" data-app-mode-choice="encyclopedia">
-          <strong>Enciclopedia geopol&iacute;tica</strong>
-          <span>Foco en fichas, timelines, conflictos y datos curados por pa&iacute;s.</span>
-        </button>
-        <button type="button" class="product-mode-card" data-app-mode-choice="presentation">
-          <strong>Presentaci&oacute;n</strong>
-          <span>Vista limpia para clase, demo, exposici&oacute;n o exploraci&oacute;n guiada.</span>
-        </button>
-      </div>
-    </div>
-  </div>
+	<div class="help-modal-backdrop" data-close-intro-modal="true"></div>
+	<div class="help-modal-dialog product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="intro-modal-title" tabindex="-1">
+		<button id="intro-modal-close" type="button" aria-label="Cerrar">×</button>
+		<div id="intro-modal-body">
+			<header class="product-intro-header">
+				<span class="product-eyebrow">Atlas geopolítico interactivo</span>
+				<h2 id="intro-modal-title">GeoRisk</h2>
+				<p class="product-lead">Explorá países, conflictos, historia y relaciones internacionales desde un mapa pensado para investigar, comparar y enseñar.</p>
+				<div class="product-intro-actions">
+					<button id="intro-start-button" type="button" data-modal-initial-focus>Explorar el mapa</button>
+					<button type="button" class="product-secondary-action" data-intro-target="intro-modes">Elegir un modo</button>
+				</div>
+			</header>
+			<div class="product-start-grid" aria-label="Acciones iniciales">
+				<button type="button" class="product-start-card" data-intro-action="search"><span>1</span><strong>Buscar o tocar</strong><small>Abre una ficha desde buscador o mapa.</small></button>
+				<button type="button" class="product-start-card" data-intro-action="risk"><span>2</span><strong>Ver riesgos</strong><small>Colorea el mapa por radar de riesgo.</small></button>
+				<button type="button" class="product-start-card" data-intro-action="compare"><span>3</span><strong>Comparar</strong><small>Prepara una comparacion entre paises.</small></button>
+				<button type="button" class="product-start-card" data-intro-action="conflicts"><span>4</span><strong>Conflictos</strong><small>Muestra la capa de conflictos.</small></button>
+			</div>
+			<div class="product-trust-strip" aria-label="Estado de confianza del producto"><span>Datos auditados</span><span>Fuentes por seccion</span><span>Campos estimados marcados</span><span>Modo offline parcial</span></div>
+			<div class="product-summary-grid product-runtime-grid" id="intro-runtime-grid" aria-live="polite">
+				<div class="overview-card"><span class="overview-label">Carga inicial</span><strong class="overview-value" id="intro-boot-state">Midiendo...</strong></div>
+				<div class="overview-card"><span class="overview-label">Dataset</span><strong class="overview-value" id="intro-data-state">Indice liviano</strong></div>
+				<div class="overview-card"><span class="overview-label">Offline</span><strong class="overview-value" id="intro-offline-state">Preparando cache</strong></div>
+				<div class="overview-card"><span class="overview-label">Render</span><strong class="overview-value" id="intro-render-state">Automatico</strong></div>
+			</div>
+			<div class="product-summary-grid product-data-grid" id="intro-data-grid" aria-label="Cobertura actual del dataset">
+				<div class="overview-card"><span class="overview-label">Países y territorios</span><strong class="overview-value" id="intro-country-count">Cargando...</strong></div>
+				<div class="overview-card"><span class="overview-label">Conflictos enlazados</span><strong class="overview-value" id="intro-conflict-count">Cargando...</strong></div>
+				<div class="overview-card"><span class="overview-label">Capas temáticas</span><strong class="overview-value" id="intro-layer-count">Cargando...</strong></div>
+				<div class="overview-card"><span class="overview-label">Entidades especiales</span><strong class="overview-value" id="intro-special-count">Cargando...</strong></div>
+			</div>
+			<div class="product-insight-strip">
+				<span>Recomendado: empezá con el buscador, abrí una ficha y saltá desde ahí a conflictos, timeline o comparador.</span>
+			</div>
+			<div class="product-mode-grid" id="intro-modes">
+				<button type="button" class="product-mode-card" data-app-mode-choice="analysis">
+					<strong>Análisis geopolítico</strong>
+					<span>Capas, rankings, rivalidades, bloques y lectura comparada del sistema internacional.</span>
+				</button>
+				<button type="button" class="product-mode-card" data-app-mode-choice="encyclopedia">
+					<strong>Enciclopedia geopolítica</strong>
+					<span>Foco en fichas, timelines, conflictos y datos curados por país.</span>
+				</button>
+				<button type="button" class="product-mode-card" data-app-mode-choice="presentation">
+					<strong>Presentación</strong>
+					<span>Vista limpia para clase, demo, exposición o exploración guiada.</span>
+				</button>
+			</div>
+		</div>
+	</div>
 </div>
 
 <div id="product-modal" hidden>
-  <div class="help-modal-backdrop" data-close-product-modal="true"></div>
-  <div class="help-modal-dialog product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" tabindex="-1">
-    <button id="product-modal-close" type="button" aria-label="Cerrar">&times;</button>
-    <div id="product-modal-body">
-      <h2 id="product-modal-title">Proyecto</h2>
-    </div>
-  </div>
+	<div class="help-modal-backdrop" data-close-product-modal="true"></div>
+	<div class="help-modal-dialog product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" tabindex="-1">
+		<button id="product-modal-close" type="button" aria-label="Cerrar">×</button>
+		<div id="product-modal-body">
+			<h2 id="product-modal-title">Proyecto</h2>
+		</div>
+	</div>
 </div>
 
-<script src="app-map-engine.js?v=2026-12-11-release-1"></script>
-<script src="app-bootstrap.js?v=2026-12-11-release-1"></script>
-<script src="app-runtime.js?v=2026-12-11-release-1"></script>
-<script src="app-theme.js?v=2026-12-11-release-1"></script>
-<script src="app-boot-scheduler.js?v=2026-12-11-release-1"></script>
-<script src="app-map.js?v=2026-12-11-release-1"></script>
-<script src="app-map-styles.js?v=2026-12-11-release-1"></script>
-<script src="app-map-interactions.js?v=2026-12-11-release-1"></script>
-<script src="app-store.js?v=2026-12-11-release-1"></script>
-<script src="script.js?v=2026-12-11-release-1"></script>
+<script src="app-map-engine.js?v=2026-12-13-release-1"></script>
+<script src="app-bootstrap.js?v=2026-12-13-release-1"></script>
+<script src="app-runtime.js?v=2026-12-13-release-1"></script>
+<script src="app-theme.js?v=2026-12-13-release-1"></script>
+<script src="app-boot-scheduler.js?v=2026-12-13-release-1"></script>
+<script src="app-map.js?v=2026-12-13-release-1"></script>
+<script src="app-map-styles.js?v=2026-12-13-release-1"></script>
+<script src="app-map-interactions.js?v=2026-12-13-release-1"></script>
+<script src="app-store.js?v=2026-12-13-release-1"></script>
+<script src="script.js?v=2026-12-13-release-1"></script>
 
 </body>
 </html>

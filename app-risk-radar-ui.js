@@ -57,17 +57,28 @@
     const display = value => value === null ? say("sin total por cobertura insuficiente", "total unavailable due to coverage") : `${Math.round(value)}/100`;
     const formatSum = new Intl.NumberFormat(language === "en" ? "en" : "es", { maximumFractionDigits: 6 });
     const read = () => evaluateRadarScenario(inputs.map(input => input.valueAsNumber), values);
+    const invalid = input => !Number.isFinite(input.valueAsNumber) || input.valueAsNumber < 0;
+    const showError = () => {
+      for (const input of inputs) {
+        if (invalid(input)) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
+      status.textContent = say("Ingresá cinco números no negativos con suma positiva y finita.", "Enter five nonnegative numbers with a positive finite sum.");
+      inputs.find(invalid)?.focus();
+    };
     const show = scenario => {
       if (!scenario) {
-        status.textContent = say("Ingresá cinco números no negativos con suma positiva y finita.", "Enter five nonnegative numbers with a positive finite sum.");
+        showError();
         return;
       }
+      for (const input of inputs) input.removeAttribute("aria-invalid");
       status.textContent = say(
         `Suma ${formatSum.format(scenario.sum)} · Referencia de GeoRisk ${display(values.risk)} · Escenario experimental ${display(scenario.result)}`,
         `Sum ${formatSum.format(scenario.sum)} · GeoRisk reference ${display(values.risk)} · Experimental scenario ${display(scenario.result)}`);
     };
     form.addEventListener("submit", event => { event.preventDefault(); show(read()); });
-    form.addEventListener("input", () => {
+    form.addEventListener("input", event => {
+      if (inputs.includes(event.target) && !invalid(event.target)) event.target.removeAttribute("aria-invalid");
       const scenario = read();
       status.textContent = scenario ? say(`Suma ${formatSum.format(scenario.sum)}`, `Sum ${formatSum.format(scenario.sum)}`) :
         say("Suma no válida", "Invalid sum");

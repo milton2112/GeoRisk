@@ -267,6 +267,11 @@ export async function verifyResearchOffline(browser, url, waitReady) {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await waitReady(page);
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    await page.waitForFunction(async () => {
+      const version = window.GeoRiskAppVersion;
+      return (await Promise.all(["app-text.js", "app-ui-polish.js"].map(name =>
+        caches.match(new URL(`${name}?v=${version}`, location.href))))).every(Boolean);
+    });
     assert.equal(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
     assert.equal(await page.evaluate(() => performance.getEntriesByType("resource").some(entry => entry.name.includes("app-research-"))), false);
     await open();

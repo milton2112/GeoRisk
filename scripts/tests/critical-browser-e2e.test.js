@@ -3196,6 +3196,10 @@ async function testBackgroundPanels(browser, baseUrl) {
       await weights.first().fill("-1");
       await scenarios.getByRole("button", { name: "Calcular escenario" }).press("Enter");
       assert.match(await scenarioStatus.textContent(), /no negativos/);
+      assert.equal(await weights.first().getAttribute("aria-invalid"), "true");
+      assert.equal(await weights.first().evaluate(input => input === document.activeElement), true);
+      await weights.first().fill("28");
+      assert.equal(await weights.first().getAttribute("aria-invalid"), null);
       await page.locator("#product-modal-close").click();
       await page.evaluate(() => openCountryByCode("CZE"));
       await closeCountryPanel(page);

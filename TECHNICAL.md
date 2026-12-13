@@ -373,9 +373,42 @@ La siguiente fase de arquitectura deberia extraer de `script.js` tres dominios t
 Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandiendo producto y dataset.
 
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
+## Reconstrucción reproducible de datos
+
+`npm run audit:data-replay -- <informe-nuevo.json>` comprueba la referencia de `reports/data-replay-baseline.json` con Node 22.21.0 y las dependencias de `package-lock.json`. El comando toma `data/` y `assets/` del commit, ejecuta las etapas de `build:data` en un árbol temporal y deja el conjunto curado en su lugar. Fija la base, los árboles de insumos y recursos, el lockfile, las etapas, las bibliotecas de generación, el comparador y el ejecutor. El informe registra revisiones, archivos, campos y huellas. `country_weights.json.generatedAt` se conserva en el informe y queda fuera de la huella cuando contiene un timestamp válido.
+
+Para revisar un cambio deliberado, primero se incorpora la modificación a un commit de trabajo y se genera un informe mediante `--inventory`. Ese modo registra la procedencia nueva y sigue rechazando divergencias fuera de la referencia. La revisión documenta qué huellas se reconciliaron, compara dos salidas y revisa por separado los cambios de metodología. La referencia se actualiza en un commit revisable y se vuelve a ejecutar el comando en modo estricto. El workflow Data Replay ejecuta ese control en los PR que modifican las entradas del pipeline.
+
+`country_weights.json` mide bytes por perfil, sección y fragmento, además de duplicación de recursos generados. Sus consumidores inspeccionados son las auditorías de proyecto y datos. El radar calcula sus propios componentes y pesos en el navegador.
+
+## Disponibilidad offline por recurso en 7.6B
+
+El service worker consulta el caché del shell ante un fallo de conexión y ante un HTTP 502, 503 o 504 de un recurso del propio shell. En ese último caso conserva la respuesta original si falta la entrada. La consulta sin mapa necesita apariencia, textos y controles. Apariencia sigue a los scripts iniciales en el shell. Tras la primera carga de la interfaz, los textos y controles que se descargaron antes de que el worker tomara el control se guardan en el caché de runtime. Se reutiliza el caché HTTP cuando es posible. Con Save-Data, esta preparación solo recupera copias ya existentes en el navegador. El reintento explícito de datos con `cache: reload` sigue consultando al origen para sustituir un fragmento inválido.
+
+| Recurso | Tras instalar el worker | Tras una consulta anterior |
+| --- | --- | --- |
+| HTML, scripts iniciales, apariencia e índice de países | Disponibles en el shell | El shell cubre también un fallo temporal del origen en raíz y Pages. |
+| Textos y controles de la consulta sin mapa | Diferidos. Se preparan cuando el worker controla una interfaz que ya los utilizó. | Permiten abrir el espacio sin mapa mientras sigan guardados. |
+| Ficha, series, comercio y bilateral | Se obtienen bajo demanda | Disponibles mientras se mantengan las respuestas consultadas. |
+| Comparador y relaciones | Dependen de los módulos y fichas de cada vista | Las funciones accesibles dependen de los recursos conservados. |
+| Atlas | Catálogo, cronología y detalles bajo demanda | La prueba conserva el catálogo, la cronología y el detalle consultados. |
+| Investigaciones y configuraciones | Persisten en el almacenamiento de la sesión del navegador | Regenerar un informe también requiere sus módulos, fichas, series y fuentes. |
+| Geometría simplificada y workers locales | Bajo demanda | Se comprueban la geometría simplificada y el worker consultados. |
+| Motor Cesium, geometría detallada y cartografía base | Dependientes de la disponibilidad del navegador y de la red | Las teselas disponibles dependen de origen y caché. No forman parte del shell. |
+
+El precaché pasa de 15 a 16 entradas. La hoja complementaria `style-polish.css` continúa bajo demanda. Si falta la hoja complementaria, se aplica la hoja base. Los límites siguen en 80 entradas de runtime y 140 de teselas. El control de navegador registra entradas y bytes de los cuerpos para los recursos ensayados. Esas cifras excluyen metadatos internos de CacheStorage, compresión de red y memoria GPU. [Pruebas](scripts/tests/service-worker-browser.test.js) · [Registro de 7.6B](DEVELOPMENT_PROGRESS.md#ciclo-76b--cartografía-memoria-y-offline).
+
+## Presupuesto HTML y reconstrucción en 7.6A
+
+El HTML inicial usa tabulaciones que representan dos espacios de sangría y caracteres directamente en UTF-8. Los diálogos, IDs, atributos y nodos de texto visible se conservan. El experimento de primera apertura sirvió ambas variantes con los mismos activos, en contextos de Chrome limpios con caché del service worker desactivada. La reducción de 2.283 bytes de HTML recupera margen sin cargar módulos o recursos adicionales. [Resultados](DEVELOPMENT_PROGRESS.md#ciclo-76a--presupuestos-y-reproducibilidad).
+
+Para revisar un cambio del generador, exportá `data`, `assets`, `scripts`, `package.json` y `package-lock.json` de `v2.0.0` con `git archive`. Extraé el archivo en dos directorios nuevos y mantené la revisión curada como entrada separada. Usá Node 22 con las dependencias del lockfile. En cada copia aplicá únicamente las reglas que se están evaluando y ejecutá `npm run build:data` desde esa copia. Verificá que el árbol de fuentes y el de símbolos correspondan a la [referencia versionada](reports/data-replay-baseline.json).
+
+Compará después cada reconstrucción con `node scripts/compareDataReplay.js data <copia>/data <informe-nuevo.json> --baseline reports/data-replay-baseline.json`. El comando conserva en el informe los valores antes y después, las categorías y el timestamp válido de pesos. Rechaza diferencias nuevas, incluidos duplicados adicionales de una huella conocida. Las diferencias resueltas se informan por separado. Contrastá también ambos replays entre sí para verificar determinismo. La referencia se revisa junto con la evidencia histórica de cada cambio y queda fuera del artefacto público.
+
 ## Investigación y contexto público en 7C
 
-GeoRisk 2.0.0 conserva el esquema 2 y el límite de 384 KiB de la biblioteca de 1.9.0. Mantiene las claves de almacenamiento, los formatos CSV y JSON y las configuraciones guardadas. Los enlaces públicos de contexto usan un contrato versionado propio. El cambio de sello actualiza el service worker y sus cachés de aplicación y datos. El almacenamiento local de investigaciones y preferencias permanece separado de esas cachés.
+GeoRisk 2.0.1 conserva el esquema 2 de la biblioteca de 2.0.0 y el límite de 384 KiB. Mantiene las claves de almacenamiento, los formatos CSV y JSON y las configuraciones guardadas. Los enlaces públicos de contexto usan su contrato versionado. El sello `2026-12-13-release-1` identifica la nueva versión del service worker y sus cachés. El almacenamiento local de investigaciones y preferencias permanece separado de esas cachés.
 
 La biblioteca conserva el esquema 2 y el límite de 384 KiB. La autorización para imprimir o exportar notas vive en la generación actual y se consume al solicitar la vista previa. El PDF usa el documento HTML y la impresión nativa. El CSV se construye con las filas de esa misma generación y el JSON conserva la configuración versionada.
 

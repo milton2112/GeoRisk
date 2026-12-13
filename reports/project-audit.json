@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T21:40:10.708Z",
+  "generatedAt": "2026-12-13T15:04:37.059Z",
   "status": "operativo",
   "startup": {
-    "critical": "921 KB",
-    "criticalBytes": 943045,
+    "critical": "920 KB",
+    "criticalBytes": 941860,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,7 +11,7 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4376703,
+    "appCoreAndEngineBytes": 4375518,
     "deferred": "3.69 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13369563,
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 630708,
-        "human": "616 KB",
+        "bytes": 631806,
+        "human": "617 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -112,8 +112,8 @@
       {
         "path": "index.html",
         "exists": true,
-        "bytes": 34788,
-        "human": "34 KB",
+        "bytes": 32505,
+        "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       }
@@ -834,14 +834,14 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 630708,
-      "human": "616 KB"
+      "bytes": 631806,
+      "human": "617 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 504220,
-      "human": "492 KB"
+      "bytes": 507100,
+      "human": "495 KB"
     },
     {
       "path": "style.css",
@@ -852,8 +852,8 @@
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 46188,
-      "human": "45 KB"
+      "bytes": 52097,
+      "human": "51 KB"
     },
     {
       "path": "style-polish.css",
@@ -864,8 +864,8 @@
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 34788,
-      "human": "34 KB"
+      "bytes": 32505,
+      "human": "32 KB"
     },
     {
       "path": "app-conflict-aliases.js",
@@ -876,8 +876,8 @@
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 25825,
-      "human": "25 KB"
+      "bytes": 26234,
+      "human": "26 KB"
     },
     {
       "path": "app-text.js",
@@ -894,8 +894,8 @@
     {
       "path": "app-risk-radar-ui.js",
       "exists": true,
-      "bytes": 19447,
-      "human": "19 KB"
+      "bytes": 19992,
+      "human": "20 KB"
     },
     {
       "path": "app-project-audit-ui.js",
@@ -924,7 +924,7 @@
     {
       "path": "package.json",
       "exists": true,
-      "bytes": 6908,
+      "bytes": 6968,
       "human": "7 KB"
     },
     {
@@ -1014,6 +1014,7 @@
     "audit:conflicts",
     "audit:conflicts:provisional",
     "audit:data",
+    "audit:data-replay",
     "audit:dependencies",
     "audit:doctor",
     "audit:features",

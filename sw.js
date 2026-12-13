@@ -1,4 +1,4 @@
-const CACHE_VERSION = "2026-12-11-release-1";
+const CACHE_VERSION = "2026-12-13-release-1";
 const APP_CACHE = `geo-risk-app-${CACHE_VERSION}`;
 const TILE_CACHE = `geo-risk-tiles-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `geo-risk-runtime-${CACHE_VERSION}`;
@@ -8,6 +8,7 @@ const APP_SHELL = [
   "./style.css",
   "./script.js",
   "./app-runtime.js",
+  "./app-theme.js",
   "./app-boot-scheduler.js",
   "./app-map.js",
   "./app-map-engine.js",
@@ -104,6 +105,23 @@ async function matchCached(cacheName, request) {
   }
 }
 
+async function appResponse(request, path, isNavigation, isShell) {
+  // Query and release variants share the installed shell keys.
+  const cacheKey = new URL(path === "/" ? "./index.html" : "." + path, APP_BASE_URL).href;
+  let response;
+  try {
+    response = await fetch(request);
+  } catch {
+    const fallbackKey = isNavigation ? new URL("./index.html", APP_BASE_URL).href : cacheKey;
+    return await matchCached(APP_CACHE, fallbackKey) || Response.error();
+  }
+  if (!isShell) return response;
+  if (response.status === 502 || response.status === 503 || response.status === 504) {
+    return await matchCached(APP_CACHE, cacheKey) || response;
+  }
+  return putIfOk(APP_CACHE, cacheKey, response, APP_SHELL.length);
+}
+
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(APP_CACHE).then(async cache => {
@@ -154,16 +172,7 @@ self.addEventListener("fetch", event => {
     }
 
     if (isNavigation || isShell) {
-      // Version/query variants must not evict the installed offline shell.
-      const cacheKey = new URL(path === "/" ? "./index.html" : "." + path, APP_BASE_URL).href;
-      event.respondWith(
-        fetch(event.request)
-          .then(response => isShell ? putIfOk(APP_CACHE, cacheKey, response, APP_SHELL.length) : response)
-          .catch(async () => {
-            const fallbackKey = isNavigation ? new URL("./index.html", APP_BASE_URL).href : cacheKey;
-            return await matchCached(APP_CACHE, fallbackKey) || Response.error();
-          })
-      );
+      event.respondWith(appResponse(event.request, path, isNavigation, isShell));
       return;
     }
 

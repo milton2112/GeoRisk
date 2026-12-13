@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { EXTRA_SAFE_CONFLICT_RENAMES, EXTRA_CURATED_CONFLICT_DETAIL_FIXES } from "../lib/conflict-curation-extra.js";
 import { normalizeVisibleValue } from "../lib/visible-data-corrections.js";
-import { compareReplayFile } from "../compareDataReplay.js";
+import { checkReplayBaseline, compareReplayFile, replayDifferenceFingerprints } from "../compareDataReplay.js";
 
 const { scripts } = JSON.parse(await fs.readFile(new URL("../../package.json", import.meta.url), "utf8"));
 const golab = EXTRA_SAFE_CONFLICT_RENAMES["Batalla de Goląb"];
@@ -41,6 +41,34 @@ for (const entry of [{ ...khaz, region: "Kapisa, Afganistán" }, { ...khaz, endY
   { ...khaz, chronology: [...khaz.chronology, { event: "Evento independiente", year: 2011 }] }]) {
   assert.deepEqual(normalizeVisibleValue(entry), entry);
 }
+const junon = { ...joybar, name: "Combate naval de la Junon contra la Fox (1778)",
+  region: "Atlántico frente a Brest, Francia", war: "Guerra de Independencia de Estados Unidos",
+  startYear: 1778, endYear: 1778, chronology: [{ ...joybar.chronology[0], year: 1809 }] };
+const correctedJunon = { ...junon, chronology: [{ ...junon.chronology[0], year: 1778 }] };
+assert.deepEqual(normalizeVisibleValue(junon), correctedJunon);
+assert.deepEqual(normalizeVisibleValue(correctedJunon), correctedJunon);
+const closure = year => [`Cierre o arreglo posterior pendiente de curaduría específica (${year})`];
+for (const [record, obsolete] of [[correctedJoybar, 2001], [correctedKhaz, 2010], [correctedJunon, 1809]]) {
+  const stale = { ...record, treaties: closure(obsolete) };
+  const expected = { ...record, treaties: closure(record.endYear) };
+  assert.deepEqual(normalizeVisibleValue(stale), expected);
+  assert.deepEqual(normalizeVisibleValue(expected), expected);
+  for (const other of [{ ...stale, name: "Otro episodio" }, { ...stale, endYear: record.endYear + 1 },
+    { ...stale, treaties: [...stale.treaties, "Tratado documentado"] }]) {
+    assert.deepEqual(normalizeVisibleValue(other), other);
+  }
+}
+for (const entry of [{ ...junon, endYear: 1779 }, { ...junon, war: joybar.war }, { ...junon, region: joybar.region },
+  { ...junon, chronology: [{ year: 1809, event: "Otro registro documentado" }] }]) {
+  assert.deepEqual(normalizeVisibleValue(entry), entry);
+}
+const aggregate = JSON.parse(await fs.readFile(new URL("../../data/countries_full.json", import.meta.url), "utf8"));
+for (const [country, sample] of [["AFG", correctedJoybar], ["FRA", correctedJoybar], ["USA", correctedJoybar],
+  ["FRA", correctedJunon], ["AUS", correctedKhaz], ["USA", correctedKhaz]]) {
+  for (const rows of [aggregate[country].conflicts, aggregate[country].military.conflicts]) {
+    assert.deepEqual(rows.filter(row => row.name === sample.name).map(row => row.chronology), [sample.chronology]);
+  }
+}
 const replayRows = [{ ...timelineEntry, year: 2022 }, { ...timelineEntry, title: curatedEntry.name }];
 const curatedRows = [{ ...timelineEntry, title: curatedEntry.name }, { ...timelineEntry, title: curatedEntry.name, year: 2023 }];
 const [changedYear, changedName] = compareReplayFile("timeline_index.json", curatedRows, replayRows).sort((a, b) => b.field.localeCompare(a.field));
@@ -50,6 +78,23 @@ assert.equal(changedYear.before, 2023);
 assert.equal(changedName.after, replayEntry.name);
 const timestamps = compareReplayFile("country_weights.json", { generatedAt: "2026-12-01T00:00:00Z" }, { generatedAt: "2026-12-02T00:00:00Z" });
 assert.equal(timestamps[0].category, "build-timestamp");
+const replayReport = changes => ({ filesCompared: 2, files: [
+  { file: "timeline_index.json", changes }, { file: "country_weights.json", changes: timestamps }
+] });
+const known = { version: 1, filesCompared: 2,
+  knownDifferences: replayDifferenceFingerprints(replayReport([changedYear])).map(entry => entry.fingerprint) };
+assert.deepEqual(checkReplayBaseline(replayReport([changedYear]), known), { unexpected: [], resolved: 0 });
+assert.deepEqual(checkReplayBaseline(replayReport([]), known), { unexpected: [], resolved: 1 });
+assert.equal(checkReplayBaseline(replayReport([changedYear, changedYear]), known).unexpected.length, 1);
+assert.equal(checkReplayBaseline(replayReport([{ ...changedYear, after: 2024 }]), known).unexpected.length, 1);
+assert.throws(() => checkReplayBaseline(replayReport([]), { ...known, filesCompared: 3 }), /alcance/);
+const provenance = { rawTree: "raw-1", assetsTree: "assets-1", node: "v22.21.0" };
+const pinned = { ...known, version: 2, provenance };
+assert.deepEqual(checkReplayBaseline({ ...replayReport([]), provenance }, pinned), { unexpected: [], resolved: 1 });
+for (const key of Object.keys(provenance)) {
+  assert.throws(() => checkReplayBaseline({ ...replayReport([]), provenance: { ...provenance, [key]: "otro" } }, pinned), /procedencia/);
+}
+assert.throws(() => checkReplayBaseline(replayReport([]), pinned), /procedencia/);
 for (const name of ["build:data", "fix:conflicts"]) {
   const commands = scripts[name].split(" && ");
   const compact = commands.indexOf("node scripts/compactStartupIndex.js");
