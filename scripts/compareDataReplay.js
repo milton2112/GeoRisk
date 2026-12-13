@@ -130,9 +130,12 @@ export function replayDifferenceFingerprints(report) {
 }
 
 export function checkReplayBaseline(report, baseline) {
-  if (baseline.version !== 1 || baseline.filesCompared !== report.filesCompared ||
+  if (![1, 2].includes(baseline.version) || baseline.filesCompared !== report.filesCompared ||
       !Array.isArray(baseline.knownDifferences) || !baseline.knownDifferences.every(value => /^[a-f0-9]{64}$/.test(value))) {
     throw new Error("La referencia de reconstrucción no corresponde al alcance comparado");
+  }
+  if (baseline.version === 2 && (!objects(baseline.provenance) || !isDeepStrictEqual(baseline.provenance, report.provenance))) {
+    throw new Error("La procedencia de la reconstrucción no coincide con la referencia");
   }
   const remaining = new Map();
   for (const hash of baseline.knownDifferences) remaining.set(hash, (remaining.get(hash) ?? 0) + 1);

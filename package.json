@@ -19,6 +19,7 @@
     "import:conflicts:dyadic": "powershell -ExecutionPolicy Bypass -File scripts/importDyadicSupplement.ps1",
     "smoke:server": "node scripts/localSmokeServer.js",
     "audit:conflicts": "node scripts/auditConflicts.js",
+    "audit:data-replay": "node scripts/auditDataReplay.js",
     "audit:conflicts:provisional": "node scripts/auditProvisionalConflictCandidates.js",
     "audit:project": "node scripts/projectAudit.js",
     "fix:data-visible": "node scripts/applyVisibleDataCorrections.js",

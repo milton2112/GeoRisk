@@ -47,6 +47,17 @@ const junon = { ...joybar, name: "Combate naval de la Junon contra la Fox (1778)
 const correctedJunon = { ...junon, chronology: [{ ...junon.chronology[0], year: 1778 }] };
 assert.deepEqual(normalizeVisibleValue(junon), correctedJunon);
 assert.deepEqual(normalizeVisibleValue(correctedJunon), correctedJunon);
+const closure = year => [`Cierre o arreglo posterior pendiente de curaduría específica (${year})`];
+for (const [record, obsolete] of [[correctedJoybar, 2001], [correctedKhaz, 2010], [correctedJunon, 1809]]) {
+  const stale = { ...record, treaties: closure(obsolete) };
+  const expected = { ...record, treaties: closure(record.endYear) };
+  assert.deepEqual(normalizeVisibleValue(stale), expected);
+  assert.deepEqual(normalizeVisibleValue(expected), expected);
+  for (const other of [{ ...stale, name: "Otro episodio" }, { ...stale, endYear: record.endYear + 1 },
+    { ...stale, treaties: [...stale.treaties, "Tratado documentado"] }]) {
+    assert.deepEqual(normalizeVisibleValue(other), other);
+  }
+}
 for (const entry of [{ ...junon, endYear: 1779 }, { ...junon, war: joybar.war }, { ...junon, region: joybar.region },
   { ...junon, chronology: [{ year: 1809, event: "Otro registro documentado" }] }]) {
   assert.deepEqual(normalizeVisibleValue(entry), entry);
@@ -77,6 +88,13 @@ assert.deepEqual(checkReplayBaseline(replayReport([]), known), { unexpected: [],
 assert.equal(checkReplayBaseline(replayReport([changedYear, changedYear]), known).unexpected.length, 1);
 assert.equal(checkReplayBaseline(replayReport([{ ...changedYear, after: 2024 }]), known).unexpected.length, 1);
 assert.throws(() => checkReplayBaseline(replayReport([]), { ...known, filesCompared: 3 }), /alcance/);
+const provenance = { rawTree: "raw-1", assetsTree: "assets-1", node: "v22.21.0" };
+const pinned = { ...known, version: 2, provenance };
+assert.deepEqual(checkReplayBaseline({ ...replayReport([]), provenance }, pinned), { unexpected: [], resolved: 1 });
+for (const key of Object.keys(provenance)) {
+  assert.throws(() => checkReplayBaseline({ ...replayReport([]), provenance: { ...provenance, [key]: "otro" } }, pinned), /procedencia/);
+}
+assert.throws(() => checkReplayBaseline(replayReport([]), pinned), /procedencia/);
 for (const name of ["build:data", "fix:conflicts"]) {
   const commands = scripts[name].split(" && ");
   const compact = commands.indexOf("node scripts/compactStartupIndex.js");
