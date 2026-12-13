@@ -138,10 +138,9 @@ async function checkOfflineCache(browser, origin, basePath) {
     await context.setOffline(true);
     for (const resource of runtimePaths) assert.equal((await readResource(page, baseUrl + resource)).status, 0, `${resource} no consultado`);
     assert.equal((await readResource(page, baseUrl + "data/countries_index.json")).status, 200);
-    for (const module of ["app-theme.js", "app-text.js", "app-ui-polish.js"]) {
-      assert.ok(installedShell.includes(baseUrl + module), `${module} es necesario para iniciar la consulta sin mapa`);
-      assert.equal((await readResource(page, baseUrl + module + "?v=offline-test")).status, 200, module);
-    }
+    assert.ok(installedShell.includes(baseUrl + "app-theme.js"));
+    assert.equal((await readResource(page, baseUrl + "app-theme.js?v=offline-test")).status, 200);
+    for (const module of ["app-text.js", "app-ui-polish.js"]) assert.ok(!installedShell.includes(baseUrl + module));
     await context.setOffline(false);
     const expectedBodies = new Map();
     for (const resource of runtimePaths) {

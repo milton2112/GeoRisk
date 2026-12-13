@@ -9,8 +9,6 @@ const APP_SHELL = [
   "./script.js",
   "./app-runtime.js",
   "./app-theme.js",
-  "./app-text.js",
-  "./app-ui-polish.js",
   "./app-boot-scheduler.js",
   "./app-map.js",
   "./app-map-engine.js",

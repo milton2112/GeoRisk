@@ -15561,6 +15561,24 @@ function watchServiceWorkerRegistration(registration) {
   let dismissedWorker = null;
   let requestedWorker = null;
   let timer = null;
+  let workspaceCacheChecked = false;
+  const cacheUsedWorkspaceModules = () => {
+    if (workspaceCacheChecked || !isLocalServiceWorker(container.controller) || navigator.onLine === false ||
+        !window.GeoRiskText || !window.GeoRiskUiPolish || !globalThis.caches) return;
+    workspaceCacheChecked = true;
+    // These modules were already loaded to open the workspace, possibly before the worker took control.
+    const cache = navigator.connection?.saveData ? "only-if-cached" : "force-cache";
+    const tasks = [DEFERRED_UI_MODULES.text, DEFERRED_UI_MODULES.uiPolish].map(async path => {
+      const url = new URL(path, window.location.href).href;
+      if (await caches.match(url)) return false;
+      const response = await fetch(url, { cache, mode: "same-origin" });
+      await response.body?.cancel();
+      return response.ok;
+    });
+    void Promise.allSettled(tasks).then(results => {
+      if (results.some(result => result.status === "fulfilled" && result.value)) return updateOfflineCacheSizeLabel();
+    });
+  };
   const listen = (target, event, handler) => {
     target.addEventListener(event, handler);
     removers.push(() => target.removeEventListener(event, handler));
@@ -15625,6 +15643,7 @@ function watchServiceWorkerRegistration(registration) {
       }
       return;
     }
+    cacheUsedWorkspaceModules();
     refresh();
   });
   if (apply) listen(apply, "click", () => {
@@ -15645,6 +15664,7 @@ function watchServiceWorkerRegistration(registration) {
   });
   if (dismiss) listen(dismiss, "click", () => { dismissedWorker = candidate(); refresh(); });
   watchInstalling();
+  cacheUsedWorkspaceModules();
   refresh();
   return () => {
     cancelRequest();
