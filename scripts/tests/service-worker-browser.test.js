@@ -138,6 +138,10 @@ async function checkOfflineCache(browser, origin, basePath) {
     await context.setOffline(true);
     for (const resource of runtimePaths) assert.equal((await readResource(page, baseUrl + resource)).status, 0, `${resource} no consultado`);
     assert.equal((await readResource(page, baseUrl + "data/countries_index.json")).status, 200);
+    for (const module of ["app-theme.js", "app-text.js", "app-ui-polish.js"]) {
+      assert.ok(installedShell.includes(baseUrl + module), `${module} es necesario para iniciar la consulta sin mapa`);
+      assert.equal((await readResource(page, baseUrl + module + "?v=offline-test")).status, 200, module);
+    }
     await context.setOffline(false);
     const expectedBodies = new Map();
     for (const resource of runtimePaths) {
@@ -168,6 +172,13 @@ async function checkOfflineCache(browser, origin, basePath) {
     inventory = await cacheInventory(page);
     assert.deepEqual(inventory[shellCache].sort(), installedShell, "variar parametros no debe duplicar ni expulsar el shell");
 
+    for (const status of [502, 503, 504]) {
+      failedResources.set("/", status);
+      const rootWithOriginFailure = await page.goto(baseUrl + "?probe=root-error-" + status);
+      assert.equal(rootWithOriginFailure.status(), 200, "la raíz instalada debe abrir ante " + status);
+      assert.equal(await page.title(), "GeoRisk offline fixture");
+    }
+    failedResources.delete("/");
     failedResources.set("/index.html", 503);
     failedResources.set("/script.js", 503);
     const recovered = await page.goto(baseUrl + "index.html?probe=503");

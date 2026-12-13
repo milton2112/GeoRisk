@@ -375,11 +375,11 @@ Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandi
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
 ## Disponibilidad offline por recurso en 7.6B
 
-El service worker consulta el caché del shell ante un fallo de conexión y ante un HTTP 502, 503 o 504 de un recurso del propio shell. En ese último caso conserva la respuesta original si falta la entrada. Los módulos diferidos y los datos siguen sujetos a sus propias reglas de consulta. El reintento explícito de datos con `cache: reload` sigue consultando al origen para sustituir un fragmento inválido.
+El service worker consulta el caché del shell ante un fallo de conexión y ante un HTTP 502, 503 o 504 de un recurso del propio shell. En ese último caso conserva la respuesta original si falta la entrada. La consulta sin mapa necesita los módulos de apariencia, texto y controles para iniciar. El worker los instala junto con el HTML, los scripts iniciales y el índice, incluso si el navegador los descargó antes de que el worker tomara el control. El reintento explícito de datos con `cache: reload` sigue consultando al origen para sustituir un fragmento inválido.
 
 | Recurso | Tras instalar el worker | Tras una consulta anterior |
 | --- | --- | --- |
-| HTML, script inicial e índice de países | Disponibles en el shell | El shell también cubre un fallo temporal del origen. |
+| HTML, scripts iniciales, apariencia, textos, controles e índice de países | Disponibles en el shell | La consulta sin mapa arranca tras instalar el worker. El shell también cubre un fallo temporal del origen en raíz, Pages y recursos instalados. |
 | Ficha, series, comercio y bilateral | Se obtienen bajo demanda | Disponibles mientras se mantengan las respuestas consultadas. |
 | Comparador y relaciones | Dependen de los módulos y fichas de cada vista | Las funciones accesibles dependen de los recursos conservados. |
 | Atlas | Catálogo, cronología y detalles bajo demanda | La prueba conserva el catálogo, la cronología y el detalle consultados. |
@@ -387,7 +387,7 @@ El service worker consulta el caché del shell ante un fallo de conexión y ante
 | Geometría simplificada y workers locales | Bajo demanda | Se comprueban la geometría simplificada y el worker consultados. |
 | Motor Cesium, geometría detallada y cartografía base | Dependientes de la disponibilidad del navegador y de la red | Las teselas disponibles dependen de origen y caché. No forman parte del shell. |
 
-Los límites siguen en 80 entradas de runtime y 140 de teselas. El control de navegador registra entradas y bytes de los cuerpos para los recursos ensayados. Esas cifras excluyen metadatos internos de CacheStorage, compresión de red y memoria GPU. [Pruebas](scripts/tests/service-worker-browser.test.js) · [Registro de 7.6B](DEVELOPMENT_PROGRESS.md#ciclo-76b--cartografía-memoria-y-offline).
+El precaché pasa de 15 a 18 entradas. La hoja complementaria `style-polish.css` continúa bajo demanda. Una visita fría sin red usa la hoja base y la presentación completa depende de que la hoja complementaria se haya guardado. Los límites siguen en 80 entradas de runtime y 140 de teselas. El control de navegador registra entradas y bytes de los cuerpos para los recursos ensayados. Esas cifras excluyen metadatos internos de CacheStorage, compresión de red y memoria GPU. [Pruebas](scripts/tests/service-worker-browser.test.js) · [Registro de 7.6B](DEVELOPMENT_PROGRESS.md#ciclo-76b--cartografía-memoria-y-offline).
 
 ## Presupuesto HTML y reconstrucción en 7.6A
 
