@@ -408,7 +408,7 @@ Compará después cada reconstrucción con `node scripts/compareDataReplay.js da
 
 ## Investigación y contexto público en 7C
 
-GeoRisk 2.0.0 conserva el esquema 2 y el límite de 384 KiB de la biblioteca de 1.9.0. Mantiene las claves de almacenamiento, los formatos CSV y JSON y las configuraciones guardadas. Los enlaces públicos de contexto usan un contrato versionado propio. El cambio de sello actualiza el service worker y sus cachés de aplicación y datos. El almacenamiento local de investigaciones y preferencias permanece separado de esas cachés.
+GeoRisk 2.0.1 conserva el esquema 2 de la biblioteca de 2.0.0 y el límite de 384 KiB. Mantiene las claves de almacenamiento, los formatos CSV y JSON y las configuraciones guardadas. Los enlaces públicos de contexto usan su contrato versionado. El sello `2026-12-13-release-1` identifica la nueva versión del service worker y sus cachés. El almacenamiento local de investigaciones y preferencias permanece separado de esas cachés.
 
 La biblioteca conserva el esquema 2 y el límite de 384 KiB. La autorización para imprimir o exportar notas vive en la generación actual y se consume al solicitar la vista previa. El PDF usa el documento HTML y la impresión nativa. El CSV se construye con las filas de esa misma generación y el JSON conserva la configuración versionada.
 
