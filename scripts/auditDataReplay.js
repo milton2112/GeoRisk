@@ -45,7 +45,7 @@ try {
   for (const file of entries) {
     execFileSync(process.execPath, [path.resolve(file)], { cwd: workspace, stdio: "inherit", timeout: 120_000 });
   }
-  const report = { revision: head, provenance, ...await compareDataReplay("data", path.join(workspace, "data")) };
+  const report = { revision: head, provenance, ...await compareDataReplay("data", path.join(workspace, "data"), { hashOutput: true }) };
   const reference = mode ? { ...baseline, version: 1 } : baseline;
   const comparison = checkReplayBaseline(report, reference);
   await fs.writeFile(destination, JSON.stringify({ ...report, comparison }, null, 2) + "\n", { flag: "wx" });

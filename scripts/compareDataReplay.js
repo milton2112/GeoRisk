@@ -101,19 +101,29 @@ async function jsonFiles(root, relative = "") {
   return result;
 }
 
-export async function compareDataReplay(curated, replay) {
+export async function compareDataReplay(curated, replay, { hashOutput = false } = {}) {
   const a = new Set(await jsonFiles(curated));
   const b = new Set(await jsonFiles(replay));
   const files = [];
+  const output = hashOutput ? createHash("sha256") : null;
+  const parse = source => source === undefined ? undefined : JSON.parse(source.replace(/^\uFEFF/, ""));
   for (const file of [...new Set([...a, ...b])].sort()) {
     const left = a.has(file) ? await fs.readFile(path.join(curated, file), "utf8") : undefined;
     const right = b.has(file) ? await fs.readFile(path.join(replay, file), "utf8") : undefined;
+    if (output && right !== undefined) {
+      const weights = file === "country_weights.json" ? parse(right) : null;
+      if (objects(weights) && category(file, "generatedAt", weights.generatedAt, weights.generatedAt) === "build-timestamp") {
+        delete weights.generatedAt;
+        output.update(JSON.stringify([file, weights]));
+      } else {
+        output.update(JSON.stringify([file, right]));
+      }
+    }
     if (left === right) continue;
-    const parse = source => source === undefined ? undefined : JSON.parse(source.replace(/^\uFEFF/, ""));
     const changes = compareReplayFile(file, parse(left), parse(right));
     files.push({ file, changes, formatOnly: !changes.length });
   }
-  return { filesCompared: new Set([...a, ...b]).size, files };
+  return { filesCompared: new Set([...a, ...b]).size, files, ...(output && { outputHash: output.digest("hex") }) };
 }
 
 function sortedJson(value) {
