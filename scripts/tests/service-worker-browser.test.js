@@ -15,13 +15,17 @@ const indexHtml = await fs.readFile("index.html", "utf8");
 const noticeHtml = indexHtml.match(/<aside id="offline-update-notice"[\s\S]*?<\/aside>/)[0];
 let workerRevision = null;
 let failInstallPath = null;
+const failedResources = new Map();
 
 // Real worker and local assets, with a minimal document to isolate CacheStorage from map/CDN loading.
 const server = http.createServer((request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   const pathname = url.pathname.replace(/^\/GeoRisk\//, "/");
   response.setHeader("X-Test-Probe", url.searchParams.get("probe") || "initial");
-  if (pathname === failInstallPath) {
+  if (failedResources.has(pathname)) {
+    response.writeHead(failedResources.get(pathname), { "Cache-Control": "no-store" });
+    response.end("Test unavailable resource");
+  } else if (pathname === failInstallPath) {
     response.writeHead(503, { "Cache-Control": "no-store" });
     response.end("Test incomplete release");
   } else if (pathname === "/sw.js" && workerRevision) {
@@ -64,6 +68,20 @@ async function cacheInventory(page) {
   });
 }
 
+async function geoRiskCacheSizes(page) {
+  return page.evaluate(async () => {
+    const stats = [];
+    for (const name of (await caches.keys()).filter(key => key.startsWith("geo-risk-"))) {
+      const cache = await caches.open(name);
+      const keys = await cache.keys();
+      let responseBytes = 0;
+      for (const key of keys) responseBytes += (await (await cache.match(key)).arrayBuffer()).byteLength;
+      stats.push({ name, entries: keys.length, responseBytes });
+    }
+    return stats;
+  });
+}
+
 async function checkOfflineCache(browser, origin, basePath) {
   const context = await browser.newContext({ serviceWorkers: "allow" });
   context.setDefaultTimeout(15000);
@@ -93,6 +111,7 @@ async function checkOfflineCache(browser, origin, basePath) {
     const shellCache = Object.keys(inventory).find(name => name.startsWith("geo-risk-app-"));
     assert.ok(shellCache);
     const installedShell = inventory[shellCache].sort();
+    const installedSizes = await geoRiskCacheSizes(page);
     assert.ok(installedShell.includes(baseUrl + "index.html"));
     assert.ok(!Object.values(inventory).flat().some(url => /app-country-panel|\/data\/countries\/ARG|app-history-atlas|app-series-compare|timeline_index|\/data\/history\//.test(url)), "fichas, atlas y modulos diferidos no deben precargarse");
 
@@ -105,6 +124,8 @@ async function checkOfflineCache(browser, origin, basePath) {
       "data/countries/ARG.json?v=offline-test",
       "data/countries/series/ARG.json?v=offline-test",
       "data/countries/series/BRA.json?v=offline-test",
+      "data/countries/trade/ARG.json?v=offline-test",
+      "data/countries/trade/ARG-BRA.json?v=offline-test",
       "vendor/cesium/Workers/createGeometry.js",
       "data/runtime_supplemental.json?v=offline-test",
       "data/timeline_index.json?v=offline-test",
@@ -114,6 +135,10 @@ async function checkOfflineCache(browser, origin, basePath) {
       "assets/flags/ARG.svg",
       "assets/coats/ARG.svg"
     ];
+    await context.setOffline(true);
+    for (const resource of runtimePaths) assert.equal((await readResource(page, baseUrl + resource)).status, 0, `${resource} no consultado`);
+    assert.equal((await readResource(page, baseUrl + "data/countries_index.json")).status, 200);
+    await context.setOffline(false);
     const expectedBodies = new Map();
     for (const resource of runtimePaths) {
       const result = await readResource(page, baseUrl + resource);
@@ -142,6 +167,22 @@ async function checkOfflineCache(browser, origin, basePath) {
     assert.equal((await readResource(page, baseUrl + "?probe=root")).status, 200);
     inventory = await cacheInventory(page);
     assert.deepEqual(inventory[shellCache].sort(), installedShell, "variar parametros no debe duplicar ni expulsar el shell");
+
+    failedResources.set("/index.html", 503);
+    failedResources.set("/script.js", 503);
+    const recovered = await page.goto(baseUrl + "index.html?probe=503");
+    assert.equal(recovered.status(), 200, "el shell instalado debe abrir ante un 503 temporal");
+    assert.equal((await readResource(page, baseUrl + "script.js?v=query-24")).status, 200, "conservar un script instalado durante una falla temporal");
+    failedResources.set("/index.html", 404);
+    assert.equal((await page.goto(baseUrl + "index.html?probe=404")).status(), 404, "conservar la respuesta real para archivos ausentes");
+    failedResources.clear();
+    await page.goto(baseUrl + "sw-client.html");
+    const coldFailure = baseUrl + "data/countries/trade/BRA.json?v=cold-503";
+    failedResources.set("/data/countries/trade/BRA.json", 503);
+    assert.equal((await readResource(page, coldFailure)).status, 503);
+    assert.ok(!(await cacheInventory(page))[runtimeCache].includes(coldFailure));
+    failedResources.clear();
+    assert.equal((await readResource(page, coldFailure)).status, 200, "un fragmento recupera al volver el servidor");
 
     for (const resource of heavyPaths) {
       assert.equal((await readResource(page, baseUrl + "data/" + resource)).status, 200);
@@ -186,8 +227,12 @@ async function checkOfflineCache(browser, origin, basePath) {
     assert.equal(navigation.status(), 200);
     assert.equal(await page.title(), "GeoRisk offline fixture");
     assert.deepEqual(await worker.evaluate(() => self.testUnhandledRejections), [], "el worker no debe dejar rechazos sin manejar");
+    const consultedSizes = await geoRiskCacheSizes(page);
+    console.log("service-worker-resources: " + JSON.stringify({ basePath, installedSizes, consultedSizes, coldMisses: runtimePaths.length,
+      previouslyReadOffline: runtimePaths, excludedFromCache: [...heavyPaths, "vendor/cesium/engine.js"] }));
     console.log("service-worker-browser: " + basePath + " ok");
   } finally {
+    failedResources.clear();
     await context.close();
   }
 }

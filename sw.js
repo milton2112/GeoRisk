@@ -104,6 +104,23 @@ async function matchCached(cacheName, request) {
   }
 }
 
+async function appResponse(request, path, isNavigation, isShell) {
+  // Query and release variants share the installed shell keys.
+  const cacheKey = new URL(path === "/" ? "./index.html" : "." + path, APP_BASE_URL).href;
+  let response;
+  try {
+    response = await fetch(request);
+  } catch {
+    const fallbackKey = isNavigation ? new URL("./index.html", APP_BASE_URL).href : cacheKey;
+    return await matchCached(APP_CACHE, fallbackKey) || Response.error();
+  }
+  if (!isShell) return response;
+  if (response.status === 502 || response.status === 503 || response.status === 504) {
+    return await matchCached(APP_CACHE, cacheKey) || response;
+  }
+  return putIfOk(APP_CACHE, cacheKey, response, APP_SHELL.length);
+}
+
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(APP_CACHE).then(async cache => {
@@ -154,16 +171,7 @@ self.addEventListener("fetch", event => {
     }
 
     if (isNavigation || isShell) {
-      // Version/query variants must not evict the installed offline shell.
-      const cacheKey = new URL(path === "/" ? "./index.html" : "." + path, APP_BASE_URL).href;
-      event.respondWith(
-        fetch(event.request)
-          .then(response => isShell ? putIfOk(APP_CACHE, cacheKey, response, APP_SHELL.length) : response)
-          .catch(async () => {
-            const fallbackKey = isNavigation ? new URL("./index.html", APP_BASE_URL).href : cacheKey;
-            return await matchCached(APP_CACHE, fallbackKey) || Response.error();
-          })
-      );
+      event.respondWith(appResponse(event.request, path, isNavigation, isShell));
       return;
     }
 

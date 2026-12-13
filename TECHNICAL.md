@@ -373,6 +373,22 @@ La siguiente fase de arquitectura deberia extraer de `script.js` tres dominios t
 Eso dejaria la base mucho mas testeable y reducira regresiones al seguir expandiendo producto y dataset.
 
 Para la siguiente etapa de plataforma, ver tambien `BACKEND_PLAN.md`.
+## Disponibilidad offline por recurso en 7.6B
+
+El service worker consulta el caché del shell ante un fallo de conexión y ante un HTTP 502, 503 o 504 de un recurso del propio shell. En ese último caso conserva la respuesta original si falta la entrada. Los módulos diferidos y los datos siguen sujetos a sus propias reglas de consulta. El reintento explícito de datos con `cache: reload` sigue consultando al origen para sustituir un fragmento inválido.
+
+| Recurso | Tras instalar el worker | Tras una consulta anterior |
+| --- | --- | --- |
+| HTML, script inicial e índice de países | Disponibles en el shell | El shell también cubre un fallo temporal del origen. |
+| Ficha, series, comercio y bilateral | Se obtienen bajo demanda | Disponibles mientras se mantengan las respuestas consultadas. |
+| Comparador y relaciones | Dependen de los módulos y fichas de cada vista | Las funciones accesibles dependen de los recursos conservados. |
+| Atlas | Catálogo, cronología y detalles bajo demanda | La prueba conserva el catálogo, la cronología y el detalle consultados. |
+| Investigaciones y configuraciones | Persisten en el almacenamiento de la sesión del navegador | Regenerar un informe también requiere sus módulos, fichas, series y fuentes. |
+| Geometría simplificada y workers locales | Bajo demanda | Se comprueban la geometría simplificada y el worker consultados. |
+| Motor Cesium, geometría detallada y cartografía base | Dependientes de la disponibilidad del navegador y de la red | Las teselas disponibles dependen de origen y caché. No forman parte del shell. |
+
+Los límites siguen en 80 entradas de runtime y 140 de teselas. El control de navegador registra entradas y bytes de los cuerpos para los recursos ensayados. Esas cifras excluyen metadatos internos de CacheStorage, compresión de red y memoria GPU. [Pruebas](scripts/tests/service-worker-browser.test.js) · [Registro de 7.6B](DEVELOPMENT_PROGRESS.md#ciclo-76b--cartografía-memoria-y-offline).
+
 ## Presupuesto HTML y reconstrucción en 7.6A
 
 El HTML inicial usa tabulaciones que representan dos espacios de sangría y caracteres directamente en UTF-8. Los diálogos, IDs, atributos y nodos de texto visible se conservan. El experimento de primera apertura sirvió ambas variantes con los mismos activos, en contextos de Chrome limpios con caché del service worker desactivada. La reducción de 2.283 bytes de HTML recupera margen sin cargar módulos o recursos adicionales. [Resultados](DEVELOPMENT_PROGRESS.md#ciclo-76a--presupuestos-y-reproducibilidad).
