@@ -1,5 +1,18 @@
 # GeoRisk User Guide
 
+## Centro de aprendizaje · avance 8A
+
+Abrí **Herramientas → Aprender**. Para estudiar sin cargar el globo, elegí primero **Herramientas → Iniciar sin mapa**. El quiz clásico y el modo docente siguen en **Quiz**.
+
+1. Elegí área, nivel y cantidad máxima. La práctica libre alterna objetivos. La sesión temática permite elegir uno. La evaluación agrega una revisión final por pregunta. El repaso recupera actividades cuyo último intento fue incorrecto.
+2. Respondé con los botones o el teclado. Para una cronología, elegí cada hecho del más antiguo al más reciente. Podés deshacer antes del último. En localización, elegí el nombre o usá el mapa activo. Escape devuelve las opciones.
+3. Consultá la explicación y sus fuentes. Después de abrir una ficha o comparador, volvé a **Aprender → Continuar sesión**. Una cronología a medio ordenar se retoma desde el comienzo de esa pregunta.
+4. En **Resultados y datos locales** podés exportar, importar o reiniciar solo el progreso educativo. Conserva las últimas 20 sesiones completas y una en curso en este navegador. Confirmá el reemplazo solo si querés descartar el registro anterior. Ante un aviso de almacenamiento, exportá antes de cerrar.
+
+Los porcentajes cuentan respuestas correctas sobre intentos registrados. Un tema sin respuestas queda sin evaluar. Para usarlo sin conexión, abrí el centro con red primero. La disponibilidad depende de los recursos aún almacenados. Los enlaces externos requieren red.
+
+**English.** Open **Tools → Learn**, optionally after **Start without map**. Select a subject, level and maximum length. Use **Thematic session** for one objective or **Review mistakes** to retry missed activities. Select events from earliest to latest. On the map, Escape restores text choices. Return via **Learn → Resume session** after exploring a source. **Results and local data** offers JSON backup, import and reset. Scores cover the last 20 completed sessions and the active session. Offline access depends on cached resources.
+
 ## Que es GeoRisk
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.

@@ -8,7 +8,7 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Se documentaran aca los cambios posteriores a v2.0.1 antes de cerrar la siguiente version.
+- 8A incorpora **Herramientas → Aprender**, con práctica bilingüe, evaluación y repaso en cuatro áreas. El centro carga bajo demanda tres módulos y una hoja de estilos, consulta siete recursos locales y reutiliza el visor opcional. La prueba de Chrome verificó la recuperación offline del contenido consultado, el retorno a una sesión y la selección en el mapa. La cobertura depende de las fuentes disponibles. Se conservan 20 sesiones completas y una activa. Siguen pendientes las comprobaciones con lector de pantalla y teclado virtual reales.
 
 ## v2.0.1 - 2026-12-13
 

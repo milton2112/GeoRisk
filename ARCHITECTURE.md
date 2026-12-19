@@ -1,5 +1,11 @@
 # GeoRisk Architecture
 
+## Learning centre (8A)
+
+The workspace opens the existing product dialog and imports `app-learning-ui.js` on demand. Its controller owns the view, fetch cancellation and event listeners. Map picking reuses the existing country hit test with a one-shot return to the activity. Data-only mode offers the same country choices as text. The classic quiz retains its own modes, timers and records.
+
+`app-learning.js` transforms the compact index and selected local records into schema-1 activities. Stable topic keys identify learning objectives. Option keys survive language changes. The rules have no browser or map dependency. `app-learning-progress.js` validates the bounded local record and selects practice, thematic, assessment or review sessions. Only the UI handles storage. Research projects, notes and shared links stay outside the learning record.
+
 GeoRisk keeps runtime files in the repository root for now. The project is split into small browser modules. Only the Cesium vendor dependency is bundled; this does not require moving the app into `src/`.
 
 ## Runtime Layers

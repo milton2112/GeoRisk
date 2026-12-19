@@ -1,5 +1,12 @@
 # GeoRisk Data Sources
 
+## Actividades de 8A
+
+- El índice compacto aporta capitales y continentes de ocho países de América y Europa. Los nombres bilingües se contrastan con el registro local. La referencia es el corte de 2.0.1. La ficha permite ampliar la procedencia. El ejercicio del mapa reutiliza la misma selección.
+- El catálogo del atlas conserva fuentes y contexto de cada hecho. La selección explícita usa puntos con día, mes y año, fechas distintas y entidades conocidas. Excluye intervalos, procesos y conflictos pendientes de identificación.
+- Las series WDI de Argentina y Brasil se comparan en 2023 por código de indicador. Las tablas de 2022 a 2024 usan exportaciones e importaciones argentinas de mercancías de OMC vía WDI en USD corrientes. El ejercicio bilateral de INDEC usa la identidad del informante y la convención CIF/FOB, sin calificar cifras provisionales.
+- Las fichas de España y Reino Unido aportan la membresía de la UE en su fecha de verificación. El ejercicio de cobertura del observatorio evalúa la interpretación de datos ausentes. Los enlaces a fuentes externas aparecen después de responder.
+
 ## Revisión de procedencia en 7.6C
 
 - La preparación 2.0.1 actualiza la versión del paquete raíz en el lockfile. Las entradas históricas, las fuentes y las huellas de las diferencias conocidas conservan su identidad. [Referencia versionada](reports/data-replay-baseline.json).

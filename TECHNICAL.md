@@ -1,5 +1,11 @@
 # GeoRisk Technical Notes
 
+## Aprendizaje · ciclo 8A
+
+`npm run test:learning` comprueba reglas y datos, serialización, recuperación en Chrome y selección en Cesium. Forma parte de `test:compare-quiz`. La cobertura de los 27 recorridos generales se comprueba aparte. Para aislar la carga usá `?view=data` y observá las solicitudes `app-learning*` antes y después de abrir Herramientas → Aprender. El tiempo de apertura incluye Playwright y los dos pasos del menú. Los bytes de cuerpo incluyen recursos servidos por el worker y no equivalen al tráfico de red.
+
+El esquema 1 de `geo-risk-learning` conserva modos, identificadores, respuestas booleanas, posición de retroalimentación y fecha. La importación acota el tamaño a 180.000 bytes y reconstruye campos conocidos. Una versión desconocida se conserva hasta que el usuario confirme su reemplazo. Ante un fallo de escritura la sesión continúa en memoria. Los agregados por área se reconstruyen con las referencias disponibles. La recuperación offline usa la política ordinaria de caché de ejecución y puede perder recursos por expulsión.
+
 ## Vision general
 
 GeoRisk es una aplicacion frontend orientada a exploracion geopolitica con dataset local curado, render de mapa 2D/3D y paneles de analisis. La mayor parte de la logica vive en cliente para mantener despliegue simple y uso offline razonable.
