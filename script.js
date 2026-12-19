@@ -1066,7 +1066,7 @@ function updateWorkspaceText() {
     ? "Search by country, conflict, region or organization" : "Buscar país, conflicto, región u organización");
   document.getElementById("workspace-map")?.setAttribute("aria-label", en ? "GeoRisk, map" : "GeoRisk, mapa");
   document.getElementById("open-history-atlas-button")?.setAttribute("aria-label", en ? "Historical atlas" : "Atlas histórico");
-  const labels = { profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
+  const labels = { learning: ["Aprender", "Learn"], profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
     relations: ["Relaciones", "Relations"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
   document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
   document.getElementById("workspace-tools-text").textContent = en ? "Tools" : "Herramientas";
@@ -1113,7 +1113,7 @@ function setupWorkspaceNavigation() {
     panel.querySelector("summary")?.focus({ preventScroll: true });
   };
   const actions = {
-    profile: () => openProfile(), compare: openCompareHubFromIntro, rankings: openRankingsFromIntro,
+    learning: () => openLearning(), profile: () => openProfile(), compare: openCompareHubFromIntro, rankings: openRankingsFromIntro,
     trade: () => compareSelection.length > 1 ? openSeriesComparison(compareSelection, true) : openProfile("economy"),
     relations: () => openProfile("relations"), quiz: () => openHub("quiz"), news: () => openHub("news")
   };
@@ -1271,6 +1271,78 @@ function closeProductModal() {
   document.getElementById("series-comparison")?.remove();
   document.getElementById("research-workspace")?.remove();
   document.getElementById("research-report")?.remove();
+}
+
+let learningPick;
+async function openLearning(picked) {
+  learningPick?.abort();
+  const language = currentLanguage;
+  const en = language === "en";
+  openProductModal(en ? "Learning centre" : "Centro de aprendizaje",
+    '<div id="learning"><p role="status">' + (en ? "Loading activities…" : "Cargando actividades…") + '</p></div>');
+  const root = document.getElementById("learning");
+  const controller = new AbortController();
+  const { signal } = controller;
+  cancelProductWork = () => {
+    controller.abort();
+    root.remove();
+  };
+  if (!document.getElementById("learning-style")) {
+    const link = document.createElement("link");
+    link.id = "learning-style";
+    link.rel = "stylesheet";
+    link.href = "./app-learning.css?v=" + APP_VERSION;
+    document.head.append(link);
+  }
+  function pick(prompt) {
+    closeProductModal();
+    const pending = new AbortController();
+    learningPick = pending;
+    const cancel = document.createElement("button");
+    cancel.className = "panel-action-button";
+    cancel.id = "learning-pick";
+    cancel.textContent = prompt + (en ? " · Return to choices" : " · Volver a opciones");
+    pending.signal.addEventListener("abort", () => { cancel.remove(); learningPick = null; }, {once:true});
+    const back = () => openLearning(null);
+    cancel.onclick = back;
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") back();
+    }, {signal:pending.signal});
+    document.body.append(cancel);
+    cancel.focus();
+  }
+  async function visit(action, item) {
+    closeProductModal();
+    const [code] = item.codes;
+    if (action === "atlas") return openHistoricalAtlas({reference:{kind:"event",id:item.event}});
+    if (action === "series") return openSeriesComparison(item.codes, item.topic === "trade");
+    if (action === "bilateral") return openBilateralComparison(item.codes);
+    if (action === "radar") return document.getElementById("open-risk-radar-button").click();
+    if (action === "map") return selectCountryLayersWhenReady(code);
+    if (await openCountryByCode(code) && action === "relations" && currentPanelState.code === code)
+      await activateCountrySection("country-section-relations");
+  }
+  try {
+    const ui = await import("./app-learning-ui.js?v=" + APP_VERSION);
+    if (signal.aborted) return;
+    await ui.mount(root, { index:countriesData, language, signal, escape:escapeHtml, visit, pick, picked,
+      mapAvailable:Boolean(viewer && countryLayers.size),
+      load: path => fetchCountryDataJson("./data/" + path + ".json?v=" + APP_VERSION,
+        data => Boolean(data && typeof data === "object"), 20000, signal),
+      download: async content => {
+        if (!await ensureDeferredUiModule("exportShare") || signal.aborted) return false;
+        exportShareUi.exportJson(content, "georisk-learning-v1", {language});
+        return true;
+      }
+    });
+  } catch {
+    if (signal.aborted) return;
+    root.textContent = en ? "Learning unavailable. " : "Aprendizaje no disponible. ";
+    const retry = document.createElement("button");
+    retry.textContent = en ? "Retry" : "Reintentar";
+    retry.onclick = () => openLearning(picked);
+    root.append(retry);
+  }
 }
 
 async function openSeriesComparison(codes, compareTrade = false, restore = null) {
@@ -14008,6 +14080,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     const rawCode = pickedEntity?.countryCode;
     const featureName = pickedEntity?.countryName;
     const code = resolveCountryCode(rawCode, featureName) || rawCode;
+    if (learningPick && countriesData[code]) return openLearning(code);
 
     if (!code) {
       clearSelection();
