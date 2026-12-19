@@ -262,6 +262,7 @@ for (const selected of [false, true]) {
   let picks = 0;
   state.document = { body: { classList: { contains: () => loading } } };
   state.emitMapEvent = () => {};
+  state.learningPick = null;
   state.getPickedCountryEntityAt = () => { picks += 1; return null; };
   state.clearSelection = () => {};
   const click = state.activeClickHandler.actions.get(state.Cesium.ScreenSpaceEventType.LEFT_CLICK);
@@ -270,6 +271,13 @@ for (const selected of [false, true]) {
   loading = false;
   await click({ position: {} });
   assert.equal(picks, 1, "los clics deben activarse al completar la interfaz");
+  state.learningPick = new AbortController();
+  state.countriesData = { ARG: { name: "Argentina" } };
+  state.getPickedCountryEntityAt = () => ({ countryCode: "ARG" });
+  const answers = [];
+  state.openLearning = code => answers.push(code);
+  await click({ position: {} });
+  assert.deepEqual(answers, ["ARG"], "la identificación devuelve la selección al centro educativo");
 }
 
 for (const phase of ["prepare", "parse", "add", "index"]) {
