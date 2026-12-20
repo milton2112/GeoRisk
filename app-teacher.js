@@ -377,10 +377,15 @@ export function mount(root, api) {
             "Private notes and results are excluded. Check the text before sharing.")}</p>
           <pre>${esc(shareLesson(draft))}</pre>${button("download",t("Descargar JSON","Download JSON"),true)}${back}`);
         return;
-      case "download":
-        if (!await api.download(shareLesson(draft),"georisk-lesson-v1") && target.isConnected)
-          notice(t("Exportación no disponible. Reintentá con conexión.","Export unavailable. Retry online."));
+      case "download": {
+        // Download exactly the reviewed text. No capture library or remote URL is needed.
+        const link=document.createElement("a");
+        link.download="georisk-lesson-v1.json";
+        link.href=URL.createObjectURL(new Blob([find("pre").textContent],{type:"application/json"}));
+        link.click();
+        setTimeout(()=>URL.revokeObjectURL(link.href),1000);
         return;
+      }
       case "preview": if (ready()) preview(arg); return;
       case "print": return window.print();
       case "slides": if (ready()) slides(); return;

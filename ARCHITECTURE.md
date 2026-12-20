@@ -2,9 +2,9 @@
 
 ## Teaching workspace (8B)
 
-The learning dashboard imports `app-teacher.js` only on entry. The controller receives the existing catalogue, translations, modal signal, navigation, presentation mode and JSON downloader. It links a scoped stylesheet and reuses the report print layout. `app-teacher-model.js` validates references, filters additions and shuffles a copy with a seeded Fisher–Yates pass. The template list stores IDs. Content, answer ordering and evaluation come from `app-learning.js`. Country cards have a text fallback. Returning from another tool restores the slide in memory.
+The learning dashboard imports `app-teacher.js` only on entry. The controller receives the existing catalogue, translations, modal signal, navigation and presentation mode. It links a scoped stylesheet and reuses the report print layout. `app-teacher-model.js` validates references, filters additions and shuffles a copy with a seeded Fisher–Yates pass. The template list stores IDs. Content, answer ordering and evaluation come from `app-learning.js`. Country cards have a text fallback. Returning from another tool restores the slide in memory.
 
-The research store supplies strict field checks, size limits and a compare-before-write guard. Separate storage keys keep lessons independent of individual answers and research. A missing key represents an empty library. The controller escapes imported text and resolves sources from the local catalogue only. No student account, remote tracking or access boundary is provided. The service worker caches the tiny export manifest on demand. The teaching controller requests an offline copy of the existing print sheet if it loaded before worker activation, respecting Save-Data.
+The research store supplies strict field checks, size limits and a compare-before-write guard. Separate storage keys keep lessons independent of individual answers and research. A missing key represents an empty library. The controller escapes imported text and resolves sources from the local catalogue only. A short-lived Blob downloads the reviewed JSON without any capture libraries or changes to worker policy. The workspace requests an offline copy of the existing print sheet if it loaded before worker activation, respecting Save-Data. No student account, remote tracking or access boundary is provided.
 
 ## Learning centre (8A)
 

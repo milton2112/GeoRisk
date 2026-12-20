@@ -204,6 +204,7 @@ try {
     await page.addStyleTag({content:"html { font-size:200% !important; }"});
     assert.ok(await root.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
     assert.ok(!requests.some(path=>path.includes("/vendor/cesium/")));
+    assert.ok(!requests.some(path=>path.includes("/vendor/exports/")));
     assert.deepEqual(await page.evaluate(()=>["geo-risk-learning","geo-risk-research"].map(key=>localStorage.getItem(key))),[learning,research]);
     assert.ok(await page.evaluate(async()=>{
       for(const name of await caches.keys()){

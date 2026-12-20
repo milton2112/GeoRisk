@@ -1334,9 +1334,9 @@ async function openLearning(picked) {
         applyAppMode("presentation", false);
         return () => applyAppMode(previous, false);
       },
-      download: async (content, name = "georisk-learning-v1") => {
+      download: async content => {
         if (!await ensureDeferredUiModule("exportShare") || signal.aborted) return false;
-        exportShareUi.exportJson(content, name, {language});
+        exportShareUi.exportJson(content, "georisk-learning-v1", {language});
         return true;
       }
     });

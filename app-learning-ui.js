@@ -186,7 +186,7 @@ export async function mount(root, {index, language, signal, load, download, esca
         if (!trigger.isConnected || signal.aborted) return;
         root.innerHTML='<div id="teacher"></div>';
         teacher.mount(root.firstElementChild,{catalog,index,areas,levels,topics,t,language,signal,
-          escape,select,ratio,visit,present,mapAvailable,download,exit:dashboard});
+          escape,select,ratio,visit,present,mapAvailable,exit:dashboard});
       } catch {
         if (!signal.aborted) dashboard(t("Espacio docente no disponible. Reintentá con conexión.","Teaching workspace unavailable. Retry online."));
       }

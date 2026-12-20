@@ -35,7 +35,6 @@ const RUNTIME_CACHEABLE_PATHS = [
   "/data/timeline_index.json",
   "/data/history/",
   "/vendor/cesium/Workers/",
-  "/vendor/exports/manifest.js",
   "/data/world_countries_simplified.geo.json",
   "/assets/flags/",
   "/assets/coats/",
