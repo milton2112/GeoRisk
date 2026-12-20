@@ -1,4 +1,4 @@
-import { generate, resources } from "./app-learning.js";
+import { generate, resources, orderedOptions, evaluateAnswer } from "./app-learning.js";
 import { choose, empty, key, parseProgress, statistics } from "./app-learning-progress.js";
 
 let progress;
@@ -13,7 +13,7 @@ function save() {
   } catch { storageIssue = true; }
 }
 
-export async function mount(root, {index, language, signal, load, download, escape, visit, pick, mapAvailable, picked}) {
+export async function mount(root, {index, language, signal, load, download, escape, visit, pick, mapAvailable, picked, present}) {
   const t = (es,en)=>language==="en" ? en : es;
   const areas = {geo:t("Geografía","Geography"),history:t("Historia","History"),economy:t("Economía","Economics"),politics:t("Geopolítica","Geopolitics")};
   const topics = {bilateral:t("Identificar al país informante","Identify the reporting country"),
@@ -73,6 +73,7 @@ export async function mount(root, {index, language, signal, load, download, esca
     const answers = [...progress.history,progress.active].filter(Boolean).flatMap(row=>row.answers);
     const history = progress.history.slice().reverse().map(row=>`<li>${new Date(row.date).toLocaleDateString(language)} · ${modeLabels[row.mode]} · ${ratio(total(row.answers),row.ids.length)}</li>`).join("");
     show(`<h3>${t("Elegí qué practicar","Choose what to practise")}</h3>
+      ${button("teacher",t("Espacio docente","Teaching workspace"))}
       <p role="status">${escape(message)}</p>
       ${progress.active?button("continue",t("Continuar sesión","Resume session"),true):""}
       <p>${t("Aciertos / respuestas","Correct / answered")} · ${ratio(total(answers),answers.length)}</p>
@@ -135,10 +136,7 @@ export async function mount(root, {index, language, signal, load, download, esca
           "Explore and return via Tools → Learn → Resume session.")}</p>${resources.join("")}`, "section");
     }
     const table=item.table?`<table><caption>${item.date} · USD</caption><tbody>${item.table.map(([k,v])=>`<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join("")}</tbody></table>`:"";
-    const keys=Object.keys(item.options);
-    const seed=[...item.id].reduce((n,c)=>n+c.charCodeAt(0),0);
-    const offset=item.type==="order" ? 1+seed%(keys.length-1) : seed%keys.length;
-    const buttons=keys.slice(offset).concat(keys.slice(0,offset)).filter(k=>!order.includes(k)).map(k=>button("answer:"+k,item.options[k])).join("");
+    const buttons=orderedOptions(item).filter(k=>!order.includes(k)).map(k=>button("answer:"+k,item.options[k])).join("");
     const arrange=item.type==="order"?`<p role="status">${order.map(k=>escape(item.options[k])).join(" → ")}</p>${order.length?button("undo",t("Deshacer","Undo")):""}`:"";
     const map=item.type==="map"?(mapAvailable?button("pick",t("Responder en el mapa","Answer on map")):t("Mapa inactivo. Elegí por nombre.","Map inactive. Choose by name.")):"";
     show(title+table+map+arrange+`<div class="learn-grid" role="group" aria-labelledby="learn-prompt">${buttons}</div>`+homeButton);
@@ -148,8 +146,9 @@ export async function mount(root, {index, language, signal, load, download, esca
     const item=current();
     if (!item || progress.active.feedback) return;
     order.push(value);
-    if (order.length<item.answer.length) return question();
-    progress.active.answers.push(item.answer.every((k,i)=>k===order[i]));
+    const result = evaluateAnswer(item,order);
+    if (result===null) return question();
+    progress.active.answers.push(result);
     progress.active.feedback=true;
     order=[];
     save();
@@ -157,6 +156,7 @@ export async function mount(root, {index, language, signal, load, download, esca
   }
   root.addEventListener("change",async event=>{
     const field=event.target;
+    if (field.closest("#teacher")) return;
     if (field.id==="learn-import") {
       const file=field.files[0];
       if (!file) return;
@@ -178,6 +178,20 @@ export async function mount(root, {index, language, signal, load, download, esca
   root.addEventListener("click",async event=>{
     const action=event.target.closest("[data-learn]")?.dataset.learn;
     if (!action) return;
+    if (action==="teacher") {
+      const trigger=event.target.closest("button");
+      trigger.disabled=true;
+      try {
+        const teacher=await import("./app-teacher.js");
+        if (!trigger.isConnected || signal.aborted) return;
+        root.innerHTML='<div id="teacher"></div>';
+        teacher.mount(root.firstElementChild,{catalog,index,areas,levels,topics,t,language,signal,
+          escape,select,ratio,visit,present,mapAvailable,download,exit:dashboard});
+      } catch {
+        if (!signal.aborted) dashboard(t("Espacio docente no disponible. Reintentá con conexión.","Teaching workspace unavailable. Retry online."));
+      }
+      return;
+    }
     if (action.startsWith("area:")) { filters.area=action.slice(5); return dashboard(); }
     if (action==="home") { order=[]; return dashboard(); }
     if (action==="continue") return question();

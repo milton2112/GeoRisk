@@ -30,6 +30,18 @@ function valueAt(series, year) {
   const points = series.points?.filter(p => p[0] === year);
   if (points?.length === 1 && Number.isFinite(points[0][1])) return points[0][1];
 }
+export function orderedOptions(item) {
+  const keys = Object.keys(item.options);
+  const seed = [...item.id].reduce((n,c)=>n+c.charCodeAt(0),0);
+  const offset = item.type==="order" ? 1+seed%(keys.length-1) : seed%keys.length;
+  return keys.slice(offset).concat(keys.slice(0,offset));
+}
+
+export function evaluateAnswer(item, order) {
+  if (order.length < item.answer.length) return null;
+  return order.length === item.answer.length && item.answer.every((key,i)=>key===order[i]);
+}
+
 export function generate(index, data, language) {
   const en = language === "en";
   const t = (es, eng) => en ? eng : es;
@@ -170,5 +182,32 @@ export function generate(index, data, language) {
     options:truth,answer:["no"],sources:[["GeoRisk · "+t("Guía","Guide"),"./USER_GUIDE.md"]],
     explanation:t("Un dato ausente limita la cobertura. Revisá las dimensiones disponibles antes de comparar perfiles.",
       "A missing value limits coverage. Check the available dimensions before comparing profiles.")});
+  if (["ARG","BRA","ESP","PRT"].every(code=>valid.includes(code))) {
+    add({id:"regions:ARG:BRA:ESP:PRT",area:"geo",topic:"location",level:3,type:"choice",
+      codes:["ARG","BRA","ESP","PRT"],requires:["countries_index"],sources:[["GeoRisk","./data/countries_index.json"]],
+      prompt:t("¿Qué par de capitales corresponde a países de continentes distintos?",
+        "Which capitals belong to countries on different continents?"),
+      options:{cross:"Buenos Aires · Madrid",america:"Buenos Aires · "+places.BRA[2+Number(en)],europe:t("Madrid · Lisboa","Madrid · Lisbon")},
+      answer:["cross"],explanation:t("Argentina y Brasil están en América. España y Portugal están en Europa.",
+        "Argentina and Brazil are in the Americas. Spain and Portugal are in Europe.")});
+  }
+  const founding = events.get("gdr-foundation");
+  if (founding?.entities.includes("german-democratic-republic")) {
+    const entities = catalog.entities.filter(e=>e.type==="state" && e.name?.[language]);
+    add({id:"state:gdr-foundation",area:"history",topic:"events",level:2,type:"choice",
+      codes:founding.countries,event:founding.id,requires:["history/catalog"],sources:founding.links,
+      date:founding.date,precision:"day",prompt:t("¿Qué Estado se fundó el ","Which state was founded on ")+founding.date+"?",
+      options:Object.fromEntries(entities.map(e=>[e.id,e.name[language]])),answer:["german-democratic-republic"],
+      explanation:founding.context[language]});
+  }
+  if (activities.some(item=>item.indicator==="NY.GDP.PCAP.CD")) {
+    add({id:"concept:gdp-pc",area:"economy",topic:"compare",level:1,type:"choice",origin:"curated",
+      codes:["ARG","BRA"],requires:seriesPaths,date:"2023",precision:"year",
+      prompt:t("¿Qué indicador divide el PIB por la población?","Which indicator divides GDP by population?"),
+      options:{total:t("PIB total","Total GDP"),pc:t("PIB por habitante","GDP per capita")},
+      answer:["pc"],explanation:t("El cociente permite comparar economías de distinto tamaño demográfico. No describe la distribución del ingreso.",
+        "The ratio accounts for population size. It does not describe income distribution."),
+      sources:[["World Bank · NY.GDP.PCAP.CD","https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"]]});
+  }
   return activities;
 }

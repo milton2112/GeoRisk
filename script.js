@@ -1329,9 +1329,14 @@ async function openLearning(picked) {
       mapAvailable:Boolean(viewer && countryLayers.size),
       load: path => fetchCountryDataJson("./data/" + path + ".json?v=" + APP_VERSION,
         data => Boolean(data && typeof data === "object"), 20000, signal),
-      download: async content => {
+      present: () => {
+        const previous = appMode;
+        applyAppMode("presentation", false);
+        return () => applyAppMode(previous, false);
+      },
+      download: async (content, name = "georisk-learning-v1") => {
         if (!await ensureDeferredUiModule("exportShare") || signal.aborted) return false;
-        exportShareUi.exportJson(content, "georisk-learning-v1", {language});
+        exportShareUi.exportJson(content, name, {language});
         return true;
       }
     });
