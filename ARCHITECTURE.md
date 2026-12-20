@@ -1,5 +1,11 @@
 # GeoRisk Architecture
 
+## Teaching workspace (8B)
+
+The learning dashboard imports `app-teacher.js` only on entry. The controller receives the existing catalogue, translations, modal signal, navigation, presentation mode and JSON downloader. It links a scoped stylesheet and reuses the report print layout. `app-teacher-model.js` validates references, filters additions and shuffles a copy with a seeded Fisher–Yates pass. The template list stores IDs. Content, answer ordering and evaluation come from `app-learning.js`. Country cards have a text fallback. Returning from another tool restores the slide in memory.
+
+The research store supplies strict field checks, size limits and a compare-before-write guard. Separate storage keys keep lessons independent of individual answers and research. A missing key represents an empty library. The controller escapes imported text and resolves sources from the local catalogue only. No student account, remote tracking or access boundary is provided. The service worker caches the tiny export manifest on demand. The teaching controller requests an offline copy of the existing print sheet if it loaded before worker activation, respecting Save-Data.
+
 ## Learning centre (8A)
 
 The workspace opens the existing product dialog and imports `app-learning-ui.js` on demand. Its controller owns the view, fetch cancellation and event listeners. Map picking reuses the existing country hit test with a one-shot return to the activity. Data-only mode offers the same country choices as text. The classic quiz retains its own modes, timers and records.

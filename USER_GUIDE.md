@@ -1,5 +1,19 @@
 # GeoRisk User Guide
 
+## Preparar una clase · 8B
+
+1. Abrí **Herramientas → Aprender → Espacio docente**. Elegí una plantilla o creá una clase. Revisá el número de actividades disponibles. La duración es una estimación editable.
+2. Escribí título y objetivos. Elegí países y regiones para acotar la búsqueda. Área, nivel y tipo filtran las incorporaciones nuevas. Añadí una actividad o las primeras coincidencias. Para cambiar la secuencia usá **Subir** o **Bajar** con Enter. Si faltan preguntas, reducí la cantidad o ampliá los filtros.
+3. Elegí modalidad y corrección. Para repetir un orden aleatorio conservá la misma selección, orden de partida y semilla. Guardá antes de cerrar. Desde **Mis clases** podés editar, duplicar o eliminar con confirmación.
+4. Con **Presentar** avanzá a tu ritmo. Cada ficha ofrece datos en texto. Si abrís un recurso externo al panel, volvé por **Aprender → Espacio docente** en la misma pestaña, sin recargar. Para evaluar sin anticipar soluciones elegí corrección al finalizar. Revisá los errores antes de salir, porque el resultado docente es temporal.
+5. En Materiales elegí plan, cuestionario, soluciones o fuentes. Revisá cada vista y seleccioná A4 o Carta antes de imprimir. Distribuí el cuestionario por separado. Para trabajar sin conexión, abrí primero el centro y las herramientas que vayas a usar, incluida la descarga. Si falta contenido, reconectá y volvé a abrir.
+
+**Privacidad.** Las clases son locales y cualquier persona con acceso al navegador puede consultarlas. Evitá datos personales. Revisá el JSON antes de descargarlo. Se comparten título, descripción, objetivos, identificador, filtros y configuración. Las notas quedan en el dispositivo. Importar crea una copia que debés guardar. Si la biblioteca es incompatible, conservá una copia del almacenamiento antes de restablecerla. El restablecimiento elimina todas las clases de este origen y sus notas.
+
+### Teaching workspace
+
+Open **Tools → Learn → Teaching workspace**. Start from a template or a new lesson. Add a title and goals, filter new activities and move them up or down with the keyboard. Save before closing. Keep the same ordered selection and seed to repeat a shuffle. Use end feedback for a quiz and review mistakes before leaving. Results are temporary. Reopen the workspace in the same tab after visiting a resource. Print questions and answers separately. Preview JSON before sharing. Notes stay local, but anyone using this browser can access saved lessons. Avoid personal information. Import creates a copy. Offline access depends on previously cached resources.
+
 ## Centro de aprendizaje · avance 8A
 
 Abrí **Herramientas → Aprender**. Para estudiar sin cargar el globo, elegí primero **Herramientas → Iniciar sin mapa**. El quiz clásico y el modo docente siguen en **Quiz**.

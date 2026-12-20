@@ -2,7 +2,7 @@
 
 ## Ciclo 8 · aprendizaje
 
-8A establece el centro bilingüe, reglas reproducibles, seguimiento local y retorno desde los recursos existentes. Para 8B se propone reutilizar los identificadores de objetivos en configuraciones docentes y preparar materiales imprimibles con sus fuentes. La cobertura y las fechas deben comprobarse antes de compartir una selección. Los itinerarios extensos corresponden a una etapa posterior.
+8A establece el centro bilingüe, las reglas reproducibles y el seguimiento local. La candidata acumulativa de 8B suma cuatro plantillas, planes reutilizables, evaluación, presentación e impresión básica. Antes de distribuir materiales comprobar disponibilidad y fechas de sus fuentes. La siguiente etapa propuesta comprende guías, itinerarios históricos y cuadernos de trabajo, sujeta a autorización.
 
 La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) define la visión. El [registro de progreso](DEVELOPMENT_PROGRESS.md) muestra lo implementado y su evidencia. Las tareas, prioridades y dependencias operativas tienen un único registro en [BACKLOG.md](BACKLOG.md).
 

@@ -2,6 +2,10 @@
 
 El shell de 7A reúne la navegación y la búsqueda sobre la superficie cartográfica. En escritorio conserva las capas y rankings a los lados. En pantallas de hasta 820 px, una grilla mantiene la navegación principal arriba y deja los controles del mapa y de la ficha en la franja inferior. La grilla reserva más espacio para Herramientas y permite que la etiqueta se ajuste al tamaño del texto. El menú usa el mismo marcado en todos los tamaños.
 
+## Espacio docente
+
+La biblioteca abre en el diálogo de Aprender. Las tarjetas indican disponibilidad y objetivos. Los controles de orden identifican la posición y devuelven el foco al elemento movido. Los avisos explican cómo ajustar una selección imposible. El planificador hereda el tema del centro y distribuye botones en varias filas cuando falta ancho. La presentación muestra posición y navegación manual. Cada pregunta se construye sin el bloque de soluciones. La impresión reutiliza la portada de informes y oculta los controles. Las comprobaciones automáticas de teclado y reflujo deben complementarse con lector y teclado virtual reales.
+
 ## Navegación y componentes
 
 - **GeoRisk** vuelve a la exploración y conserva el país seleccionado durante la sesión cartográfica. Atlas e Investigación abren sus diálogos existentes.

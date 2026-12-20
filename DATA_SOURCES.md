@@ -1,5 +1,9 @@
 # GeoRisk Data Sources
 
+## Extensión docente de 8B
+
+El catálogo completo pasa de 33 a 36 actividades. La pareja de capitales de continentes distintos requiere Argentina, Brasil, España y Portugal con capital y continente verificados contra el índice de 2.0.1. La fundación de la RDA usa el evento `gdr-foundation`, su fecha exacta, las entidades estatales y sus fuentes. La definición del PIB por habitante acompaña la serie WDI `NY.GDP.PCAP.CD` de 2023. Las cuatro actividades de geopolítica ya cubren los tres niveles. Ninguna fuente estadística o histórica se modifica. La cobertura por nivel básico, intermedio y avanzado es 8/8/1 en geografía, 3/1/3 en historia, 1/4/3 en economía y 1/2/1 en geopolítica.
+
 ## Actividades de 8A
 
 - El índice compacto aporta capitales y continentes de ocho países de América y Europa. Los nombres bilingües se contrastan con el registro local. La referencia es el corte de 2.0.1. La ficha permite ampliar la procedencia. El ejercicio del mapa reutiliza la misma selección.

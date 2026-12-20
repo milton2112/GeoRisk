@@ -1,5 +1,13 @@
 # GeoRisk Technical Notes
 
+## Clases locales · 8B
+
+`geo-risk-lessons` contiene `{version:1, lessons:[...]}`. Cada clase conserva id, title, description, goals, notes, minutes (1–480), area, level, type, codes (12), regions (8), ids (1–20 sin repetir), format, shuffle, seed, immediate, explain y sources. Límite de 20 clases y 384 KiB por registro o archivo. La instalación sobre 2.0.1 u 8A comienza vacía sin migrar ni reescribir las demás claves. Las respuestas docentes duran una sesión en memoria.
+
+El intercambio usa `{version:1, kind:"georisk-lesson", lesson:{...}}` sin notes. Se rechazan claves extra, referencias desconocidas, versiones incompatibles y clases mal formadas. La copia importada recibe otro UUID. Ante falta de cuota exportá antes de salir. Si cambió otra pestaña, recargá después de respaldar tus cambios. Si hay incompatibilidad, preservá el valor original antes del restablecimiento confirmado de la biblioteca. La copia compartible no recupera notas.
+
+Ejecutá `npm run test:teacher` para validar modelo y navegador. `npm run test:learning` incluye también la suite de 8A. La prueba docente instrumenta solicitudes, tiempos, tareas largas, DOM y heap, comprueba ambos prefijos, elimina el catálogo de historia solo en su perfil temporal y genera ocho PDF en `tmp/teacher`. Verifica dimensiones de página, mapa Unicode y separación de contenidos. El zoom se aproxima con ancho reducido y fuente raíz al 200 %. La medición de recursos usa cuerpos codificados, sin inferir transferencia ni ausencia de fugas.
+
 ## Aprendizaje · ciclo 8A
 
 `npm run test:learning` comprueba reglas y datos, serialización, recuperación en Chrome y selección en Cesium. Forma parte de `test:compare-quiz`. La cobertura de los 27 recorridos generales se comprueba aparte. Para aislar la carga usá `?view=data` y observá las solicitudes `app-learning*` antes y después de abrir Herramientas → Aprender. El tiempo de apertura incluye Playwright y los dos pasos del menú. Los bytes de cuerpo incluyen recursos servidos por el worker y no equivalen al tráfico de red.
