@@ -395,6 +395,14 @@ Rama `codex/evolucion-ciclo-8b` acumulativa del PR #51. Parte de `ab8114a2`, inc
 - PR #52 en borrador. En `d84f545b` el primer gate Windows falló en export-security por la referencia del worker al manifiesto de exportación. Ejecuciones iniciales [Gate](https://github.com/milton2112/GeoRisk/actions/runs/50679975302) y [Replay](https://github.com/milton2112/GeoRisk/actions/runs/50679975328). Se restauró la política original de 8A. La descarga nativa usa el texto revisado y revoca su URL. Pasaron export-security sin modificaciones y el intento 9 con una aserción adicional de cero solicitudes a vendor/exports.
 - Validación final por revisión en el PR y en la evidencia local. Siguen abiertos DATA-01, MAP-01, MAP-02, PERF-01, RISK-01, CONFLICT-01, UX-01 y QA-01. Pendientes lector de pantalla y teclado virtual físicos. Sin publicación ni inicio de 8C.
 
+### Validación final de 8B · 20 de diciembre de 2026
+
+El [PR #52](https://github.com/milton2112/GeoRisk/pull/52) permanece en borrador. Head `af0045b71da9a59adc8979554e06a3d07143ecdb`, checkout temporal `07dd7c4678cf4499fec379de41f0af94f43f4419`, árbol común `867fd56f0019fb1d206ab283a79191e2f8c42d69` y huella pública `805d696af79b0c29b085cd516ec06ec05f2a9434a0243b1163e997c13b639183`. El PR #51 conserva ab8114a2. La estable continúa en f982e0d1.
+
+- [Windows](.cache/cycle8b/windows/acceptance.json) y [Chromium Linux](https://github.com/milton2112/GeoRisk/actions/runs/50680368754) aprobados con 27/27 recorridos, 10/10 controles, pruebas educativas y docentes, seguridad, historial, dependencias, Pages y offline en ambos prefijos. Linux sumó 831.600/1.200.000 ms. Se verificaron los SHA-256 de los cuatro ZIP y la agregación de los grupos de 14 y 13 recorridos.
+- [Replay](https://github.com/milton2112/GeoRisk/actions/runs/50680368699) y reconstrucción local de af0045b7 sin cambios de cobertura ni divergencias nuevas. HTML 32.575, núcleo 945.422, worker 6.776 y recursos propios docentes 31.761 bytes. Apertura docente en escritorio y móvil emulado de 40/47 ms en Windows y 57/31 ms en Linux.
+- [Mediciones, materiales e intentos locales](.cache/cycle8b/EVIDENCIA.md). Se conserva la observación de rendimiento general por tareas máximas de 209 ms en móvil Windows y 375/913 ms en Linux, con 4,3/1,2 FPS activos en Linux. Sin atribución al módulo docente. Pendientes las verificaciones manuales de accesibilidad. No se publicó, etiquetó ni inició 8C.
+
 ## Continuidad de la evidencia
 
 - `4da8825b`, `c1a67157` y `78012381` están presentes y forman parte del historial actual, junto con la base de terceros de `origin/main` registrada localmente. Antes de consolidar, los únicos elementos sin seguimiento eran `HANDOFF.md` y `reports/presentation-prototype/`. Ambos están presentes, y el directorio del prototipo contiene 20 archivos. Git no acredita la antigüedad de contenido que nunca se versionó.
