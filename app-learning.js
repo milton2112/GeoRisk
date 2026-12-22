@@ -209,5 +209,14 @@ export function generate(index, data, language) {
         "The ratio accounts for population size. It does not describe income distribution."),
       sources:[["World Bank · NY.GDP.PCAP.CD","https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"]]});
   }
+  // Only dated, documented points from the two teaching itineraries.
+  for (const [key,other] of [["tucuman-declaration","may-revolution"],["volkskammer-election","berlin-wall-opening"]]) {
+    const row=events.get(key), peer=events.get(other);
+    if (!row || !peer || row.date===peer.date) continue;
+    add({id:"date:"+key,area:"history",topic:"events",level:2,type:"choice",
+      codes:row.countries,event:key,requires:["history/catalog"],sources:[...row.links,...peer.links],
+      date:row.date,precision:"day",prompt:t("Elegí la fecha de este hecho","Choose the date of this event")+" · "+row.title[language],
+      options:{[key]:row.date,[other]:peer.date},answer:[key],explanation:row.date+" · "+row.context[language]});
+  }
   return activities;
 }

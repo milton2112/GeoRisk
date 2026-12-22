@@ -4,6 +4,15 @@ import { storageKey, blank, lessonStore, importLesson, shareLesson, sequence, te
 import { MAX_BYTES } from "./app-research-store.js";
 
 let returnToSlide;
+let resumeMaterial;
+
+function downloadJson(content,name) {
+  const link=document.createElement("a");
+  link.download=name+".json";
+  link.href=URL.createObjectURL(new Blob([content],{type:"application/json"}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
 
 export function mount(root, api) {
   const { t, escape:esc, areas, levels, catalog, index, language, signal, select } = api;
@@ -69,7 +78,22 @@ export function mount(root, api) {
     node.textContent=message;
     node.focus();
   }
+  let closeMaterials;
+  async function materialsHub() {
+    const trigger=find('[data-teach="materials"]');
+    if (trigger) trigger.disabled=true;
+    try {
+      const module=await import("./app-materials.js");
+      if (signal.aborted || (trigger && !trigger.isConnected)) return;
+      closeMaterials=module.openMaterials(root,{...api,lessons,home,render,notice,choices,downloadJson,
+        solution:item=>solution(item,true),resume:resumeMaterial,
+        leave:(state,action,item)=>{resumeMaterial=state; return api.visit(action,item);}});
+      resumeMaterial=null;
+    } catch { home(t("Materiales no disponibles. Reconectá.","Materials unavailable. Reconnect.")); }
+  }
   function home(message="") {
+    closeMaterials?.();
+    closeMaterials=null;
     endPresentation();
     const saved = lessons?.map((lesson,i)=>`<li><strong>${esc(lesson.title)}</strong>
       <span>${lesson.ids.length} · ${lesson.minutes} min</span>
@@ -79,6 +103,7 @@ export function mount(root, api) {
       "Storage incompatible or unavailable. Explore and export without overwriting it.");
     render(t("Espacio docente","Teaching workspace"),`
       <div class="teacher-bar">${button("new",t("Crear clase","New lesson"),true)}
+      ${button("materials",t("Materiales educativos","Learning materials"))}
       ${button("exit",t("Aprendizaje individual","Individual learning"))}</div>
       <p>${t("Preparación local. Las evaluaciones no son supervisadas. Evitá incluir datos personales.",
         "Local preparation. Assessments are unsupervised. Avoid entering personal information.")}</p>
@@ -189,9 +214,9 @@ export function mount(root, api) {
     return `<ul>${[...links].map(([url,label])=>`<li><a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)}</a>
       <small>${esc(url)}</small></li>`).join("")}</ul>`;
   }
-  function solution(item) {
+  function solution(item,explain=draft.explain) {
     return `<strong>${esc(item.answer.map(k=>item.options[k]).join(" → "))}</strong>
-      ${draft.explain?`<p>${esc(item.explanation)}</p>`:""}`;
+      ${explain?`<p>${esc(item.explanation)}</p>`:""}`;
   }
   function choices(item) {
     return table(item)+`<ul>${orderedOptions(item).map(key=>`<li>${esc(item.options[key])}</li>`).join("")}</ul>`;
@@ -282,11 +307,13 @@ export function mount(root, api) {
   }
 
   root.addEventListener("input",event=>{
+    if (closeMaterials) return;
     const el=event.target;
     if (!draft || !["title","description","goals","minutes","notes","seed"].includes(el.name)) return;
     draft[el.name]=el.name==="minutes"?el.valueAsNumber:el.value;
   });
   root.addEventListener("change",async event=>{
+    if (closeMaterials) return;
     const el=event.target;
     const key=el.name;
     if (el.matches("[data-import-lesson]")) {
@@ -322,6 +349,7 @@ export function mount(root, api) {
     const [action,arg]=target.dataset.teach.split(":");
     const i=Number(arg);
     switch(action) {
+      case "materials": return materialsHub();
       case "exit":
         signal.removeEventListener("abort",endPresentation);
         return api.exit();
@@ -379,11 +407,7 @@ export function mount(root, api) {
         return;
       case "download": {
         // Download exactly the reviewed text. No capture library or remote URL is needed.
-        const link=document.createElement("a");
-        link.download="georisk-lesson-v1.json";
-        link.href=URL.createObjectURL(new Blob([find("pre").textContent],{type:"application/json"}));
-        link.click();
-        setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+        downloadJson(find("pre").textContent,"georisk-lesson-v1");
         return;
       }
       case "preview": if (ready()) preview(arg); return;
@@ -413,7 +437,8 @@ export function mount(root, api) {
     }
   });
   openStore();
-  if (returnToSlide) {
+  if (resumeMaterial) materialsHub();
+  else if (returnToSlide) {
     ({draft,position,baseline}=returnToSlide);
     returnToSlide=undefined;
     if (draft.ids.every(byId)) slides(position);
