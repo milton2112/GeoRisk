@@ -1,5 +1,23 @@
 # GeoRisk User Guide
 
+## Crear materiales educativos · 8C
+
+Entrá en **Herramientas → Aprender → Espacio docente → Materiales educativos**. Elegí una plantilla, creá un documento o usá una clase guardada. Los minutos son estimados y las plantillas son ejemplos editables sin certificación curricular.
+
+1. Completá título y objetivos. En Textos y orientaciones podés escribir la introducción, conceptos, reflexión, síntesis, criterios para docentes y notas privadas.
+2. Agregá referencias del catálogo. También podés elegir referencias compatibles de colecciones de investigación. Se incorpora únicamente el recurso elegido. Consultar abre fichas, series o radar según el recurso. Para regresar, volvé a abrir Aprender → Espacio docente en la misma pestaña.
+3. Incluí o excluí secciones. Usá Subir y Bajar con Enter para cambiar el orden. Las paradas se ordenan por fecha inicial. La ubicación en el mapa actual es una referencia y no reconstruye límites ni desplazamientos históricos.
+4. Guardá antes de cerrar. Revisá las vistas de estudiante, docente, soluciones y fuentes. Para imprimir, elegí A4 o Carta, comprobá el papel en el diálogo del navegador y guardá en PDF o imprimí. Distribuí las soluciones por separado. Las reflexiones no se califican automáticamente.
+5. Revisá el JSON antes de compartirlo. Incluye criterios docentes y textos. No escribas datos personales en esos campos. Las notas privadas permanecen en este navegador. Importar crea una copia que debés guardar. Eliminar un material conserva sus clases e investigaciones.
+
+**Recuperación.** Si faltan recursos, reconectá y reabrí Aprender. Las referencias consultadas pueden estar en caché. Los enlaces externos y los recursos expulsados requieren conexión. Si cambió una fuente revisá la versión actual antes de aceptarla. Si cambió la clase podés desvincular la selección original o volver a crear el material. Ante falta de espacio, exportá antes de salir. Antes de restablecer una biblioteca incompatible, respaldá su valor original. El restablecimiento elimina los materiales locales y sus notas.
+
+### Learning materials
+
+Go to **Tools → Learn → Teaching workspace → Learning materials**. Use a saved lesson, an editable template or a new material. Select references, edit goals, choose sections and reorder them with the keyboard. Save before closing. On an itinerary, follow the text timeline or open the atlas. Today's geography is a reference only. Return via Learn → Teaching workspace in the same tab.
+
+Select Student, Teacher, Answer key or Sources before printing. Check A4 or Letter in the browser. Review JSON before sharing. Guidance is shared, private notes are excluded. Import creates a copy. Reconnect and reopen Learn for missing resources. Review changes before accepting or unlinking. Back up incompatible records before resetting the library.
+
 ## Preparar una clase · 8B
 
 1. Abrí **Herramientas → Aprender → Espacio docente**. Elegí una plantilla o creá una clase. Revisá el número de actividades disponibles. La duración es una estimación editable.

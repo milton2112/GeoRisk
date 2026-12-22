@@ -1,5 +1,11 @@
 # GeoRisk Architecture
 
+## Learning materials (8C)
+
+The teacher hub imports `app-materials.js` on explicit entry. Its scoped controller uses the existing modal, focus manager, native JSON download and report print layout. Leaving for a profile, series, atlas, radar or map preserves the draft in tab memory until return or reload. The controller removes its event handlers on exit. A material keeps selected references, authored fields and an ordered section list. It resolves current data locally and flags unavailable or changed references. The date exercises extend the same learning generator. The text itinerary uses the vetted history catalogue and the atlas date schema. It never constructs historical polygons or paths.
+
+`app-materials-model.js` uses the research store and lesson sequence. Selected research references resolve to catalogue keys only. The dossier and workbook reuse reportSeries, graphFor, lineSeriesPaths and formatReportCell. Each graph has its table and units. Four shared modules are loaded at first entry if absent. The worker, precache and original limits remain unchanged. Material language is set on creation. Changing the UI language preserves authored text and the original catalogue language of the document.
+
 ## Teaching workspace (8B)
 
 The learning dashboard imports `app-teacher.js` only on entry. The controller receives the existing catalogue, translations, modal signal, navigation and presentation mode. It links a scoped stylesheet and reuses the report print layout. `app-teacher-model.js` validates references, filters additions and shuffles a copy with a seeded Fisher–Yates pass. The template list stores IDs. Content, answer ordering and evaluation come from `app-learning.js`. Country cards have a text fallback. Returning from another tool restores the slide in memory.

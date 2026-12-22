@@ -1,5 +1,13 @@
 # GeoRisk Technical Notes
 
+## Materiales · 8C
+
+El registro `geo-risk-materials` usa `{version:1,materials:[...]}`. Límite de 12 materiales, 36 referencias por documento, hasta 20 de actividad y 10 secciones sin duplicar. Esto permite reutilizar una clase de 20 actividades y 12 países dejando espacio para otros recursos sin superar la cuota compartida del validador de 384 KiB. No se guardan imágenes ni series completas. La biblioteca comienza vacía y conserva las claves previas. Campos de texto acotados por limits en app-materials-model.js. La descripción se edita como introducción. La lengua se fija al crear.
+
+Cada referencia guarda una clave tipada y una marca de cambio de 32 bits calculada sobre el contenido resuelto. Esta marca puede tener colisiones y sirve solo como aviso. Se exige estructura exacta, tipo, versión, límites y resolución contra el catálogo local. Si falta un recurso se identifica y se bloquea la salida hasta recuperar o quitar la referencia. Se conserva la selección al cambiar una clase. El usuario puede desvincularla. El intercambio `{version:1,kind:"georisk-material",material:{...}}` excluye uid, lesson, lessonStamp y notes. El JSON crea otra copia. Los criterios docentes sí se incluyen. Ante fallo de cuota, exportar y revisar almacenamiento. Si otra pestaña escribió, respaldar antes de recargar. Ante versión desconocida conservar el registro antes del restablecimiento confirmado.
+
+Ejecutar `npm run test:materials` para modelo y navegador. Está incluido en test:teacher y test:learning. El flujo usa perfiles aislados en / y /GeoRisk/, recarga sin red, elimina una entrada de historia de esa caché temporal y comprueba la reconexión. Guarda capturas y catorce PDF en tmp/materials. Las dimensiones se verifican mediante MediaBox y se comprueba el mapa Unicode. Archivar antes de la limpieza del gate. La medición de apertura incluye automatización, dos módulos propios y CSS, y hasta cuatro módulos compartidos. transferSize cero con worker no demuestra transferencia nula.
+
 ## Clases locales · 8B
 
 `geo-risk-lessons` contiene `{version:1, lessons:[...]}`. Cada clase conserva id, title, description, goals, notes, minutes (1–480), area, level, type, codes (12), regions (8), ids (1–20 sin repetir), format, shuffle, seed, immediate, explain y sources. Límite de 20 clases y 384 KiB por registro o archivo. La instalación sobre 2.0.1 u 8A comienza vacía sin migrar ni reescribir las demás claves. Las respuestas docentes duran una sesión en memoria.

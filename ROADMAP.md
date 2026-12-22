@@ -2,7 +2,7 @@
 
 ## Ciclo 8 · aprendizaje
 
-8A establece el centro bilingüe, las reglas reproducibles y el seguimiento local. La candidata acumulativa de 8B suma cuatro plantillas, planes reutilizables, evaluación, presentación e impresión básica. Antes de distribuir materiales comprobar disponibilidad y fechas de sus fuentes. La siguiente etapa propuesta comprende guías, itinerarios históricos y cuadernos de trabajo, sujeta a autorización.
+8A establece el centro bilingüe, reglas reproducibles y seguimiento local. 8B suma clases, evaluación, presentación e impresión. La candidata acumulativa de 8C incorpora materiales estructurados y dos itinerarios curados. Para una eventual 2.1.0 revisar el conjunto acumulativo, evitar integraciones duplicadas, completar las pruebas manuales disponibles y ejecutar nuevamente los controles tras cualquier preparación de versión. Requiere una directiva posterior.
 
 La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) define la visión. El [registro de progreso](DEVELOPMENT_PROGRESS.md) muestra lo implementado y su evidencia. Las tareas, prioridades y dependencias operativas tienen un único registro en [BACKLOG.md](BACKLOG.md).
 

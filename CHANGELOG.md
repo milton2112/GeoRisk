@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- 8C permite crear y reutilizar guías, cuadernos, dossiers e itinerarios desde la biblioteca docente. Incorpora dos ejercicios históricos. Las pruebas de Chrome verificaron recuperación offline, separación de soluciones, importación y catorce PDF A4/Carta. El centro carga al abrirlo 33.848 bytes propios y hasta 96.895 de módulos compartidos, sin ampliar el worker. El acceso offline depende de recursos consultados. Las notas privadas quedan fuera del JSON.
+
 - 8B permite preparar y compartir clases bilingües, evaluar, presentar y separar preguntas, soluciones y fuentes al imprimir. Suma tres actividades para cubrir niveles vacantes. La apertura docente carga 31.761 bytes propios y reutiliza el almacenamiento de investigación y la hoja de impresión. La descarga JSON funciona sin bibliotecas gráficas ni cambios en el worker. Chrome comprobó la recuperación offline y ocho documentos A4/Carta. Las clases se guardan en el navegador, sin protección frente a otros usuarios del dispositivo.
 
 - 8A incorpora **Herramientas → Aprender**, con práctica bilingüe, evaluación y repaso en cuatro áreas. El centro carga bajo demanda tres módulos y una hoja de estilos, consulta siete recursos locales y reutiliza el visor opcional. La prueba de Chrome verificó la recuperación offline del contenido consultado, el retorno a una sesión y la selección en el mapa. La cobertura depende de las fuentes disponibles. Se conservan 20 sesiones completas y una activa. Siguen pendientes las comprobaciones con lector de pantalla y teclado virtual reales.

@@ -1,5 +1,11 @@
 # GeoRisk Data Sources
 
+## Materiales de 8C
+
+- El catálogo local de historia documenta tres paradas de la independencia argentina (1810–1816) y cuatro de la reunificación alemana (1949–1990). Se conservan fuentes y entidades por parada. La Asamblea del Año XIII es un intervalo y la reunificación un proceso. El atlas atlántico incluye conflictos y entradas heredadas. Solo el Tratado de París aparece en este catálogo curado para esa secuencia, insuficiente para reproducir el itinerario estadounidense completo con estas garantías. Se conserva el recorrido original del atlas.
+- La regla date crea dos instancias de historia intermedia con fechas precisas de la Declaración de la Independencia y la elección libre de la Volkskammer. Los distractores corresponden a otros hechos documentados. El catálogo queda en 38 instancias, 3 curadas y 35 por 10 familias de reglas. La traducción y el orden no generan instancias.
+- El cuaderno usa series WDI de Argentina y Brasil, 2015–2023, con unidad y actualización por indicador. La balanza de mercancías usa OMC vía WDI, USD corrientes, y conserva la licencia y la fecha disponibles. El dossier usa las membresías UE de España y Reino Unido verificadas el 6 de diciembre de 2026 y una reflexión sobre la cobertura del radar. Los perfiles territoriales corresponden al índice de 2.0.1. Los enlaces se obtienen de estos recursos. Las fechas de consulta y licencias ausentes quedan sin especificar. Los textos que edita el usuario requieren revisión antes de distribuirse.
+
 ## Extensión docente de 8B
 
 El catálogo completo pasa de 33 a 36 actividades. La pareja de capitales de continentes distintos requiere Argentina, Brasil, España y Portugal con capital y continente verificados contra el índice de 2.0.1. La fundación de la RDA usa el evento `gdr-foundation`, su fecha exacta, las entidades estatales y sus fuentes. La definición del PIB por habitante acompaña la serie WDI `NY.GDP.PCAP.CD` de 2023. Las cuatro actividades de geopolítica ya cubren los tres niveles. Ninguna fuente estadística o histórica se modifica. La cobertura por nivel básico, intermedio y avanzado es 8/8/1 en geografía, 3/1/3 en historia, 1/4/3 en economía y 1/2/1 en geopolítica.
