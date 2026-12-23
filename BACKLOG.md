@@ -159,3 +159,7 @@ En el ciclo 2 se midieron las tres fichas prioritarias. El mayor costo observado
 ## Seguimiento 8.5
 
 Comprobar el paso de 2.0.1 a 2.1.0 dentro de QA-01 y la recuperación selectiva dentro de MAP-02. Mantener DATA-01, MAP-01, PERF-01, RISK-01, CONFLICT-01 y UX-01. Pendientes educativos compartidos con 8C incluyen revisión profesional, cobertura histórica con fuentes y prueba en papel.
+
+### 8.5 · Evidencia para QA-01 y PERF-01
+
+QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las transiciones de actualización automática y explícita. El caso de subruta observado en 2.1.0 no permite inferir la causa del fallo en 2.0.1. Para PERF-01 se conserva el perfil móvil incompleto del primer gate y las advertencias del segundo. Mantener límites y registrar carga concurrente en mediciones comparables.

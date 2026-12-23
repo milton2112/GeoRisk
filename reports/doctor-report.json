@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-13T15:04:51.105Z",
-  "packageVersion": "2.0.1",
+  "generatedAt": "2026-12-23T22:33:42.263Z",
+  "packageVersion": "2.1.0",
   "status": "observacion",
   "summary": {
-    "totalFindings": 2,
+    "totalFindings": 3,
     "bySeverity": {
-      "media": 2
+      "media": 3
     },
-    "startupBytes": 941860,
-    "scriptBytes": 631806,
+    "startupBytes": 945422,
+    "scriptBytes": 635298,
     "countriesIndexBytes": 144100,
     "conflictAuditIssues": 0,
     "dataCounts": {
@@ -38,6 +38,11 @@
       "command": "npm run performance:snapshot -- --fresh"
     },
     {
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
       "area": "datos",
       "title": "Jerarquias de conflicto todavia provisionales",
       "command": "npm run fix:conflicts:batches"
@@ -48,7 +53,14 @@
       "severity": "media",
       "area": "performance",
       "title": "Rendimiento real por revisar",
-      "detail": "mobile-emulated: 1 tareas >200 ms; maxima 215 ms.",
+      "detail": "desktop: 3 tareas >200 ms; maxima 231 ms.",
+      "command": "npm run performance:snapshot -- --fresh"
+    },
+    {
+      "severity": "media",
+      "area": "performance",
+      "title": "Rendimiento real por revisar",
+      "detail": "mobile-emulated: 4 tareas >200 ms; maxima 292 ms.",
       "command": "npm run performance:snapshot -- --fresh"
     },
     {

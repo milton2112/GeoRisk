@@ -472,3 +472,13 @@ Mantener `QA-01` y medir primero las variantes de resolución, geometría y etiq
 ## 8.5 · Preparación de 2.1.0 · 23 de diciembre de 2026
 
 Base verificada f982e0d1 (v2.0.1). El PR #54 en borrador acumula #51 y #52. Cierre de 8C registrado en 042f8a28. Preparación oficial con sello 2026-12-23-release-1 y medición diferida al gate. Las aprobaciones de b5473ba6 pertenecen a 8C. Pendientes la nueva evidencia, la migración, la integración protegida y la publicación.
+
+### 8.5 · Evidencia de entradas congeladas
+
+En 8e01a24ec59e8e8a18bfced5fc305041cceb65b1 la huella pública es 709a69495b3f70e76964884ac2c4f76260e3ef2ef2c7ae0ce523086d8cfc4ad1. El lockfile solo cambió de versión raíz. Tras el rechazo de procedencia se comprobó el inventario y se actualizó únicamente el blob del lockfile. Reconstrucción estricta con 1.760 archivos, 22 con 1.458 campos divergentes y uno solo de formato, cero nuevos.
+
+Windows 11 Home 10.0.26300, Node 22.21.0 y Chrome 159.0.8154.113. Primer gate con 27/27 en 411.470 ms pero timeout de 45 s al esperar el visor móvil y del paso de 181 s. Se preservó el intento incompleto. Tras comprobar la ausencia de procesos residuales identificables, el segundo gate completo aprobó 27/27 en 588.907 ms y 10/10 controles, sin paquetes vulnerables ni hallazgos del escáner de historial. Escritorio y móvil emulado dieron 33,4 y 21,7 FPS con tareas máximas de 231 y 292 ms. La carga concurrente varió. Sin inferencia causal. HTML 32.575, núcleo 945.422 y worker 6.776 bytes. Pages local validó 1.886 activos.
+
+Se probaron 38 actividades, 4 plantillas docentes, 5 de materiales, 22 PDF A4/Carta con muestras visuales, zoom nativo al 200 %, selección, alternativa sin mapa, exportaciones y recuperación offline. Aperturas individuales de 144,1/122,5 ms en escritorio/móvil. Docencia y materiales sin solicitudes pendientes al cierre en ambos prefijos. Tarea de 269 ms durante un ensayo docente sin atribución.
+
+Migración 2.0.1 en perfiles aislados con biblioteca, favoritos, preferencias y consulta offline. En subruta se agotaron 45 s tras aceptar al primer worker en espera bajo la URL anterior mientras se instalaba la nueva. La prueba pasó en ambos prefijos al exigir la URL de destino antes de confirmar, sin cambiar plazos, aplicación ni aserciones finales. Se comprobó la reapertura, identidad y persistencia. El fallo histórico carece de una traza equivalente. Evidencia local en .cache/release-210. Pendientes validación de la revisión con informes, CI y publicación.
