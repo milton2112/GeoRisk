@@ -411,6 +411,15 @@ La rama codex/evolucion-ciclo-8c parte de af0045b7 del PR #52, que incluye #51. 
 - Pruebas locales en .cache/cycle8c. b1 y learning1 pasaron, incluida la recuperación offline, los 14 PDF y la reconexión. map1 verificó la vuelta desde el mapa, la ruta sin Cesium, Save-Data y conservación de investigaciones. zoom1 activó el menú antes de completar el arranque. zoom2 esperó el control del worker y el espacio de datos, sin cambiar límites, y comprobó reflujo con zoom nativo de Chrome al 200 %. Pendientes lector y teclado virtual reales.
 - La comparación inicial rechazó la procedencia previa. El único cambio en scripts/lib registra tres activos. inventory confirmó 1.760 archivos, 22 divergentes, 1.458 campos, mismos cambios normalizando la hora de compilación y la misma salida que 8B. Solo se actualizó libraries. No se cierran DATA-01, MAP-01, MAP-02, PERF-01, RISK-01, CONFLICT-01, UX-01 ni QA-01.
 
+### Validación final de 8C · 23 de diciembre de 2026
+
+[PR acumulativo #54](https://github.com/milton2112/GeoRisk/pull/54) en borrador. Candidata `b5473ba6fdb6c0e24616d57698f24c5fc6dfa526`, checkout de CI `93503fff903788c77c0af5ce3de756e363564e84`, árbol común `ff712e9d5fe271b22a8a2488ca7fd0dea80957cb`, huella pública `6c7a3343af0739f8f6418ae3c4f7761471d73f853ea448cd4e7892b14513a89f`.
+
+- [Windows](.cache/cycle8c/windows/acceptance.json) y [Chromium Linux](https://github.com/milton2112/GeoRisk/actions/runs/51197516228) aprobaron los 27 recorridos y 10 controles de artefactos, pruebas educativas, seguridad, dependencias, Pages y offline. Grupos de 14 y 13 recorridos. Linux consumió 800.226/1.200.000 ms. Los cuatro ZIP coinciden con sus SHA-256 publicados.
+- [Replay](https://github.com/milton2112/GeoRisk/actions/runs/51197516191) y reconstrucción local estricta sin novedades en 1.760 archivos. Continúan 22 archivos con 1.458 campos divergentes. Núcleo 945.422 bytes. Materiales bajo demanda con 33.848 bytes propios y 96.895 compartidos en la prueba de apertura.
+- [Mediciones, muestras e intentos](.cache/cycle8c/EVIDENCIA.md). Los 14 PDF tienen texto en todas sus páginas. Zoom nativo al 200 % comprobado en Chrome. Pendientes impresión física, lector y teclado virtual reales. El perfil general Linux queda en observación por 4,9/1,3 FPS y tareas máximas de 327/782 ms en escritorio/móvil emulado, sin causalidad atribuida a materiales.
+- Se conservaron los borradores #51 y #52, la estable 2.0.1, las etiquetas, HANDOFF y los 20 archivos del prototipo. Sin integración, publicación ni inicio del ciclo siguiente.
+
 ## Continuidad de la evidencia
 
 - `4da8825b`, `c1a67157` y `78012381` están presentes y forman parte del historial actual, junto con la base de terceros de `origin/main` registrada localmente. Antes de consolidar, los únicos elementos sin seguimiento eran `HANDOFF.md` y `reports/presentation-prototype/`. Ambos están presentes, y el directorio del prototipo contiene 20 archivos. Git no acredita la antigüedad de contenido que nunca se versionó.
