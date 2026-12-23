@@ -468,3 +468,7 @@ Cada fila cita la sección correspondiente de la [directiva maestra](DEVELOPMENT
 ## Prioridades posteriores al primer bloque del ciclo 5
 
 Mantener `QA-01` y medir primero las variantes de resolución, geometría y etiquetas de `MAP-01` en SwiftShader. Reconciliar en `DATA-01` la curaduría por conflicto y verificar la comparabilidad de las series antes de extender `COMPARE-01` y `RISK-01`. Ampliar la evidencia bilateral y la vigencia de membresías con `REL-01`. Continuar la curaduría de entidades, fechas y recorridos del Atlas y evaluar las geometrías históricas cuando la licencia y la cobertura lo permitan. Consultar el [backlog](BACKLOG.md#tareas) para criterios y dependencias.
+
+## 8.5 · Preparación de 2.1.0 · 23 de diciembre de 2026
+
+Base verificada f982e0d1 (v2.0.1). El PR #54 en borrador acumula #51 y #52. Cierre de 8C registrado en 042f8a28. Preparación oficial con sello 2026-12-23-release-1 y medición diferida al gate. Las aprobaciones de b5473ba6 pertenecen a 8C. Pendientes la nueva evidencia, la migración, la integración protegida y la publicación.

@@ -45,3 +45,7 @@ Los controles principales tienen 44 px de altura mínima. La capa visual del she
 - El constructor usa grupos con leyenda para identificación, selección y contenido. La vista previa recibe el foco al terminar y conserva las tablas semánticas. La hoja de impresión nativa usa A4, contraste sobre blanco, encabezados de tabla repetibles y numeración de página.
 - Apariencia usa las superficies, texto, focos y trazos de los tokens `--workspace-*`, `--tool-*` y `--series-*`. Oscura conserva la presentación anterior. Clara usa superficies claras y tinta propia. Del sistema responde al cambio del sistema operativo si es la opción elegida. Las capas geográficas mantienen su significado.
 - La revisión toma WCAG 2.2 AA como objetivo. Los controles principales tienen 44 px y las verificaciones específicas se registran por recorrido. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Progreso](DEVELOPMENT_PROGRESS.md).
+
+## Revisión educativa 2.1.0
+
+Comprobar el regreso desde la consulta al editor, el foco al cerrar diálogos y la lectura en una columna con zoom nativo al 200 %. Mantener la alternativa textual a la localización y separar la vista del alumno de la clave de respuestas en A4 y Carta.

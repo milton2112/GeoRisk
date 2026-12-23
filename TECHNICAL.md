@@ -435,3 +435,7 @@ GeoRisk 2.0.1 conserva el esquema 2 de la biblioteca de 2.0.0 y el límite de 38
 La biblioteca conserva el esquema 2 y el límite de 384 KiB. La autorización para imprimir o exportar notas vive en la generación actual y se consume al solicitar la vista previa. El PDF usa el documento HTML y la impresión nativa. El CSV se construye con las filas de esa misma generación y el JSON conserva la configuración versionada.
 
 Los enlaces creados por la interfaz conservan la ruta de despliegue. Usan el parámetro `view=data` para la consulta sin mapa y un fragmento `#context=` de hasta 1.500 caracteres con versión, capa y selección pública. El normalizador acepta combinaciones conocidas de país, comparación estadística, series o Atlas y valida las claves y referencias. El cliente restaura la selección al abrir el enlace o al cambiar el fragmento.
+
+## Pruebas de actualización 2.1.0
+
+En perfiles aislados por prefijo, guardar una biblioteca sintética y consultar recursos con 2.0.1. Registrar eventos del worker antes de navegar a la candidata. Comparar el contenido guardado, controlador y cachés tras actualizar, recargar y reabrir. Conservar el plazo de 45 segundos y las trazas de fallos. Repetir en Pages. Ejecutar npm run test:learning, export-security y el gate completo. Un ensayo exitoso no explica el timeout de QA-01.

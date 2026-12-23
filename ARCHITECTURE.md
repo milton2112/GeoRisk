@@ -178,3 +178,7 @@ Keep the root module layout for now. If the app itself is bundled later, conside
 - `src/map/`: renderer, styles, interactions.
 - `src/ui/`: country, timeline, conflicts, hubs, modals.
 - `src/features/`: search, rankings, quiz, news, compare.
+
+## Límite de la actualización 2.1.0
+
+La rotación de cachés del service worker es independiente de la biblioteca de investigación y de los registros educativos en localStorage. Aprender carga el espacio docente a pedido y este abre Materiales. La selección de referencias conecta ambas bibliotecas sin transferir proyectos privados completos.

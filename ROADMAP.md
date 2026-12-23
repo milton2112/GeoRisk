@@ -68,3 +68,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 - Centralizar temas, colores y formateos.
 - Extender validaciones automaticas del dataset.
 - Agregar mas pruebas y trazabilidad de datos.
+
+## Ciclo 8.5
+
+Consolidar 8A, 8B y 8C mediante #54. Condicionar la publicación de 2.1.0 a migración, revisión educativa, gates y verificación de Pages. La cobertura histórica adicional y la revisión pedagógica quedan pendientes.

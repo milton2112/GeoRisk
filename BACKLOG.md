@@ -155,3 +155,7 @@ En el ciclo 2 se midieron las tres fichas prioritarias. El mayor costo observado
 - Etiquetar releases semanticos y subir tags.
 
 </details>
+
+## Seguimiento 8.5
+
+Comprobar el paso de 2.0.1 a 2.1.0 dentro de QA-01 y la recuperación selectiva dentro de MAP-02. Mantener DATA-01, MAP-01, PERF-01, RISK-01, CONFLICT-01 y UX-01. Pendientes educativos compartidos con 8C incluyen revisión profesional, cobertura histórica con fuentes y prueba en papel.

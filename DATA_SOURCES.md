@@ -133,3 +133,7 @@ El generador reutiliza el manifiesto público y las fichas, series WDI, comercio
 ## Conciliación del combate Junon–Fox
 
 Royal Museums Greenwich identifica a la Fox de 1773 y a la Junon francesa en el combate de septiembre de 1778. La narración naval catalogada por la Biblioteca del Congreso también sitúa el combate en 1778. La regla restaura el año de la entrada sintética de inicio en las dos representaciones francesas del agregado que conservaban 1809. Mantiene la precisión de año y el resto de los campos. [Royal Museums Greenwich](https://www.rmg.co.uk/collections/objects/rmgc-object-155981) · [Biblioteca del Congreso](https://tile.loc.gov/storage-services/public/gdcmassbookdig/narrativeofjohnb01blat/narrativeofjohnb01blat.pdf#page=64).
+
+## Consolidación 2.1.0
+
+El catálogo reúne 35 instancias de diez familias de reglas y tres actividades curadas. Se conserva la procedencia de 2.0.1. La independencia estadounidense sigue en el atlas. Vinh y la operación bajo Siria continúan pendientes de identificación. La versión raíz del paquete cambia sin actualizar bibliotecas. Comparar el inventario de Data Replay antes de aceptar el nuevo identificador del lockfile.
