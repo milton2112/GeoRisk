@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:31:15.317Z",
+  "generatedAt": "2026-12-25T17:54:56.695Z",
   "status": "operativo",
   "startup": {
     "critical": "923 KB",
@@ -852,7 +852,7 @@
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 57216,
+      "bytes": 57214,
       "human": "56 KB"
     },
     {
