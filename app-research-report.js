@@ -222,7 +222,7 @@ export function reportSeries(config, contexts, data, language) {
   });
 }
 
-function graphFor(group, chart, countryName) {
+export function graphFor(group, chart, countryName) {
   if (!chart) return null;
   const svgNode = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
   const figure = el("figure");

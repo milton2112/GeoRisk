@@ -1,0 +1,20 @@
+#teacher .material-refs { list-style:none; padding:0; }
+#teacher .material-refs li, #teacher .material-order li { border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent); }
+#teacher .material-refs button { width:auto; margin-inline-start:.6rem; }
+#teacher .material-order span { flex:1 1 11rem; align-self:center; }
+#teacher .material-part { margin-block:1.2rem; }
+#teacher .material-prose { white-space:pre-line; }
+#teacher .material-space { border-bottom:1px dotted currentColor; padding-bottom:1.8rem; }
+#teacher .material-sheet figure { margin:1rem 0; }
+#teacher .material-sheet figure > svg { width:100%; max-height:55mm; }
+#teacher .material-sheet .research-chart-legend svg { width:2rem; margin-inline-end:.5rem; }
+#teacher .material-sheet :is(th,td) { padding:.35rem; text-align:start; }
+#teacher .material-sheet tr:nth-child(even) { background:color-mix(in srgb,currentColor 7%,transparent); }
+#teacher .material-sheet a { overflow-wrap:anywhere; }
+@media print {
+  #teacher .material-sheet :is(h3,h4,caption) { break-after:avoid; color:black !important; }
+  #teacher .material-sheet :is(li,figure,tr,section) { break-inside:avoid; }
+  #teacher .material-sheet .material-space { padding-bottom:15mm; }
+  #teacher .material-sheet thead { display:table-header-group; }
+  #teacher .material-sheet :is(th,td) { font-size:10pt; }
+}

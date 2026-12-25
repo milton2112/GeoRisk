@@ -1,0 +1,41 @@
+#learning {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  --learn-accent: #78e4cb;
+}
+html[data-appearance="light"] #learning { --learn-accent: #006455; }
+#learning :is(h3,h4) { font-size: 1.18rem; margin: .7rem 0; }
+#learning p:empty, #learn-topic:empty { display: none; }
+#learning :is(.learn-grid,.learn-fields) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr));
+  gap: .7rem;
+  margin-block: 1rem;
+}
+#learning label { display: grid; gap: .3rem; min-width: 0; }
+#learning :is(button,select,input), #learning-pick {
+  font: inherit;
+  white-space: normal;
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding: .65rem;
+  border-radius: .65rem;
+}
+#learning button { margin-block: .3rem; }
+#learning .learn-grid button {
+  display: grid;
+  text-align: start;
+  gap: .35rem;
+  background: color-mix(in srgb,currentColor 5%,transparent);
+  color: inherit;
+  border: 1px solid color-mix(in srgb,currentColor 35%,transparent);
+}
+#learning .learn-grid button:is(:hover,[aria-pressed="true"]) { border-color: var(--learn-accent); }
+#learning button[aria-pressed="true"] strong::before { content: "✓ "; }
+#learning .learn-primary, #learning-pick { color: #072a31; background: #78e4cb; font-weight: 700; }
+#learning :focus-visible, #learning-pick:focus-visible { outline: 3px solid var(--learn-accent,#fff); outline-offset: 2px; }
+#learning a { color: var(--learn-accent); text-decoration: underline; }
+#learning :is(summary,button) { cursor: pointer; }
+#learning :is(th,td) { text-align: start; padding: .4rem; }
+#learning-pick { position: fixed; inset: auto 5% 15%; width: 90%; z-index: 10000; }

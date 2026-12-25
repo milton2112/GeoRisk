@@ -1,5 +1,9 @@
 # GeoRisk Roadmap
 
+## Ciclo 8 · aprendizaje
+
+8A establece el centro bilingüe, reglas reproducibles y seguimiento local. 8B suma clases, evaluación, presentación e impresión. La candidata acumulativa de 8C incorpora materiales estructurados y dos itinerarios curados. Para una eventual 2.1.0 revisar el conjunto acumulativo, evitar integraciones duplicadas, completar las pruebas manuales disponibles y ejecutar nuevamente los controles tras cualquier preparación de versión. Requiere una directiva posterior.
+
 La [directiva maestra](DEVELOPMENT_MASTER_PLAN.md) define la visión. El [registro de progreso](DEVELOPMENT_PROGRESS.md) muestra lo implementado y su evidencia. Las tareas, prioridades y dependencias operativas tienen un único registro en [BACKLOG.md](BACKLOG.md).
 
 ## Avances y continuidad del ciclo 5
@@ -64,3 +68,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 - Centralizar temas, colores y formateos.
 - Extender validaciones automaticas del dataset.
 - Agregar mas pruebas y trazabilidad de datos.
+
+## Ciclo 8.5
+
+Consolidar 8A, 8B y 8C mediante #54. Condicionar la publicación de 2.1.0 a migración, revisión educativa, gates y verificación de Pages. La cobertura histórica adicional y la revisión pedagógica quedan pendientes.

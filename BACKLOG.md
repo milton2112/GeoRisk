@@ -20,11 +20,11 @@ El backlog es el registro operativo de tareas abiertas. La visión está en la [
 | RISK-01 | P1 | Ampliar el observatorio y homologar indicadores y rankings. | El radar conserva 32/183 perfiles completos. Personal activo (33/183) es el principal limitante, seguido de estrés económico (166/183). Buscar fuentes de recuento de personas comparable y etiquetar año y calidad al incorporarlas. [Matriz de cobertura](reports/cycle76c-radar-coverage.json). |
 | REL-01 | P1 | Incorporar vínculos con evidencia, alcance y vigencia verificables. | La UE cuenta con 27 membresías vigentes y el registro histórico británico. Reutilizar el catálogo por ISO3 para otras organizaciones cuando las fechas y el alcance se puedan verificar. DATA-01 conserva los acuerdos, alianzas y evidencia bilateral pendientes. |
 | NEWS-01 | P2 | Profundizar el centro de noticias en el flujo GDELT existente. | Revisar límites, deduplicación, antigüedad, filtros temporales y agrupaciones. Fuentes nuevas requieren licencia, acceso y verificación. |
-| EDU-01 | P2 | Ampliar los recorridos docentes y la revisión del quiz. | Reusar datos y vistas existentes. ATLAS-01 habilita ejercicios temporales. Evaluar configuraciones locales, materiales imprimibles y pantalla completa. |
+| EDU-01 | P2 | Revisar el uso docente y la cobertura educativa. | 8C aporta guías, dos itinerarios, cuadernos y dossiers. Pendientes revisión pedagógica, validación física de impresión y UX-01. El itinerario estadounidense requiere más paradas documentadas en el catálogo curado y respetar CONFLICT-01. |
 | LOCAL-01 | P2 | Ampliar personalización e investigación local. | 7C reorganiza Biblioteca, constructor e impresión y añade enlaces públicos acotados. Queda evaluar ampliaciones cuando existan contextos verificables y un caso de uso comprobado. [Progreso](DEVELOPMENT_PROGRESS.md#ciclo-7c--investigación-apariencia-y-contexto-público). |
 | DATA-02 | P2 | Evaluar una ingesta separada de UCDP GED. | Revisar licencia, procedencia y tamaño. Mantener separados eventos y conflictos canónicos. |
 | INFRA-01 | P2 | Evaluar API, búsqueda externa, sincronización o cuentas si hay un caso comprobado. | Medir límites reales de la versión estática y estimar costos operativos, seguridad, privacidad y migración offline antes de decidir. |
-| QA-01 | P0 | Mantener evidencia de la revisión exacta y ejecutar el protocolo de cierre. | 7.6C aprobó Windows, Chromium Linux y Data Replay para `521622db`. El PR #50 acumula los tres bloques de 7.6. La nueva candidata 2.0.1 aprobó Windows y requiere su propio gate de Chromium Linux y Data Replay antes de la integración. [Registro](DEVELOPMENT_PROGRESS.md#cierre-de-76-y-preparación-de-georisk-201) · [Gate de 7.6C](https://github.com/milton2112/GeoRisk/actions/runs/49120077246). |
+| QA-01 | P0 | Mantener evidencia de la revisión exacta y ejecutar el protocolo de cierre. | 2.0.1 publicada y etiquetada en `f982e0d1`. Windows, Chromium Linux, replay y Pages aprobados. En la próxima migración registrar versión, cachés y controlador durante la activación para aislar el timeout observado en Pages. Al reabrir se confirmó la conservación de la biblioteca. [Registro](DEVELOPMENT_PROGRESS.md#publicación-verificada-de-201). |
 
 Después del bloque 5C, `MAP-01` y `QA-01` conservan prioridad técnica. `DATA-01` habilita la mejora de cobertura y las próximas series. La vista bilateral (`COMPARE-01`) reutiliza el explorador y requiere evidencia por vínculo para ampliar acuerdos, disputas y comercio (`REL-01`). La expansión del Atlas depende de entidades, recorridos y geometrías documentados. Los resultados y presupuestos están en [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md).
 
@@ -155,3 +155,11 @@ En el ciclo 2 se midieron las tres fichas prioritarias. El mayor costo observado
 - Etiquetar releases semanticos y subir tags.
 
 </details>
+
+## Seguimiento 8.5
+
+Comprobar el paso de 2.0.1 a 2.1.0 dentro de QA-01 y la recuperación selectiva dentro de MAP-02. Mantener DATA-01, MAP-01, PERF-01, RISK-01, CONFLICT-01 y UX-01. Pendientes educativos compartidos con 8C incluyen revisión profesional, cobertura histórica con fuentes y prueba en papel.
+
+### 8.5 · Evidencia para QA-01 y PERF-01
+
+QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las transiciones de actualización automática y explícita. El caso de subruta observado en 2.1.0 no permite inferir la causa del fallo en 2.0.1. Para PERF-01 se conserva el perfil móvil incompleto del primer gate y las advertencias del segundo. Mantener límites y registrar carga concurrente en mediciones comparables.

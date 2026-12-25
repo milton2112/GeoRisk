@@ -1,6 +1,6 @@
 {
   "name": "geo-risk",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "security:setup": "node scripts/setupSecretScanner.js",
@@ -65,7 +65,10 @@
     "test:e2e:critical": "node scripts/tests/critical-browser-e2e.test.js",
     "test:offline": "node scripts/tests/service-worker-browser.test.js",
     "test:browser-visual": "node scripts/tests/browser-visual-smoke.test.js",
-    "test:compare-quiz": "node scripts/tests/compare-quiz.test.js",
+    "test:compare-quiz": "node scripts/tests/compare-quiz.test.js && npm run test:learning",
+    "test:learning": "node scripts/tests/learning.test.js && node scripts/tests/learning-browser.test.js && node scripts/tests/learning-map.test.js && npm run test:teacher",
+    "test:teacher": "node scripts/tests/teacher.test.js && node scripts/tests/teacher-browser.test.js && npm run test:materials",
+    "test:materials": "node scripts/tests/materials.test.js && node scripts/tests/materials-browser.test.js",
     "test:startup": "node scripts/tests/startup-data.test.js",
     "test:green-coding": "node scripts/tests/green-coding.test.js",
     "test:performance-metrics": "node scripts/tests/performance-metrics.test.js",

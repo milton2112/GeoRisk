@@ -1,0 +1,49 @@
+#teacher {
+  display: grid;
+  gap: .85rem;
+  min-width: 0;
+  padding: .25rem;
+}
+#teacher > *, #teacher .learn-fields > *, #teacher .teacher-bar > * { min-width: 0; }
+#teacher .teacher-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+#teacher .teacher-bar button { width: auto; flex: 1 1 9rem; white-space: normal; }
+#teacher :is(input,select,textarea) { width: 100%; box-sizing: border-box; font: inherit; }
+#teacher textarea {
+  padding: .7rem;
+  color: inherit;
+  border: 1px solid currentColor;
+  background: transparent;
+  resize: vertical;
+  border-radius: .6rem;
+}
+#teacher .teacher-check { display: flex; gap: .6rem; align-items: center; }
+#teacher .teacher-check input { width: 1.2rem; height: 1.2rem; min-height: 0; }
+#teacher [name="quantity"] { width: 6rem; }
+#teacher li { padding: .45rem 0; }
+#teacher [data-selected] li { border-bottom: 1px solid color-mix(in srgb,currentColor 20%,transparent); }
+#teacher .teacher-library { list-style: none; padding: 0; }
+#teacher .teacher-library :is(strong,span), #teacher small { display: block; }
+#teacher .learn-grid button { align-content: start; }
+#teacher .learn-grid strong { color: var(--learn-accent); font-size: 1.1em; }
+#teacher .learn-grid small { margin-top: .4rem; }
+#teacher [data-notice]:not(:empty) { border-inline-start: .25rem solid var(--learn-accent); padding: .75rem; }
+#teacher pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#teacher .teacher-slide { font-size: clamp(1.2rem,2vw,1.75rem); padding-block: 1rem; }
+#teacher table { width: 100%; table-layout: fixed; }
+#teacher .teacher-slide button { font-size: 1rem; }
+#teacher .teacher-slide p { font-size: inherit; }
+#teacher .research-report-preview section { border-block-start: 1px solid currentColor; padding-top: .6rem; }
+@media print {
+  @page teacherLetter {
+    size: letter;
+    margin: 15mm;
+    @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; }
+  }
+  body:has(#teacher [data-paper="Letter"]) { page: teacherLetter; }
+  #teacher:has([data-sheet]) > :not(article), #learning:has([data-sheet]) > :not(#teacher) { display: none !important; }
+  #teacher:has([data-sheet]), #learning:has([data-sheet]) { display: block; padding: 0; }
+  #teacher [data-sheet] section { break-inside: avoid; }
+  #teacher [data-sheet] :is(p,li,small,strong,a) { color: black !important; font-size: 11pt; }
+  #teacher [data-sheet] h4 { font-size: 12pt; }
+  #teacher [data-sheet="questions"] section { padding-bottom: 9mm; }
+}

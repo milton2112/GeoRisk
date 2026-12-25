@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-13T15:04:37.059Z",
+  "generatedAt": "2026-12-25T17:54:56.695Z",
   "status": "operativo",
   "startup": {
-    "critical": "920 KB",
-    "criticalBytes": 941860,
+    "critical": "923 KB",
+    "criticalBytes": 945422,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,7 +11,7 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4375518,
+    "appCoreAndEngineBytes": 4379080,
     "deferred": "3.69 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13369563,
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 631806,
-        "human": "617 KB",
+        "bytes": 635298,
+        "human": "620 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -112,7 +112,7 @@
       {
         "path": "index.html",
         "exists": true,
-        "bytes": 32505,
+        "bytes": 32575,
         "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -834,14 +834,14 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 631806,
-      "human": "617 KB"
+      "bytes": 635298,
+      "human": "620 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 507100,
-      "human": "495 KB"
+      "bytes": 508789,
+      "human": "497 KB"
     },
     {
       "path": "style.css",
@@ -852,8 +852,8 @@
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 52097,
-      "human": "51 KB"
+      "bytes": 57214,
+      "human": "56 KB"
     },
     {
       "path": "style-polish.css",
@@ -862,9 +862,15 @@
       "human": "45 KB"
     },
     {
+      "path": "USER_GUIDE.md",
+      "exists": true,
+      "bytes": 33789,
+      "human": "33 KB"
+    },
+    {
       "path": "index.html",
       "exists": true,
-      "bytes": 32505,
+      "bytes": 32575,
       "human": "32 KB"
     },
     {
@@ -872,12 +878,6 @@
       "exists": true,
       "bytes": 32188,
       "human": "31 KB"
-    },
-    {
-      "path": "USER_GUIDE.md",
-      "exists": true,
-      "bytes": 26234,
-      "human": "26 KB"
     },
     {
       "path": "app-text.js",
@@ -924,7 +924,7 @@
     {
       "path": "package.json",
       "exists": true,
-      "bytes": 6968,
+      "bytes": 7407,
       "human": "7 KB"
     },
     {
@@ -983,8 +983,8 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 567,
-    "asyncFunctions": 66,
+    "functions": 570,
+    "asyncFunctions": 68,
     "consoleWarnings": 23,
     "consoleErrors": 11
   },
@@ -1065,8 +1065,10 @@
     "test:data-language",
     "test:e2e:critical",
     "test:green-coding",
+    "test:learning",
     "test:logic",
     "test:map-coverage",
+    "test:materials",
     "test:modal-render",
     "test:news",
     "test:normalization",
@@ -1079,6 +1081,7 @@
     "test:security",
     "test:smoke-server",
     "test:startup",
+    "test:teacher",
     "test:text-normalization",
     "test:ui-architecture",
     "test:visual-hygiene",

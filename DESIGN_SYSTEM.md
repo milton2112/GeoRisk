@@ -2,6 +2,14 @@
 
 El shell de 7A reúne la navegación y la búsqueda sobre la superficie cartográfica. En escritorio conserva las capas y rankings a los lados. En pantallas de hasta 820 px, una grilla mantiene la navegación principal arriba y deja los controles del mapa y de la ficha en la franja inferior. La grilla reserva más espacio para Herramientas y permite que la etiqueta se ajuste al tamaño del texto. El menú usa el mismo marcado en todos los tamaños.
 
+## Materiales de 8C
+
+El acceso se ubica dentro del espacio docente. Las tarjetas de plantilla indican formato, duración y referencias disponibles. Se reutilizan diálogo, foco, botones y avisos de estado. Al mover una sección, el foco vuelve al control de la sección desplazada. La cronología ofrece lugar y precisión en texto. El gráfico SVG se acompaña de una tabla. La impresión usa las páginas con numeración de los informes y evita dividir paradas y ejercicios cuando caben en una página. Las vistas de estudiante y de respuestas se construyen por separado. Comprobar con teclado, zoom nativo al 200 %, tema claro y oscuro y sin mapa.
+
+## Espacio docente
+
+La biblioteca abre en el diálogo de Aprender. Las tarjetas indican disponibilidad y objetivos. Los controles de orden identifican la posición y devuelven el foco al elemento movido. Los avisos explican cómo ajustar una selección imposible. El planificador hereda el tema del centro y distribuye botones en varias filas cuando falta ancho. La presentación muestra posición y navegación manual. Cada pregunta se construye sin el bloque de soluciones. La impresión reutiliza la portada de informes y oculta los controles. Las comprobaciones automáticas de teclado y reflujo deben complementarse con lector y teclado virtual reales.
+
 ## Navegación y componentes
 
 - **GeoRisk** vuelve a la exploración y conserva el país seleccionado durante la sesión cartográfica. Atlas e Investigación abren sus diálogos existentes.
@@ -37,3 +45,7 @@ Los controles principales tienen 44 px de altura mínima. La capa visual del she
 - El constructor usa grupos con leyenda para identificación, selección y contenido. La vista previa recibe el foco al terminar y conserva las tablas semánticas. La hoja de impresión nativa usa A4, contraste sobre blanco, encabezados de tabla repetibles y numeración de página.
 - Apariencia usa las superficies, texto, focos y trazos de los tokens `--workspace-*`, `--tool-*` y `--series-*`. Oscura conserva la presentación anterior. Clara usa superficies claras y tinta propia. Del sistema responde al cambio del sistema operativo si es la opción elegida. Las capas geográficas mantienen su significado.
 - La revisión toma WCAG 2.2 AA como objetivo. Los controles principales tienen 44 px y las verificaciones específicas se registran por recorrido. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Progreso](DEVELOPMENT_PROGRESS.md).
+
+## Revisión educativa 2.1.0
+
+Comprobar el regreso desde la consulta al editor, el foco al cerrar diálogos y la lectura en una columna con zoom nativo al 200 %. Mantener la alternativa textual a la localización y separar la vista del alumno de la clave de respuestas en A4 y Carta.

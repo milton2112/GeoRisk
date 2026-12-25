@@ -1,10 +1,55 @@
 # GeoRisk User Guide
 
+## Crear materiales educativos · 8C
+
+Entrá en **Herramientas → Aprender → Espacio docente → Materiales educativos**. Elegí una plantilla, creá un documento o usá una clase guardada. Los minutos son estimados y las plantillas son ejemplos editables sin certificación curricular.
+
+1. Completá título y objetivos. En Textos y orientaciones podés escribir la introducción, conceptos, reflexión, síntesis, criterios para docentes y notas privadas.
+2. Agregá referencias del catálogo. También podés elegir referencias compatibles de colecciones de investigación. Se incorpora únicamente el recurso elegido. Consultar abre fichas, series o radar según el recurso. Para regresar, volvé a abrir Aprender → Espacio docente en la misma pestaña.
+3. Incluí o excluí secciones. Usá Subir y Bajar con Enter para cambiar el orden. Las paradas se ordenan por fecha inicial. La ubicación en el mapa actual es una referencia y no reconstruye límites ni desplazamientos históricos.
+4. Guardá antes de cerrar. Revisá las vistas de estudiante, docente, soluciones y fuentes. Para imprimir, elegí A4 o Carta, comprobá el papel en el diálogo del navegador y guardá en PDF o imprimí. Distribuí las soluciones por separado. Las reflexiones no se califican automáticamente.
+5. Revisá el JSON antes de compartirlo. Incluye criterios docentes y textos. No escribas datos personales en esos campos. Las notas privadas permanecen en este navegador. Importar crea una copia que debés guardar. Eliminar un material conserva sus clases e investigaciones.
+
+**Recuperación.** Si faltan recursos, reconectá y reabrí Aprender. Las referencias consultadas pueden estar en caché. Los enlaces externos y los recursos expulsados requieren conexión. Si cambió una fuente revisá la versión actual antes de aceptarla. Si cambió la clase podés desvincular la selección original o volver a crear el material. Ante falta de espacio, exportá antes de salir. Antes de restablecer una biblioteca incompatible, respaldá su valor original. El restablecimiento elimina los materiales locales y sus notas.
+
+### Learning materials
+
+Go to **Tools → Learn → Teaching workspace → Learning materials**. Use a saved lesson, an editable template or a new material. Select references, edit goals, choose sections and reorder them with the keyboard. Save before closing. On an itinerary, follow the text timeline or open the atlas. Today's geography is a reference only. Return via Learn → Teaching workspace in the same tab.
+
+Select Student, Teacher, Answer key or Sources before printing. Check A4 or Letter in the browser. Review JSON before sharing. Guidance is shared, private notes are excluded. Import creates a copy. Reconnect and reopen Learn for missing resources. Review changes before accepting or unlinking. Back up incompatible records before resetting the library.
+
+## Preparar una clase · 8B
+
+1. Abrí **Herramientas → Aprender → Espacio docente**. Elegí una plantilla o creá una clase. Revisá el número de actividades disponibles. La duración es una estimación editable.
+2. Escribí título y objetivos. Elegí países y regiones para acotar la búsqueda. Área, nivel y tipo filtran las incorporaciones nuevas. Añadí una actividad o las primeras coincidencias. Para cambiar la secuencia usá **Subir** o **Bajar** con Enter. Si faltan preguntas, reducí la cantidad o ampliá los filtros.
+3. Elegí modalidad y corrección. Para repetir un orden aleatorio conservá la misma selección, orden de partida y semilla. Guardá antes de cerrar. Desde **Mis clases** podés editar, duplicar o eliminar con confirmación.
+4. Con **Presentar** avanzá a tu ritmo. Cada ficha ofrece datos en texto. Si abrís un recurso externo al panel, volvé por **Aprender → Espacio docente** en la misma pestaña, sin recargar. Para evaluar sin anticipar soluciones elegí corrección al finalizar. Revisá los errores antes de salir, porque el resultado docente es temporal.
+5. En Materiales elegí plan, cuestionario, soluciones o fuentes. Revisá cada vista y seleccioná A4 o Carta antes de imprimir. Distribuí el cuestionario por separado. Para trabajar sin conexión, abrí primero el centro y las herramientas que vayas a usar, incluida la descarga. Si falta contenido, reconectá y volvé a abrir.
+
+**Privacidad.** Las clases son locales y cualquier persona con acceso al navegador puede consultarlas. Evitá datos personales. Revisá el JSON antes de descargarlo. Se comparten título, descripción, objetivos, identificador, filtros y configuración. Las notas quedan en el dispositivo. Importar crea una copia que debés guardar. Si la biblioteca es incompatible, conservá una copia del almacenamiento antes de restablecerla. El restablecimiento elimina todas las clases de este origen y sus notas.
+
+### Teaching workspace
+
+Open **Tools → Learn → Teaching workspace**. Start from a template or a new lesson. Add a title and goals, filter new activities and move them up or down with the keyboard. Save before closing. Keep the same ordered selection and seed to repeat a shuffle. Use end feedback for a quiz and review mistakes before leaving. Results are temporary. Reopen the workspace in the same tab after visiting a resource. Print questions and answers separately. Preview JSON before sharing. Notes stay local, but anyone using this browser can access saved lessons. Avoid personal information. Import creates a copy. Offline access depends on previously cached resources.
+
+## Centro de aprendizaje · avance 8A
+
+Abrí **Herramientas → Aprender**. Para estudiar sin cargar el globo, elegí primero **Herramientas → Iniciar sin mapa**. El quiz clásico y el modo docente siguen en **Quiz**.
+
+1. Elegí área, nivel y cantidad máxima. La práctica libre alterna objetivos. La sesión temática permite elegir uno. La evaluación agrega una revisión final por pregunta. El repaso recupera actividades cuyo último intento fue incorrecto.
+2. Respondé con los botones o el teclado. Para una cronología, elegí cada hecho del más antiguo al más reciente. Podés deshacer antes del último. En localización, elegí el nombre o usá el mapa activo. Escape devuelve las opciones.
+3. Consultá la explicación y sus fuentes. Después de abrir una ficha o comparador, volvé a **Aprender → Continuar sesión**. Una cronología a medio ordenar se retoma desde el comienzo de esa pregunta.
+4. En **Resultados y datos locales** podés exportar, importar o reiniciar solo el progreso educativo. Conserva las últimas 20 sesiones completas y una en curso en este navegador. Confirmá el reemplazo solo si querés descartar el registro anterior. Ante un aviso de almacenamiento, exportá antes de cerrar.
+
+Los porcentajes cuentan respuestas correctas sobre intentos registrados. Un tema sin respuestas queda sin evaluar. Para usarlo sin conexión, abrí el centro con red primero. La disponibilidad depende de los recursos aún almacenados. Los enlaces externos requieren red.
+
+**English.** Open **Tools → Learn**, optionally after **Start without map**. Select a subject, level and maximum length. Use **Thematic session** for one objective or **Review mistakes** to retry missed activities. Select events from earliest to latest. On the map, Escape restores text choices. Return via **Learn → Resume session** after exploring a source. **Results and local data** offers JSON backup, import and reset. Scores cover the last 20 completed sessions and the active session. Offline access depends on cached resources.
+
 ## Que es GeoRisk
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 2.0.1. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.0.0 se conservan en el mismo navegador, perfil y dirección del sitio.
+Esta guía cubre GeoRisk 2.1.0. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.0.0 se conservan en el mismo navegador, perfil y dirección del sitio.
 
 ### Navegación del bloque 7A
 

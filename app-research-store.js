@@ -119,6 +119,8 @@ export function validProject(value) {
     list(value.pins, 16, item => text(item, 460, true)) && unique(value.pins, item => item);
 }
 
+export { decode, strict, list, unique, text, id, isCode };
+
 function decode(raw) {
   if (typeof raw !== "string" || raw.length > MAX_BYTES || bytes(raw) > MAX_BYTES) throw new Error("size");
   try { return JSON.parse(raw); } catch { throw new Error("json"); }
@@ -166,14 +168,18 @@ export function encodeProject(project, includeNotes = false) {
 }
 
 export function createResearchStore(read, write) {
+  return createLocalStore(read, write, parseLibrary, projects => ({ version: VERSION, projects }));
+}
+
+export function createLocalStore(read, write, parse, encode) {
   let raw = read();
-  const open = () => parseLibrary(raw);
+  const open = () => parse(raw);
   return {
     open,
     backup: () => typeof raw === "string" && raw.length <= MAX_BYTES ? raw : null,
-    save(projects) {
-      const next = JSON.stringify({ version: VERSION, projects });
-      const validated = parseLibrary(next);
+    save(records) {
+      const next = JSON.stringify(encode(records));
+      const validated = parse(next);
       if (read() !== raw) throw new Error("changed");
       if (!write(next)) throw new Error("storage");
       raw = next;

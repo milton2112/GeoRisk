@@ -1,5 +1,27 @@
 # GeoRisk Technical Notes
 
+## Materiales · 8C
+
+El registro `geo-risk-materials` usa `{version:1,materials:[...]}`. Límite de 12 materiales, 36 referencias por documento, hasta 20 de actividad y 10 secciones sin duplicar. Esto permite reutilizar una clase de 20 actividades y 12 países dejando espacio para otros recursos sin superar la cuota compartida del validador de 384 KiB. No se guardan imágenes ni series completas. La biblioteca comienza vacía y conserva las claves previas. Campos de texto acotados por limits en app-materials-model.js. La descripción se edita como introducción. La lengua se fija al crear.
+
+Cada referencia guarda una clave tipada y una marca de cambio de 32 bits calculada sobre el contenido resuelto. Esta marca puede tener colisiones y sirve solo como aviso. Se exige estructura exacta, tipo, versión, límites y resolución contra el catálogo local. Si falta un recurso se identifica y se bloquea la salida hasta recuperar o quitar la referencia. Se conserva la selección al cambiar una clase. El usuario puede desvincularla. El intercambio `{version:1,kind:"georisk-material",material:{...}}` excluye uid, lesson, lessonStamp y notes. El JSON crea otra copia. Los criterios docentes sí se incluyen. Ante fallo de cuota, exportar y revisar almacenamiento. Si otra pestaña escribió, respaldar antes de recargar. Ante versión desconocida conservar el registro antes del restablecimiento confirmado.
+
+Ejecutar `npm run test:materials` para modelo y navegador. Está incluido en test:teacher y test:learning. El flujo usa perfiles aislados en / y /GeoRisk/, recarga sin red, elimina una entrada de historia de esa caché temporal y comprueba la reconexión. Guarda capturas y catorce PDF en tmp/materials. Las dimensiones se verifican mediante MediaBox y se comprueba el mapa Unicode. Archivar antes de la limpieza del gate. La medición de apertura incluye automatización, dos módulos propios y CSS, y hasta cuatro módulos compartidos. transferSize cero con worker no demuestra transferencia nula.
+
+## Clases locales · 8B
+
+`geo-risk-lessons` contiene `{version:1, lessons:[...]}`. Cada clase conserva id, title, description, goals, notes, minutes (1–480), area, level, type, codes (12), regions (8), ids (1–20 sin repetir), format, shuffle, seed, immediate, explain y sources. Límite de 20 clases y 384 KiB por registro o archivo. La instalación sobre 2.0.1 u 8A comienza vacía sin migrar ni reescribir las demás claves. Las respuestas docentes duran una sesión en memoria.
+
+El intercambio usa `{version:1, kind:"georisk-lesson", lesson:{...}}` sin notes. Se rechazan claves extra, referencias desconocidas, versiones incompatibles y clases mal formadas. La copia importada recibe otro UUID. Ante falta de cuota exportá antes de salir. Si cambió otra pestaña, recargá después de respaldar tus cambios. Si hay incompatibilidad, preservá el valor original antes del restablecimiento confirmado de la biblioteca. La copia compartible no recupera notas.
+
+Ejecutá `npm run test:teacher` para validar modelo y navegador. `npm run test:learning` incluye también la suite de 8A. La prueba docente instrumenta solicitudes, tiempos, tareas largas, DOM y heap, comprueba ambos prefijos, elimina el catálogo de historia solo en su perfil temporal y genera ocho PDF en `tmp/teacher`. Verifica dimensiones de página, mapa Unicode y separación de contenidos. El zoom se aproxima con ancho reducido y fuente raíz al 200 %. La medición de recursos usa cuerpos codificados, sin inferir transferencia ni ausencia de fugas.
+
+## Aprendizaje · ciclo 8A
+
+`npm run test:learning` comprueba reglas y datos, serialización, recuperación en Chrome y selección en Cesium. Forma parte de `test:compare-quiz`. La cobertura de los 27 recorridos generales se comprueba aparte. Para aislar la carga usá `?view=data` y observá las solicitudes `app-learning*` antes y después de abrir Herramientas → Aprender. El tiempo de apertura incluye Playwright y los dos pasos del menú. Los bytes de cuerpo incluyen recursos servidos por el worker y no equivalen al tráfico de red.
+
+El esquema 1 de `geo-risk-learning` conserva modos, identificadores, respuestas booleanas, posición de retroalimentación y fecha. La importación acota el tamaño a 180.000 bytes y reconstruye campos conocidos. Una versión desconocida se conserva hasta que el usuario confirme su reemplazo. Ante un fallo de escritura la sesión continúa en memoria. Los agregados por área se reconstruyen con las referencias disponibles. La recuperación offline usa la política ordinaria de caché de ejecución y puede perder recursos por expulsión.
+
 ## Vision general
 
 GeoRisk es una aplicacion frontend orientada a exploracion geopolitica con dataset local curado, render de mapa 2D/3D y paneles de analisis. La mayor parte de la logica vive en cliente para mantener despliegue simple y uso offline razonable.
@@ -413,3 +435,7 @@ GeoRisk 2.0.1 conserva el esquema 2 de la biblioteca de 2.0.0 y el límite de 38
 La biblioteca conserva el esquema 2 y el límite de 384 KiB. La autorización para imprimir o exportar notas vive en la generación actual y se consume al solicitar la vista previa. El PDF usa el documento HTML y la impresión nativa. El CSV se construye con las filas de esa misma generación y el JSON conserva la configuración versionada.
 
 Los enlaces creados por la interfaz conservan la ruta de despliegue. Usan el parámetro `view=data` para la consulta sin mapa y un fragmento `#context=` de hasta 1.500 caracteres con versión, capa y selección pública. El normalizador acepta combinaciones conocidas de país, comparación estadística, series o Atlas y valida las claves y referencias. El cliente restaura la selección al abrir el enlace o al cambiar el fragmento.
+
+## Pruebas de actualización 2.1.0
+
+En perfiles aislados por prefijo, guardar una biblioteca sintética y consultar recursos con 2.0.1. Registrar eventos del worker antes de navegar a la candidata. Comparar el contenido guardado, controlador y cachés tras actualizar, recargar y reabrir. Conservar el plazo de 45 segundos y las trazas de fallos. Repetir en Pages. Ejecutar npm run test:learning, export-security y el gate completo. Un ensayo exitoso no explica el timeout de QA-01.

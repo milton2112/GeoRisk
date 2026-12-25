@@ -1,5 +1,23 @@
 # GeoRisk Architecture
 
+## Learning materials (8C)
+
+The teacher hub imports `app-materials.js` on explicit entry. Its scoped controller uses the existing modal, focus manager, native JSON download and report print layout. Leaving for a profile, series, atlas, radar or map preserves the draft in tab memory until return or reload. The controller removes its event handlers on exit. A material keeps selected references, authored fields and an ordered section list. It resolves current data locally and flags unavailable or changed references. The date exercises extend the same learning generator. The text itinerary uses the vetted history catalogue and the atlas date schema. It never constructs historical polygons or paths.
+
+`app-materials-model.js` uses the research store and lesson sequence. Selected research references resolve to catalogue keys only. The dossier and workbook reuse reportSeries, graphFor, lineSeriesPaths and formatReportCell. Each graph has its table and units. Four shared modules are loaded at first entry if absent. The worker, precache and original limits remain unchanged. Material language is set on creation. Changing the UI language preserves authored text and the original catalogue language of the document.
+
+## Teaching workspace (8B)
+
+The learning dashboard imports `app-teacher.js` only on entry. The controller receives the existing catalogue, translations, modal signal, navigation and presentation mode. It links a scoped stylesheet and reuses the report print layout. `app-teacher-model.js` validates references, filters additions and shuffles a copy with a seeded Fisher–Yates pass. The template list stores IDs. Content, answer ordering and evaluation come from `app-learning.js`. Country cards have a text fallback. Returning from another tool restores the slide in memory.
+
+The research store supplies strict field checks, size limits and a compare-before-write guard. Separate storage keys keep lessons independent of individual answers and research. A missing key represents an empty library. The controller escapes imported text and resolves sources from the local catalogue only. A short-lived Blob downloads the reviewed JSON without any capture libraries or changes to worker policy. The workspace requests an offline copy of the existing print sheet if it loaded before worker activation, respecting Save-Data. No student account, remote tracking or access boundary is provided.
+
+## Learning centre (8A)
+
+The workspace opens the existing product dialog and imports `app-learning-ui.js` on demand. Its controller owns the view, fetch cancellation and event listeners. Map picking reuses the existing country hit test with a one-shot return to the activity. Data-only mode offers the same country choices as text. The classic quiz retains its own modes, timers and records.
+
+`app-learning.js` transforms the compact index and selected local records into schema-1 activities. Stable topic keys identify learning objectives. Option keys survive language changes. The rules have no browser or map dependency. `app-learning-progress.js` validates the bounded local record and selects practice, thematic, assessment or review sessions. Only the UI handles storage. Research projects, notes and shared links stay outside the learning record.
+
 GeoRisk keeps runtime files in the repository root for now. The project is split into small browser modules. Only the Cesium vendor dependency is bundled; this does not require moving the app into `src/`.
 
 ## Runtime Layers
@@ -160,3 +178,7 @@ Keep the root module layout for now. If the app itself is bundled later, conside
 - `src/map/`: renderer, styles, interactions.
 - `src/ui/`: country, timeline, conflicts, hubs, modals.
 - `src/features/`: search, rankings, quiz, news, compare.
+
+## Límite de la actualización 2.1.0
+
+La rotación de cachés del service worker es independiente de la biblioteca de investigación y de los registros educativos en localStorage. Aprender carga el espacio docente a pedido y este abre Materiales. La selección de referencias conecta ambas bibliotecas sin transferir proyectos privados completos.
