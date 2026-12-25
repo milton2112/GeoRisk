@@ -439,3 +439,7 @@ Los enlaces creados por la interfaz conservan la ruta de despliegue. Usan el par
 ## Pruebas de actualización 2.1.0
 
 En perfiles aislados por prefijo, guardar una biblioteca sintética y consultar recursos con 2.0.1. Registrar eventos del worker antes de navegar a la candidata. Comparar el contenido guardado, controlador y cachés tras actualizar, recargar y reabrir. Conservar el plazo de 45 segundos y las trazas de fallos. Repetir en Pages. Ejecutar npm run test:learning, export-security y el gate completo. Un ensayo exitoso no explica el timeout de QA-01.
+
+## 9A · Verificar fuentes sin publicar
+
+Ejecutar `node scripts/data-tools/audit.js local` para validar las instantáneas y los valores distribuidos, y `node scripts/tests/source-inspection.test.js` para probar la adquisición acotada con datos locales. El modo fetch es manual y genera propuestas aisladas. La CI solo inspecciona archivos locales. Tras la reconstrucción estricta, `node scripts/data-tools/divergences.js informe.json` agrupa diferencias para revisión. Los informes no sustituyen los datos curados. La referencia de 9A conserva 22 archivos con 1.418 campos, incluidos 162 indicadores de tamaño y un timestamp.

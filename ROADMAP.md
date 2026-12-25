@@ -72,3 +72,7 @@ La versión 1.7.0 se publicó tras el gate de Chromium Linux sobre el commit int
 ## Ciclo 8.5
 
 Consolidar 8A, 8B y 8C mediante #54. Condicionar la publicación de 2.1.0 a migración, revisión educativa, gates y verificación de Pages. La cobertura histórica adicional y la revisión pedagógica quedan pendientes.
+
+## Ciclo 9A
+
+Inspección WDI separada de la aceptación de datos, trazabilidad por instantánea y revisión por grupo de DATA-01. Antes de ampliar fuentes resolver licencias, correspondencias territoriales y efectos sobre referencias educativas. Como propuesta para 9B, medir escalabilidad del procesamiento, memoria y rendimiento con las mismas entradas, perfiles y recorridos, sin cambiar el alcance de 9A.

@@ -137,3 +137,7 @@ Royal Museums Greenwich identifica a la Fox de 1773 y a la Junon francesa en el 
 ## Consolidación 2.1.0
 
 El catálogo reúne 35 instancias de diez familias de reglas y tres actividades curadas. Se conserva la procedencia de 2.0.1. La independencia estadounidense sigue en el atlas. Vinh y la operación bajo Siria continúan pendientes de identificación. La versión raíz del paquete cambia sin actualizar bibliotecas. Comparar el inventario de Data Replay antes de aceptar el nuevo identificador del lockfile.
+
+## 9A · Inspección de series y cobertura
+
+El inventario se genera con `node scripts/data-tools/audit.js local`. Las fechas de las instantáneas no son años de observación ni fechas de actualización de la aplicación. Una inspección de Argentina y Brasil, con edición WDI de 16 de diciembre de 2026, detectó seis valores nuevos y 24 revisiones. No se incorporaron. La serie de esperanza de vida no informó valores para 2025 en ninguno de los dos países. El personal activo continúa disponible en 33 perfiles y solo uno aporta año de campo. La fuente WDI que incluye paramilitares no es equivalente. Se mantienen los límites descritos para comercio y radar.
