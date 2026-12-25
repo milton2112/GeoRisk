@@ -142,3 +142,7 @@ Quedan separadas para siguientes tandas: revision del resto de recursos/servicio
 - [Netlify: configuracion de cabeceras](https://docs.netlify.com/manage/routing/headers/)
 - [OWASP: escape de salida por contexto y limites de CSP](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 - [GitHub: publicacion y acceso publico de los sitios Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+
+## Integridad de instantáneas · 9A
+
+El primer control saliente señaló como posible clave genérica el valor asociado a gdp_per_capita.csv. Se comprobó que coincide con el SHA-256 de los bytes del CSV de Git en v2.1.0. La excepción revisada en .gitleaks.toml requiere simultáneamente la ruta scripts/data-tools/snapshots.json, la línea completa, el nombre del archivo y el digest literal de esa edición. No cubre otros valores ni futuras versiones. security.test.js recalcula la huella y exige detección de una credencial sintética y de un digest distinto en ese campo. No se excluyen archivos ni commits.

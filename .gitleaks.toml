@@ -13,3 +13,10 @@ condition = "AND"
 regexTarget = "line"
 paths = ['''(^|[/\\])reports[/\\]performance-snapshot\.json$''']
 regexes = ['''^\s*"browserMeasurementKey"\s*:\s*"[a-f0-9]{64}",?\s*$''']
+
+[[rules.allowlists]]
+description = "Verified digest of the pinned WDI GDP per capita CSV in GeoRisk 2.1.0"
+condition = "AND"
+regexTarget = "line"
+paths = ['''(^|[/\\])scripts[/\\]data-tools[/\\]snapshots\.json$''']
+regexes = ['''^\s*"gdp_per_capita\.csv": "6296b99978784931c472088ee62a98d9bd3c72acffdb56f0add29e4651522369",$''']
