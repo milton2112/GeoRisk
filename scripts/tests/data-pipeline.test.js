@@ -69,6 +69,28 @@ for (const [country, sample] of [["AFG", correctedJoybar], ["FRA", correctedJoyb
     assert.deepEqual(rows.filter(row => row.name === sample.name).map(row => row.chronology), [sample.chronology]);
   }
 }
+for (const [codes, name, year, old] of [
+  [["CHL","PER"], "Combate de Buenavista", 1880, 1838],
+  [["CHL","PER"], "Combate de El Manzano", 1880, 1838],
+  [["KOR","PRK","USA"], "Batalla de Cheonpyeong", 1950, 1951],
+  [["FRA","TUN"], "Batalla de la borne 233", 1961, 1973],
+  [["MAR"], "Ofensiva de Esmara-Tifariti", 1984, 1983]
+]) {
+  for (const code of codes) for (const parent of [aggregate[code], aggregate[code].military]) {
+    const row = parent.conflicts.find(entry => entry.name === name);
+    assert.equal(row.chronology[0].year, year);
+    assert.equal(row.treaties[0], `Cierre o arreglo posterior pendiente de curaduría específica (${year})`);
+    const stale = { ...row, chronology: [{ ...row.chronology[0], year: old }],
+      treaties: [row.treaties[0].replace(String(year), String(old))] };
+    assert.deepEqual(normalizeVisibleValue(stale), row);
+    assert.deepEqual(normalizeVisibleValue(row), row);
+    for (const variant of [{ region: "Otra" }, { hierarchySources: [] }, { endYear: year + 1 },
+      { chronology: [{ event: "Referencia previa", year: old }], treaties: ["Referencia original"] }]) {
+      const preserved = { ...stale, ...variant };
+      assert.deepEqual(normalizeVisibleValue(preserved), preserved);
+    }
+  }
+}
 const replayRows = [{ ...timelineEntry, year: 2022 }, { ...timelineEntry, title: curatedEntry.name }];
 const curatedRows = [{ ...timelineEntry, title: curatedEntry.name }, { ...timelineEntry, title: curatedEntry.name, year: 2023 }];
 const [changedYear, changedName] = compareReplayFile("timeline_index.json", curatedRows, replayRows).sort((a, b) => b.field.localeCompare(a.field));
