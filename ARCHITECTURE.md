@@ -182,3 +182,7 @@ Keep the root module layout for now. If the app itself is bundled later, conside
 ## Límite de la actualización 2.1.0
 
 La rotación de cachés del service worker es independiente de la biblioteca de investigación y de los registros educativos en localStorage. Aprender carga el espacio docente a pedido y este abre Materiales. La selección de referencias conecta ambas bibliotecas sin transferir proyectos privados completos.
+
+## Inspección de fuentes · 9A
+
+[Flujo inicial, capas y aceptación](DATA_PIPELINE.md). Las herramientas de scripts/data-tools operan fuera del navegador y del generador. La verificación sin red reutiliza el lector WDI y el contrato de series de la aplicación. La consulta explícita tiene un único destino y escribe solo bajo .cache. La matriz de radar usa el cálculo real en modo de datos. No se modifican los esquemas de persistencia.
