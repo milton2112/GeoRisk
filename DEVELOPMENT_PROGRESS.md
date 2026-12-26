@@ -507,3 +507,17 @@ La huella reproducida en ambos sistemas es 55e5967fe63df738339192c6834025286c6ac
 Base 253a5e77 y etiqueta v2.1.0 comprobadas. La rama codex/evolucion-ciclo-9a incorpora el cierre anterior en cc333ed y el diagnóstico inicial en 4560677. Objetivo 16 de la matriz en estado parcial. Se implementó la inspección de WDI, con inventario de 20 archivos raw, comparación de versiones, huellas y propuestas no publicables. El panel de Argentina y Brasil registra seis altas y 24 revisiones sin adopción. [Procedimiento y auditoría](DATA_PIPELINE.md).
 
 DATA-01 pasó de 1.458 a 1.418 campos en 22 archivos. 6b4ccb68 corrige exclusivamente marcadores sintéticos en el agregado. Dos inventarios sobre ese commit coincidieron en salida y diferencias. Se retiraron solo las 40 huellas resueltas en 1de61d7b. ff632c08 incorpora los controles, la matriz RISK-01 y la CI condicionada. Los 183 puntajes del radar no cambian. Persisten 32 perfiles completos y 150 sin personal activo. Siguen abiertos DATA-01, RISK-01, MAP-01, MAP-02, PERF-01, CONFLICT-01, UX-01 y QA-01. Pendientes controles sobre el head documental, sin integración ni publicación.
+
+### Cierre local de 9A · 25 de diciembre de 2026
+
+[PR #55](https://github.com/milton2112/GeoRisk/pull/55) en borrador. Head 8d78a37357193c9029fbb4bff4a7eac0367d9984, checkout temporal a3f19c368f357959bc5103721ba14cdc64985ccc, árbol 0f6864b4cd31bb24e2529c55758a27a86768b789, huella 2bd37e815f9f812e1347ff134398fad5b6fd24d10a74f4aaee56d694e9193d6c. El primer pre-push bloqueó el digest del archivo de PBI per cápita. Se cotejó con el blob de Git y se documentó una excepción limitada al digest, ruta y campo exactos con pruebas negativas. No se omitieron controles. Los ZIP de CI y las tres reconstrucciones coinciden. El informe y los intentos anteriores se conservan en .cache/cycle9a/INFORME.md y archivos asociados. Este cierre posterior a la validación queda fuera del commit medido.
+
+## Validación final de 9A
+
+- Windows, Chrome 159.0.8154.113. Gate completo, 27/27 recorridos en 416.091 ms y 10/10 controles. Se verificaron dos reconstrucciones aisladas de 8d78a37357193c9029fbb4bff4a7eac0367d9984.
+- [Chromium Linux](https://github.com/milton2112/GeoRisk/actions/runs/51862301265) en a3f19c368f357959bc5103721ba14cdc64985ccc, mismo árbol y huella. Ambos grupos y control agregado aprobados, 27/27 en 612.787 ms más 68.182 ms nativos, 680.969/1.200.000 ms y 10/10. [Informes del gate](https://github.com/milton2112/GeoRisk/actions/runs/51862301265/artifacts/17879476971).
+- [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/51862301370) aprobado. [Inventario, inspección, resumen, diferencias y replay](https://github.com/milton2112/GeoRisk/actions/runs/51862301370/artifacts/17878457069). Cero novedades en 1.760 JSON. Se verificaron las cuatro huellas SHA-256 de los ZIP.
+- Cero paquetes vulnerables detectados y escaneo de historial aprobado. Pages verificó 1.886 activos. Solo cambian dos documentos públicos. HTML 32.575, núcleo 945.422 y worker 6.776 bytes. Pasaron offline en ambos prefijos, persistencia, aprendizaje, clases y materiales.
+- Persisten advertencias de rendimiento en Linux (6,6 y 1,9 FPS, tareas máximas 275 y 636 ms). Sin inferencia causal. DATA-01 y RISK-01 continúan abiertos, al igual que MAP-01, MAP-02, PERF-01, CONFLICT-01, UX-01 y QA-01.
+
+Mantener en borrador sin integrar, desplegar ni etiquetar.
