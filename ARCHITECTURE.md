@@ -186,3 +186,13 @@ La rotación de cachés del service worker es independiente de la biblioteca de 
 ## Inspección de fuentes · 9A
 
 [Flujo inicial, capas y aceptación](DATA_PIPELINE.md). Las herramientas de scripts/data-tools operan fuera del navegador y del generador. La verificación sin red reutiliza el lector WDI y el contrato de series de la aplicación. La consulta explícita tiene un único destino y escribe solo bajo .cache. La matriz de radar usa el cálculo real en modo de datos. No se modifican los esquemas de persistencia.
+
+## 9B · rutas y límites de ejecución
+
+El cargador app-map-engine importa el motor local. script.js solapa visor, índice y alias, prepara GeoJSON por ruta y modo, delega el lote de entidades en app-map y espera un cuadro de la fuente antes de completar la UI diferida. renderMapLabels y updateLayerSelection reutilizan el estado cuando es posible. La selección restaura los estilos anteriores fuera del grupo nuevo y suspende eventos durante la edición. El planificador agrupa solicitudes de cuadro. El modo de datos evita el visor.
+
+La entrada crítica conserva alias de países. El módulo diferido app-search puntúa etiquetas, subtítulos y alias con una consulta normalizada por invocación. El coste sigue siendo lineal en textos examinados más la ordenación de coincidencias. No hay estado adicional entre llamadas. app-rankings filtra, puntúa y ordena con caché invalidable. Atlas y relaciones parten del catálogo y de perfiles demandados, los conflictos detallados usan fragmentos por referencia. El comparador de series indexa por año, deriva filas para gráfico, tabla y CSV y conserva ausencias. Investigación persiste referencias y configuraciones. Aprendizaje genera un catálogo local. Docencia y materiales importan modelos bajo demanda y reutilizan el catálogo. La vista previa e impresión se ejecutan por acción del usuario.
+
+Las mediciones 9B están en scripts, sin importar instrumentación en producción. Los perfiles CDP se conservan únicamente en .cache. El diagnóstico separado de CI sólo publica métricas del mapa. Los gates siguen independientes.
+
+buildConflictGroups crea dos índices efímeros por render militar. El primero retiene la primera coincidencia normalizada después de ordenar y deduplicar. El segundo conserva la inserción de grupos. Se liberan al terminar la llamada. No comparten entradas entre fichas ni sustituyen las reglas de curaduría.

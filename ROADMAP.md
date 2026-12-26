@@ -76,3 +76,7 @@ Consolidar 8A, 8B y 8C mediante #54. Condicionar la publicación de 2.1.0 a migr
 ## Ciclo 9A
 
 Inspección WDI separada de la aceptación de datos, trazabilidad por instantánea y revisión por grupo de DATA-01. Antes de ampliar fuentes resolver licencias, correspondencias territoriales y efectos sobre referencias educativas. Como propuesta para 9B, medir escalabilidad del procesamiento, memoria y rendimiento con las mismas entradas, perfiles y recorridos, sin cambiar el alcance de 9A.
+
+## 9B · consolidación técnica
+
+La rama acumulativa incorpora el cierre de 9A y reduce trabajo de búsqueda con comparación diferencial. Ver [experimentos](PERFORMANCE_9B.md). Se mantiene 2.1.0. El siguiente bloque propuesto depende de nueva directiva y partiría de la revisión de procedencia de las 622 diferencias en causas, sin adoptar automáticamente datos del piloto WDI.

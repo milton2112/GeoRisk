@@ -521,3 +521,7 @@ DATA-01 pasó de 1.458 a 1.418 campos en 22 archivos. 6b4ccb68 corrige exclusiva
 - Persisten advertencias de rendimiento en Linux (6,6 y 1,9 FPS, tareas máximas 275 y 636 ms). Sin inferencia causal. DATA-01 y RISK-01 continúan abiertos, al igual que MAP-01, MAP-02, PERF-01, CONFLICT-01, UX-01 y QA-01.
 
 Mantener en borrador sin integrar, desplegar ni etiquetar.
+
+## 9B · rendimiento, memoria y escalabilidad
+
+Rama acumulativa codex/evolucion-ciclo-9b desde 8d78a373. bfa175d conserva el cierre del PR #55. 1d427dd1 instrumenta el mapa y la memoria. [Informe de ensayos y decisión](PERFORMANCE_9B.md). Se acepta reutilizar la consulta de sugerencias tras comparación de resultados y tiempos. Se mantiene la cartografía y el worker. Las incidencias heredadas permanecen abiertas. Sin publicación. El gate definitivo requiere SHA, árbol y huella específicos.

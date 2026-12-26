@@ -163,3 +163,9 @@ Comprobar el paso de 2.0.1 a 2.1.0 dentro de QA-01 y la recuperación selectiva 
 ### 8.5 · Evidencia para QA-01 y PERF-01
 
 QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las transiciones de actualización automática y explícita. El caso de subruta observado en 2.1.0 no permite inferir la causa del fallo en 2.0.1. Para PERF-01 se conserva el perfil móvil incompleto del primer gate y las advertencias del segundo. Mantener límites y registrar carga concurrente en mediciones comparables.
+
+## Actualización de los ítems existentes en 9B
+
+- MAP-01 y PERF-01 abiertos. Aislar el tramo de espera de cuadro y los costes nativos con trazas equivalentes. Repetir retención prolongada con contabilidad de proceso y GPU antes de atribuir fugas. Ver [evidencia](PERFORMANCE_9B.md).
+- MAP-02 y QA-01 abiertos. Comprobar expulsión y recuperación con cuotas reales y conservar identidad del worker durante las transiciones. El éxito local no explica el timeout histórico.
+- UX-01 abierto por Narrador y teclado virtual físico. DATA-01, RISK-01 y CONFLICT-01 conservan las referencias de 9A. Sin cambios en curaduría o metodología.
