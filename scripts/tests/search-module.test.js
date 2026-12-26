@@ -240,4 +240,13 @@ registration.suggestionItems.length = 0;
 registration.registerSuggestion("Espana", "country", "ESP", "Pais");
 assert.equal(registration.suggestionItems.length, 1, "reconstruir el indice no debe conservar claves de elementos borrados");
 
+const accents = [
+  {type:"country",label:"África",aliases:["Río Azul"]},
+  {type:"country",label:"Río",subtitle:"Azul"},
+  {type:"country",label:"Río Azul",normalizedAliases:["africa"]}
+];
+assert.deepEqual(Array.from(search.rankSuggestions(accents," RÍO   azúl! "), item=>item.score),[0,0,6]);
+assert.equal(search.rankSuggestions(accents,"...").length,0);
+assert.equal(search.rankSuggestions(accents,"África")[0].label,"África");
+assert.equal(search.rankSuggestions(Array(12).fill(accents[0]),"rio",{isMobile:true}).length,6);
 console.log("search-module.test.js ok");

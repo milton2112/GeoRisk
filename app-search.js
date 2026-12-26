@@ -211,14 +211,12 @@
       .trim();
   }
 
-  function scoreText(query, candidate) {
-    const q = normalizeText(query);
+  function scoreText(q, tokens, candidate) {
     const c = normalizeText(candidate);
     if (!q || !c) return Number.POSITIVE_INFINITY;
     if (c === q) return 0;
     if (c.startsWith(q)) return 1;
     if (c.includes(q)) return 2 + Math.max(0, c.length - q.length) / 100;
-    const tokens = q.split(" ").filter(Boolean);
     const matched = tokens.filter(token => c.includes(token)).length;
     return matched ? 5 + (tokens.length - matched) : Number.POSITIVE_INFINITY;
   }
@@ -236,12 +234,14 @@
       const index = TYPE_ORDER.indexOf(type);
       return index >= 0 ? index : TYPE_ORDER.length;
     };
+    const q = normalizeText(query);
+    const tokens = q.split(" ").filter(Boolean);
     return items
       .map(item => {
         const scores = [
-          scoreText(query, item.label),
-          scoreText(query, item.subtitle),
-          ...(item.normalizedAliases || item.aliases || []).map(alias => scoreText(query, alias))
+          scoreText(q, tokens, item.label),
+          scoreText(q, tokens, item.subtitle),
+          ...(item.normalizedAliases || item.aliases || []).map(alias => scoreText(q, tokens, alias))
         ];
         return { ...item, score: Math.min(...scores) };
       })

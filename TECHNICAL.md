@@ -439,3 +439,24 @@ Los enlaces creados por la interfaz conservan la ruta de despliegue. Usan el par
 ## Pruebas de actualización 2.1.0
 
 En perfiles aislados por prefijo, guardar una biblioteca sintética y consultar recursos con 2.0.1. Registrar eventos del worker antes de navegar a la candidata. Comparar el contenido guardado, controlador y cachés tras actualizar, recargar y reabrir. Conservar el plazo de 45 segundos y las trazas de fallos. Repetir en Pages. Ejecutar npm run test:learning, export-security y el gate completo. Un ensayo exitoso no explica el timeout de QA-01.
+
+## 9A · Verificar fuentes sin publicar
+
+Ejecutar `node scripts/data-tools/audit.js local` para validar las instantáneas y los valores distribuidos, y `node scripts/tests/source-inspection.test.js` para probar la adquisición acotada con datos locales. El modo fetch es manual y genera propuestas aisladas. La CI solo inspecciona archivos locales. Tras la reconstrucción estricta, `node scripts/data-tools/divergences.js informe.json` agrupa diferencias para revisión. Los informes no sustituyen los datos curados. La referencia de 9A conserva 22 archivos con 1.418 campos, incluidos 162 indicadores de tamaño y un timestamp.
+
+## 9B · rendimiento y disponibilidad offline
+
+El cambio de búsqueda evita normalizaciones repetidas dentro de cada consulta. El orden y los filtros se conservan. No modifica la caché de instalación ni cambia la versión. En instalaciones que ya almacenaron el módulo diferido, el worker puede servir la copia previa hasta su recambio. Una publicación futura debe usar el procedimiento oficial de versionado.
+
+| Recurso en / y /GeoRisk/ | Instalación | Después de consultar bajo control del worker |
+|---|---|---|
+| Shell, índice de países y alias | APP_SHELL, iconos opcionales | Red primero, copia ante desconexión o 502, 503 y 504. Un 404 sigue visible. |
+| Geometría simplificada, workers locales de Cesium | No | Admitidos bajo demanda. No implican visor completo. |
+| Motor Cesium y geometría detallada | No | Sin garantía en Cache Storage. Alternativa de datos sin mapa. |
+| OSM y ArcGIS | No | OSM reutiliza teselas consultadas y revalida, hasta 140. ArcGIS depende de red o caché HTTP. |
+| Fichas, series, comercio, relaciones | No | Se requieren módulos y perfiles o fragmentos consultados. Una recarga explícita de datos puede exigir red. |
+| Atlas e itinerarios | No | Catálogo histórico, módulos y referencias necesarios para cada selección. |
+| Investigaciones e informes | No | Biblioteca local independiente de Cache Storage. Cada vista necesita su código y datos de respaldo. |
+| Aprendizaje, docencia y materiales | No | Abrir cada nivel bajo control. La actividad requiere sus recursos. La impresión necesita una vista ya disponible. |
+
+El worker normaliza el prefijo y la ruta del shell. El caché dinámico conserva la URL de solicitud, incluida su query, con tope de 80 entradas compartidas y sin TTL por recurso. Importan versión, expulsión, cuota y si la primera consulta ocurrió antes del control. Save-Data no garantiza precarga. Las respuestas fallidas no se añaden. El recambio elimina cachés antiguas. Comprobar la versión de waiting antes de aplicar y la del controlador, persistencia y cachés tras recargar. QA-01 continúa abierto.

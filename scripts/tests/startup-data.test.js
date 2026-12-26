@@ -69,7 +69,7 @@ assert.ok(!appShellBlock.includes("app-series-compare") && !indexHtml.includes('
 
 {
   let keyReads = 0;
-  const runtime = { normalizeConflictForDisplay: item => item, sortConflicts: items => items,
+  const runtime = { normalizeText: name => name.toLowerCase(), normalizeConflictForDisplay: item => item, sortConflicts: items => items,
     conflictDedupKey: item => { keyReads++; return item.name; }, getConflictParentName: () => "",
     CONFLICT_DETAIL_OVERRIDES: {}, getConflictHierarchyState: () => ({}), inferConflictLevel: () => "battle",
     assignBattlesToCampaigns: (campaigns, battles) => ({ campaigns, battles }) };
@@ -82,6 +82,14 @@ assert.ok(!appShellBlock.includes("app-series-compare") && !indexHtml.includes('
   assert.equal(keyReads, 201, "one key computation per usable row");
   assert.equal(groups.length, 200);
   assert.equal(groups[0].startYear, 1900, "retain the first duplicate as before");
+  runtime.getConflictParentName = item => item.parent || "";
+  const grouped = runtime.buildConflictGroups([
+    {name:"War",startYear:1800}, {name:"WAR",startYear:1900},
+    {name:"A",parent:"war"}, {name:"B",parent:"WAR"}, {name:"C",parent:"Other"}
+  ]);
+  assert.deepEqual(Array.from(grouped, item => item.name), ["War","Other"]);
+  assert.equal(grouped[0].startYear,1800);
+  assert.deepEqual(Array.from(grouped[0].battles, item => item.name),["A","B"]);
 }
 
 assert.equal(Object.keys(index).length, Object.keys(full).length);

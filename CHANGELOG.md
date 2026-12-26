@@ -8,7 +8,7 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Se documentaran aca los cambios posteriores a v2.1.0 antes de cerrar la siguiente version.
+- 9A permite inspeccionar series del Banco Mundial sin publicar cambios. El piloto detectó seis altas y 24 revisiones en Argentina y Brasil, pendientes de revisión. Dos reconstrucciones redujeron las discrepancias internas de 1.458 a 1.418 campos sin modificar la salida reconstruida. El radar conserva 32 de 183 perfiles completos. La consulta opcional consume una solicitud acotada y guarda evidencia local. No se añadieron dependencias, solicitudes al arranque ni recursos de precaché.
 
 ## v2.1.0 - 2026-12-23
 
@@ -3169,3 +3169,10 @@ Actualizacion amplia de datos, mapa e interfaz.
 - Grecia incorpora disputas del Egeo y Mediterraneo oriental, relaciones categorizadas y bloques sin duplicar OTAN/NATO.
 - La ficha pais presenta un resumen ejecutivo mas natural y un checklist de cobertura territorial mas preciso.
 - La primera vista adopta una paleta mas neutral con acentos verdes y mejor contraste de foco y controles.
+
+## Sin publicar · ciclo 9B
+
+- La búsqueda reutiliza la consulta normalizada y sus palabras al puntuar sugerencias. En Chrome 159 con 641 entradas, cinco pares de nueve consultas dieron medianas de 18,0 a 12,2 ms en escritorio y de 17,7 a 12,9 ms a 390 px, incluyendo actualización del DOM y lectura de layout. Un extremo móvil llegó a 19 ms. El módulo diferido crece 16 bytes. No cambia la instalación, la calidad del mapa ni la cobertura de datos.
+- Diagnósticos voluntarios de renderizado, retención y escalabilidad fuera del sitio. Las mediciones no certifican dispositivos físicos ni consumo energético.
+
+- Las fichas militares agrupan conflictos por nombre normalizado con dos índices temporales por render. La comparación diferencial sobre 183 perfiles conservó la salida completa. En cinco pares para Estados Unidos la mediana de agrupamiento bajó de 207 a 71,5 ms. Persisten tareas largas. El script inicial crece 85 bytes y los índices usan memoria transitoria proporcional a la lista.

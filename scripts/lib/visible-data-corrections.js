@@ -526,6 +526,15 @@ function normalizeTechnicalNamedObject(value) {
   return null;
 }
 
+// Only the synthetic markers can lag behind the sourced single-year hierarchy.
+const datedNotices = new Map([
+  ["Combate de Buenavista", ["Guerra del Pacífico", "Tacna, Perú", 1880, 1838]],
+  ["Combate de El Manzano", ["Guerra del Pacífico", "Lurin, Perú", 1880, 1838]],
+  ["Batalla de Cheonpyeong", ["Guerra de Corea", "Península coreana", 1950, 1951]],
+  ["Batalla de la borne 233", ["Crisis de Bizerta de 1961", "Garet al Hamel, frontera sahariana de Túnez", 1961, 1973]],
+  ["Ofensiva de Esmara-Tifariti", ["Guerra del Sahara Occidental", "Esmara y Tifariti, Sahara Occidental", 1984, 1983]]
+]);
+
 export function normalizeVisibleValue(value, path = []) {
   if (typeof value === "string") {
     const lastKey = String(path.at(-1) || "");
@@ -559,7 +568,10 @@ export function normalizeVisibleValue(value, path = []) {
   const junon = visible.name === "Combate naval de la Junon contra la Fox (1778)" &&
     visible.region === "Atlántico frente a Brest, Francia" && visible.war === "Guerra de Independencia de Estados Unidos" &&
     visible.startYear === 1778;
-  const obsoleteYear = joybar ? 2001 : khaz ? 2010 : junon ? 1809 : null;
+  const rule = visible.name && datedNotices.get(visible.name);
+  const sourced = rule && visible.war === rule[0] && visible.region === rule[1] &&
+    visible.startYear === rule[2] && visible.hierarchySources?.length > 0;
+  const obsoleteYear = joybar ? 2001 : khaz ? 2010 : junon ? 1809 : sourced ? rule[3] : null;
   if (obsoleteYear !== null && visible.startYear === visible.endYear) {
     if (oldStart === obsoleteYear && visible.chronology[0].event === "Inicio registrado del conflicto o acción militar.") {
       visible.chronology[0].year = visible.startYear;

@@ -5980,7 +5980,12 @@ function assignBattlesToCampaigns(campaigns, battles) {
 function buildConflictGroups(conflicts) {
   const cleanedConflicts = sortConflicts(uniqueBy(conflicts.map(normalizeConflictForDisplay), conflictDedupKey));
 
-  const groupedWars = [];
+  const groupedWars = new Map();
+  const firstByName = new Map();
+  for (const item of cleanedConflicts) {
+    const key = normalizeText(item.name);
+    if (!firstByName.has(key)) firstByName.set(key, item);
+  }
   const standalone = [];
 
   cleanedConflicts.forEach(conflict => {
@@ -5998,19 +6003,20 @@ function buildConflictGroups(conflicts) {
       return;
     }
 
-    let group = groupedWars.find(item => normalizeText(item.name) === normalizeText(parentName));
+    const parentKey = normalizeText(parentName);
+    let group = groupedWars.get(parentKey);
     if (!group) {
-      const warConflict = cleanedConflicts.find(item => normalizeText(item.name) === normalizeText(parentName)) || {
+      const warConflict = firstByName.get(parentKey) || {
         name: parentName,
         startYear: conflict.startYear,
         endYear: conflict.endYear,
         ongoing: false
       };
       group = { ...warConflict, level: "war", campaigns: [], battles: [] };
-      groupedWars.push(group);
+      groupedWars.set(parentKey, group);
     }
 
-    if (normalizeText(conflict.name) !== normalizeText(parentName)) {
+    if (normalizeText(conflict.name) !== parentKey) {
       const detail = CONFLICT_DETAIL_OVERRIDES[conflict.name] || {};
       const level = inferConflictLevel(conflict, detail, parentName);
       const hierarchy = getConflictHierarchyState(conflict, detail, parentName);
@@ -6030,8 +6036,8 @@ function buildConflictGroups(conflicts) {
   });
 
   const merged = sortConflicts([
-    ...groupedWars,
-    ...standalone.filter(conflict => !groupedWars.some(group => normalizeText(group.name) === normalizeText(conflict.name)))
+    ...groupedWars.values(),
+    ...standalone.filter(conflict => !groupedWars.has(normalizeText(conflict.name)))
   ]);
 
   return merged.map(group => {
