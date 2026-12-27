@@ -464,3 +464,7 @@ El worker normaliza el prefijo y la ruta del shell. El caché dinámico conserva
 ## Ciclo 9C
 
 El editor numérico distingue condiciones por número y vincula el error al campo que recibe foco. Verificar rango invertido, corrección y retorno de foco en escritorio y móvil. Quedan pendientes lector y teclado táctil reales. Los cambios históricos sincronizan agregado, detalles e índices. Las simulaciones estadísticas no modifican sesiones ni cambian el formato de almacenamiento.
+
+## Consolidación 2.2.0
+
+Migrar desde 2.1.0 en el mismo origen. Comparar almacenamiento antes y después, verificar espera, activación, controlador y APP_VERSION 2026-12-26-release-1, retirar las demás pestañas antiguas mediante recarga y comprobar ausencia de las cachés anteriores. Probar el mismo flujo bajo / y /GeoRisk/. Una instalación interrumpida debe conservar el controlador previo. Verificar recursos consultados y errores por separado.

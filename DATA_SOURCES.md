@@ -145,3 +145,7 @@ El inventario se genera con `node scripts/data-tools/audit.js local`. Las fechas
 ## Ciclo 9C
 
 Para Joybar se consultó [ECPAD](https://webdocs.ecpad.fr/afghanistan/inmemoriam/mplf-67---67), para Khaz Oruzgan el [Departamento australiano de Veteranos](https://anzacportal.dva.gov.au/stories/biographies/mark-gregor-strang-donaldson) y para Pearl Harbor la [historia naval estadounidense](https://www.history.navy.mil/pearlharbor). El contraste con [UCDP Dyadic 26.1](https://ucdp.uu.se/downloads/) bajo CC BY 4.0 es diagnóstico. No se importan cifras de bajas, nuevas relaciones ni revisiones WDI.
+
+## Consolidación 2.2.0
+
+Se conserva la edición de las series educativas. No se incorporan automáticamente las propuestas WDI, las díadas de UCDP ni años inferidos para personal militar.

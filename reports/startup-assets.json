@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T17:54:58.274Z",
-  "startupBytes": 945422,
+  "generatedAt": "2026-12-27T02:40:07.919Z",
+  "startupBytes": 945507,
   "startupHuman": "923 KB",
   "startupScope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
   "mapEngine": {
@@ -9,15 +9,15 @@
     "human": "3.27 MB",
     "precached": false
   },
-  "appCoreAndEngineBytes": 4379080,
+  "appCoreAndEngineBytes": 4379165,
   "appCoreAndEngineHuman": "4.18 MB",
   "excludedStartupCosts": "External CSS, workers, imagery and geographic/data requests are not included in appCoreAndEngineBytes. This is not total network transfer or compressed size.",
-  "deferredBytes": 3874146,
-  "deferredHuman": "3.69 MB",
+  "deferredBytes": 3877021,
+  "deferredHuman": "3.70 MB",
   "estimatedRuntimeMemory": {
-    "countriesFullBytes": 13369563,
+    "countriesFullBytes": 13370063,
     "countriesFullHuman": "12.75 MB",
-    "estimatedParsedBytes": 40108689,
+    "estimatedParsedBytes": 40110189,
     "estimatedParsedHuman": "38.25 MB",
     "note": "Estimacion conservadora: JSON parseado puede ocupar alrededor de 3x el tamano del archivo en memoria."
   },
@@ -33,7 +33,7 @@
     {
       "path": "data/conflict_details.generated.json",
       "exists": true,
-      "bytes": 2679348,
+      "bytes": 2680860,
       "human": "2.56 MB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -41,7 +41,7 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 635298,
+      "bytes": 635383,
       "human": "620 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -49,7 +49,7 @@
     {
       "path": "data/timeline_index.json",
       "exists": true,
-      "bytes": 427930,
+      "bytes": 428056,
       "human": "418 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -131,7 +131,7 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 635298,
+      "bytes": 635383,
       "human": "620 KB",
       "startupCritical": true,
       "category": "startup-app-core"
@@ -211,8 +211,8 @@
     {
       "path": "app-search.js",
       "exists": true,
-      "bytes": 26530,
-      "human": "26 KB",
+      "bytes": 27767,
+      "human": "27 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
     },
@@ -363,7 +363,7 @@
     {
       "path": "data/timeline_index.json",
       "exists": true,
-      "bytes": 427930,
+      "bytes": 428056,
       "human": "418 KB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"
@@ -387,7 +387,7 @@
     {
       "path": "data/conflict_details.generated.json",
       "exists": true,
-      "bytes": 2679348,
+      "bytes": 2680860,
       "human": "2.56 MB",
       "startupCritical": false,
       "category": "deferred-or-auxiliary"

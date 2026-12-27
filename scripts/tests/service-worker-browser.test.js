@@ -129,6 +129,12 @@ async function checkOfflineCache(browser, origin, basePath) {
       "vendor/cesium/Workers/createGeometry.js",
       "data/runtime_supplemental.json?v=offline-test",
       "data/timeline_index.json?v=offline-test",
+      "data/countries/conflicts/USA.json?v=offline-test",
+      "data/conflicts_index.json?v=offline-test",
+      "data/conflicts/details_index.json?v=offline-test",
+      "data/conflicts/details/ataque-a-pearl-harbor-xqqgi.json?v=offline-test",
+      "data/conflicts/details/batalla-de-joybar-tk5e1f.json?v=offline-test",
+      "data/conflicts/details/batalla-de-khaz-oruzgan-7wisom.json?v=offline-test",
       "data/history/catalog.json?v=offline-test",
       "data/history/czechoslovakia.json?v=offline-test",
       "data/world_countries_simplified.geo.json?v=offline-test",
@@ -156,6 +162,17 @@ async function checkOfflineCache(browser, origin, basePath) {
     }
 
     const countryUrl = baseUrl + "data/countries/ARG.json?v=offline-test";
+    const historyPath = "data/conflicts/details/batalla-de-joybar-tk5e1f.json";
+    const detail = baseUrl + historyPath + "?v=offline-test";
+    await context.setOffline(true);
+    assert.equal((await readResource(page, baseUrl + historyPath + "?v=other")).status, 0);
+    await context.setOffline(false);
+    for (const status of [404, 502, 503, 504]) {
+      failedResources.set("/" + historyPath, status);
+      assert.equal(await page.evaluate(async url => (await fetch(url, {cache:"reload"})).status, detail), status);
+      failedResources.delete("/" + historyPath);
+      assert.equal((await readResource(page, detail)).text, expectedBodies.get(historyPath + "?v=offline-test"));
+    }
     await page.evaluate(async ({ cacheName, url }) => {
       await (await caches.open(cacheName)).put(url, new Response("{}", { headers: { "Content-Type": "application/json" } }));
     }, { cacheName: runtimeCache, url: countryUrl });

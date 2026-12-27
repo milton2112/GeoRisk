@@ -73,3 +73,7 @@ Windows NT 10.0.26300, Chrome 159.0.8154.113. No se detectaron procesos Narrador
 Pendiente manual: recorrer con Narrador activo y teclado principal navegación, búsqueda y edición, fichas y conflictos, series, comparador, atlas, radar y pesos inválidos, investigación e informes, actividades y evaluación, clases, materiales e itinerarios, errores y vuelta desde diálogo sin mapa. Registrar orden, nombre y anuncio efectivo. Con teclado táctil real repetir búsqueda, notas, números y formularios en ambas orientaciones, comprobando foco, scroll y controles al abrir y cerrar.
 
 Los gates mantienen pruebas negativas, accesibilidad automatizada, recuperación con y sin conexión y presupuestos. 9B Windows 416.133 ms, Linux 961.381 ms de recorridos más 72.916 nativos. Pages y paneles de fondo dominaron en Linux. Las diferencias de runner y del inicio de shards impiden atribuir el aumento frente a 9A a una causa. MAP-01, MAP-02, PERF-01 y QA-01 siguen abiertos. Conservar las 35 muestras SwiftShader y diez rondas por modo de 9B, sin inferir memoria GPU ni ausencia de fugas. La migración de versión queda reservada para consolidación.
+
+## Consolidación 2.2.0
+
+Los resultados anteriores describen la revisión de 9C. La consolidación conserva esa base y cambia la recuperación de los detalles consultados tras actualizar el service worker. Las coincidencias temporales siguen siendo diagnósticas.

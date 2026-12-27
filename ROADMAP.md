@@ -84,3 +84,7 @@ La rama acumulativa incorpora el cierre de 9A y reduce trabajo de búsqueda con 
 ## Ciclo 9C
 
 La [revisión científica](SCIENCE_9C.md) precede a la posible consolidación de 9A, 9B y 9C en una única rama. Condicionar esa decisión a los gates, revisión editorial y pruebas de migración y accesibilidad. Sin publicación programada.
+
+## Consolidación 2.2.0
+
+9.5 reúne #55, #56 y #57 por ascendencia. Sólo #57 es candidato a integración. La publicación requiere validar la revisión, la actualización desde 2.1.0 y luego main y Pages antes de etiquetar.

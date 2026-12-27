@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-25T17:54:56.695Z",
+  "generatedAt": "2026-12-27T02:40:06.400Z",
   "status": "operativo",
   "startup": {
     "critical": "923 KB",
-    "criticalBytes": 945422,
+    "criticalBytes": 945507,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,12 +11,12 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4379080,
-    "deferred": "3.69 MB",
+    "appCoreAndEngineBytes": 4379165,
+    "deferred": "3.70 MB",
     "estimatedRuntimeMemory": {
-      "countriesFullBytes": 13369563,
+      "countriesFullBytes": 13370063,
       "countriesFullHuman": "12.75 MB",
-      "estimatedParsedBytes": 40108689,
+      "estimatedParsedBytes": 40110189,
       "estimatedParsedHuman": "38.25 MB",
       "note": "Estimacion conservadora: JSON parseado puede ocupar alrededor de 3x el tamano del archivo en memoria."
     },
@@ -32,7 +32,7 @@
       {
         "path": "data/conflict_details.generated.json",
         "exists": true,
-        "bytes": 2679348,
+        "bytes": 2680860,
         "human": "2.56 MB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
@@ -40,7 +40,7 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 635298,
+        "bytes": 635383,
         "human": "620 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -48,7 +48,7 @@
       {
         "path": "data/timeline_index.json",
         "exists": true,
-        "bytes": 427930,
+        "bytes": 428056,
         "human": "418 KB",
         "startupCritical": false,
         "category": "deferred-or-auxiliary"
@@ -132,14 +132,14 @@
       {
         "path": "data/timeline_index.json",
         "exists": true,
-        "bytes": 427930,
+        "bytes": 428056,
         "human": "418 KB"
       },
       {
         "path": "data/conflicts_index.json",
         "exists": true,
-        "bytes": 374093,
-        "human": "365 KB"
+        "bytes": 374277,
+        "human": "366 KB"
       },
       {
         "path": "data/search_index.json",
@@ -150,7 +150,7 @@
       {
         "path": "data/conflicts/details_index.json",
         "exists": true,
-        "bytes": 177240,
+        "bytes": 177380,
         "human": "173 KB"
       },
       {
@@ -168,9 +168,9 @@
     ],
     "countryWeights": {
       "totalCountries": 183,
-      "fullBytes": 13369563,
+      "fullBytes": 13370063,
       "duplicatedCountryFilesBytes": 1568643,
-      "countryConflictShardBytes": 462343,
+      "countryConflictShardBytes": 462485,
       "tooLargeCount": 0,
       "largest": [
         {
@@ -228,7 +228,7 @@
           "code": "USA",
           "name": "Estados Unidos",
           "bytes": 24266,
-          "inlineBytes": 3478589,
+          "inlineBytes": 3479063,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -270,8 +270,8 @@
                 "bytes": 978
               }
             ],
-            "conflictsBytes": 218215,
-            "conflictShardBytes": 218216,
+            "conflictsBytes": 218357,
+            "conflictShardBytes": 218358,
             "averageConflictBytes": 237
           }
         },
@@ -330,7 +330,7 @@
           "code": "FRA",
           "name": "Francia",
           "bytes": 21561,
-          "inlineBytes": 1031828,
+          "inlineBytes": 1031848,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -432,7 +432,7 @@
           "code": "AUS",
           "name": "Australia",
           "bytes": 20069,
-          "inlineBytes": 201212,
+          "inlineBytes": 201190,
           "tooLarge": false,
           "counts": {
             "cities": 5,
@@ -813,7 +813,7 @@
     },
     "curationGaps": {},
     "conflictDataConsistency": {
-      "checked": 4231,
+      "checked": 4232,
       "closedMarkedActiveCount": 0,
       "inactiveMarkedActiveCount": 0,
       "nullNarrativeTextCount": 0,
@@ -834,14 +834,14 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 635298,
+      "bytes": 635383,
       "human": "620 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 508789,
-      "human": "497 KB"
+      "bytes": 511039,
+      "human": "499 KB"
     },
     {
       "path": "style.css",
@@ -852,8 +852,8 @@
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 57214,
-      "human": "56 KB"
+      "bytes": 60799,
+      "human": "59 KB"
     },
     {
       "path": "style-polish.css",
@@ -864,7 +864,7 @@
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 33789,
+      "bytes": 34024,
       "human": "33 KB"
     },
     {

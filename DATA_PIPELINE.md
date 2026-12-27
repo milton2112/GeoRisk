@@ -81,3 +81,7 @@ RISK-01 conserva 32 perfiles completos. Faltan 150 campos de personal activo y 3
 ## Ciclo 9C
 
 Consultar [metodología 9C](SCIENCE_9C.md) antes de ejecutar los diagnósticos históricos, de díadas y temporales. Conservar las dos reconstrucciones y comparar por campo. La referencia se ajustó sólo por diez reconciliaciones y trece métricas de bytes verificadas. La revisión educativa usa una simulación en memoria.
+
+## Consolidación 2.2.0
+
+El alcance efectivo es de 1.761 JSON tras incorporar el detalle de Pearl Harbor. Mantener la referencia de 9C de 22 archivos, 1.408 campos y 612 causas. Comparar dos reconstrucciones, con el lockfile de la nueva versión.

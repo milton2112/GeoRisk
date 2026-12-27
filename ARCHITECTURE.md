@@ -200,3 +200,7 @@ buildConflictGroups crea dos índices efímeros por render militar. El primero r
 ## Ciclo 9C
 
 Los diagnósticos históricos y estadísticos de scripts/data-tools se ejecutan fuera de la aplicación y leen instantáneas locales. Las excepciones editoriales se aplican con coincidencias acotadas antes de indexar. El editor numérico mantiene las asociaciones de error únicamente durante el estado inválido.
+
+## Consolidación 2.2.0
+
+La caché de ejecución incluye las rutas de índices y fragmentos de conflictos. Las claves separan los parámetros de versión y la activación limpia cachés GeoRisk anteriores. No se modifica el almacenamiento de usuario ni se aumenta el límite compartido.

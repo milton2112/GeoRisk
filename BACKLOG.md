@@ -173,3 +173,7 @@ QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las trans
 ## Ciclo 9C
 
 [Seguimiento 9C](SCIENCE_9C.md). DATA-01 conserva 22 archivos y 1.408 campos, incluidas 612 causas. Priorizar los 18 textos específicos y revisar las asociaciones por díada y año. CONFLICT-01 mantiene Vinh y Siria abiertos. RISK-01 requiere fuentes de los 32 recuentos sin año y metadatos comparables antes de ampliar la cobertura. UX-01 requiere Narrador y teclado táctil reales. Mantener pendientes las 30 propuestas WDI.
+
+## Consolidación 2.2.0
+
+Conservar DATA-01, CONFLICT-01, RISK-01, MAP-01, MAP-02, PERF-01, UX-01 y QA-01. Revalidar recuperación de detalles en la caché limitada y preservar evidencia de migración. Ver [limitaciones](RELEASE_NOTES_v2.2.0.md).
