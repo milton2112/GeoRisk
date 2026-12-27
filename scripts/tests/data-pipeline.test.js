@@ -37,6 +37,22 @@ const khaz = { ...joybar, name: "Batalla de Khaz Oruzgan", region: "Uruzgan, Afg
 const correctedKhaz = { ...khaz, chronology: [{ ...khaz.chronology[0], year: 2008 }] };
 assert.deepEqual(normalizeVisibleValue(khaz), correctedKhaz);
 assert.deepEqual(normalizeVisibleValue(correctedKhaz), correctedKhaz);
+for (const [record, old, area, url] of [
+  [correctedJoybar, 2001, "Asia", "https://www.defense.gouv.fr/de/node/6167"],
+  [correctedKhaz, 2010, "Oceania", "https://www.awm.gov.au/visit/exhibitions/against-all-odds/troy-simmonds"]
+]) {
+  const source = { ...record, hierarchySources: [{ url }],
+    cause: `Acción militar de ${old} vinculada a Conflicto regional de ${area}, centrada en control territorial, rutas, posiciones o fuerzas en ${area}.` };
+  const result = normalizeVisibleValue(source);
+  assert.match(result.cause, /requiere verificación/);
+  assert.deepEqual(normalizeVisibleValue(result), result);
+  const replay = `Acción militar de ${record.startYear} vinculada a ${record.war}, centrada en control territorial, rutas, posiciones o fuerzas en ${record.region}.`;
+  assert.equal(normalizeVisibleValue({ ...source, cause: replay }).cause, result.cause);
+  for (const change of [{ hierarchySources: [] }, { war: "Otra" }, { endYear: 2020 }, { cause: "Texto editorial" }]) {
+    const other = { ...source, ...change };
+    assert.equal(normalizeVisibleValue(other).cause, other.cause);
+  }
+}
 for (const entry of [{ ...khaz, region: "Kapisa, Afganistán" }, { ...khaz, endYear: 2009 },
   { ...khaz, chronology: [...khaz.chronology, { event: "Evento independiente", year: 2011 }] }]) {
   assert.deepEqual(normalizeVisibleValue(entry), entry);

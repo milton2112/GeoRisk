@@ -572,6 +572,20 @@ export function normalizeVisibleValue(value, path = []) {
   const sourced = rule && visible.war === rule[0] && visible.region === rule[1] &&
     visible.startYear === rule[2] && visible.hierarchySources?.length > 0;
   const obsoleteYear = joybar ? 2001 : khaz ? 2010 : junon ? 1809 : sourced ? rule[3] : null;
+  // Only replace the identified legacy and replay templates. Hierarchy is not evidence of motive.
+  if ((joybar || khaz) && visible.startYear === visible.endYear && Array.isArray(visible.hierarchySources) && visible.hierarchySources.some(source =>
+    source?.url === (joybar ? "https://www.defense.gouv.fr/de/node/6167" :
+      "https://www.awm.gov.au/visit/exhibitions/against-all-odds/troy-simmonds"))) {
+    const template = (year, war, area) =>
+      `Acción militar de ${year} vinculada a ${war}, centrada en control territorial, rutas, posiciones o fuerzas en ${area}.`;
+    const regions = joybar ? ["Asia", "Europa", "América"] : ["Oceania", "América"];
+    if (visible.cause === template(visible.startYear, visible.war, visible.region) ||
+        regions.some(area => visible.cause === template(obsoleteYear, "Conflicto regional de " + area, area))) {
+      visible.cause = joybar
+        ? "Joybar, Kapisa (2011). El registro documenta una misión de seguridad durante una reunión local. La motivación del ataque requiere verificación."
+        : "Khaz Oruzgan, Uruzgan (2008). Se documenta una emboscada a una patrulla. La motivación de los atacantes requiere verificación.";
+    }
+  }
   if (obsoleteYear !== null && visible.startYear === visible.endYear) {
     if (oldStart === obsoleteYear && visible.chronology[0].event === "Inicio registrado del conflicto o acción militar.") {
       visible.chronology[0].year = visible.startYear;
