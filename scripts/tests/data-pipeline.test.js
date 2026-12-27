@@ -85,6 +85,23 @@ for (const [country, sample] of [["AFG", correctedJoybar], ["FRA", correctedJoyb
     assert.deepEqual(rows.filter(row => row.name === sample.name).map(row => row.chronology), [sample.chronology]);
   }
 }
+{
+  const attack = aggregate.USA.conflicts.find(row => row.name === "Ataque a Pearl Harbor");
+  assert.equal(attack.startYear, 1941);
+  assert.equal(attack.endYear, 1941);
+  assert.match(attack.datePrecision, /7 de diciembre de 1941/);
+  assert.equal(attack.hierarchySources[0].url, "https://www.history.navy.mil/pearlharbor");
+  const marker = ["Cierre o arreglo posterior pendiente de curaduría específica (1941)"];
+  const cleaned = normalizeVisibleValue({ ...attack, treaties: marker });
+  assert.deepEqual(cleaned.treaties, []);
+  assert.deepEqual(normalizeVisibleValue(cleaned), cleaned);
+  assert.deepEqual(normalizeVisibleValue({ ...attack, name:"Otro", treaties:marker }).treaties, marker);
+  assert.deepEqual(normalizeVisibleValue({ ...attack, treaties:["Acuerdo documentado"] }).treaties, ["Acuerdo documentado"]);
+  for (const [code,name] of [["FRA","Batalla de Vinh"],["SYR","Operación Batalla por la Restauración de la Dignidad"]]) {
+    const provisional = aggregate[code].conflicts.find(row=>row.name===name);
+    assert.ok(provisional && provisional.startYear == null);
+  }
+}
 for (const [codes, name, year, old] of [
   [["CHL","PER"], "Combate de Buenavista", 1880, 1838],
   [["CHL","PER"], "Combate de El Manzano", 1880, 1838],
