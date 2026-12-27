@@ -77,3 +77,7 @@ Se comprobaron importadores de mercancías OMC vía WDI y el cuadro 3.1.6 de [IN
 RISK-01 conserva 32 perfiles completos. Faltan 150 campos de personal activo y 32 de los 33 valores presentes carecen de año de campo. El umbral de 2020 no descarta registros. En economía faltan un valor de inflación y nueve de PBI per cápita. Se excluyen 16 estimaciones de inflación y los conjuntos se superponen. Los 166 componentes económicos utilizables no acreditan comparabilidad temporal. La matriz separa fuentes de sección de evidencia por indicador.
 
 [WDI/IISS](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1) incluye ciertas fuerzas paramilitares y termina en 2020. La cifra global de [Defensa belga](https://www.mil.be/en/about-belgian-defence/) incluye personal no militar. El [informe irlandés](https://assets.gov.ie/static/documents/8b6cc2ec/Ministerial_Brief_redacted_for_publication_Redacted.pdf#page=68) distingue dotación y plantilla autorizada. No se acreditó en esta revisión una licencia aplicable al extracto y una fecha de corte inequívoca para automatizarlo. Se conserva la observación de NZL y se posponen incorporaciones. Ningún cambio de fórmula o ponderación.
+
+## Ciclo 9C
+
+Consultar [metodología 9C](SCIENCE_9C.md) antes de ejecutar los diagnósticos históricos, de díadas y temporales. Conservar las dos reconstrucciones y comparar por campo. La referencia se ajustó sólo por diez reconciliaciones y trece métricas de bytes verificadas. La revisión educativa usa una simulación en memoria.

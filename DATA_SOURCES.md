@@ -141,3 +141,7 @@ El catálogo reúne 35 instancias de diez familias de reglas y tres actividades 
 ## 9A · Inspección de series y cobertura
 
 El inventario se genera con `node scripts/data-tools/audit.js local`. Las fechas de las instantáneas no son años de observación ni fechas de actualización de la aplicación. Una inspección de Argentina y Brasil, con edición WDI de 16 de diciembre de 2026, detectó seis valores nuevos y 24 revisiones. No se incorporaron. La serie de esperanza de vida no informó valores para 2025 en ninguno de los dos países. El personal activo continúa disponible en 33 perfiles y solo uno aporta año de campo. La fuente WDI que incluye paramilitares no es equivalente. Se mantienen los límites descritos para comercio y radar.
+
+## Ciclo 9C
+
+Para Joybar se consultó [ECPAD](https://webdocs.ecpad.fr/afghanistan/inmemoriam/mplf-67---67), para Khaz Oruzgan el [Departamento australiano de Veteranos](https://anzacportal.dva.gov.au/stories/biographies/mark-gregor-strang-donaldson) y para Pearl Harbor la [historia naval estadounidense](https://www.history.navy.mil/pearlharbor). El contraste con [UCDP Dyadic 26.1](https://ucdp.uu.se/downloads/) bajo CC BY 4.0 es diagnóstico. No se importan cifras de bajas, nuevas relaciones ni revisiones WDI.

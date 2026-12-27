@@ -6,6 +6,13 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { EXTRA_SAFE_CONFLICT_RENAMES, EXTRA_CURATED_CONFLICT_DETAIL_FIXES } from "../lib/conflict-curation-extra.js";
 import { normalizeVisibleValue } from "../lib/visible-data-corrections.js";
+import { overlapStatus } from "../data-tools/dyadic-overlap.js";
+const activeYears = new Set([2011,2013]);
+assert.equal(overlapStatus({},activeYears,2012,2012),"no-active-year");
+assert.equal(overlapStatus({},activeYears,2012,2013),"ambiguous-overlap");
+assert.equal(overlapStatus({},activeYears,undefined,2013),"outside-or-unknown");
+assert.equal(overlapStatus({},activeYears,2026,2026),"outside-or-unknown");
+assert.equal(overlapStatus({},undefined,2011,2011),"check-id");
 import { checkReplayBaseline, compareReplayFile, replayDifferenceFingerprints } from "../compareDataReplay.js";
 
 const { scripts } = JSON.parse(await fs.readFile(new URL("../../package.json", import.meta.url), "utf8"));

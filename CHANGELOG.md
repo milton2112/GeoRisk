@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- 9C corrige el contexto de dos episodios en Afganistán, fecha Pearl Harbor y asocia los errores de filtros numéricos con su campo. Las reconstrucciones muestran diez diferencias menos y los fragmentos nacionales de conflictos crecen 142 bytes. Se conserva la carga diferida. Las revisiones estadísticas siguen fuera de la aplicación y falta comprobar los anuncios con lector real.
+
 - 9A permite inspeccionar series del Banco Mundial sin publicar cambios. El piloto detectó seis altas y 24 revisiones en Argentina y Brasil, pendientes de revisión. Dos reconstrucciones redujeron las discrepancias internas de 1.458 a 1.418 campos sin modificar la salida reconstruida. El radar conserva 32 de 183 perfiles completos. La consulta opcional consume una solicitud acotada y guarda evidencia local. No se añadieron dependencias, solicitudes al arranque ni recursos de precaché.
 
 ## v2.1.0 - 2026-12-23

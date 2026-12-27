@@ -460,3 +460,7 @@ El cambio de búsqueda evita normalizaciones repetidas dentro de cada consulta. 
 | Aprendizaje, docencia y materiales | No | Abrir cada nivel bajo control. La actividad requiere sus recursos. La impresión necesita una vista ya disponible. |
 
 El worker normaliza el prefijo y la ruta del shell. El caché dinámico conserva la URL de solicitud, incluida su query, con tope de 80 entradas compartidas y sin TTL por recurso. Importan versión, expulsión, cuota y si la primera consulta ocurrió antes del control. Save-Data no garantiza precarga. Las respuestas fallidas no se añaden. El recambio elimina cachés antiguas. Comprobar la versión de waiting antes de aplicar y la del controlador, persistencia y cachés tras recargar. QA-01 continúa abierto.
+
+## Ciclo 9C
+
+El editor numérico distingue condiciones por número y vincula el error al campo que recibe foco. Verificar rango invertido, corrección y retorno de foco en escritorio y móvil. Quedan pendientes lector y teclado táctil reales. Los cambios históricos sincronizan agregado, detalles e índices. Las simulaciones estadísticas no modifican sesiones ni cambian el formato de almacenamiento.

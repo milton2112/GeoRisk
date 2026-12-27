@@ -196,3 +196,7 @@ La entrada crítica conserva alias de países. El módulo diferido app-search pu
 Las mediciones 9B están en scripts, sin importar instrumentación en producción. Los perfiles CDP se conservan únicamente en .cache. El diagnóstico separado de CI sólo publica métricas del mapa. Los gates siguen independientes.
 
 buildConflictGroups crea dos índices efímeros por render militar. El primero retiene la primera coincidencia normalizada después de ordenar y deduplicar. El segundo conserva la inserción de grupos. Se liberan al terminar la llamada. No comparten entradas entre fichas ni sustituyen las reglas de curaduría.
+
+## Ciclo 9C
+
+Los diagnósticos históricos y estadísticos de scripts/data-tools se ejecutan fuera de la aplicación y leen instantáneas locales. Las excepciones editoriales se aplican con coincidencias acotadas antes de indexar. El editor numérico mantiene las asociaciones de error únicamente durante el estado inválido.

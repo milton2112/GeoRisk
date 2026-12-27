@@ -169,3 +169,7 @@ QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las trans
 - MAP-01 y PERF-01 abiertos. Aislar el tramo de espera de cuadro y los costes nativos con trazas equivalentes. Repetir retención prolongada con contabilidad de proceso y GPU antes de atribuir fugas. Ver [evidencia](PERFORMANCE_9B.md).
 - MAP-02 y QA-01 abiertos. Comprobar expulsión y recuperación con cuotas reales y conservar identidad del worker durante las transiciones. El éxito local no explica el timeout histórico.
 - UX-01 abierto por Narrador y teclado virtual físico. DATA-01, RISK-01 y CONFLICT-01 conservan las referencias de 9A. Sin cambios en curaduría o metodología.
+
+## Ciclo 9C
+
+[Seguimiento 9C](SCIENCE_9C.md). DATA-01 conserva 22 archivos y 1.408 campos, incluidas 612 causas. Priorizar los 18 textos específicos y revisar las asociaciones por díada y año. CONFLICT-01 mantiene Vinh y Siria abiertos. RISK-01 requiere fuentes de los 32 recuentos sin año y metadatos comparables antes de ampliar la cobertura. UX-01 requiere Narrador y teclado táctil reales. Mantener pendientes las 30 propuestas WDI.

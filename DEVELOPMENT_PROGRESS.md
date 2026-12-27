@@ -536,3 +536,7 @@ Rama acumulativa codex/evolucion-ciclo-9b desde 8d78a373. bfa175d conserva el ci
 - [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/51881165741) conserva 1.760 archivos, 22 divergentes y 1.418 campos, 0 inesperados. Reconstrucción `6921deadfa91cc432f3fe8610ff9fa80c5632a51d285cde13709ac63fa52af66`.
 - [Diagnóstico SwiftShader](https://github.com/milton2112/GeoRisk/actions/runs/51879892571) previo en 1d427dd1, 35 muestras. Persistieron tres cuadros de mediana en la ventana de 700 ms tras resize de escritorio. Sin degradar calidad. Agrupar conflictos con índices temporales redujo la mediana USA de 207 a 71,5 ms con salida equivalente en los 183 perfiles. Persisten tareas largas.
 - Evidencia local en .cache/cycle9b/INFORME.md y verified.json. Se preservan 2.1.0, sus informes y las etiquetas históricas. Sin integración, despliegue ni inicio de 9C.
+
+## Ciclo 9C
+
+Desde #56 d4b595a5, cierre 9B ef0d8c24. La [revisión de 9C](SCIENCE_9C.md) documenta las 622 diferencias, diez reconciliaciones, la fecha de Pearl Harbor, el contraste UCDP, la simulación educativa bilingüe y la matriz temporal. Editor numérico corregido y probado en dos tamaños. Equivalencia en 183 perfiles y 20 casos de búsqueda. Validación final separada por revisión.

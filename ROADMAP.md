@@ -80,3 +80,7 @@ Inspección WDI separada de la aceptación de datos, trazabilidad por instantán
 ## 9B · consolidación técnica
 
 La rama acumulativa incorpora el cierre de 9A y reduce trabajo de búsqueda con comparación diferencial. Ver [experimentos](PERFORMANCE_9B.md). Se mantiene 2.1.0. El siguiente bloque propuesto depende de nueva directiva y partiría de la revisión de procedencia de las 622 diferencias en causas, sin adoptar automáticamente datos del piloto WDI.
+
+## Ciclo 9C
+
+La [revisión científica](SCIENCE_9C.md) precede a la posible consolidación de 9A, 9B y 9C en una única rama. Condicionar esa decisión a los gates, revisión editorial y pruebas de migración y accesibilidad. Sin publicación programada.
