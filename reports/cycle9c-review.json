@@ -1,0 +1,440 @@
+{
+  "from": "d4b595a581d1877b537d59808541353e76038278",
+  "history": {
+    "names": 238,
+    "categories": {
+      "template-context": 574,
+      "sourced-context": 10,
+      "template-type": 20,
+      "specific-at-risk": 18
+    },
+    "public": {
+      "replay": 530,
+      "current": 64,
+      "other": 24,
+      "unconfirmed": 4
+    },
+    "dates": {
+      "interval": 632,
+      "year": 2308,
+      "open": 41,
+      "unknown": 69
+    },
+    "flags": {
+      "none": 3031,
+      "review-dispute": 8,
+      "review-approximation": 11
+    },
+    "unknownNames": 67
+  },
+  "transition": {
+    "from": "d4b595a581d1877b537d59808541353e76038278",
+    "to": "b49bfb12f2b6745be6d3b2fd38aa920fd0eff895",
+    "previous": "6921deadfa91cc432f3fe8610ff9fa80c5632a51d285cde13709ac63fa52af66",
+    "output": "565f335feba2d7e8ced97b53fe1bdc082a2f81de9538b39e96fc0c8053cdb8a2",
+    "causes": [
+      {
+        "file": "countries_full.json",
+        "field": "AFG.conflicts.[[null,null,\"batalladejoybar\"]:1].cause",
+        "fingerprint": "9bb52ba1dd6e213ad66eb7bf2f54713358a59b044b47973a0feb40ad11898f21"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "AFG.military.conflicts.[[null,null,\"batalladejoybar\"]:1].cause",
+        "fingerprint": "42ed5d6dfca874018678646e5a4e1c564f02b57925b067f4727b56ec9e689959"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "AUS.conflicts.[[null,null,\"batalladekhazoruzgan\"]:1].cause",
+        "fingerprint": "dfa29723b34441a49b19f1534c4c3b81fab19499242cce173c372b6d4cb18e30"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "AUS.military.conflicts.[[null,null,\"batalladekhazoruzgan\"]:1].cause",
+        "fingerprint": "8bab234ebbc304f1349ab5ea77d9f8dd2fe6b1b134140a1ecf606ab7a7e67d79"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "FRA.conflicts.[[null,null,\"batalladejoybar\"]:1].cause",
+        "fingerprint": "4d9f7584ba61c6981724e9bd2c0b8f8ff6e35bcf15b022633c089ea615b4f658"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "FRA.military.conflicts.[[null,null,\"batalladejoybar\"]:1].cause",
+        "fingerprint": "846778636bf3deafea71b73a954a8746ad8d34e8532def3c1179b34952a44fbf"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "USA.conflicts.[[null,null,\"batalladekhazoruzgan\"]:1].cause",
+        "fingerprint": "7b1a3ceb668ce371aa6e83319ed381f8f71e044fc5f6dd35219644eaa582a637"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "USA.conflicts.[[null,null,\"batalladejoybar\"]:1].cause",
+        "fingerprint": "ac176e3c1872a3919557b2fec5156a2d9a2b600f0e1f23c49b10069a4926def1"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "USA.military.conflicts.[[null,null,\"batalladekhazoruzgan\"]:1].cause",
+        "fingerprint": "9175dfe472964a7f8a624e38f2e7106ab5aa9b5658ae31f228fe6985b4399a5d"
+      },
+      {
+        "file": "countries_full.json",
+        "field": "USA.military.conflicts.[[null,null,\"batalladejoybar\"]:1].cause",
+        "fingerprint": "059172dd0f03a0bd32f76d1ea69f57c6a06f8dda5f00cc29089c63f565111bb4"
+      }
+    ],
+    "deltas": [
+      {
+        "field": "countries.[[null,null,\"USA\"]:1].inlineBytes",
+        "diff": [
+          474,
+          464
+        ]
+      },
+      {
+        "field": "countries.[[null,null,\"USA\"]:1].metrics.conflictShardBytes",
+        "diff": [
+          142,
+          142
+        ]
+      },
+      {
+        "field": "countries.[[null,null,\"USA\"]:1].metrics.conflictsBytes",
+        "diff": [
+          142,
+          142
+        ]
+      },
+      {
+        "field": "countries.[[null,null,\"FRA\"]:1].inlineBytes",
+        "diff": [
+          20,
+          8
+        ]
+      },
+      {
+        "field": "countries.[[null,null,\"AUS\"]:1].inlineBytes",
+        "diff": [
+          -22,
+          -32
+        ]
+      },
+      {
+        "field": "countries.[[null,null,\"AFG\"]:1].inlineBytes",
+        "diff": [
+          28,
+          8
+        ]
+      },
+      {
+        "field": "summary.countryConflictShardBytes",
+        "diff": [
+          142,
+          142
+        ]
+      },
+      {
+        "field": "summary.fullBytes",
+        "diff": [
+          500,
+          448
+        ]
+      },
+      {
+        "field": "summary.largest.[[null,null,\"USA\"]:1].inlineBytes",
+        "diff": [
+          474,
+          464
+        ]
+      },
+      {
+        "field": "summary.largest.[[null,null,\"USA\"]:1].metrics.conflictShardBytes",
+        "diff": [
+          142,
+          142
+        ]
+      },
+      {
+        "field": "summary.largest.[[null,null,\"USA\"]:1].metrics.conflictsBytes",
+        "diff": [
+          142,
+          142
+        ]
+      },
+      {
+        "field": "summary.largest.[[null,null,\"FRA\"]:1].inlineBytes",
+        "diff": [
+          20,
+          8
+        ]
+      },
+      {
+        "field": "summary.largest.[[null,null,\"AUS\"]:1].inlineBytes",
+        "diff": [
+          -22,
+          -32
+        ]
+      }
+    ]
+  },
+  "dyadic": {
+    "source": "https://ucdp.uu.se/downloads/dyadic/ucdp-dyadic-261-csv.zip",
+    "license": "CC BY 4.0",
+    "version": "26.1",
+    "sha256": "1f89ca62c82819ecfcd8dd483826bc6760530118ddc63a191a9d4252a2174557",
+    "csvHash": "4710d330d7c81ab8ff1aca74a7e3e31ee85457260482e45ba8d0ebec7a0e5130",
+    "reference": "UCDP Dyadic Dataset v25.1",
+    "dyadYears": 3518,
+    "ids": 303,
+    "counts": {
+      "no-active-year": 103,
+      "outside-or-unknown": 3,
+      "ambiguous-overlap": 38,
+      "check-id": 1
+    }
+  },
+  "radar": {
+    "military": 33,
+    "missingYear": 32,
+    "completeWithTemporalGaps": 32,
+    "gdpYears": {
+      "2011": 1,
+      "2015": 1,
+      "2018": 1,
+      "2020": 1,
+      "2022": 1,
+      "2023": 4,
+      "2024": 165
+    },
+    "excluded": [
+      {
+        "code": "AND",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "CUB",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "ERI",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "PRK",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "SOM",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "TWN",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "ESH",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "FLK",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "GRL",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "TKM",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "ATF",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "BMU",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "PRI",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ]
+        ]
+      },
+      {
+        "code": "GUF",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "ATA",
+        "issues": [
+          [
+            "economy.inflation",
+            "missing"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "CS-KM",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      },
+      {
+        "code": "-99",
+        "issues": [
+          [
+            "economy.inflation",
+            "estimate-excluded"
+          ],
+          [
+            "economy.gdpPerCapita",
+            "missing"
+          ]
+        ]
+      }
+    ]
+  },
+  "education": [
+    {
+      "language": "es",
+      "id": "compare:NY.GDP.MKTP.CD:ARG:BRA:2023",
+      "changed": [
+        "explanation"
+      ],
+      "previous": "Argentina · 649.461.687.959,17 USD corrientes / Brasil · 2.191.131.869.706,02 USD corrientes. Se compara el mismo indicador en el mismo año.",
+      "proposed": "Argentina · 654.652.873.914,22 USD corrientes / Brasil · 2.191.131.765.684,63 USD corrientes. Se compara el mismo indicador en el mismo año."
+    },
+    {
+      "language": "es",
+      "id": "compare:NY.GDP.PCAP.CD:ARG:BRA:2023",
+      "changed": [
+        "explanation"
+      ],
+      "previous": "Argentina · 14.261,85 USD corrientes / Brasil · 10.377,59 USD corrientes. Se compara el mismo indicador en el mismo año.",
+      "proposed": "Argentina · 14.375,84 USD corrientes / Brasil · 10.377,59 USD corrientes. Se compara el mismo indicador en el mismo año."
+    },
+    {
+      "language": "en",
+      "id": "compare:NY.GDP.MKTP.CD:ARG:BRA:2023",
+      "changed": [
+        "explanation"
+      ],
+      "previous": "Argentina · 649,461,687,959.17 current USD / Brazil · 2,191,131,869,706.02 current USD. Both values use the same indicator and year.",
+      "proposed": "Argentina · 654,652,873,914.22 current USD / Brazil · 2,191,131,765,684.63 current USD. Both values use the same indicator and year."
+    },
+    {
+      "language": "en",
+      "id": "compare:NY.GDP.PCAP.CD:ARG:BRA:2023",
+      "changed": [
+        "explanation"
+      ],
+      "previous": "Argentina · 14,261.85 current USD / Brazil · 10,377.59 current USD. Both values use the same indicator and year.",
+      "proposed": "Argentina · 14,375.84 current USD / Brazil · 10,377.59 current USD. Both values use the same indicator and year."
+    }
+  ]
+}

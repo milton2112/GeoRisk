@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-06T21:07:53.143Z",
+  "generatedAt": "2026-12-27T01:06:07.649Z",
   "purpose": "Auditoria interna/tecnica para priorizar curaduria. No forma parte del shell de produccion.",
   "weightSummary": {
     "totalCountries": 183,
-    "fullBytes": 13369563,
+    "fullBytes": 13370063,
     "duplicatedCountryFilesBytes": 1568643,
-    "countryConflictShardBytes": 462343,
+    "countryConflictShardBytes": 462485,
     "tooLargeCount": 0,
     "largest": [
       {
@@ -63,7 +63,7 @@
         "code": "USA",
         "name": "Estados Unidos",
         "bytes": 24266,
-        "inlineBytes": 3478589,
+        "inlineBytes": 3479063,
         "tooLarge": false,
         "counts": {
           "cities": 5,
@@ -105,8 +105,8 @@
               "bytes": 978
             }
           ],
-          "conflictsBytes": 218215,
-          "conflictShardBytes": 218216,
+          "conflictsBytes": 218357,
+          "conflictShardBytes": 218358,
           "averageConflictBytes": 237
         }
       },
@@ -165,7 +165,7 @@
         "code": "FRA",
         "name": "Francia",
         "bytes": 21561,
-        "inlineBytes": 1031828,
+        "inlineBytes": 1031848,
         "tooLarge": false,
         "counts": {
           "cities": 5,
@@ -267,7 +267,7 @@
         "code": "AUS",
         "name": "Australia",
         "bytes": 20069,
-        "inlineBytes": 201212,
+        "inlineBytes": 201190,
         "tooLarge": false,
         "counts": {
           "cities": 5,
@@ -15086,7 +15086,7 @@
     "issues": []
   },
   "conflictDateQuality": {
-    "pendingCount": 68,
+    "pendingCount": 67,
     "description": "Conflictos retenidos en fichas de pais pero excluidos del indice publico fechable hasta curaduria segura.",
     "examples": [
       {
@@ -15144,19 +15144,6 @@
       },
       {
         "name": "Ataque a Aruba",
-        "countries": [
-          "USA"
-        ],
-        "regions": [
-          "América"
-        ],
-        "types": [
-          "interestatal"
-        ],
-        "reason": "sin startYear consolidado en fuentes internas"
-      },
-      {
-        "name": "Ataque a Pearl Harbor",
         "countries": [
           "USA"
         ],

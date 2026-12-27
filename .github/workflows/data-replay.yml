@@ -7,6 +7,11 @@ on:
       - 'data/**'
       - 'assets/**'
       - 'scripts/lib/**'
+      - 'scripts/data-tools/**'
+      - 'scripts/tests/source-inspection.test.js'
+      - 'scripts/tests/country-series.test.js'
+      - 'scripts/tests/merchandise-trade.test.js'
+      - 'app-country-series.js'
       - 'scripts/buildDataset.js'
       - 'scripts/applyConflictAutofix.js'
       - 'scripts/applyVisibleDataCorrections.js'
@@ -43,13 +48,29 @@ jobs:
         run: node scripts/checkSecurity.js --history
       - name: Install locked dependencies
         run: npm ci
+      - name: Verify local snapshots and importers without acquisition
+        run: |
+          node scripts/tests/source-inspection.test.js
+          node scripts/tests/country-series.test.js
+          node scripts/tests/merchandise-trade.test.js
+          node scripts/data-tools/audit.js local
+          cp .cache/wdi-??????/{inspection.json,inventory.json,review.md} "$RUNNER_TEMP/"
       - name: Verify data replay
         run: npm run audit:data-replay -- "$RUNNER_TEMP/georisk-data-replay.json"
+      - name: Classify remaining differences
+        run: |
+          node scripts/data-tools/divergences.js "$RUNNER_TEMP/georisk-data-replay.json"
+          cp .cache/analysis-??????/differences.json "$RUNNER_TEMP/"
       - name: Upload comparison
         if: always() && steps.security-scan.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: geo-risk-data-replay-attempt-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/georisk-data-replay.json
+          path: |
+            ${{ runner.temp }}/georisk-data-replay.json
+            ${{ runner.temp }}/inspection.json
+            ${{ runner.temp }}/inventory.json
+            ${{ runner.temp }}/review.md
+            ${{ runner.temp }}/differences.json
           if-no-files-found: ignore
           retention-days: 7

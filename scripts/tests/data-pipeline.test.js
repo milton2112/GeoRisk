@@ -6,6 +6,13 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { EXTRA_SAFE_CONFLICT_RENAMES, EXTRA_CURATED_CONFLICT_DETAIL_FIXES } from "../lib/conflict-curation-extra.js";
 import { normalizeVisibleValue } from "../lib/visible-data-corrections.js";
+import { overlapStatus } from "../data-tools/dyadic-overlap.js";
+const activeYears = new Set([2011,2013]);
+assert.equal(overlapStatus({},activeYears,2012,2012),"no-active-year");
+assert.equal(overlapStatus({},activeYears,2012,2013),"ambiguous-overlap");
+assert.equal(overlapStatus({},activeYears,undefined,2013),"outside-or-unknown");
+assert.equal(overlapStatus({},activeYears,2026,2026),"outside-or-unknown");
+assert.equal(overlapStatus({},undefined,2011,2011),"check-id");
 import { checkReplayBaseline, compareReplayFile, replayDifferenceFingerprints } from "../compareDataReplay.js";
 
 const { scripts } = JSON.parse(await fs.readFile(new URL("../../package.json", import.meta.url), "utf8"));
@@ -37,6 +44,22 @@ const khaz = { ...joybar, name: "Batalla de Khaz Oruzgan", region: "Uruzgan, Afg
 const correctedKhaz = { ...khaz, chronology: [{ ...khaz.chronology[0], year: 2008 }] };
 assert.deepEqual(normalizeVisibleValue(khaz), correctedKhaz);
 assert.deepEqual(normalizeVisibleValue(correctedKhaz), correctedKhaz);
+for (const [record, old, area, url] of [
+  [correctedJoybar, 2001, "Asia", "https://www.defense.gouv.fr/de/node/6167"],
+  [correctedKhaz, 2010, "Oceania", "https://www.awm.gov.au/visit/exhibitions/against-all-odds/troy-simmonds"]
+]) {
+  const source = { ...record, hierarchySources: [{ url }],
+    cause: `Acción militar de ${old} vinculada a Conflicto regional de ${area}, centrada en control territorial, rutas, posiciones o fuerzas en ${area}.` };
+  const result = normalizeVisibleValue(source);
+  assert.match(result.cause, /requiere verificación/);
+  assert.deepEqual(normalizeVisibleValue(result), result);
+  const replay = `Acción militar de ${record.startYear} vinculada a ${record.war}, centrada en control territorial, rutas, posiciones o fuerzas en ${record.region}.`;
+  assert.equal(normalizeVisibleValue({ ...source, cause: replay }).cause, result.cause);
+  for (const change of [{ hierarchySources: [] }, { war: "Otra" }, { endYear: 2020 }, { cause: "Texto editorial" }]) {
+    const other = { ...source, ...change };
+    assert.equal(normalizeVisibleValue(other).cause, other.cause);
+  }
+}
 for (const entry of [{ ...khaz, region: "Kapisa, Afganistán" }, { ...khaz, endYear: 2009 },
   { ...khaz, chronology: [...khaz.chronology, { event: "Evento independiente", year: 2011 }] }]) {
   assert.deepEqual(normalizeVisibleValue(entry), entry);
@@ -67,6 +90,45 @@ for (const [country, sample] of [["AFG", correctedJoybar], ["FRA", correctedJoyb
   ["FRA", correctedJunon], ["AUS", correctedKhaz], ["USA", correctedKhaz]]) {
   for (const rows of [aggregate[country].conflicts, aggregate[country].military.conflicts]) {
     assert.deepEqual(rows.filter(row => row.name === sample.name).map(row => row.chronology), [sample.chronology]);
+  }
+}
+{
+  const attack = aggregate.USA.conflicts.find(row => row.name === "Ataque a Pearl Harbor");
+  assert.equal(attack.startYear, 1941);
+  assert.equal(attack.endYear, 1941);
+  assert.match(attack.datePrecision, /7 de diciembre de 1941/);
+  assert.equal(attack.hierarchySources[0].url, "https://www.history.navy.mil/pearlharbor");
+  const marker = ["Cierre o arreglo posterior pendiente de curaduría específica (1941)"];
+  const cleaned = normalizeVisibleValue({ ...attack, treaties: marker });
+  assert.deepEqual(cleaned.treaties, []);
+  assert.deepEqual(normalizeVisibleValue(cleaned), cleaned);
+  assert.deepEqual(normalizeVisibleValue({ ...attack, name:"Otro", treaties:marker }).treaties, marker);
+  assert.deepEqual(normalizeVisibleValue({ ...attack, treaties:["Acuerdo documentado"] }).treaties, ["Acuerdo documentado"]);
+  for (const [code,name] of [["FRA","Batalla de Vinh"],["SYR","Operación Batalla por la Restauración de la Dignidad"]]) {
+    const provisional = aggregate[code].conflicts.find(row=>row.name===name);
+    assert.ok(provisional && provisional.startYear == null);
+  }
+}
+for (const [codes, name, year, old] of [
+  [["CHL","PER"], "Combate de Buenavista", 1880, 1838],
+  [["CHL","PER"], "Combate de El Manzano", 1880, 1838],
+  [["KOR","PRK","USA"], "Batalla de Cheonpyeong", 1950, 1951],
+  [["FRA","TUN"], "Batalla de la borne 233", 1961, 1973],
+  [["MAR"], "Ofensiva de Esmara-Tifariti", 1984, 1983]
+]) {
+  for (const code of codes) for (const parent of [aggregate[code], aggregate[code].military]) {
+    const row = parent.conflicts.find(entry => entry.name === name);
+    assert.equal(row.chronology[0].year, year);
+    assert.equal(row.treaties[0], `Cierre o arreglo posterior pendiente de curaduría específica (${year})`);
+    const stale = { ...row, chronology: [{ ...row.chronology[0], year: old }],
+      treaties: [row.treaties[0].replace(String(year), String(old))] };
+    assert.deepEqual(normalizeVisibleValue(stale), row);
+    assert.deepEqual(normalizeVisibleValue(row), row);
+    for (const variant of [{ region: "Otra" }, { hierarchySources: [] }, { endYear: year + 1 },
+      { chronology: [{ event: "Referencia previa", year: old }], treaties: ["Referencia original"] }]) {
+      const preserved = { ...stale, ...variant };
+      assert.deepEqual(normalizeVisibleValue(preserved), preserved);
+    }
   }
 }
 const replayRows = [{ ...timelineEntry, year: 2022 }, { ...timelineEntry, title: curatedEntry.name }];

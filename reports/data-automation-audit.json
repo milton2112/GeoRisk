@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T17:54:57.540Z",
+  "generatedAt": "2026-12-27T02:40:07.222Z",
   "summary": {
     "englishConflictNames": {
       "count": 0
     },
     "undatedConflicts": {
-      "count": 70
+      "count": 69
     },
     "undatedHighLevelConflicts": {
       "count": 0
@@ -228,11 +228,6 @@
       },
       {
         "code": "USA",
-        "name": "Ataque a Pearl Harbor",
-        "region": "América"
-      },
-      {
-        "code": "USA",
         "name": "Ataque aéreo de Ogu",
         "region": "América"
       },
@@ -254,6 +249,11 @@
       {
         "code": "USA",
         "name": "Bombardeo atómico de Hiroshima",
+        "region": "América"
+      },
+      {
+        "code": "USA",
+        "name": "Bombardeo atómico de Nagasaki",
         "region": "América"
       }
     ],

@@ -121,6 +121,22 @@ const PACIFIC_WAR = "Guerra del Pac\u00edfico";
 const AFGHANISTAN_WAR = "Guerra de Afganist\u00e1n";
 
 export const VISIBLE_MODERN_CONFLICT_DETAIL_FIXES = {
+  "Ataque a Pearl Harbor": {
+    ...hierarchyFix({
+      parent: "Segunda Guerra Mundial", campaign: "Guerra del Pacífico",
+      region: "Pearl Harbor, Oahu, Hawái", startYear: 1941, type: "ataque aéreo",
+      scale: "internacional", source: source("Naval History and Heritage Command · Pearl Harbor",
+        "https://www.history.navy.mil/pearlharbor")
+    }),
+    datePrecision: "7 de diciembre de 1941, fecha local de Hawái.",
+    chronology: [{ year: 1941, text: "El 7 de diciembre, aviones de la Armada Imperial Japonesa atacaron la base de Pearl Harbor." }],
+    participants: [{ side: "Atacante", members: ["Japón"] }, { side: "Defensor", members: ["Estados Unidos"] }],
+    cause: "El objetivo militar inmediato era neutralizar la capacidad de respuesta de la Flota del Pacífico de Estados Unidos. Este objetivo no agota las causas de la guerra.",
+    outcome: "La incursión dañó o hundió numerosos buques estadounidenses.",
+    consequences: "Estados Unidos declaró la guerra a Japón el 8 de diciembre de 1941.",
+    curationBatch: "9c-pearl-harbor",
+    curationNote: "Fecha local del ataque, distinta de la fecha de la declaración de guerra."
+  },
   "Batalla de Ad-Dawrah": hierarchyFix({
     parent: GULF_WAR,
     campaign: "Operacion Tormenta del Desierto",

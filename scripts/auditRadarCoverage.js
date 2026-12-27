@@ -36,9 +36,9 @@ try {
   if (server.listening) await new Promise(resolve => server.close(resolve));
 }
 const dimensions = Object.keys(inputs);
-const rows = profiles.map((profile, index) => {
+const rows = profiles.map((profile, position) => {
   const { metadata = {}, politics = {} } = profile;
-  const values = scores[index];
+  const values = scores[position];
   const observations = Object.fromEntries(dimensions.map(dimension => [dimension,
     inputs[dimension].map(([section, indicator, unit]) => {
       const parent = section === "relations" ? politics.relations : profile[section];
@@ -52,13 +52,18 @@ const rows = profiles.map((profile, index) => {
         ? (Array.isArray(value) ? "usable" : value == null ? "missing" : "incompatible")
         : value == null ? "missing" : !Number.isFinite(value) || (indicator === "active" && value < 0) ||
           (indicator === "gdpPerCapita" && value <= 0) ? "incompatible" : "usable";
+      const evidence = indicator === "active" ? parent?.activeObservation : null;
+      const availability = estimated && ["economicStress", "militaryPressure"].includes(dimension) ? "estimate-excluded" : status;
       return { indicator: field, unit, value: Array.isArray(value) ? value.length : value ?? null, year, estimated,
-        quality: confirmed ? "confirmed" : curated ? "curated" : "unverified",
+        source: evidence?.source ?? null, url: evidence?.url ?? null, date: evidence?.date ?? null,
+        method: evidence?.definition ?? (unit === "registros" ? "profile-count" : "profile-field"),
+        absence: availability === "usable" ? null : availability,
+        quality: evidence?.quality ?? (confirmed ? "confirmed" : curated ? "curated" : "unverified"),
         freshness: year === null ? "unknown" : year < cutoff ? "older-than-cutoff" : "at-or-after-cutoff",
-        availability: estimated && ["economicStress", "militaryPressure"].includes(dimension) ? "estimate-excluded" : status,
+        availability,
         sectionSources: metadata.sources?.[section] ?? [] };
     })]));
-  return { code: profile.code, scores: values, observations };
+  return { code: profile.code, name: index[profile.code].name, scores: values, observations };
 });
 const count = key => scores.filter(row => Number.isFinite(row[key])).length;
 const correlations = [];
@@ -73,7 +78,13 @@ for (const [i, first] of dimensions.entries()) {
     correlations.push({ first, second, n: pairs.length, pearson: denominator > 0 ? cross / denominator : null });
   }
 }
-const report = { profiles: profiles.length, complete: count("risk"), usable: Object.fromEntries(dimensions.map(key => [key, count(key)])),
+const missingByField = {};
+for (const row of rows) for (const entry of Object.values(row.observations).flat()) {
+  const totals = missingByField[entry.indicator] ??= {missing:0, incompatible:0, "estimate-excluded":0, unknownYear:0};
+  if (entry.absence) totals[entry.absence]++;
+  else if (!entry.year) totals.unknownYear++;
+}
+const report = { profiles: profiles.length, complete: count("risk"), missingByField, usable: Object.fromEntries(dimensions.map(key => [key, count(key)])),
   cutoff, note: "The cutoff is an audit label only. Section sources and present inputs do not establish field-level comparability. Correlations are descriptive and pairwise.", correlations, rows };
 await fs.writeFile(destination, JSON.stringify(report, null, 2) + "\n", { flag: "wx" });
 console.log(JSON.stringify({ profiles: report.profiles, complete: report.complete, usable: report.usable }));

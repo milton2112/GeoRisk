@@ -92,6 +92,20 @@ try {
   await fs.writeFile(path.join(publicRoot, "reports/performance-snapshot.json"), JSON.stringify({ browserMeasurementKey: sample }, null, 2));
   assert.ok((await runSecretScan(binary, ["dir", publicRoot])).length > 0, "la excepcion de hash no debe omitir claves en el mismo campo");
   await fs.writeFile(path.join(publicRoot, "reports/performance-snapshot.json"), "{}");
+  const raw = await fs.readFile(new URL("../../data/raw/gdp_per_capita.csv", import.meta.url), "utf8");
+  const checksum = createHash("sha256").update(raw.replaceAll("\r\n", "\n")).digest("hex");
+  const pins = JSON.parse(await fs.readFile(new URL("../data-tools/snapshots.json", import.meta.url), "utf8"));
+  assert.equal(pins["gdp_per_capita.csv"], checksum);
+  const pinFolder = path.join(publicRoot, "scripts/data-tools");
+  await fs.mkdir(pinFolder, { recursive:true });
+  const fixture = path.join(pinFolder, "snapshots.json");
+  await fs.writeFile(fixture, JSON.stringify(pins, null, 2));
+  assert.equal((await runSecretScan(binary, ["dir", publicRoot])).length, 0);
+  for (const changed of [sample, checksum.slice(1) + checksum[0]]) {
+    await fs.writeFile(fixture, JSON.stringify({ ...pins, "gdp_per_capita.csv":changed }, null, 2));
+    assert.ok((await runSecretScan(binary, ["dir", publicRoot])).length > 0, "otro valor en el mismo campo sigue bajo control");
+  }
+  await fs.unlink(fixture);
   await fs.writeFile(path.join(publicRoot, "app.js"), payload);
   const artifactFindings = await runSecretScan(binary, ["dir", publicRoot]);
   assert.ok(artifactFindings.length > 0, "tambien debe detectar claves en archivos publicados");

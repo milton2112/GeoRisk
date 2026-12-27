@@ -1,0 +1,22 @@
+{
+  "city_details.json": "df0bc709d0c00c86be1bd11ab0c56e0c1e94e991061d24197c6bd6a83398e1ed",
+  "conflicts.json": "32fe8ec9a2894a0440067806bb3baa07d6b0f40c5b464b5e28eea6435a1211cc",
+  "continents.json": "093bf48d175bbb73395f2cc270942e57c567e2b660e897c5afda8667a5142473",
+  "countries_base.json": "eba1d0ae6f497fc7bb57837f9864b274c9dd65f53b5e36216a6fe7f7e410f8ce",
+  "country_names.json": "731cae51641fb5be847358af85cc087eb5d006a29b7bb2ab727d69f105c1147a",
+  "gdp_per_capita.csv": "6296b99978784931c472088ee62a98d9bd3c72acffdb56f0add29e4651522369",
+  "history.json": "0682d278027b96cac6ecf21e573b8bcf43d765bd0cd7c6497ca013b692b8e5be",
+  "indec-merchandise-arg-bra.json": "82daa6181945bd453be127d4b6cc977346674a01e5c082c7e336099ce29a7166",
+  "inflation.json": "d3beca98a73db1dac67c56124bff9964c3dcace8fe5639f8f748789754b77b5b",
+  "life_expectancy.csv": "e00ccac7f5a173c898cbb78e0a2584314dde81d68d50e54eb5be81e7109ffffb",
+  "merchandise-exports.csv": "263f6b55e18544f579b2cc4a13ddb94ebfc5165d8285fc47495d3499b4a65a97",
+  "merchandise-imports.csv": "c5acda4829c3023198732d13e66df09ab0c744b863b3b47e8242be6e82f74ac5",
+  "military.json": "b8708e7bd775279f62faa5748967394570e12afd320d006888ef2751ec492817",
+  "organization-memberships.json": "bdc53ffaf7e14cca1d07efc61b2f239286b070dfb12bc4ca25e13f25ce3b8237",
+  "politics.json": "5f9f716bbdef0e8940025848b7e15fa631a8ce40c1586cc6b77564c9f51ccc51",
+  "politics_details.json": "1340a376a9bf16bd11caeda7e7e4fd060a97fdb518ac7c91fd19e82c8ebdf797",
+  "population.csv": "a606396437e91157de0c902455959831298d844f323860441acb75400fe7c7af",
+  "religion.json": "9fe84ae54b47bb9a0951036860a05d1285e9c15b78ff444494bbdf0d8feece29",
+  "religion_details.json": "828f7fc4b94206444f9157b1dad94c13d22a172eb229d42f48f666e04e852570",
+  "worldbank_gdp.csv": "e192a79e07653a3cc64202794b3924ea63b5b20311ba68c7c9ec7e6e1a983970"
+}
