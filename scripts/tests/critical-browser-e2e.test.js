@@ -3023,6 +3023,16 @@ async function testBackgroundPanels(browser, baseUrl) {
       const conditions = editor.locator("[data-numeric-row]");
       const populationCondition = conditions.filter({ has: page.locator('[name=metric] option[value=population]:checked') });
       const gdpCondition = conditions.filter({ has: page.locator('[name=metric] option[value=gdp]:checked') });
+        assert.deepEqual(await conditions.locator("legend").allTextContents(), ["Condición 1","Condición 2"]);
+        const lower = gdpCondition.locator("[name=min]");
+        const previousMin = await lower.inputValue();
+        await lower.fill("600000000000");
+        await editor.locator("[data-apply-numeric]").press("Enter");
+        assert.ok(await lower.evaluate(input => document.activeElement === input &&
+          input.getAttribute("aria-invalid") === "true" &&
+          document.getElementById(input.getAttribute("aria-describedby"))?.textContent.includes("rango")));
+        await lower.fill(previousMin);
+        assert.equal(await editor.locator("[aria-invalid]").count(),0);
       await populationCondition.locator("[name=operator]").selectOption(">=");
       await populationCondition.locator("[name=min]").fill("50000000");
       await editor.locator("[data-apply-numeric]").press("Enter");
