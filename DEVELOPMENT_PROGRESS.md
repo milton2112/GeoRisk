@@ -525,3 +525,14 @@ Mantener en borrador sin integrar, desplegar ni etiquetar.
 ## 9B · rendimiento, memoria y escalabilidad
 
 Rama acumulativa codex/evolucion-ciclo-9b desde 8d78a373. bfa175d conserva el cierre del PR #55. 1d427dd1 instrumenta el mapa y la memoria. [Informe de ensayos y decisión](PERFORMANCE_9B.md). Se acepta reutilizar la consulta de sugerencias tras comparación de resultados y tiempos. Se mantiene la cartografía y el worker. Las incidencias heredadas permanecen abiertas. Sin publicación. El gate definitivo requiere SHA, árbol y huella específicos.
+
+### Cierre de 9B · validación de la candidata acumulativa
+
+[PR #56](https://github.com/milton2112/GeoRisk/pull/56) en borrador, HEAD `d4b595a581d1877b537d59808541353e76038278`. El checkout `3c78d8a23b37d3fd863ab6f2bf276b3d04c94038` comparte árbol `60bf19dccdb71cca91b5fd6f97833dcb14dfb365` y huella pública `61ef741724ac24b3da5a1bcaae2eb6b174eef70d371c6cd9ea52386dd9f9c946`. Se verificaron los cinco ZIP de CI con SHA-256.
+
+- Windows Chrome 159. Primer intento interrumpido durante el perfil de escritorio tras 27 casos en 413.248 ms. Segundo gate completo aprobado, 27/27 en 416.133 ms, 10/10 controles, 33,5/22,0 FPS y tareas máximas 150/200 ms.
+- [Chromium Linux 151](https://github.com/milton2112/GeoRisk/actions/runs/51881165728) aprobado, 14 + 13 casos y 10/10 controles. 961.381 ms de intervalo y 72.916 ms nativos. Total 1.034.297/1.200.000. Advertencias de 5,4/1,7 FPS y máximos 340/631 ms. Sin inferencia causal entre entornos.
+- Presupuestos HTML 32.575/35.000, núcleo 945.507/1.048.576 y worker 6.776/7.000 bytes. Build de 1.886 activos y 15.987.248 bytes. Sin paquetes vulnerables detectados. Seguridad e historial, Pages local, offline en raíz y subruta, persistencia, aprendizaje, docencia y materiales aprobados.
+- [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/51881165741) conserva 1.760 archivos, 22 divergentes y 1.418 campos, 0 inesperados. Reconstrucción `6921deadfa91cc432f3fe8610ff9fa80c5632a51d285cde13709ac63fa52af66`.
+- [Diagnóstico SwiftShader](https://github.com/milton2112/GeoRisk/actions/runs/51879892571) previo en 1d427dd1, 35 muestras. Persistieron tres cuadros de mediana en la ventana de 700 ms tras resize de escritorio. Sin degradar calidad. Agrupar conflictos con índices temporales redujo la mediana USA de 207 a 71,5 ms con salida equivalente en los 183 perfiles. Persisten tareas largas.
+- Evidencia local en .cache/cycle9b/INFORME.md y verified.json. Se preservan 2.1.0, sus informes y las etiquetas históricas. Sin integración, despliegue ni inicio de 9C.
