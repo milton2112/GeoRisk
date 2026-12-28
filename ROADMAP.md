@@ -88,3 +88,7 @@ La [revisión científica](SCIENCE_9C.md) precede a la posible consolidación de
 ## Consolidación 2.2.0
 
 9.5 reúne #55, #56 y #57 por ascendencia. Sólo #57 es candidato a integración. La publicación requiere validar la revisión, la actualización desde 2.1.0 y luego main y Pages antes de etiquetar.
+
+## 9.5 finalizado
+
+[GeoRisk 2.2.0](https://github.com/milton2112/GeoRisk/releases/tag/v2.2.0) publicado desde e5d3a181 mediante #57. Validación y cierre en DEVELOPMENT_PROGRESS.md. Sin inicio de un nuevo ciclo.

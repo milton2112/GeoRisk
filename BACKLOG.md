@@ -177,3 +177,7 @@ QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las trans
 ## Consolidación 2.2.0
 
 Conservar DATA-01, CONFLICT-01, RISK-01, MAP-01, MAP-02, PERF-01, UX-01 y QA-01. Revalidar recuperación de detalles en la caché limitada y preservar evidencia de migración. Ver [limitaciones](RELEASE_NOTES_v2.2.0.md).
+
+## Verificación posterior a v2.2.0
+
+MAP-02 mejora para detalles de conflictos consultados, con caché compartida y disponibilidad condicionada. QA-01 conserva el antecedente sin causa demostrada pese a la migración pública correcta. PERF-01 y MAP-01 requieren atribución de memoria y mediciones equivalentes. UX-01 requiere pruebas reales. DATA-01, CONFLICT-01 y RISK-01 conservan el alcance de 9C. Ninguno de estos pendientes cerró por la publicación.
