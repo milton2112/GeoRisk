@@ -1,0 +1,14 @@
+#relation-network { overflow-wrap:anywhere; min-width:0; }
+#relation-network .net-controls { display:grid; gap:.75rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); align-items:end; }
+#relation-network label { display:grid; gap:.35rem; min-width:0; }
+#relation-network :is(select,input) { min-width:0; width:100%; box-sizing:border-box; min-height:2.75rem; color:inherit; background:transparent; border:1px solid currentColor; border-radius:.5rem; padding:.4rem; }
+#relation-network option { background:Canvas; color:CanvasText; }
+#relation-network .net-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-block:1rem; }
+#relation-network button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+#relation-network ol { padding-inline-start:1.7rem; }
+#relation-network ol li { padding:.8rem .3rem; border-top:1px solid currentColor; }
+#relation-network ol li > div { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-top:.55rem; }
+#relation-network p { margin-block:.6rem; }
+#relation-network summary { cursor:pointer; text-decoration:underline; }
+#relation-network a { color:inherit; text-decoration:underline; }
+#relation-network :focus-visible { outline:2px solid currentColor; outline-offset:2px; }
