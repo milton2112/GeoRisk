@@ -569,3 +569,11 @@ El 27 de diciembre de 2026 a las 03:54:28 UTC se publicó [v2.2.0](https://githu
 ## Ciclo 10A · rama codex/evolucion-ciclo-10a
 
 Base v2.2.0 e5d3a181. Cierre documental separado aca4d253. Modelo y activos 06363c72. Procedencia de bibliotecas 4f2bdbb9 tras dos inventarios equivalentes. La matriz y los pilotos se describen en [RELATIONS_10A.md](RELATIONS_10A.md). Pruebas específicas locales de contratos, Chrome en ambos prefijos y catálogo educativo idéntico en ambos idiomas. Validación definitiva sujeta al SHA y los artefactos del PR acumulativo en borrador. Sin publicación.
+
+### Cierre local de 10A tras la validación
+
+[PR #58](https://github.com/milton2112/GeoRisk/pull/58) abierto en borrador. Candidata 0a30bb851aa1cf7820a2102d52d7534e5be45680, checkout CI b49c5cc6ae12aefc5ba45c795dac3cae3cce9f4c, árbol común d3cd9cd4391392d4e5da17c3836446893c88f2ac y huella pública 6b702673156febdda4e9e47f2cd14ee53ab36c51183e6b6e60b99ddc8246973c. Esta anotación local es posterior a la revisión validada.
+
+- [Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/52417279284) aprobado. Windows y Linux 27/27 y 10/10, pruebas de red en ambos prefijos, Pages 1.890 activos. Linux 512.137/1.200.000 ms, observación por 6,78/1,81 FPS y máximos de 250/597 ms.
+- [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/52417279279) y dos reconstrucciones locales equivalentes. DATA-01 con 1.408 diferencias conocidas y cero nuevas. Cuatro ZIP verificados. Evidencia local en .cache/cycle10a/INFORME.md y hashes en el PR.
+- Sin integración ni publicación. v2.2.0 sigue en e5d3a181. Trabajo detenido al cierre de 10A.
