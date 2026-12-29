@@ -8,7 +8,7 @@ export function mountNetwork(root,api) {
   const button=(key,title)=>'<button type="button" class="panel-action-button" data-net="'+h(key)+'">'+h(title)+'</button>';
   const option=(id,text)=>'<option value="'+h(id)+'">'+h(text)+'</option>';
   const filter=(id,title,table)=>'<label>'+title+'<select name="'+id+'">'+option("",t("Todos","All"))+
-    Object.keys(table).filter(k=>k==="shared" || index.records.some(r=>r[id]===k)).map(k=>option(k,label(table,k))).join("")+'</select></label>';
+    Object.keys(table).filter(k=>k===initial[id] || k==="shared" || index.records.some(r=>r[id]===k)).map(k=>option(k,label(table,k))).join("")+'</select></label>';
   const order=[...index.entities.values()].sort((a,b)=>a[language].localeCompare(b[language],language));
   const options=order.map(e=>option(e.id,name(e.id)+" · "+e.id)).join("");
   const profiles=order.filter(e=>e.kind==="profile").map(e=>option(e.id,name(e.id)+" · "+e.id)).join("");
@@ -89,7 +89,12 @@ export function mountNetwork(root,api) {
     const links=ids.map(id=>{
       const item=index.entities.get(id);
       const n=rows.filter(r=>r.from===id||r.to===id).length;
+      const memberships=rows.filter(r=>r.type==="membership" && r.from===id && r.status==="member");
       return `<li>${h(name(id))} · ${role[item.kind]} · ${n}
+        ${compare && (!fields.type.value || fields.type.value==="membership") ?
+          t(" · Miembro pleno con estos filtros · "," · Full membership with these filters · ")+
+          (memberships.map(r=>h(r.to)).join(", ") || t("Sin registro","No record")):""}
+        ${item.recognition==="contested"?t("Estatus disputado","Disputed status"):""}
         ${item.kind==="profile"?button("profile:"+id,t("Ficha","Profile")+" · "+id):""}
         ${compare?button("remove:"+id,t("Quitar","Remove")+" · "+id):""}</li>`;
     }).join("");
@@ -108,7 +113,7 @@ export function mountNetwork(root,api) {
   form.addEventListener("submit",e=>{e.preventDefault();apply();});
   fields.entity.addEventListener("change",()=>{remember();ids=[fields.entity.value];fields.peer.value="";apply();});
   for(const f of [fields.type,fields.status,fields.year]) f.addEventListener("change",()=>{if(form.checkValidity())apply();});
-  root.addEventListener("click",async event=>{
+  root.addEventListener("click",event=>{
     const key=event.target.closest("[data-net]")?.dataset.net;
     if(!key)return;
     const [a,id]=key.split(":");
@@ -133,7 +138,13 @@ export function mountNetwork(root,api) {
       const headings=["id","from","to","type","subtype","direction","status","start","end","asOf","method","value","unit","reporter","partner","scope","valuation","numerator","denominator","baseUnit","inputs","sources","warning"];
       const content=a==="json"?JSON.stringify(data,null,2):api.csv([headings,...selected.map(r=>headings.map(k=>
         k==="warning"?[warning,...api.missing].join(" "):Array.isArray(r[k])?JSON.stringify(r[k]):r[k]))]);
-      if(!await api.download(a,content) && !signal.aborted) message.textContent=t("No se pudo exportar.","Export unavailable.");
+      // Text exports must also work offline without the PDF/image vendor manifest.
+      const blob=a==="csv"?new Blob(["\ufeff",content],{type:"text/csv;charset=utf-8"}):
+        new Blob([content],{type:"application/json;charset=utf-8"});
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(blob);
+      link.download="georisk-relations-v1."+a;
+      try {link.click();} finally {setTimeout(()=>URL.revokeObjectURL(link.href),1000);}
     }
   },{signal});
   load(initial);

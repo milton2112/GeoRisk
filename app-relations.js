@@ -59,7 +59,16 @@ export function indexRecords(entities,records) {
       !Object.hasOwn(types,r.type) || !Object.hasOwn(states,r.status) ||
       !["directed","symmetric","multilateral"].includes(r.direction) ||
       ![r.start,r.end,r.asOf].every(validDate) || (r.end && (!r.start || r.end<r.start)) ||
-      !r.sources?.length || !r.sources.every(s=>s?.label && /^https:\/\//.test(s.url) && !new URL(s.url).username) ||
+      !r.sources?.length || !r.sources.every(s=>{
+        if(!s?.label || !s.edition || !/^https:\/\//.test(s.url)) return false;
+        const url=new URL(s.url);
+        return !url.username && !url.password;
+      }) ||
+      (r.type==="membership" && (r.direction!=="directed" || entities.get(r.from).kind!=="profile" ||
+        !["union","bloc","alliance","organization"].includes(entities.get(r.to).kind) ||
+        (r.status==="former" && !r.end) || (r.status==="member" && (!r.asOf || r.end)))) ||
+      (r.type==="trade" && (r.unit!=="thousands of current USD" || !Number.isSafeInteger(r.value) || r.value<0)) ||
+      (r.type==="share" && (r.unit!=="%" || !(r.denominator>0) || !(r.value>=0 && r.value<=100))) ||
       (r.value!=null && (!Number.isFinite(r.value) || !r.unit))) throw Error("Invalid relation: "+key);
     ids.add(key);
     for(const id of pair) {
@@ -69,13 +78,20 @@ export function indexRecords(entities,records) {
   }
   return {entities,records,byEntity};
 }
-export function buildNetwork(countries,atlas,evidence,trade) {
+export function buildNetwork(countries,atlas,evidence,trade,region=()=>"") {
   const entities = new Map();
   function entity(id,es,en,kind,aliases=[]) {
     if(!/^[a-zA-Z0-9_-]+$/.test(id) || entities.has(id)) throw Error("Entity collision");
     entities.set(id,{id,es,en,kind,aliases});
   }
-  for(const [id,c] of Object.entries(countries)) entity(id,c.name,c.name,"profile");
+  const display = new Intl.DisplayNames(["en"],{type:"region"});
+  for(const [id,c] of Object.entries(countries)) {
+    const alias=c.name;
+    const iso=region(id);
+    const en=c.nameEn||(/^[A-Z]{2}$/.test(iso) && display.of(iso))||alias;
+    entity(id,alias,en,"profile",[...new Set([alias,en,id])]);
+    entities.get(id).recognition=["CS-KM","-99","TWN","PSE","ESH"].includes(id)?"contested":"not-assessed";
+  }
   for(const [id,row] of Object.entries(institutional)) entity(id,...row);
   const rows=[];
   function add(type,from,to,subtype,status,start,refs,extra={}) {
@@ -137,14 +153,18 @@ export function buildNetwork(countries,atlas,evidence,trade) {
       add("trade",from,to,flow,row.states[i],start,refs,{...meta,value});
       const denominator=totals[row.year]?.[i];
       const pct=percentage({...meta,value},{...meta,value:denominator});
-      if(pct!==null) add("share",from,to,flow,row.states[i],start,refs,{...meta,unit:"%",value:pct,method:"100*n/d",numerator:value,denominator,baseUnit:trade.unit,inputs:[rows.at(-1).id]});
+      if(pct!==null) {
+        if(Math.abs(row[i?"importShare":"exportShare"]-pct)>1e-8) throw Error("Inconsistent share");
+        add("share",from,to,flow,row.states[i],start,refs,{...meta,unit:"%",value:pct,method:"100*n/d",numerator:value,denominator,baseUnit:trade.unit,inputs:[rows.at(-1).id]});
+      }
     }
   }
   return indexRecords(entities,rows);
 }
 export function query(index,ids,{type="",status="",year=null}={}){
   if(ids.length<1 || ids.length>5 || new Set(ids).size!==ids.length || ids.some(id=>!index.entities.has(id))) throw Error("Invalid selection");
-  const all=[...new Set(ids.flatMap(id=>index.byEntity.get(id)||[]))];
+  // A single adjacency list already contains each edge once.
+  const all=ids.length===1 ? index.byEntity.get(ids[0])||[] : [...new Set(ids.flatMap(id=>index.byEntity.get(id)||[]))];
   const shared=[];
   if(ids.length>1){
     const groups=new Map();
@@ -157,7 +177,7 @@ export function query(index,ids,{type="",status="",year=null}={}){
         direction:"multilateral",status:"member",asOf:rows[0].asOf,start:null,end:null,method:"intersection",inputs:rows.map(r=>r.id),sources:rows[0].sources});
     }
   }
-  return [...shared,...all].filter(r=>{
+  return (shared.length ? shared.concat(all) : all).filter(r=>{
     if(type && r.type!==type || status && r.status!==status) return false;
     if(!year) return true;
     const inYear=d=>d && Number(d.slice(0,4))===year;

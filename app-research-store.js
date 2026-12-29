@@ -28,6 +28,14 @@ export function validReference(value) {
 }
 
 export function validContext(value) {
+  if (value?.kind === "network") {
+    return strict(value, ["kind","version","codes","type","status","year"]) && value.version===1 &&
+      list(value.codes,5,k=>id(k)||isCode(k)) && value.codes.length>0 && unique(value.codes,k=>k) &&
+      (value.codes.length===1 || value.codes.every(isCode)) &&
+      ["","membership","diplomacy","agreement","trade","border","history","conflict","regional","security","transition","shared","share"].includes(value.type) &&
+      ["","member","associate","observer","candidate","invited","suspended","former","recorded","provisional","estimated","unknown"].includes(value.status) &&
+      (value.year===null || (Number.isInteger(value.year) && value.year>=1000 && value.year<=9999));
+  }
   if (value?.kind === "atlas") {
     const point = n => Number.isInteger(n) && n !== 0 && Math.abs(n) <= 9999;
     const period = p => strict(p, ["unit", "start", "end"]) && ["year", "decade", "century", "range"].includes(p.unit) &&

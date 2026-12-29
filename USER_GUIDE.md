@@ -435,3 +435,11 @@ Limitaciones:
 Cuando hay una actualizacion descargada, aparece `Actualizacion lista`: `Actualizar` recarga la pagina y `Mas tarde` conserva la vista actual. Tambien puede aplicarse al cerrar todas las pestañas del sitio y volver a abrirlo. La primera instalacion del cache no recarga la app. Si falla una descarga esencial, la version nueva no se activa y se conserva el cache anterior. `Limpiar cache offline` retira el registro de esta app; recarga con internet para reconstruirlo.
 
 Si queres ver hacia donde podria crecer GeoRisk con una API propia, mira `BACKEND_PLAN.md` desde la seccion de documentacion.
+
+## Explorar la red de vínculos
+
+Abrí **Herramientas → Red de vínculos**, o entrá desde una ficha o la comparación bilateral. Elegí una entidad y seguí sus vecinos con los botones. **Volver a la selección** recupera los filtros. Para comparar, elegí un país como centro y agregá hasta cuatro más. El año selecciona fechas, intervalos documentados y cortes. Una lista vacía puede indicar falta de cobertura.
+
+En **Evidencia y método** podés consultar fuentes y distinguir un hecho de un cálculo. **Guardar en investigación** conserva la consulta local para volver a ejecutarla. CSV y JSON incluyen todas las páginas filtradas y omiten las notas privadas. Consultá los recursos en línea antes de usarlos sin conexión. Abrir una fuente externa requiere red.
+
+En clase, compará Argentina y Brasil. Buscá la firma de Asunción, el corte de membresía y los flujos de 2025. Identificá quién informa cada flujo y el denominador del porcentaje. Después compará el Reino Unido y Alemania para discutir qué cambia al distinguir una salida histórica de una membresía actual.

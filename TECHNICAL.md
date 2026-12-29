@@ -468,3 +468,7 @@ El editor numérico distingue condiciones por número y vincula el error al camp
 ## Consolidación 2.2.0
 
 Migrar desde 2.1.0 en el mismo origen. Comparar almacenamiento antes y después, verificar espera, activación, controlador y APP_VERSION 2026-12-26-release-1, retirar las demás pestañas antiguas mediante recarga y comprobar ausencia de las cachés anteriores. Probar el mismo flujo bajo / y /GeoRisk/. Una instalación interrumpida debe conservar el controlador previo. Verificar recursos consultados y errores por separado.
+
+## Diagnóstico de relaciones
+
+Ejecutar `npm run audit:relations` para cobertura y `npm run test:relations` para contratos y recorridos bilingües en ambos prefijos. `node scripts/measureRelations.js` compara búsquedas equivalentes en memoria. El conjunto ampliado es sintético. Las consultas no requieren conexión a proveedores ni cambios en el service worker. Para probar una recarga sin red, visitar primero la aplicación bajo control del worker y abrir la red.

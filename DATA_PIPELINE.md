@@ -85,3 +85,7 @@ Consultar [metodología 9C](SCIENCE_9C.md) antes de ejecutar los diagnósticos h
 ## Consolidación 2.2.0
 
 El alcance efectivo es de 1.761 JSON tras incorporar el detalle de Pearl Harbor. Mantener la referencia de 9C de 22 archivos, 1.408 campos y 612 causas. Comparar dos reconstrucciones, con el lockfile de la nueva versión.
+
+## Inventario relacional 10A
+
+`node scripts/data-tools/relations.js --full` emite menciones originales, entidades y aristas proyectadas. Sin argumentos adicionales entrega la matriz. Lee datos locales y el comparador del repositorio. No escribe las fichas. Contrastar las proyecciones de la UE y los totales de INDEC con `npm run test:relations`. Las altas institucionales curadas requieren revisar fuente, precisión y corte en app-relations.js. Data Replay conserva los 1.761 JSON y sus diferencias. El cambio en scripts/lib/public-assets.js requiere comprobar por separado la procedencia de la biblioteca.

@@ -204,3 +204,7 @@ Los diagnósticos históricos y estadísticos de scripts/data-tools se ejecutan 
 ## Consolidación 2.2.0
 
 La caché de ejecución incluye las rutas de índices y fragmentos de conflictos. Las claves separan los parámetros de versión y la activación limpia cachés GeoRisk anteriores. No se modifica el almacenamiento de usuario ni se aumenta el límite compartido.
+
+## Red de vínculos · ciclo 10A
+
+El modal de script.js importa app-relations.js, app-relations-ui.js y su CSS bajo demanda. Reutiliza comparación, comercio y atlas. Un Map indexa cada arista por sus dos extremos durante la apertura. Los filtros operan en memoria y el historial se limita a 20 selecciones. Al salir se abortan las lecturas y eventos del panel y se retiran sus nodos y estilos. El navegador puede conservar módulos importados. La representación por vecindad paginada evita un motor de fuerzas, otro visor y trabajo continuo de GPU.

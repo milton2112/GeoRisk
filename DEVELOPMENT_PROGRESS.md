@@ -565,3 +565,7 @@ El 27 de diciembre de 2026 a las 03:54:28 UTC se publicó [v2.2.0](https://githu
 - Manifiesto completo de 1.887 activos y 15.992.647 bytes, 31 recursos públicos cotejados directamente. Migración real desde Pages 2.1.0 con espera y activación del controlador, eliminación de cachés anteriores y conservación de preferencias, investigación, evaluación, clase y material. Reapertura verificada después de publicar. Los detalles consultados funcionan sin red en los dos prefijos mientras permanezcan almacenados.
 - Gitleaks faltaba en el worktree limpio. El hook bloqueó la primera subida de la etiqueta. Se instaló 8.30.1 con verificación de SHA-256, se comprobó la misma etiqueta con release:tag y se completaron todos los controles. Las etiquetas anteriores se conservaron.
 - Siguen abiertas DATA-01, CONFLICT-01, RISK-01, MAP-01, MAP-02, PERF-01, UX-01 y QA-01. Evidencia e intentos conservados localmente en .cache/release-220. Fin de 9.5.
+
+## Ciclo 10A · rama codex/evolucion-ciclo-10a
+
+Base v2.2.0 e5d3a181. Cierre documental separado aca4d253. Modelo y activos 06363c72. Procedencia de bibliotecas 4f2bdbb9 tras dos inventarios equivalentes. La matriz y los pilotos se describen en [RELATIONS_10A.md](RELATIONS_10A.md). Pruebas específicas locales de contratos, Chrome en ambos prefijos y catálogo educativo idéntico en ambos idiomas. Validación definitiva sujeta al SHA y los artefactos del PR acumulativo en borrador. Sin publicación.

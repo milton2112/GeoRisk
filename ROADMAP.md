@@ -92,3 +92,7 @@ La [revisión científica](SCIENCE_9C.md) precede a la posible consolidación de
 ## 9.5 finalizado
 
 [GeoRisk 2.2.0](https://github.com/milton2112/GeoRisk/releases/tag/v2.2.0) publicado desde e5d3a181 mediante #57. Validación y cierre en DEVELOPMENT_PROGRESS.md. Sin inicio de un nuevo ciclo.
+
+## 10A · alcance del piloto
+
+Red documental consultable desde fichas, comparación e investigaciones. Cobertura selectiva y exportaciones locales. La evaluación metodológica de cobertura y sesgos para 10B queda propuesta, sin cambiar el observatorio ni preparar una versión.

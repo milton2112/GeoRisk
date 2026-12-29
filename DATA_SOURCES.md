@@ -149,3 +149,9 @@ Para Joybar se consultó [ECPAD](https://webdocs.ecpad.fr/afghanistan/inmemoriam
 ## Consolidación 2.2.0
 
 Se conserva la edición de las series educativas. No se incorporan automáticamente las propuestas WDI, las díadas de UCDP ni años inferidos para personal militar.
+
+## Red de vínculos · fuentes del piloto
+
+La UE y el atlas conservan referencias locales. Las participaciones comerciales usan INDEC Informa de febrero de 2026, cuadro 3.1.6, desde Argentina. Las exportaciones son FOB y las importaciones CIF, en miles de USD corrientes sin zonas francas. Se conserva la licencia del recurso original.
+
+Se consultaron las listas institucionales de [OTAN](https://nato.int/en/about-us/organization/nato-member-countries), [ASEAN](https://asean.org/) y [Mercosur](https://www.mercosur.int/acerca-del-mercosur/paises). Cada registro identifica su referencia. Se incluyen hechos y enlaces, sin redistribuir textos ni asumir licencia abierta. La cobertura de asociados es parcial.

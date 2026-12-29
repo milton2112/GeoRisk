@@ -181,3 +181,9 @@ Conservar DATA-01, CONFLICT-01, RISK-01, MAP-01, MAP-02, PERF-01, UX-01 y QA-01.
 ## Verificación posterior a v2.2.0
 
 MAP-02 mejora para detalles de conflictos consultados, con caché compartida y disponibilidad condicionada. QA-01 conserva el antecedente sin causa demostrada pese a la migración pública correcta. PERF-01 y MAP-01 requieren atribución de memoria y mediciones equivalentes. UX-01 requiere pruebas reales. DATA-01, CONFLICT-01 y RISK-01 conservan el alcance de 9C. Ninguno de estos pendientes cerró por la publicación.
+
+## Seguimiento 10A
+
+- Relaciones · ampliar únicamente con fuentes fechadas, derechos de uso y controles de identidad. Faltan pares comerciales adicionales, observaciones espejo y cronologías completas de Mercosur. Revisar las menciones ambiguas antes de incorporarlas.
+- DATA-01, RISK-01 y CONFLICT-01 conservan sus referencias. Sin cambios en radar ni en el piloto UCDP.
+- PERF-01 y MAP-01/02 siguen abiertos para retención prolongada, SwiftShader y disponibilidad parcial. UX-01 requiere lector de pantalla y teclado virtual reales. QA-01 mantiene el timeout histórico de migración. Sin migración de versión en este ciclo.

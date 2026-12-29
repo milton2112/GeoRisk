@@ -1067,7 +1067,7 @@ function updateWorkspaceText() {
   document.getElementById("workspace-map")?.setAttribute("aria-label", en ? "GeoRisk, map" : "GeoRisk, mapa");
   document.getElementById("open-history-atlas-button")?.setAttribute("aria-label", en ? "Historical atlas" : "Atlas histórico");
   const labels = { learning: ["Aprender", "Learn"], profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
-    relations: ["Relaciones", "Relations"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
+    relations: ["Relaciones", "Relations"], network: ["Red de vínculos", "Relationship network"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
   document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
   document.getElementById("workspace-tools-text").textContent = en ? "Tools" : "Herramientas";
   document.getElementById("workspace-data-link").textContent = en ? "Start without map" : "Iniciar sin mapa";
@@ -1113,6 +1113,7 @@ function setupWorkspaceNavigation() {
     panel.querySelector("summary")?.focus({ preventScroll: true });
   };
   const actions = {
+    network: () => openNetwork(),
     learning: () => openLearning(), profile: () => openProfile(), compare: openCompareHubFromIntro, rankings: openRankingsFromIntro,
     trade: () => compareSelection.length > 1 ? openSeriesComparison(compareSelection, true) : openProfile("economy"),
     relations: () => openProfile("relations"), quiz: () => openHub("quiz"), news: () => openHub("news")
@@ -1454,6 +1455,53 @@ async function openHistoricalAtlas(argument) {
   }
 }
 
+let networkReturn;
+async function openNetwork(initial = { codes: ["ARG","BRA"] }) {
+  const en = currentLanguage === "en";
+  openProductModal(en ? "Relationship network" : "Red de vínculos",
+    `<section id="relation-network"><p role="status">${en?"Loading sources…":"Cargando fuentes…"}</p></section>`);
+  const root = document.getElementById("relation-network");
+  const controller = new AbortController();
+  const { signal } = controller;
+  const css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = `./app-relations.css?v=${APP_VERSION}`;
+  document.head.append(css);
+  cancelProductWork = () => { controller.abort(); root.remove(); css.remove(); };
+  try {
+    const [model, ui, compare, history, trade] = await Promise.all([
+      import(`./app-relations.js?v=${APP_VERSION}`), import(`./app-relations-ui.js?v=${APP_VERSION}`),
+      ...["compare","historyAtlas","trade"].map(ensureDeferredUiModule)
+    ]);
+    if (signal.aborted) return;
+    if (!compare) throw Error("comparison");
+    const read = (file,validate) => fetchCountryDataJson(`./data/${file}.json?v=${APP_VERSION}`,validate,20000,signal).catch(()=>null);
+    const [catalogue,flows] = await Promise.all([
+      history ? read("history/catalog",window.GeoRiskHistoryAtlas.validHistoryCatalogue) : null,
+      trade ? read("countries/trade/ARG-BRA",window.GeoRiskTradeUi.isBilateralTrade) : null
+    ]);
+    if (signal.aborted) return;
+    const index = model.buildNetwork(countriesData,catalogue,compareUi.getBilateralEvidence(["ARG","BRA"]),flows,profileRegion);
+    ui.mountNetwork(root,{
+      model,index,language:currentLanguage,escapeHtml,signal,initial,
+      missing:[!catalogue && "Atlas",!flows && "INDEC"].filter(Boolean),
+      csv:compareUi.serializeComparisonCsv,
+      retry:openNetwork, pair:openBilateralComparison,
+      save:context=>openResearch({ context }),
+      profile:(code,context)=>{
+        networkReturn={code,context};
+        closeProductModal();
+        void openCountryByCode(code);
+      }
+    });
+  } catch {
+    if (signal.aborted) return;
+    root.textContent = en ? "Network unavailable. Check the selected entity and your connection." : "Red no disponible. Revisá la entidad y la conexión.";
+    addResearchAction(root,()=>openNetwork(initial),en?"Retry":"Reintentar");
+    root.querySelector("button").focus();
+  }
+}
+
 async function openBilateralComparison(initial) {
   const en = currentLanguage === "en";
   openProductModal(en ? "Bilateral comparison" : "Comparación bilateral",
@@ -1475,6 +1523,7 @@ async function openBilateralComparison(initial) {
     compareOrganizations: (a, b) => countryPanelUi.compareRecordedOrganizations(a, b, normalizeText),
     escapeHtml, safeUrl: getSafeConflictSourceUrl, formatNumber, isCurrent,
     save: codes => openResearch({ context: { kind: "bilateral", codes } }),
+    network: codes => openNetwork({codes}),
     signal: controller.signal,
     loadTrade: async (target, signal) => {
       if (!await ensureDeferredUiModule("trade") || signal.aborted) return false;
@@ -1607,6 +1656,10 @@ function addResearchAction(root, run, label = currentLanguage === "en" ? "Save t
 }
 
 async function restoreResearchContext(context, current) {
+  if (context.kind === "network") {
+    await openNetwork(context);
+    return true;
+  }
   if (context.kind === "atlas") {
     await openHistoricalAtlas({ filters: context });
     return true;
@@ -4458,7 +4511,7 @@ function translateContinentName(continent) {
   return labels[continent] || continent || "Sin datos";
 }
 
-function getFlagEmoji(code) {
+function profileRegion(code) {
   const iso2ByCode = {
     ARG: "AR", AUS: "AU", AUT: "AT", BEL: "BE", BGR: "BG", BHS: "BS", BLR: "BY", BLZ: "BZ",
     BMU: "BM", BOL: "BO", BRA: "BR", CAN: "CA", CHE: "CH", CHL: "CL", CHN: "CN", CIV: "CI",
@@ -4493,7 +4546,11 @@ function getFlagEmoji(code) {
     return "ðŸ´";
   }
 
-  const normalized = (iso2ByCode[code] || "").toUpperCase();
+  return (iso2ByCode[code] || "").toUpperCase();
+}
+
+function getFlagEmoji(code) {
+  const normalized = profileRegion(code);
   if (!/^[A-Z]{2}$/.test(normalized)) {
     return "ðŸ³ï¸";
   }
@@ -7432,6 +7489,17 @@ async function renderCountry(country, fallbackName) {
   }
   const primaryActions = panel.querySelector(".country-primary-actions");
   if (primaryActions && countryCode) {
+    const link=document.createElement("button");
+    link.type="button";
+    link.className="panel-action-button";
+    const previous=networkReturn?.code===countryCode ? networkReturn.context : null;
+    link.textContent=currentLanguage==="en" ? (previous?"Return to network":"Relationship network") : (previous?"Volver a la red":"Red de vínculos");
+    link.addEventListener("click",()=>{
+      networkReturn=undefined;
+      closeCountryModal();
+      void openNetwork(previous || {codes:[countryCode]});
+    });
+    primaryActions.append(link);
     addResearchAction(primaryActions, () => {
       closeCountryModal();
       void openResearch({ reference: researchCountry(countryCode, country) });
@@ -11791,6 +11859,7 @@ function openCompareModal() {
     <ul class="compare-modal-header-summary tool-country-list" aria-label="${currentLanguage === "en" ? "Selected countries" : "Países seleccionados"}">${compareSelection.map(code => `<li><b>${escapeHtml(code)}</b> ${escapeHtml(countriesData[code]?.name || code)}</li>`).join("")}</ul>
     <div class="tool-action-group" role="group" aria-label="${currentLanguage === "en" ? "Comparison tools" : "Herramientas de comparación"}">
     <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
+    <button type="button" class="panel-action-button" data-open-network>${currentLanguage === "en" ? "Relationship network" : "Red de vínculos"}</button>
     <button type="button" class="panel-action-button" data-open-series-comparison>${currentLanguage === "en" ? "Compare historical series" : "Comparar series históricas"}</button>
     <button type="button" class="panel-action-button" data-open-trade-comparison>${currentLanguage === "en" ? "Compare merchandise trade" : "Comparar comercio de mercancías"}</button>
     <button type="button" class="panel-action-button" data-share-compare-context>${currentLanguage === "en" ? "Share context" : "Compartir contexto"}</button>
@@ -11798,6 +11867,11 @@ function openCompareModal() {
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
   const initial = compareSelection.slice(0, 2);
+  body.querySelector("[data-open-network]").addEventListener("click",()=>{
+    const codes=compareSelection.slice(0,5);
+    closeCompareModal();
+    void openNetwork({codes});
+  });
   body.querySelector("[data-share-compare-context]").addEventListener("click", () =>
     showPublicContext({ kind: "statistical", codes: [...compareSelection], benchmark: compareBenchmarkMode }, body.querySelector(".tool-action-group")));
   body.querySelector("[data-open-bilateral]").addEventListener("click", () => {

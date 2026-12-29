@@ -324,6 +324,7 @@
         ${codes.map(code => action("relations", code, `${say("Relaciones", "Relations")} · ${names.get(code)}`)).join(" ")}
         ${codes.map(code => action("atlas", code, `Atlas · ${names.get(code)}`)).join(" ")}
         ${save ? action("save", "", say("Guardar en investigación", "Save to research")) : ""}
+        ${options.network ? action("network", "", say("Red de vínculos", "Relationship network")) : ""}
         ${action("statistics", "", say("Comparador estadístico", "Statistical comparison"))}</p>
         <h4>${say("Indicadores de las fichas", "Profile indicators")}</h4>
         <p>${say("La diferencia resta el segundo país al primero. Las fechas pueden diferir o faltar.", "The gap subtracts the second country from the first. Observation dates can differ or be missing.")}</p>
@@ -374,6 +375,7 @@
       if (!button || !displayed) return;
       const { bilateralAction, code } = button.dataset;
       if (bilateralAction === "statistics") openStats(displayed);
+      else if (bilateralAction === "network") options.network([...displayed]);
       else if (bilateralAction === "save") save?.([...displayed]);
       else if (!displayed.includes(code)) return;
       else if (bilateralAction === "atlas") openAtlas(code);
