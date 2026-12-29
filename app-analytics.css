@@ -7,6 +7,7 @@
 #analytics :is(td,th) {text-align:start;padding:.4rem;border-bottom:1px solid currentColor;vertical-align:top;white-space:normal}
 #analytics caption {font-weight:bold;text-align:start;margin-block:.7rem}
 #analytics meter {display:block;width:100%}
+#analytics input[type=checkbox] {width:auto;min-height:auto}
 #analytics [role=alert]:not(:empty) {border-inline-start:4px solid currentColor;padding:.5rem}
 @media(max-width:560px){
  #analytics table,#analytics tbody,#analytics tr,#analytics td,#analytics th {display:block;width:auto}

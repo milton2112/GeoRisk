@@ -577,3 +577,7 @@ Base v2.2.0 e5d3a181. Cierre documental separado aca4d253. Modelo y activos 0636
 - [Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/52417279284) aprobado. Windows y Linux 27/27 y 10/10, pruebas de red en ambos prefijos, Pages 1.890 activos. Linux 512.137/1.200.000 ms, observación por 6,78/1,81 FPS y máximos de 250/597 ms.
 - [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/52417279279) y dos reconstrucciones locales equivalentes. DATA-01 con 1.408 diferencias conocidas y cero nuevas. Cuatro ZIP verificados. Evidencia local en .cache/cycle10a/INFORME.md y hashes en el PR.
 - Sin integración ni publicación. v2.2.0 sigue en e5d3a181. Trabajo detenido al cierre de 10A.
+
+## 10B · análisis multidimensional
+
+Base del PR #58 intacta. Cierre documental ce88b59. Registro y activos diferidos 348fd546. Procedencia dad83d1d tras dos reconstrucciones sin novedades. Rama codex/evolucion-ciclo-10b. Ver [método y pilotos](ANALYTICS_10B.md). Pruebas locales de matemáticas, consulta, restauración y CSV offline en los dos prefijos. Se conserva la separación entre referencia y experimento. Estado definitivo sujeto a los artefactos de la revisión acumulativa.

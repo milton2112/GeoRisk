@@ -89,3 +89,7 @@ El alcance efectivo es de 1.761 JSON tras incorporar el detalle de Pearl Harbor.
 ## Inventario relacional 10A
 
 `node scripts/data-tools/relations.js --full` emite menciones originales, entidades y aristas proyectadas. Sin argumentos adicionales entrega la matriz. Lee datos locales y el comparador del repositorio. No escribe las fichas. Contrastar las proyecciones de la UE y los totales de INDEC con `npm run test:relations`. Las altas institucionales curadas requieren revisar fuente, precisión y corte en app-relations.js. Data Replay conserva los 1.761 JSON y sus diferencias. El cambio en scripts/lib/public-assets.js requiere comprobar por separado la procedencia de la biblioteca.
+
+## Registro analítico 10B
+
+La inspección de scripts/data-tools/analytics.js abre las instantáneas locales de series y comercio usando los mismos validadores del navegador. Cuenta observaciones por año y economía informante. No escribe datos ni modifica ediciones. El saldo y el intercambio de mercancías se calculan solo para pares completos del mismo año. Las entradas de Data Replay conservan los datos de 10A. La lista de recursos públicos cambia la procedencia de bibliotecas y requiere comparación aislada antes de actualizar ese campo.

@@ -24,12 +24,18 @@ export function mount(root,api){
   const weightNames=radar.components.map(row=>row[en?2:1]);
   root.innerHTML=`
     <p>${sourceNote}</p>
+    <details><summary>${t("Cómo leer los resultados","Reading the results")}</summary>
+      <p>${t("Cambio absoluto = final − base. Variación = 100 × (final − base) / base. La anual usa el año anterior. Índice = 100 × final / base. El saldo admite cambio absoluto, incluso si es negativo.",
+        "Absolute change = final − baseline. Change = 100 × (final − baseline) / baseline. Annual change uses the previous year. Index = 100 × final / baseline. Balance allows absolute change, including negative values.")}</p>
+      <p>${t("Percentil = 100 × (rango medio − 1) / (n − 1). Solo entre los países elegibles. Puede haber estimaciones o cambios territoriales. El intercambio suma exportaciones e importaciones de bienes. El saldo las resta.",
+        "Percentile = 100 × (midrank − 1) / (n − 1). Eligible countries only. Estimates or territorial changes may apply. Turnover adds merchandise exports and imports. Balance subtracts imports.")}</p>
+    </details>
     <form>
       <div class="analysis-grid">
       ${Array.from({length:5},(_,i)=>'<label>'+t("País ","Country ")+(i+1)+'<select name="c'+i+'">'+option("","—")+countries+'</select></label>').join("")}
       </div>
       <fieldset><legend>${t("Indicadores anuales","Annual indicators")}</legend>
-        <div class="analysis-grid">${catalog.map(i=>'<label><input style="width:auto;min-height:auto" type="checkbox" name="indicator" value="'+i.id+'"> '+i.labels[+en]+'</label>').join("")}</div>
+        <div class="analysis-grid">${catalog.map(i=>'<label><input type="checkbox" name="indicator" value="'+i.id+'"> '+i.labels[+en]+'</label>').join("")}</div>
       </fieldset>
       <div class="analysis-grid">
         ${input("year",t("Año común","Common year"),1960,2025)}
@@ -69,7 +75,7 @@ export function mount(root,api){
     results.innerHTML=tables.map(({indicator:i,rows,included,total,universe})=>{
       const max=Math.max(0,...rows.map(r=>r.result??0));
       const title=i.labels[+en]+" · "+i.labels[2+Number(en)]+" · "+c.year;
-      const coverage=included+"/"+total+" ("+fmt(100*included/total)+" %) · "+t("Elegibles","Eligible")+" · "+(universe.join(", ")||"—");
+      const coverage=t("Resultados","Results")+" · "+included+"/"+total+" ("+fmt(100*included/total)+" %) · "+t("Datos elegibles","Eligible inputs")+" · "+(universe.join(", ")||"—");
       return matrix(title,[country,t("Original · base","Original · baseline"),modes[c.mode],t("Cobertura · edición","Coverage · edition")],rows.map(r=>[
         r.code,fmt(r.value)+(r.baseYear?" · "+r.baseYear+" → "+fmt(r.base):""),
         fmt(r.result)+(c.mode==="raw"||rows.some(v=>v.result<0)?"":bars(r.result,max)),
@@ -90,6 +96,7 @@ export function mount(root,api){
   function invalidate(){
     controller?.abort();tools.hidden=true;results.replaceChildren();data=null;
     error.textContent="";status.textContent=t("Aplicá la selección.","Apply the selection.");
+    form.querySelector("[aria-describedby]")?.removeAttribute("aria-describedby");
     temporal();
   }
   function fail(field,message){

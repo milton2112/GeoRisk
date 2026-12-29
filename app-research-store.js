@@ -28,6 +28,17 @@ export function validReference(value) {
 }
 
 export function validContext(value) {
+  if(value?.kind==="analytics"){
+    const allowed=[...INDICATORS,"MERCH.TOTAL"];
+    return strict(value,["kind","version","codes","year","base","mode","indicators","weights"]) &&
+      value.version===1 && list(value.codes,5,isCode) && value.codes.length>0 && unique(value.codes,x=>x) &&
+      list(value.indicators,allowed.length,k=>allowed.includes(k)) && value.indicators.length>0 && unique(value.indicators,x=>x) &&
+      Number.isInteger(value.year) && value.year>=1960 && value.year<=2025 &&
+      Number.isInteger(value.base) && value.base>=1960 && value.base<=2024 &&
+      ["raw","annual","delta","change","base100","percentile"].includes(value.mode) &&
+      (!["delta","change","base100"].includes(value.mode)||value.base<value.year) &&
+      list(value.weights,5,w=>Number.isInteger(w)&&w>=0&&w<=100) && value.weights.length===5 && value.weights.some(Boolean);
+  }
   if (value?.kind === "network") {
     return strict(value, ["kind","version","codes","type","status","year"]) && value.version===1 &&
       list(value.codes,5,k=>id(k)||isCode(k)) && value.codes.length>0 && unique(value.codes,k=>k) &&

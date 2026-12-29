@@ -96,3 +96,7 @@ La [revisión científica](SCIENCE_9C.md) precede a la posible consolidación de
 ## 10A · alcance del piloto
 
 Red documental consultable desde fichas, comparación e investigaciones. Cobertura selectiva y exportaciones locales. La evaluación metodológica de cobertura y sesgos para 10B queda propuesta, sin cambiar el observatorio ni preparar una versión.
+
+## 10B · análisis reproducible
+
+Se amplió Comparación con año común, disponibilidad, transformaciones y sensibilidad del radar sobre los datos existentes. Las correlaciones se limitan a una auditoría reproducible fuera de la interfaz. El siguiente análisis metodológico queda sujeto a una directiva posterior.

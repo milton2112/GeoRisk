@@ -8,6 +8,8 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
+- Análisis multidimensional en Comparación y Herramientas. Ocho indicadores anuales, cobertura, percentiles de la selección y sensibilidad del radar con guardado y exportación. Las pruebas verifican fórmulas, exclusiones y uso offline tras consulta. Los tres archivos propios suman 19.023 B diferidos. Las series siguen sujetas a fechas y cobertura desiguales.
+
 - Red de vínculos ES/EN con fuentes, comparación de hasta cinco países, consultas guardadas y exportación local. Las pruebas cubren teclado y recuperación offline en ambos prefijos. La lista paginada se carga a pedido con 26.310 B propios. La cobertura es parcial y los flujos comerciales proceden de un solo informante.
 
 - Se documentaran aca los cambios posteriores a v2.2.0 antes de cerrar la siguiente version.

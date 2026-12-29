@@ -208,3 +208,7 @@ La caché de ejecución incluye las rutas de índices y fragmentos de conflictos
 ## Red de vínculos · ciclo 10A
 
 El modal de script.js importa app-relations.js, app-relations-ui.js y su CSS bajo demanda. Reutiliza comparación, comercio y atlas. Un Map indexa cada arista por sus dos extremos durante la apertura. Los filtros operan en memoria y el historial se limita a 20 selecciones. Al salir se abortan las lecturas y eventos del panel y se retiran sus nodos y estilos. El navegador puede conservar módulos importados. La representación por vecindad paginada evita un motor de fuerzas, otro visor y trabajo continuo de GPU.
+
+## Comparación multidimensional · 10B
+
+script.js abre un modal compartido desde Herramientas o Comparación. Importa app-analytics.js (registro y cálculos), app-analytics-ui.js y sus estilos a pedido. Reutiliza las series y flujos validados, la función original de componentes del radar, su evaluador de pesos, la red y el serializador CSV. Cada consulta cancela la anterior y conserva como máximo tres recursos por cada uno de cinco códigos seleccionados. Se libera la caché del panel al cerrar. Sin workers nuevos ni cambios en Cesium.

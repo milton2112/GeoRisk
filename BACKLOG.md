@@ -187,3 +187,9 @@ MAP-02 mejora para detalles de conflictos consultados, con caché compartida y d
 - Relaciones · ampliar únicamente con fuentes fechadas, derechos de uso y controles de identidad. Faltan pares comerciales adicionales, observaciones espejo y cronologías completas de Mercosur. Revisar las menciones ambiguas antes de incorporarlas.
 - DATA-01, RISK-01 y CONFLICT-01 conservan sus referencias. Sin cambios en radar ni en el piloto UCDP.
 - PERF-01 y MAP-01/02 siguen abiertos para retención prolongada, SwiftShader y disponibilidad parcial. UX-01 requiere lector de pantalla y teclado virtual reales. QA-01 mantiene el timeout histórico de migración. Sin migración de versión en este ciclo.
+
+## Seguimiento 10B
+
+- RISK-01 conserva 32 radares completos. Resolver años y definiciones con fuentes de campo. Los pesos nulos tampoco habilitan perfiles incompletos.
+- Revisar comparabilidad territorial y de ediciones antes de sumar cohortes, mapas analíticos o asociaciones interactivas. Mantener aparte las 30 propuestas WDI pendientes y el piloto bilateral.
+- PERF-01 conserva seguimiento de memoria a largo plazo. MAP-01/02, UX-01, QA-01, DATA-01 y CONFLICT-01 siguen abiertos según sus criterios previos.

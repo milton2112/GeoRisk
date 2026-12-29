@@ -4,6 +4,10 @@ export function registry(series,trade) {
   const total=["Intercambio de mercancías","Merchandise turnover","US$ corrientes","current US$"];
   return Object.entries({...series,...trade,"MERCH.TOTAL":total}).map(([id,labels],i)=>({
     id,labels,dimension:dimensions[i],group:i<4?"series":"trade",
+    definition:["resident population","nominal output","nominal output per person","life expectancy at birth",
+      "merchandise exports","merchandise imports","net merchandise exports","gross two-way merchandise flows"][i],
+    comparability:"same indicator, definition, reporting economy scope and year; check source edition",
+    quality:"published aggregates may include estimates",direction:"descriptive",
     source:i<4?"World Development Indicators":"WTO via World Development Indicators",
     unit:labels[3],period:"annual",currency:labels[3].includes("US$")?"USD":null,
     method:i===6?"exports − imports":i===7?"exports + imports":id,
@@ -20,6 +24,7 @@ export function tradeSeries(payload,convert) {
 export function compatibility(a,b){
   if(!a || !b || !Number.isFinite(a.value) || !Number.isFinite(b.value))return "unknown";
   for(const k of ["id","unit","currency","method","source","year","geography","population"]){
+    if(k==="currency" && (a[k]===undefined || b[k]===undefined))return "unknown";
     if(k!=="currency" && (!a[k] || !b[k]))return "unknown";
     if(a[k]!==b[k])return "incompatible";
   }

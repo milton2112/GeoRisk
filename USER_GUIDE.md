@@ -443,3 +443,11 @@ Abrí **Herramientas → Red de vínculos**, o entrá desde una ficha o la compa
 En **Evidencia y método** podés consultar fuentes y distinguir un hecho de un cálculo. **Guardar en investigación** conserva la consulta local para volver a ejecutarla. CSV y JSON incluyen todas las páginas filtradas y omiten las notas privadas. Consultá los recursos en línea antes de usarlos sin conexión. Abrir una fuente externa requiere red.
 
 En clase, compará Argentina y Brasil. Buscá la firma de Asunción, el corte de membresía y los flujos de 2025. Identificá quién informa cada flujo y el denominador del porcentaje. Después compará el Reino Unido y Alemania para discutir qué cambia al distinguir una salida histórica de una membresía actual.
+
+## Análisis multidimensional
+
+En **Herramientas** o **Comparación**, abrí **Análisis multidimensional**. Elegí de uno a cinco países distintos, marcá indicadores y seleccioná un año común. Pulsá **Aplicar** tras cada cambio. Un guion indica que falta un resultado. Revisá el motivo en la columna de cobertura. Elegí **Red de vínculos** para consultar las fuentes institucionales y bilaterales de esa selección.
+
+Para estudiar la evolución elegí un año base anterior al año común. La variación anual siempre usa el año inmediato anterior. En el aula, compará PIB y PIB por habitante de Argentina, Brasil y Alemania en 2024. Agregá otro país y observá qué cambia en el percentil y qué permanece igual en el dato original. Los porcentajes de cobertura indican cuántos resultados pudieron calcularse.
+
+**Sensibilidad del radar** muestra el resultado de referencia junto al experimental y la diferencia. Cambiar los pesos conserva los requisitos de cobertura. La fecha elegida para las series no modifica el radar. **Restablecer** recupera los ajustes iniciales. **Guardar en investigación** guarda una consulta dinámica. Descargá JSON para conservar los valores y la configuración juntos o CSV para una hoja de cálculo. Consultá los recursos antes de desconectarte.

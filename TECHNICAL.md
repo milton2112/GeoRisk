@@ -472,3 +472,7 @@ Migrar desde 2.1.0 en el mismo origen. Comparar almacenamiento antes y después,
 ## Diagnóstico de relaciones
 
 Ejecutar `npm run audit:relations` para cobertura y `npm run test:relations` para contratos y recorridos bilingües en ambos prefijos. `node scripts/measureRelations.js` compara búsquedas equivalentes en memoria. El conjunto ampliado es sintético. Las consultas no requieren conexión a proveedores ni cambios en el service worker. Para probar una recarga sin red, visitar primero la aplicación bajo control del worker y abrir la red.
+
+## Comprobación analítica
+
+Ejecutar `npm run audit:analytics` para reproducir cobertura anual, pilotos y asociación descriptiva. `npm run test:analytics` ejecuta casos matemáticos y navegación real. `node scripts/auditRadarCoverage.js informe-nuevo.json 2020` produce el diagnóstico por perfil con las variables excluidas. El año solo etiqueta vigencia en esa auditoría. El radar sigue usando la ficha con cortes heterogéneos.

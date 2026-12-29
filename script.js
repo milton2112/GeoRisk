@@ -1067,6 +1067,7 @@ function updateWorkspaceText() {
   document.getElementById("workspace-map")?.setAttribute("aria-label", en ? "GeoRisk, map" : "GeoRisk, mapa");
   document.getElementById("open-history-atlas-button")?.setAttribute("aria-label", en ? "Historical atlas" : "Atlas histórico");
   const labels = { learning: ["Aprender", "Learn"], profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
+    analytics: ["Análisis multidimensional", "Multidimensional analysis"],
     relations: ["Relaciones", "Relations"], network: ["Red de vínculos", "Relationship network"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
   document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
   document.getElementById("workspace-tools-text").textContent = en ? "Tools" : "Herramientas";
@@ -1114,6 +1115,7 @@ function setupWorkspaceNavigation() {
   };
   const actions = {
     network: () => openNetwork(),
+    analytics: () => openAnalytics(),
     learning: () => openLearning(), profile: () => openProfile(), compare: openCompareHubFromIntro, rankings: openRankingsFromIntro,
     trade: () => compareSelection.length > 1 ? openSeriesComparison(compareSelection, true) : openProfile("economy"),
     relations: () => openProfile("relations"), quiz: () => openHub("quiz"), news: () => openHub("news")
@@ -1455,6 +1457,46 @@ async function openHistoricalAtlas(argument) {
   }
 }
 
+async function openAnalytics(initial={codes:["ARG","BRA"]}){
+  const en=currentLanguage==="en";
+  openProductModal(en?"Multidimensional analysis":"Análisis multidimensional",
+    '<section id="analytics" aria-busy="true">'+(en?"Loading…":"Cargando…")+'</section>');
+  const root=document.getElementById("analytics"),controller=new AbortController();
+  const css=document.createElement("link");
+  css.rel="stylesheet";
+  css.href="./app-analytics.css?v="+APP_VERSION;
+  document.head.append(css);
+  cancelProductWork=()=>{controller.abort();root.remove();css.remove();};
+  try{
+    const [model,ui,...ready]=await Promise.all([
+      import(`./app-analytics.js?v=${APP_VERSION}`),import(`./app-analytics-ui.js?v=${APP_VERSION}`),
+      ...["countrySeries","trade","riskRadar","compare"].map(ensureDeferredUiModule)
+    ]);
+    if(controller.signal.aborted)return;
+    if(!ready.every(Boolean))throw Error("Unavailable module");
+    const series=window.GeoRiskCountrySeries,trade=window.GeoRiskTradeUi;
+    const names=Object.fromEntries(Object.entries(countriesData).map(([code,p])=>[code,p.name]));
+    const regions=en && new Intl.DisplayNames(["en"],{type:"region"});
+    if(en)for(const code of Object.keys(names)){
+      const id=profileRegion(code);
+      if(/^[A-Z]{2}$/.test(id))names[code]=regions.of(id)||names[code];
+    }
+    const read=(code,group,signal)=>{
+      const file=group==="profile"?code:group+"/"+code;
+      const valid=group==="series"?series.isCountrySeries:group==="trade"?trade.isMerchandiseTrade:
+        p=>p?.metadata?.provenance?.code===code && p.military && p.economy && p.politics && !p.metadata.isIndex;
+      return fetchCountryDataJson("./data/countries/"+file+".json?v="+APP_VERSION,p=>valid(p,code),20000,signal).catch(()=>null);
+    };
+    ui.mount(root,{initial,model,series,trade,names,read,radar:riskRadarUi,language:currentLanguage,
+      escapeHtml,signal:controller.signal,score:getCountryRiskRadarComponents,network:openNetwork,
+      csv:compareUi.serializeComparisonCsv,save:context=>openResearch({context})});
+  }catch{
+    if(controller.signal.aborted)return;
+    root.textContent=en?"Analysis unavailable":"Análisis no disponible";
+    addResearchAction(root,()=>openAnalytics(initial),en?"Retry":"Reintentar");
+  }finally{root.removeAttribute("aria-busy");}
+}
+
 let networkReturn;
 async function openNetwork(initial = { codes: ["ARG","BRA"] }) {
   const en = currentLanguage === "en";
@@ -1656,6 +1698,11 @@ function addResearchAction(root, run, label = currentLanguage === "en" ? "Save t
 }
 
 async function restoreResearchContext(context, current) {
+  if(context.kind==="analytics"){
+    if(!context.codes.every(code=>Object.hasOwn(countriesData,code)))return false;
+    await openAnalytics(context);
+    return true;
+  }
   if (context.kind === "network") {
     await openNetwork(context);
     return true;
@@ -11859,6 +11906,7 @@ function openCompareModal() {
     <ul class="compare-modal-header-summary tool-country-list" aria-label="${currentLanguage === "en" ? "Selected countries" : "Países seleccionados"}">${compareSelection.map(code => `<li><b>${escapeHtml(code)}</b> ${escapeHtml(countriesData[code]?.name || code)}</li>`).join("")}</ul>
     <div class="tool-action-group" role="group" aria-label="${currentLanguage === "en" ? "Comparison tools" : "Herramientas de comparación"}">
     <button type="button" class="panel-action-button" data-open-bilateral>${currentLanguage === "en" ? "Bilateral comparison" : "Comparación bilateral"}</button>
+    <button type="button" class="panel-action-button" data-open-analytics>${currentLanguage === "en" ? "Multidimensional analysis" : "Análisis multidimensional"}</button>
     <button type="button" class="panel-action-button" data-open-network>${currentLanguage === "en" ? "Relationship network" : "Red de vínculos"}</button>
     <button type="button" class="panel-action-button" data-open-series-comparison>${currentLanguage === "en" ? "Compare historical series" : "Comparar series históricas"}</button>
     <button type="button" class="panel-action-button" data-open-trade-comparison>${currentLanguage === "en" ? "Compare merchandise trade" : "Comparar comercio de mercancías"}</button>
@@ -11867,6 +11915,11 @@ function openCompareModal() {
     <div id="compare-modal-content">${modalMarkup}</div>
   `;
   const initial = compareSelection.slice(0, 2);
+  body.querySelector("[data-open-analytics]").addEventListener("click",()=>{
+    const codes=compareSelection.slice(0,5);
+    closeCompareModal();
+    void openAnalytics({codes:codes.length?codes:["ARG","BRA"]});
+  });
   body.querySelector("[data-open-network]").addEventListener("click",()=>{
     const codes=compareSelection.slice(0,5);
     closeCompareModal();
