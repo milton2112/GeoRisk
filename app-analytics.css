@@ -1,0 +1,15 @@
+#analytics {min-width:0;overflow-wrap:anywhere;line-height:1.5}
+#analytics .analysis-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
+#analytics :is(input,select) {width:100%;min-height:2.6rem;max-width:100%;box-sizing:border-box}
+#analytics :is(button,fieldset,label,details) {min-width:0;max-width:100%;margin-block:.35rem;white-space:normal}
+#analytics :is(input,select,button,summary):focus-visible {outline:3px solid currentColor;outline-offset:2px}
+#analytics table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem}
+#analytics :is(td,th) {text-align:start;padding:.4rem;border-bottom:1px solid currentColor;vertical-align:top;white-space:normal}
+#analytics caption {font-weight:bold;text-align:start;margin-block:.7rem}
+#analytics meter {display:block;width:100%}
+#analytics [role=alert]:not(:empty) {border-inline-start:4px solid currentColor;padding:.5rem}
+@media(max-width:560px){
+ #analytics table,#analytics tbody,#analytics tr,#analytics td,#analytics th {display:block;width:auto}
+ #analytics thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #analytics td::before {content:attr(data-label) " · ";font-weight:bold}
+}
