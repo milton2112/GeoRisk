@@ -5,8 +5,17 @@ import {chromium,expect} from "@playwright/test";
 import {launchProjectBrowser} from "../lib/browser-launch.js";
 import {createLocalSmokeServer} from "../localSmokeServer.js";
 const handler=createLocalSmokeServer().listeners("request")[0];
+// Keep the first batch in flight until the selection changes. Otherwise the
+// number of completed downloads depends on machine speed and can evict the
+// offline fixture from the bounded runtime cache before cancellation.
+let hold=false;
+const pending=[];
 const server=http.createServer((req,res)=>{
   req.url=req.url.replace(/^\/GeoRisk\//,"/");
+  if(hold && /^\/data\/countries\/(series|trade)\//.test(req.url)){
+    pending.push(()=>{if(!res.destroyed)void handler(req,res);});
+    return;
+  }
   void handler(req,res);
 });
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
@@ -81,8 +90,27 @@ try{
         await ready();await expect(field("n1")).toHaveValue("=Study");
         assert.equal(JSON.parse(await download("json")).selection.fingerprint,data.selection.fingerprint);
       }
-      await field("g0").selectOption("All");await apply();
-      await field("g0").selectOption("ASEAN");await apply();await ready();
+      await p.evaluate(()=>{
+        const original=window.fetch;
+        window.batchSignals=[];
+        window.fetch=(url,options)=>{
+          if(String(url).includes("/data/countries/"))window.batchSignals.push(options.signal);
+          return original(url,options);
+        };
+        window.endBatch=()=>{window.fetch=original;};
+      });
+      hold=true;
+      try{
+        await field("g0").selectOption("All");await apply();
+        await expect.poll(()=>pending.length).toBeGreaterThan(0);
+        await p.evaluate(()=>window.endBatch());
+        await field("g0").selectOption("ASEAN");await apply();
+        assert.ok(await p.evaluate(()=>window.batchSignals.some(signal=>signal.aborted)));
+      }finally{
+        hold=false;
+        for(const send of pending.splice(0))send();
+      }
+      await ready();
       await expect(panel.locator("[data-result] h3").first()).toContainText("ASEAN");
       await field("g0").selectOption("M49-005");await apply();await ready();
       const partial=JSON.parse(await download("json"));
@@ -99,6 +127,15 @@ try{
       await expect(panel.locator("article table").first()).toContainText("ARG");
       await press("close");
       assert.match(await download("csv"),/SP.POP.TOTL/);
+      if(!en){
+        await press("save");
+        await p.locator('[data-research-action="restore"]').first().click();
+        await ready();
+        const restored=JSON.parse(await download("json"));
+        assert.deepEqual(restored.results,data.results);
+        assert.deepEqual(restored.context,data.context);
+        assert.equal(restored.selection.fingerprint,data.selection.fingerprint);
+      }
       await ctx.setOffline(false);
       await p.locator("#product-modal-close").press("Enter");
       assert.ok(!requests.some(r=>r.includes("/vendor/cesium/")));
