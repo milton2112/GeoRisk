@@ -581,3 +581,11 @@ Base v2.2.0 e5d3a181. Cierre documental separado aca4d253. Modelo y activos 0636
 ## 10B · análisis multidimensional
 
 Base del PR #58 intacta. Cierre documental ce88b59. Registro y activos diferidos 348fd546. Procedencia dad83d1d tras dos reconstrucciones sin novedades. Rama codex/evolucion-ciclo-10b. Ver [método y pilotos](ANALYTICS_10B.md). Pruebas locales de matemáticas, consulta, restauración y CSV offline en los dos prefijos. Se conserva la separación entre referencia y experimento. Estado definitivo sujeto a los artefactos de la revisión acumulativa.
+
+### Cierre local posterior a la validación de 10B
+
+[PR acumulativo #59](https://github.com/milton2112/GeoRisk/pull/59) abierto en borrador. Incluye #58 sin alterar su revisión. Candidata 146be31ef6de263e77aedad68213ee72c790b613, checkout CI 26d6a5f60b198a6c5a0d221b35d066dcc32df5ad, árbol común 97cd1fb94d9db589bbe4c394385080c41a2fa639 y huella pública c994081cfad085574a7692d6f9f47f362f2a7b2d0d2e1e91802c331d8894a2df. Esta anotación queda separada del commit validado.
+
+- [Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/52427637026) aprobado. Windows y Linux 27/27 recorridos y 10/10 controles, análisis y red en ambos prefijos, cero paquetes vulnerables. Linux 885.607/1.200.000 ms. Pages verificó 1.893 activos sin desplegar.
+- [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/52427636984) y dos reconstrucciones aisladas iguales. DATA-01 sin divergencias inesperadas. Cuatro ZIP verificados. Informe local .cache/cycle10b/INFORME.md y hashes en el PR.
+- Rendimiento en observación. Tarea móvil Windows de 368 ms. Linux 5,62 y 1,66 FPS con máximos de 293 y 624 ms. PERF-01 permanece abierto. Sin integración, publicación ni inicio de 10C. Se conserva v2.2.0.
