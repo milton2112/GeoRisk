@@ -1,0 +1,22 @@
+#regions {line-height:1.5;overflow-wrap:anywhere;min-width:0}
+#regions :is(fieldset,details,label,.regional-item) {min-width:0;max-width:100%;margin-block:.5rem}
+#regions :is(fieldset,.regional-item) {border:1px solid currentColor;border-radius:.65rem;padding:.75rem}
+#regions .regional-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+#regions :is(select,input:not([type=checkbox]),textarea) {width:100%;min-height:2.6rem;box-sizing:border-box}
+#regions button {margin:.25rem;white-space:normal;max-width:100%}
+#regions :is(input,select,button,summary,textarea,[tabindex]):focus-visible {outline:3px solid currentColor;outline-offset:2px}
+#regions .regional-picker {max-height:15rem;overflow:auto;padding:.4rem}
+#regions .regional-picker label {display:block}
+#regions .series-comparison-table {overflow:auto;max-width:100%}
+#regions :is(td,th) {white-space:normal;padding:.45rem;text-align:start;vertical-align:top;border-bottom:1px solid currentColor}
+#regions table {width:100%;border-collapse:collapse;font-size:.9rem}
+#regions summary {cursor:pointer;font-weight:600}
+#regions meter {display:block;width:100%}
+#regions [role=alert]:not(:empty) {padding:.6rem;border-inline-start:4px solid currentColor}
+@media print {
+ #regions > :not(.research-report-preview),#regions button {display:none!important}
+ #regions .research-report-preview {color:black;background:white}
+ #regions table {table-layout:fixed;font-size:9pt}
+ #regions tr {break-inside:avoid}
+ #regions .series-comparison-table {overflow:visible;max-height:none}
+}
