@@ -8,6 +8,9 @@ export function groups(profiles,index){
     source:"GeoRisk 2.2.0 · countries_index",asOf:null});
   const list=[geographic("South","América del Sur · 12 países","South America · 12 countries",
     "ARG BOL BRA CHL COL ECU GUY PRY PER SUR URY VEN".split(" ")),
+    {id:"M49-005",es:"América del Sur · M49 005",en:"South America · M49 005",kind:"statistical",
+      members:"ARG BOL BVT BRA CHL COL ECU FLK GUF GUY PRY PER SGS SUR URY VEN".split(" "),
+      source:"UNSD M49 · https://unstats.un.org/unsd/methodology/m49/",asOf:"2026-12-29"},
     ...Object.entries(continents).map(([id,es])=>geographic(id,es,id,codes.filter(k=>profiles[k].continent===id))),
     geographic("All","Todos los perfiles","All profiles",codes)];
   for(const id of ["EU","MERCOSUR","ASEAN","NATO"]){
@@ -47,6 +50,8 @@ export function study(group,profiles,catalog,analytics,{indicators,base,year,coh
   const selected=members.map(code=>byCode.get(code)||{code});
   const descriptors=catalog.filter(i=>indicators.includes(i.id));
   if(!descriptors.length||descriptors.length!==indicators.length)throw Error("Unknown indicator");
+  const allowed=new Set([pop,gdp,pc,life,"MERCH.BALANCE","MERCH.TOTAL","TX.VAL.MRCH.CD.WT","TM.VAL.MRCH.CD.WT"]);
+  if(descriptors.some(i=>!allowed.has(i.id)))throw Error("No aggregation rule");
   const cuts=[base,year].map(y=>{
     const inputs=new Map();
     function rows(id){

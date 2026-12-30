@@ -589,3 +589,7 @@ Base del PR #58 intacta. Cierre documental ce88b59. Registro y activos diferidos
 - [Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/52427637026) aprobado. Windows y Linux 27/27 recorridos y 10/10 controles, análisis y red en ambos prefijos, cero paquetes vulnerables. Linux 885.607/1.200.000 ms. Pages verificó 1.893 activos sin desplegar.
 - [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/52427636984) y dos reconstrucciones aisladas iguales. DATA-01 sin divergencias inesperadas. Cuatro ZIP verificados. Informe local .cache/cycle10b/INFORME.md y hashes en el PR.
 - Rendimiento en observación. Tarea móvil Windows de 368 ms. Linux 5,62 y 1,66 FPS con máximos de 293 y 624 ms. PERF-01 permanece abierto. Sin integración, publicación ni inicio de 10C. Se conserva v2.2.0.
+
+## Ciclo 10C · rama codex/evolucion-ciclo-10c
+
+Base acumulativa 146be31e. Cierre documental de 10B en 7ac431f. Motor y activos en ca5df606. Cambio exclusivo de procedencia de bibliotecas en ec81429b tras dos inventarios equivalentes. [Método y pilotos](REGIONAL_STUDIES_10C.md). Sin alteración de los PR #58 y #59 ni de la etiqueta estable. La validación final se vincula a la revisión exacta del nuevo PR.

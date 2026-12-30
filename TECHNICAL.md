@@ -476,3 +476,7 @@ Ejecutar `npm run audit:relations` para cobertura y `npm run test:relations` par
 ## Comprobación analítica
 
 Ejecutar `npm run audit:analytics` para reproducir cobertura anual, pilotos y asociación descriptiva. `npm run test:analytics` ejecuta casos matemáticos y navegación real. `node scripts/auditRadarCoverage.js informe-nuevo.json 2020` produce el diagnóstico por perfil con las variables excluidas. El año solo etiqueta vigencia en esa auditoría. El radar sigue usando la ficha con cortes heterogéneos.
+
+## Verificar estudios regionales
+
+Ejecutar `npm run test:regions` para las fórmulas, los pilotos y los recorridos en los dos prefijos. `node scripts/tests/regions.test.js informe-nuevo.json` conserva las filas y los tiempos locales. Guardar en investigación conserva la definición de la consulta y su huella SHA-256 v1. Al reabrir se vuelve a calcular. Para conservar los valores utilizados se requiere la exportación JSON.

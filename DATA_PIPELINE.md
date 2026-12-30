@@ -93,3 +93,7 @@ El alcance efectivo es de 1.761 JSON tras incorporar el detalle de Pearl Harbor.
 ## Registro analítico 10B
 
 La inspección de scripts/data-tools/analytics.js abre las instantáneas locales de series y comercio usando los mismos validadores del navegador. Cuenta observaciones por año y economía informante. No escribe datos ni modifica ediciones. El saldo y el intercambio de mercancías se calculan solo para pares completos del mismo año. Las entradas de Data Replay conservan los datos de 10A. La lista de recursos públicos cambia la procedencia de bibliotecas y requiere comparación aislada antes de actualizar ese campo.
+
+## Derivados regionales
+
+El motor de agrupaciones opera en memoria. Los pilotos leen las series y el comercio de las fichas locales sin modificar el pipeline. La composición institucional se obtiene de registros 10A. Los agregados no se escriben en los JSON distribuidos. Al incorporar activos se controló por separado la procedencia de scripts/lib/public-assets.js frente a la reconstrucción de 10B.

@@ -100,3 +100,7 @@ Red documental consultable desde fichas, comparación e investigaciones. Cobertu
 ## 10B · análisis reproducible
 
 Se amplió Comparación con año común, disponibilidad, transformaciones y sensibilidad del radar sobre los datos existentes. Las correlaciones se limitan a una auditoría reproducible fuera de la interfaz. El siguiente análisis metodológico queda sujeto a una directiva posterior.
+
+## 10C · estudios regionales
+
+Se conectaron la red e indicadores de 10A y 10B con agrupaciones geográficas, institucionales y personales. Se pueden contrastar dos grupos, evaluar cobertura y preparar dossiers locales. La consolidación de la etapa 10 queda sujeta a revisión y autorización independiente.

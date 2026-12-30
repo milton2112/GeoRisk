@@ -1068,6 +1068,7 @@ function updateWorkspaceText() {
   document.getElementById("open-history-atlas-button")?.setAttribute("aria-label", en ? "Historical atlas" : "Atlas histórico");
   const labels = { learning: ["Aprender", "Learn"], profile: ["Enciclopedia", "Encyclopedia"], compare: ["Comparador", "Compare"], trade: ["Comercio", "Trade"],
     analytics: ["Análisis multidimensional", "Multidimensional analysis"],
+    regions: ["Estudios regionales","Regional studies"],
     relations: ["Relaciones", "Relations"], network: ["Red de vínculos", "Relationship network"], rankings: ["Rankings", "Rankings"], quiz: ["Quiz", "Quiz"], news: ["Noticias", "News"] };
   document.querySelectorAll("[data-workspace]").forEach(button => { button.textContent = labels[button.dataset.workspace][Number(en)]; });
   document.getElementById("workspace-tools-text").textContent = en ? "Tools" : "Herramientas";
@@ -1116,6 +1117,7 @@ function setupWorkspaceNavigation() {
   const actions = {
     network: () => openNetwork(),
     analytics: () => openAnalytics(),
+    regions: () => openRegions(),
     learning: () => openLearning(), profile: () => openProfile(), compare: openCompareHubFromIntro, rankings: openRankingsFromIntro,
     trade: () => compareSelection.length > 1 ? openSeriesComparison(compareSelection, true) : openProfile("economy"),
     relations: () => openProfile("relations"), quiz: () => openHub("quiz"), news: () => openHub("news")
@@ -1457,6 +1459,54 @@ async function openHistoricalAtlas(argument) {
   }
 }
 
+async function openRegions(initial){
+  const en=currentLanguage==="en";
+  openProductModal(en?"Regional studies":"Estudios regionales",'<section id="regions" role="region" aria-label="'+(en?"Regions":"Regiones")+'">…</section>');
+  const root=document.getElementById("regions"),owner=new AbortController();
+  const css=document.createElement("link");
+  css.rel="stylesheet";css.href="./app-regions.css?v="+APP_VERSION;
+  document.head.append(css);
+  cancelProductWork=()=>{owner.abort();root.remove();css.remove();};
+  try{
+    const [model,ui,analytics,relations,report,...ready]=await Promise.all([
+      import(`./app-regions.js?v=${APP_VERSION}`),import(`./app-regions-ui.js?v=${APP_VERSION}`),
+      import(`./app-analytics.js?v=${APP_VERSION}`),import(`./app-relations.js?v=${APP_VERSION}`),
+      import(`./app-research-report.js?v=${APP_VERSION}`),
+      ...["countrySeries","trade","compare","historyAtlas"].map(ensureDeferredUiModule)
+    ]);
+    if(owner.signal.aborted)return;
+    if(!ready.every(Boolean))throw Error("Modules");
+    const series=window.GeoRiskCountrySeries,trade=window.GeoRiskTradeUi;
+    const read=(path,validate,signal)=>fetchCountryDataJson("./data/"+path+".json?v="+APP_VERSION,validate,20000,signal).catch(()=>null);
+    const [atlas,flows]=await Promise.all([
+      read("history/catalog",window.GeoRiskHistoryAtlas.validHistoryCatalogue,owner.signal),
+      read("countries/trade/ARG-BRA",trade.isBilateralTrade,owner.signal)
+    ]);
+    if(owner.signal.aborted)return;
+    const index=relations.buildNetwork(countriesData,atlas,compareUi.getBilateralEvidence(["ARG","BRA"]),flows,profileRegion);
+    ui.mount(root,{initial,index,model,relations,analytics,report,language:currentLanguage,
+      groups:model.groups(countriesData,index),catalog:analytics.registry(series.indicators,trade.tradeIndicators),
+      unavailable:[!atlas&&"Atlas",!flows&&"INDEC"].filter(Boolean),
+      signal:owner.signal,escapeHtml,csv:compareUi.serializeComparisonCsv,
+      atlas:openHistoricalAtlas,
+      conflicts:async code=>{
+        closeProductModal();
+        if(await openCountryByCode(code) && currentPanelState.code===code)
+          await activateCountrySection("country-section-military");
+      },
+      save:context=>openResearch({context}),network:openNetwork,
+      load:async(code,group,signal)=>{
+        const validate=group==="series"?series.isCountrySeries:trade.isMerchandiseTrade;
+        const p=await read("countries/"+group+"/"+code,data=>validate(data,code),signal);
+        return !p?null:group==="series"?p.series:analytics.tradeSeries(p,trade.tradeAsSeries);
+      }});
+  }catch{
+    if(owner.signal.aborted)return;
+    root.textContent=en?"Study unavailable":"Estudio no disponible";
+    addResearchAction(root,()=>openRegions(initial),en?"Retry":"Reintentar");
+  }
+}
+
 async function openAnalytics(initial={codes:["ARG","BRA"]}){
   const en=currentLanguage==="en";
   openProductModal(en?"Multidimensional analysis":"Análisis multidimensional",
@@ -1698,6 +1748,11 @@ function addResearchAction(root, run, label = currentLanguage === "en" ? "Save t
 }
 
 async function restoreResearchContext(context, current) {
+  if(context.kind==="regional"){
+    if(context.groups.some(g=>g.members.some(code=>!Object.hasOwn(countriesData,code))))return false;
+    await openRegions(context);
+    return true;
+  }
   if(context.kind==="analytics"){
     if(!context.codes.every(code=>Object.hasOwn(countriesData,code)))return false;
     await openAnalytics(context);

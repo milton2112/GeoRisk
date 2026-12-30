@@ -451,3 +451,17 @@ En **Herramientas** o **Comparación**, abrí **Análisis multidimensional**. El
 Para estudiar la evolución elegí un año base anterior al año común. La variación anual siempre usa el año inmediato anterior. En el aula, compará PIB y PIB por habitante de Argentina, Brasil y Alemania en 2024. Agregá otro país y observá qué cambia en el percentil y qué permanece igual en el dato original. Los porcentajes de cobertura indican cuántos resultados pudieron calcularse.
 
 **Sensibilidad del radar** muestra el resultado de referencia junto al experimental y la diferencia. Cambiar los pesos conserva los requisitos de cobertura. La fecha elegida para las series no modifica el radar. **Restablecer** recupera los ajustes iniciales. **Guardar en investigación** guarda una consulta dinámica. Descargá JSON para conservar los valores y la configuración juntos o CSV para una hoja de cálculo. Consultá los recursos antes de desconectarte.
+
+## Estudios regionales y dossiers
+
+En **Herramientas → Estudios regionales**, elegí un grupo A y opcionalmente otro B. Para crear un conjunto propio elegí **Selección personal**, escribí un nombre y buscá los perfiles. Cambiar el texto de búsqueda conserva las casillas ya marcadas. Elegí dos años, indicadores y una cohorte. Pulsá **Calcular estudio**.
+
+- **Disponibles** usa los datos de cada corte y avisa si se incorporan o salen miembros del cálculo.
+- **Mismos países** exige observaciones para cada indicador en ambos años.
+- **Comunes** exige además que los mismos perfiles tengan todos los indicadores elegidos.
+
+Consultá la composición, los miembros compartidos y el detalle por país antes de interpretar un subtotal. Los enlaces de cada grupo permiten continuar con una ficha, sus conflictos, la red o el atlas. Guardá primero el estudio para recuperarlo desde Investigación. Podés volver a editar la selección y guardarla como una nueva configuración. Las notas se gestionan en la investigación y se mantienen fuera de las exportaciones regionales.
+
+Marcá las secciones que necesites y elegí **Generar dossier** para imprimir o guardar como PDF. JSON conserva el estudio completo. CSV organiza las filas por país, indicador y año. La consulta guardada se recalcula al abrirse. Para trabajar sin conexión consultá previamente los grupos, fuentes e indicadores necesarios.
+
+Actividad sugerida en clase · compará los doce países sudamericanos con el grupo estadístico M49 005 en 2024. Explicá por qué la población observada puede coincidir aun con distinta cobertura. Después contrastá la UE y la OTAN e identificá qué miembros se duplicarían al sumar ambos bloques.

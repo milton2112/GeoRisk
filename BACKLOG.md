@@ -193,3 +193,9 @@ MAP-02 mejora para detalles de conflictos consultados, con caché compartida y d
 - RISK-01 conserva 32 radares completos. Resolver años y definiciones con fuentes de campo. Los pesos nulos tampoco habilitan perfiles incompletos.
 - Revisar comparabilidad territorial y de ediciones antes de sumar cohortes, mapas analíticos o asociaciones interactivas. Mantener aparte las 30 propuestas WDI pendientes y el piloto bilateral.
 - PERF-01 conserva seguimiento de memoria a largo plazo. MAP-01/02, UX-01, QA-01, DATA-01 y CONFLICT-01 siguen abiertos según sus criterios previos.
+
+## Seguimiento de 10C
+
+- Extender composiciones históricas únicamente tras verificar altas, bajas, cambios de categoría y suspensiones por fecha. Mantener separados los flujos internos y externos pendientes de evidencia bilateral.
+- Revisar solapamientos territoriales por fuente y período. Conservar DATA-01, RISK-01 y CONFLICT-01 según sus comprobaciones de campo.
+- PERF-01, MAP-01/02, UX-01 y QA-01 continúan abiertos. Investigar retención prolongada, tareas móviles y coste de grandes documentos. Pendientes lector de pantalla, teclado virtual real y migración de versión.

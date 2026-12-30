@@ -28,6 +28,19 @@ export function validReference(value) {
 }
 
 export function validContext(value) {
+  if(value?.kind==="regional"){
+    const group=g=>strict(g,["id","name","members"]) && (g.id==="custom" ?
+      text(g.name,64,true) && list(g.members,183,isCode) && g.members.length>0 && unique(g.members,x=>x) :
+      ["All","South","M49-005","Europe","America","Asia","Africa","Antarctica","Oceania","EU","NATO","ASEAN","MERCOSUR"].includes(g.id)
+      && g.name==="" && Array.isArray(g.members) && !g.members.length);
+    return strict(value,["kind","version","groups","year","base","cohort","indicators","fingerprint","sections"]) &&
+      value.version===1 && list(value.groups,2,group) && value.groups.length>0 &&
+      ["fixed","available","common"].includes(value.cohort) && Number.isInteger(value.base) && value.base>=1960 &&
+      Number.isInteger(value.year) && value.year<=2025 && value.base<value.year &&
+      list(value.indicators,8,k=>INDICATORS.includes(k)||k==="MERCH.TOTAL") && value.indicators.length>0 &&
+      unique(value.indicators,x=>x) && typeof value.fingerprint==="string" && /^[a-f0-9]{64}$/.test(value.fingerprint) &&
+      list(value.sections,3,k=>["distribution","relations","members"].includes(k)) && unique(value.sections,x=>x);
+  }
   if(value?.kind==="analytics"){
     const allowed=[...INDICATORS,"MERCH.TOTAL"];
     return strict(value,["kind","version","codes","year","base","mode","indicators","weights"]) &&

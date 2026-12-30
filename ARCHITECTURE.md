@@ -212,3 +212,7 @@ El modal de script.js importa app-relations.js, app-relations-ui.js y su CSS baj
 ## Comparación multidimensional · 10B
 
 script.js abre un modal compartido desde Herramientas o Comparación. Importa app-analytics.js (registro y cálculos), app-analytics-ui.js y sus estilos a pedido. Reutiliza las series y flujos validados, la función original de componentes del radar, su evaluador de pesos, la red y el serializador CSV. Cada consulta cancela la anterior y conserva como máximo tres recursos por cada uno de cinco códigos seleccionados. Se libera la caché del panel al cerrar. Sin workers nuevos ni cambios en Cesium.
+
+## Estudios regionales · 10C
+
+Herramientas abre openRegions. El controlador carga bajo demanda el registro analítico, el índice de relaciones y los módulos app-regions.js y app-regions-ui.js con su hoja de estilo. model.study consume las observaciones nacionales de table en modo original. Se solicitan solo las familias elegidas, con cuatro lecturas simultáneas, una caché local de hasta 64 recursos y cancelación al editar o salir. El historial contextual proviene del atlas y de la red. Los dossiers usan reportTable, el formato de celdas y la impresión del constructor de investigaciones.
