@@ -595,3 +595,32 @@ Base del PR #58 intacta. Cierre documental ce88b59. Registro y activos diferidos
 Base acumulativa 146be31e. Cierre documental de 10B en 7ac431f. Motor y activos en ca5df606. Cambio exclusivo de procedencia de bibliotecas en ec81429b tras dos inventarios equivalentes. [Método y pilotos](REGIONAL_STUDIES_10C.md). Sin alteración de los PR #58 y #59 ni de la etiqueta estable. La validación final se vincula a la revisión exacta del nuevo PR.
 
 Primer gate Windows de 885933d6 con 27 recorridos aprobados y fallo posterior al recargar el estudio sin red. Registro local en .cache/cycle10c/windows1.log. La cantidad de descargas completadas al cancelar la selección mundial dependía del equipo. En el diagnóstico con 77 entradas se restauró la comparación bajo ambos prefijos. Bajo presión se reprodujo la expulsión de un módulo de investigación con 80 entradas, sin identificar el archivo exacto del primer fallo. El servidor de prueba retiene el primer lote hasta cambiar la selección y se comprueba la señal de aborto. Se añade comparación de resultados, contexto y huella al restaurar sin conexión. Sin cambios del producto, de plazos ni de capacidad. MAP-02 sigue abierto para recursos expulsados o nunca consultados.
+
+### Resultado local de la candidata 10C
+
+Windows con Node v22.21.0 y Chrome 159.0.8154.113 aprobó npm run release:check sobre e36766e240bdc7ea52440868c21918b20e0e513b, árbol 0aff6fa91cbd11fce72bd54f405f28b3b07427b0 y huella pública ea0f01a3dd26f8fac0c4540104899957d2b0bdad826f0370de14ee6efd182154. 27/27 recorridos en 414.538 ms y 10/10 controles de artefactos. Relaciones, análisis, regiones y service worker verificados en / y /GeoRisk/. Escaneo de historial completo, cero paquetes vulnerables. Pages local con 1.896 activos y 16.087.624 B. Dos reconstrucciones finales con huella 565f335feba2d7e8ced97b53fe1bdc082a2f81de9538b39e96fc0c8053cdb8a2 y cero diferencias inesperadas.
+
+Escritorio 33,66 FPS y tarea máxima de 176 ms. Móvil emulado 22,06 FPS y una tarea de 210 ms. HTML 32.821 B, núcleo 955.387 B, script 645.017 B y SW 6.910 B. Se conservan todos los límites. El primer gate de 885933d6 falló en la prueba regional offline tras los 27 recorridos. Se controló la respuesta en vuelo y se reforzó la comprobación de aborto y restauración. La expulsión de recursos de la caché limitada sigue abierta en MAP-02.
+
+### Validación remota de 10C · 31 de diciembre de 2026
+
+[PR #60](https://github.com/milton2112/GeoRisk/pull/60) acumulativo en borrador hacia main. GitHub probó el checkout `e714f26787eb17625bfdb4c10b3ebf0d08f90505` con padres `e5d3a18193824acce04492f333d36c3f1c2a18e9` y `e36766e240bdc7ea52440868c21918b20e0e513b`. Árbol común `0aff6fa91cbd11fce72bd54f405f28b3b07427b0`. Diff vacío. La huella pública de Windows coincide con la de ambos shards y el informe de rendimiento Linux.
+
+[Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/53020384978) aprobado en el intento 1, Node 22.24.0 y Chromium Linux 151.0.7922.34. [Shard 1](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/job/164171870241) con 14 recorridos en 782.347 ms y [shard 2](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/job/164171869665) con 13 en 526.875 ms. [Agregado](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/job/164182569843) con 27/27 y 10/10. Seguridad e historial, cero paquetes vulnerables, relaciones, análisis, regiones y service worker en ambos prefijos. Pages verificó 1.896 activos y 16.087.624 B. Núcleo de 955.387 B. Sin despliegue.
+
+**Margen de pruebas de solo 1.485 ms**. Intervalo crítico 1.076.782 ms, incluido desfase inicial de 294.435 ms, más 121.733 ms de pruebas nativas. Total 1.198.515 / 1.200.000 ms. Control global de 45 min aprobado. Frente a 10B el incremento de 312.908 ms se reparte entre intervalo crítico (+273.598 ms) y tramo nativo (+39.310 ms). Las diferencias de entorno impiden aislar el coste del producto.
+
+El estado técnico del informe es de observación. Linux escritorio registró arranque en 5.779,8 ms, 3,83 FPS y 76 tareas mayores de 200 ms con máxima de 462 ms. Móvil emulado registró 4.728,3 ms, 0,97 FPS y 13 tareas mayores de 200 ms con máxima de 1.041 ms. Ambos quedaron por debajo de los umbrales de aviso de 20,8 y 17,6 FPS. No se deduce causalidad de comparaciones entre runners. Siguen abiertos PERF-01 y MAP-01/02.
+
+[Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/53020384995) aprobado en el intento 1, Node 22.21.0. Misma procedencia y huella de salida que las dos reconstrucciones finales en Windows. DATA-01 conserva 1.761 JSON comparados, 22 archivos con 1.408 campos divergentes conocidos, incluidas 612 causas históricas. Cero diferencias inesperadas o resueltas.
+
+| ZIP verificado | SHA-256 | Vencimiento UTC |
+|---|---|---|
+| [geo-risk-critical-e2e-2-attempt-1](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/artifacts/18354230234) | `47ce388c5a4fdec0811f81ac40e6cb910020c94ab220e999aaae08da5c87446c` | 2027-01-07 |
+| [geo-risk-release-reports](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/artifacts/18353804006) | `5faef44c7a8746643b84c14ddd52b092b1bdcca1bd733b8bbe95baf9afd4b304` | 2027-03-31 |
+| [geo-risk-critical-e2e-1-attempt-1](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/artifacts/18353234968) | `fc50cb6221946a0d2f64a29a9efd155226b80467df969106057a64d19fbfebe5` | 2027-01-07 |
+| [geo-risk-data-replay-attempt-1](https://github.com/milton2112/GeoRisk/actions/runs/53020384995/artifacts/18352104039) | `66e8463a37665c1a56b3a9e14291c0012b3ee272fce3ecd742829b2794041502` | 2027-01-07 |
+
+Sin cambios adicionales de producto o pruebas tras e36766e2. La validación de 10C queda cerrada con advertencias. Antes de una futura consolidación conviene caracterizar el desfase de CI y los tiempos de renderizado sin aumentar límites. No se inició 10.5.
+
+La confirmación expresa del destino resolvió el rechazo inicial de la subida. Se conservaron la candidata exacta y la versión 2.2.0. Informe y copias de los ZIP con SHA256SUMS en .cache/cycle10c/.
