@@ -17,6 +17,8 @@ assert.equal(criticalShardFlows(2).length, 13);
 assert.equal(new Set([...criticalShardFlows(1), ...criticalShardFlows(2)]).size, 27);
 assert.ok(!criticalShardFlows(1).includes("desktop journey") && criticalShardFlows(2).includes("desktop journey"));
 assert.ok(criticalShardFlows(1).includes("mobile journey"));
+assert.ok(criticalShardFlows(1).includes("testFirstWorkerActivation"));
+assert.ok(criticalShardFlows(2).includes("testPagesBuild"));
 assert.throws(() => criticalShardFlows(3));
 assertFullReleaseEnvironment({});
 assert.throws(() => assertFullReleaseEnvironment({ GEORISK_E2E_SHARD: "1/2" }), /full suite/);
