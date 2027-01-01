@@ -177,3 +177,32 @@ QA-01 sigue abierto. Distinguir el worker en espera por URL y comparar las trans
 ## Consolidación 2.2.0
 
 Conservar DATA-01, CONFLICT-01, RISK-01, MAP-01, MAP-02, PERF-01, UX-01 y QA-01. Revalidar recuperación de detalles en la caché limitada y preservar evidencia de migración. Ver [limitaciones](RELEASE_NOTES_v2.2.0.md).
+
+## Verificación posterior a v2.2.0
+
+MAP-02 mejora para detalles de conflictos consultados, con caché compartida y disponibilidad condicionada. QA-01 conserva el antecedente sin causa demostrada pese a la migración pública correcta. PERF-01 y MAP-01 requieren atribución de memoria y mediciones equivalentes. UX-01 requiere pruebas reales. DATA-01, CONFLICT-01 y RISK-01 conservan el alcance de 9C. Ninguno de estos pendientes cerró por la publicación.
+
+## Seguimiento 10A
+
+- Relaciones · ampliar únicamente con fuentes fechadas, derechos de uso y controles de identidad. Faltan pares comerciales adicionales, observaciones espejo y cronologías completas de Mercosur. Revisar las menciones ambiguas antes de incorporarlas.
+- DATA-01, RISK-01 y CONFLICT-01 conservan sus referencias. Sin cambios en radar ni en el piloto UCDP.
+- PERF-01 y MAP-01/02 siguen abiertos para retención prolongada, SwiftShader y disponibilidad parcial. UX-01 requiere lector de pantalla y teclado virtual reales. QA-01 mantiene el timeout histórico de migración. Sin migración de versión en este ciclo.
+
+## Seguimiento 10B
+
+- RISK-01 conserva 32 radares completos. Resolver años y definiciones con fuentes de campo. Los pesos nulos tampoco habilitan perfiles incompletos.
+- Revisar comparabilidad territorial y de ediciones antes de sumar cohortes, mapas analíticos o asociaciones interactivas. Mantener aparte las 30 propuestas WDI pendientes y el piloto bilateral.
+- PERF-01 conserva seguimiento de memoria a largo plazo. MAP-01/02, UX-01, QA-01, DATA-01 y CONFLICT-01 siguen abiertos según sus criterios previos.
+
+## Seguimiento de 10C
+
+- Extender composiciones históricas únicamente tras verificar altas, bajas, cambios de categoría y suspensiones por fecha. Mantener separados los flujos internos y externos pendientes de evidencia bilateral.
+- Revisar solapamientos territoriales por fuente y período. Conservar DATA-01, RISK-01 y CONFLICT-01 según sus comprobaciones de campo.
+- PERF-01, MAP-01/02, UX-01 y QA-01 continúan abiertos. Investigar retención prolongada, tareas móviles y coste de grandes documentos. Pendientes lector de pantalla, teclado virtual real y migración de versión.
+
+## Seguimiento de consolidación 10.5
+
+- DATA-01 conserva las 22 divergencias de archivo conocidas. Conciliar por causa y edición. CONFLICT-01 mantiene 103 asociaciones por revisar. RISK-01 requiere más cobertura antes de revisar ponderaciones.
+- PERF-01 sigue abierto por las tareas largas y la memoria tras navegación mixta. Comparar perfiles de retención y tiempos de preparación de CI en equipos equivalentes.
+- MAP-01 requiere caracterizar el coste de renderizado por software. MAP-02 mantiene expulsiones y primera consulta sin red. La nueva prueba recupera una serie tras reconectar, sin garantizar retención permanente.
+- UX-01 requiere lector de pantalla y teclado táctil reales. QA-01 conserva el timeout histórico hasta aislar su causa, incluso si pasan los escenarios de actualización actuales.

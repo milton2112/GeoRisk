@@ -88,3 +88,23 @@ La [revisión científica](SCIENCE_9C.md) precede a la posible consolidación de
 ## Consolidación 2.2.0
 
 9.5 reúne #55, #56 y #57 por ascendencia. Sólo #57 es candidato a integración. La publicación requiere validar la revisión, la actualización desde 2.1.0 y luego main y Pages antes de etiquetar.
+
+## 9.5 finalizado
+
+[GeoRisk 2.2.0](https://github.com/milton2112/GeoRisk/releases/tag/v2.2.0) publicado desde e5d3a181 mediante #57. Validación y cierre en DEVELOPMENT_PROGRESS.md. Sin inicio de un nuevo ciclo.
+
+## 10A · alcance del piloto
+
+Red documental consultable desde fichas, comparación e investigaciones. Cobertura selectiva y exportaciones locales. La evaluación metodológica de cobertura y sesgos para 10B queda propuesta, sin cambiar el observatorio ni preparar una versión.
+
+## 10B · análisis reproducible
+
+Se amplió Comparación con año común, disponibilidad, transformaciones y sensibilidad del radar sobre los datos existentes. Las correlaciones se limitan a una auditoría reproducible fuera de la interfaz. El siguiente análisis metodológico queda sujeto a una directiva posterior.
+
+## 10C · estudios regionales
+
+Se conectaron la red e indicadores de 10A y 10B con agrupaciones geográficas, institucionales y personales. Se pueden contrastar dos grupos, evaluar cobertura y preparar dossiers locales. La consolidación de la etapa 10 queda sujeta a revisión y autorización independiente.
+
+## Consolidación 10.5
+
+La entrega acumulativa del PR #60 agrupa relaciones, análisis y estudios regionales. La integración requiere evidencia de migración desde 2.2.0, margen de CI, reconstrucciones equivalentes y validación completa de la revisión congelada. El seguimiento de incidencias permanece en BACKLOG.md y la evidencia por revisión en DEVELOPMENT_PROGRESS.md.

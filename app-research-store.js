@@ -28,6 +28,38 @@ export function validReference(value) {
 }
 
 export function validContext(value) {
+  if(value?.kind==="regional"){
+    const group=g=>strict(g,["id","name","members"]) && (g.id==="custom" ?
+      text(g.name,64,true) && list(g.members,183,isCode) && g.members.length>0 && unique(g.members,x=>x) :
+      ["All","South","M49-005","Europe","America","Asia","Africa","Antarctica","Oceania","EU","NATO","ASEAN","MERCOSUR"].includes(g.id)
+      && g.name==="" && Array.isArray(g.members) && !g.members.length);
+    return strict(value,["kind","version","groups","year","base","cohort","indicators","fingerprint","sections"]) &&
+      value.version===1 && list(value.groups,2,group) && value.groups.length>0 &&
+      ["fixed","available","common"].includes(value.cohort) && Number.isInteger(value.base) && value.base>=1960 &&
+      Number.isInteger(value.year) && value.year<=2025 && value.base<value.year &&
+      list(value.indicators,8,k=>INDICATORS.includes(k)||k==="MERCH.TOTAL") && value.indicators.length>0 &&
+      unique(value.indicators,x=>x) && typeof value.fingerprint==="string" && /^[a-f0-9]{64}$/.test(value.fingerprint) &&
+      list(value.sections,3,k=>["distribution","relations","members"].includes(k)) && unique(value.sections,x=>x);
+  }
+  if(value?.kind==="analytics"){
+    const allowed=[...INDICATORS,"MERCH.TOTAL"];
+    return strict(value,["kind","version","codes","year","base","mode","indicators","weights"]) &&
+      value.version===1 && list(value.codes,5,isCode) && value.codes.length>0 && unique(value.codes,x=>x) &&
+      list(value.indicators,allowed.length,k=>allowed.includes(k)) && value.indicators.length>0 && unique(value.indicators,x=>x) &&
+      Number.isInteger(value.year) && value.year>=1960 && value.year<=2025 &&
+      Number.isInteger(value.base) && value.base>=1960 && value.base<=2024 &&
+      ["raw","annual","delta","change","base100","percentile"].includes(value.mode) &&
+      (!["delta","change","base100"].includes(value.mode)||value.base<value.year) &&
+      list(value.weights,5,w=>Number.isInteger(w)&&w>=0&&w<=100) && value.weights.length===5 && value.weights.some(Boolean);
+  }
+  if (value?.kind === "network") {
+    return strict(value, ["kind","version","codes","type","status","year"]) && value.version===1 &&
+      list(value.codes,5,k=>id(k)||isCode(k)) && value.codes.length>0 && unique(value.codes,k=>k) &&
+      (value.codes.length===1 || value.codes.every(isCode)) &&
+      ["","membership","diplomacy","agreement","trade","border","history","conflict","regional","security","transition","shared","share"].includes(value.type) &&
+      ["","member","associate","observer","candidate","invited","suspended","former","recorded","provisional","estimated","unknown"].includes(value.status) &&
+      (value.year===null || (Number.isInteger(value.year) && value.year>=1000 && value.year<=9999));
+  }
   if (value?.kind === "atlas") {
     const point = n => Number.isInteger(n) && n !== 0 && Math.abs(n) <= 9999;
     const period = p => strict(p, ["unit", "start", "end"]) && ["year", "decade", "century", "range"].includes(p.unit) &&

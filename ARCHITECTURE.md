@@ -204,3 +204,19 @@ Los diagnósticos históricos y estadísticos de scripts/data-tools se ejecutan 
 ## Consolidación 2.2.0
 
 La caché de ejecución incluye las rutas de índices y fragmentos de conflictos. Las claves separan los parámetros de versión y la activación limpia cachés GeoRisk anteriores. No se modifica el almacenamiento de usuario ni se aumenta el límite compartido.
+
+## Red de vínculos · ciclo 10A
+
+El modal de script.js importa app-relations.js, app-relations-ui.js y su CSS bajo demanda. Reutiliza comparación, comercio y atlas. Un Map indexa cada arista por sus dos extremos durante la apertura. Los filtros operan en memoria y el historial se limita a 20 selecciones. Al salir se abortan las lecturas y eventos del panel y se retiran sus nodos y estilos. El navegador puede conservar módulos importados. La representación por vecindad paginada evita un motor de fuerzas, otro visor y trabajo continuo de GPU.
+
+## Comparación multidimensional · 10B
+
+script.js abre un modal compartido desde Herramientas o Comparación. Importa app-analytics.js (registro y cálculos), app-analytics-ui.js y sus estilos a pedido. Reutiliza las series y flujos validados, la función original de componentes del radar, su evaluador de pesos, la red y el serializador CSV. Cada consulta cancela la anterior y conserva como máximo tres recursos por cada uno de cinco códigos seleccionados. Se libera la caché del panel al cerrar. Sin workers nuevos ni cambios en Cesium.
+
+## Estudios regionales · 10C
+
+Herramientas abre openRegions. El controlador carga bajo demanda el registro analítico, el índice de relaciones y los módulos app-regions.js y app-regions-ui.js con su hoja de estilo. model.study consume las observaciones nacionales de table en modo original. Se solicitan solo las familias elegidas, con cuatro lecturas simultáneas, una caché local de hasta 64 recursos y cancelación al editar o salir. El historial contextual proviene del atlas y de la red. Los dossiers usan reportTable, el formato de celdas y la impresión del constructor de investigaciones.
+
+## Consolidación 10.5
+
+El worker normaliza cada ruta una vez y consulta un conjunto de rutas derivado del shell. Las recargas explícitas de países, historia y conflictos mantienen su política de red. La escritura y el recorte usan la misma caché abierta. La selección regional anuncia fallos de lectura en la región de estado existente y conserva el desglose por miembro. No se almacenan nuevas copias de series, ni se cambia el esquema local.

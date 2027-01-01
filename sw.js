@@ -1,4 +1,4 @@
-const CACHE_VERSION = "2026-12-26-release-1";
+const CACHE_VERSION = "2027-01-01-release-1";
 const APP_CACHE = `geo-risk-app-${CACHE_VERSION}`;
 const TILE_CACHE = `geo-risk-tiles-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `geo-risk-runtime-${CACHE_VERSION}`;
@@ -58,41 +58,37 @@ function normalizePathname(url) {
   return "/" + url.pathname.slice(APP_BASE_URL.pathname.length).replace(/\/+$/, "");
 }
 
-function isHeavyRuntimeRequest(url) {
-  return HEAVY_RUNTIME_PATHS.some(path => normalizePathname(url).endsWith(path));
-}
+const shellPaths = new Set(APP_SHELL.map(resource => resource.slice(1)));
 
-function isAppShellRequest(url) {
-  const path = normalizePathname(url);
-  return APP_SHELL.some(resource => {
-    const normalized = resource.replace(/^\./, "").replace(/\/+$/, "") || "/";
-    return path === normalized;
-  });
-}
-
-function isRuntimeCacheableRequest(url) {
-  const path = normalizePathname(url);
+function isRuntimeCacheable(path) {
   return RUNTIME_CACHEABLE_PATHS.some(prefix => path.startsWith(prefix)) &&
     RUNTIME_CACHEABLE_EXTENSIONS.some(ext => path.endsWith(ext));
 }
 
-async function trimCache(cacheName, maxEntries) {
-  const cache = await caches.open(cacheName);
-  const keys = await cache.keys();
-  if (keys.length <= maxEntries) {
-    return;
+async function runtimeResponse(request, path) {
+  const reload = request.cache === "reload" &&
+    (path.startsWith("/data/countries/") || path.startsWith("/data/history/") ||
+      path.startsWith("/data/conflicts/") || path === "/data/conflicts_index.json" ||
+      path === "/data/timeline_index.json");
+  if (!reload) {
+    const cached = await matchCached(RUNTIME_CACHE, request);
+    if (cached) return cached;
   }
-  await Promise.all(keys.slice(0, keys.length - maxEntries).map(request => cache.delete(request)));
+  return putIfOk(RUNTIME_CACHE, request, await fetch(request), MAX_RUNTIME_CACHE_ENTRIES);
+}
+
+async function trimCache(cache, maxEntries) {
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  await Promise.all(keys.slice(0, -maxEntries).map(key => cache.delete(key)));
 }
 
 async function putIfOk(cacheName, request, response, maxEntries) {
-  if (!response || !response.ok) {
-    return response;
-  }
+  if (!response?.ok) return response;
   try {
     const cache = await caches.open(cacheName);
     await cache.put(request, response.clone());
-    await trimCache(cacheName, maxEntries);
+    await trimCache(cache, maxEntries);
   } catch (error) {
     console.warn("GeoRisk no pudo guardar cache offline:", error);
   }
@@ -118,7 +114,7 @@ async function appResponse(request, path, isNavigation, isShell) {
     return await matchCached(APP_CACHE, fallbackKey) || Response.error();
   }
   if (!isShell) return response;
-  if (response.status === 502 || response.status === 503 || response.status === 504) {
+  if ([502, 503, 504].includes(response.status)) {
     return await matchCached(APP_CACHE, cacheKey) || response;
   }
   return putIfOk(APP_CACHE, cacheKey, response, APP_SHELL.length);
@@ -156,41 +152,29 @@ self.addEventListener("message", event => {
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") {
-    return;
-  }
+  const { request } = event;
+  if (request.method !== "GET") return;
 
-  const url = new URL(event.request.url);
+  const url = new URL(request.url);
 
   if (url.origin === self.location.origin) {
     const path = normalizePathname(url);
     if (!path) return;
-    const isNavigation = event.request.mode === "navigate" || path === "/" || path === "/index.html";
-    const isShell = path === "/" || isAppShellRequest(url);
+    const isNavigation = request.mode === "navigate" || path === "/" || path === "/index.html";
+    const isShell = path === "/" || shellPaths.has(path);
 
-    if (isHeavyRuntimeRequest(url)) {
-      event.respondWith(fetch(event.request).catch(() => Response.error()));
+    if (HEAVY_RUNTIME_PATHS.some(suffix => path.endsWith(suffix))) {
+      event.respondWith(fetch(request).catch(() => Response.error()));
       return;
     }
 
     if (isNavigation || isShell) {
-      event.respondWith(appResponse(event.request, path, isNavigation, isShell));
+      event.respondWith(appResponse(request, path, isNavigation, isShell));
       return;
     }
 
-    if (isRuntimeCacheableRequest(url)) {
-      if ((path.startsWith("/data/countries/") || path.startsWith("/data/history/") || path.startsWith("/data/conflicts/") || path === "/data/conflicts_index.json" || path === "/data/timeline_index.json") && event.request.cache === "reload") {
-        event.respondWith(fetch(event.request)
-          .then(response => putIfOk(RUNTIME_CACHE, event.request, response, MAX_RUNTIME_CACHE_ENTRIES))
-          .catch(() => Response.error()));
-        return;
-      }
-      event.respondWith(
-        matchCached(RUNTIME_CACHE, event.request).then(cached =>
-          cached ||
-          fetch(event.request).then(response => putIfOk(RUNTIME_CACHE, event.request, response, MAX_RUNTIME_CACHE_ENTRIES))
-        ).catch(() => Response.error())
-      );
+    if (isRuntimeCacheable(path)) {
+      event.respondWith(runtimeResponse(request, path).catch(() => Response.error()));
     }
     return;
   }
@@ -198,19 +182,19 @@ self.addEventListener("fetch", event => {
   if (url.hostname === "tile.openstreetmap.org") {
     event.respondWith(
       caches.open(TILE_CACHE).then(async cache => {
-        const cached = await cache.match(event.request);
-        const networkFetch = fetch(event.request)
-          .then(response => putIfOk(TILE_CACHE, event.request, response, MAX_TILE_CACHE_ENTRIES))
+        const cached = await cache.match(request);
+        const networkFetch = fetch(request)
+          .then(response => putIfOk(TILE_CACHE, request, response, MAX_TILE_CACHE_ENTRIES))
           .catch(() => cached || Response.error());
 
         event.waitUntil(networkFetch);
         return cached || networkFetch;
-      }).catch(() => fetch(event.request).catch(() => Response.error()))
+      }).catch(() => fetch(request).catch(() => Response.error()))
     );
     return;
   }
 
   if (url.hostname === "cesium.com") {
-    event.respondWith(fetch(event.request).catch(() => Response.error()));
+    event.respondWith(fetch(request).catch(() => Response.error()));
   }
 });

@@ -468,3 +468,21 @@ El editor numérico distingue condiciones por número y vincula el error al camp
 ## Consolidación 2.2.0
 
 Migrar desde 2.1.0 en el mismo origen. Comparar almacenamiento antes y después, verificar espera, activación, controlador y APP_VERSION 2026-12-26-release-1, retirar las demás pestañas antiguas mediante recarga y comprobar ausencia de las cachés anteriores. Probar el mismo flujo bajo / y /GeoRisk/. Una instalación interrumpida debe conservar el controlador previo. Verificar recursos consultados y errores por separado.
+
+## Diagnóstico de relaciones
+
+Ejecutar `npm run audit:relations` para cobertura y `npm run test:relations` para contratos y recorridos bilingües en ambos prefijos. `node scripts/measureRelations.js` compara búsquedas equivalentes en memoria. El conjunto ampliado es sintético. Las consultas no requieren conexión a proveedores ni cambios en el service worker. Para probar una recarga sin red, visitar primero la aplicación bajo control del worker y abrir la red.
+
+## Comprobación analítica
+
+Ejecutar `npm run audit:analytics` para reproducir cobertura anual, pilotos y asociación descriptiva. `npm run test:analytics` ejecuta casos matemáticos y navegación real. `node scripts/auditRadarCoverage.js informe-nuevo.json 2020` produce el diagnóstico por perfil con las variables excluidas. El año solo etiqueta vigencia en esa auditoría. El radar sigue usando la ficha con cortes heterogéneos.
+
+## Verificar estudios regionales
+
+Ejecutar `npm run test:regions` para las fórmulas, los pilotos y los recorridos en los dos prefijos. `node scripts/tests/regions.test.js informe-nuevo.json` conserva las filas y los tiempos locales. Guardar en investigación conserva la definición de la consulta y su huella SHA-256 v1. Al reabrir se vuelve a calcular. Para conservar los valores utilizados se requiere la exportación JSON.
+
+## Consolidación 2.3.0
+
+El shell conserva 16 recursos y no incluye los módulos de investigación, educación, relaciones, análisis ni regiones. La caché de ejecución admite hasta 80 respuestas y la de teselas hasta 140. La caché se renueva por versión. La instalación requiere los recursos del shell salvo los iconos opcionales. Las consultas anteriores, el motor y los servicios externos no tienen garantía universal de disponibilidad. Ante 502, 503 o 504 el shell puede responder con la copia instalada. Un 404 permanece visible.
+
+El plan de pruebas intercambia testPagesBuild y testFirstWorkerActivation. Conserva el orden relativo de cada subconjunto y una jornada completa por grupo. El intervalo crítico incluye el desfase de arranque. Se suman las pruebas nativas y se conservan los límites de 20 minutos de pruebas y 45 minutos globales. Comparar desde el primer inicio hasta el último cierre. Las mediciones de CPU, red y FPS no son medidas de energía.

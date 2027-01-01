@@ -49,7 +49,7 @@ Los porcentajes cuentan respuestas correctas sobre intentos registrados. Un tema
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 2.2.0. Antes de actualizar, guardá tus cambios. Aplicá el aviso con conexión, recargá las demás pestañas y volvé a consultar los detalles históricos que necesites sin red. Se guardan bajo demanda y pueden salir de la caché limitada. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.0.0 se conservan en el mismo navegador, perfil y dirección del sitio.
+Esta guía cubre GeoRisk 2.3.0. Antes de actualizar, guardá tus cambios. Aplicá el aviso con conexión, recargá las demás pestañas y volvé a consultar los detalles históricos que necesites sin red. Se guardan bajo demanda y pueden salir de la caché limitada. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.2.0 se conservan en el mismo navegador, perfil y dirección del sitio.
 
 ### Navegación del bloque 7A
 
@@ -435,3 +435,37 @@ Limitaciones:
 Cuando hay una actualizacion descargada, aparece `Actualizacion lista`: `Actualizar` recarga la pagina y `Mas tarde` conserva la vista actual. Tambien puede aplicarse al cerrar todas las pestañas del sitio y volver a abrirlo. La primera instalacion del cache no recarga la app. Si falla una descarga esencial, la version nueva no se activa y se conserva el cache anterior. `Limpiar cache offline` retira el registro de esta app; recarga con internet para reconstruirlo.
 
 Si queres ver hacia donde podria crecer GeoRisk con una API propia, mira `BACKEND_PLAN.md` desde la seccion de documentacion.
+
+## Explorar la red de vínculos
+
+Abrí **Herramientas → Red de vínculos**, o entrá desde una ficha o la comparación bilateral. Elegí una entidad y seguí sus vecinos con los botones. **Volver a la selección** recupera los filtros. Para comparar, elegí un país como centro y agregá hasta cuatro más. El año selecciona fechas, intervalos documentados y cortes. Una lista vacía puede indicar falta de cobertura.
+
+En **Evidencia y método** podés consultar fuentes y distinguir un hecho de un cálculo. **Guardar en investigación** conserva la consulta local para volver a ejecutarla. CSV y JSON incluyen todas las páginas filtradas y omiten las notas privadas. Consultá los recursos en línea antes de usarlos sin conexión. Abrir una fuente externa requiere red.
+
+En clase, compará Argentina y Brasil. Buscá la firma de Asunción, el corte de membresía y los flujos de 2025. Identificá quién informa cada flujo y el denominador del porcentaje. Después compará el Reino Unido y Alemania para discutir qué cambia al distinguir una salida histórica de una membresía actual.
+
+## Análisis multidimensional
+
+En **Herramientas** o **Comparación**, abrí **Análisis multidimensional**. Elegí de uno a cinco países distintos, marcá indicadores y seleccioná un año común. Pulsá **Aplicar** tras cada cambio. Un guion indica que falta un resultado. Revisá el motivo en la columna de cobertura. Elegí **Red de vínculos** para consultar las fuentes institucionales y bilaterales de esa selección.
+
+Para estudiar la evolución elegí un año base anterior al año común. La variación anual siempre usa el año inmediato anterior. En el aula, compará PIB y PIB por habitante de Argentina, Brasil y Alemania en 2024. Agregá otro país y observá qué cambia en el percentil y qué permanece igual en el dato original. Los porcentajes de cobertura indican cuántos resultados pudieron calcularse.
+
+**Sensibilidad del radar** muestra el resultado de referencia junto al experimental y la diferencia. Cambiar los pesos conserva los requisitos de cobertura. La fecha elegida para las series no modifica el radar. **Restablecer** recupera los ajustes iniciales. **Guardar en investigación** guarda una consulta dinámica. Descargá JSON para conservar los valores y la configuración juntos o CSV para una hoja de cálculo. Consultá los recursos antes de desconectarte.
+
+## Estudios regionales y dossiers
+
+En **Herramientas → Estudios regionales**, elegí un grupo A y opcionalmente otro B. Para crear un conjunto propio elegí **Selección personal**, escribí un nombre y buscá los perfiles. Cambiar el texto de búsqueda conserva las casillas ya marcadas. Elegí dos años, indicadores y una cohorte. Pulsá **Calcular estudio**.
+
+- **Disponibles** usa los datos de cada corte y avisa si se incorporan o salen miembros del cálculo.
+- **Mismos países** exige observaciones para cada indicador en ambos años.
+- **Comunes** exige además que los mismos perfiles tengan todos los indicadores elegidos.
+
+Consultá la composición, los miembros compartidos y el detalle por país antes de interpretar un subtotal. Los enlaces de cada grupo permiten continuar con una ficha, sus conflictos, la red o el atlas. Guardá primero el estudio para recuperarlo desde Investigación. Podés volver a editar la selección y guardarla como una nueva configuración. Las notas se gestionan en la investigación y se mantienen fuera de las exportaciones regionales.
+
+Marcá las secciones que necesites y elegí **Generar dossier** para imprimir o guardar como PDF. JSON conserva el estudio completo. CSV organiza las filas por país, indicador y año. La consulta guardada se recalcula al abrirse. Para trabajar sin conexión consultá previamente los grupos, fuentes e indicadores necesarios.
+
+Actividad sugerida en clase · compará los doce países sudamericanos con el grupo estadístico M49 005 en 2024. Explicá por qué la población observada puede coincidir aun con distinta cobertura. Después contrastá la UE y la OTAN e identificá qué miembros se duplicarían al sumar ambos bloques.
+
+### Si faltan datos al volver a abrir un estudio
+
+Una consulta guardada conserva la selección y su huella. El navegador puede expulsar archivos consultados anteriormente. Si aparece **Faltan recursos**, recuperá la conexión y pulsá **Calcular estudio**. Si la herramienta no abre, reconectate y elegí **Reintentar**. Revisá las exclusiones y la cobertura antes de exportar. Si el aviso persiste con conexión, verificá la disponibilidad de la fuente. No borres el almacenamiento del sitio para actualizar.

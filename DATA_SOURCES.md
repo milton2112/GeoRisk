@@ -149,3 +149,21 @@ Para Joybar se consultó [ECPAD](https://webdocs.ecpad.fr/afghanistan/inmemoriam
 ## Consolidación 2.2.0
 
 Se conserva la edición de las series educativas. No se incorporan automáticamente las propuestas WDI, las díadas de UCDP ni años inferidos para personal militar.
+
+## Red de vínculos · fuentes del piloto
+
+La UE y el atlas conservan referencias locales. Las participaciones comerciales usan INDEC Informa de febrero de 2026, cuadro 3.1.6, desde Argentina. Las exportaciones son FOB y las importaciones CIF, en miles de USD corrientes sin zonas francas. Se conserva la licencia del recurso original.
+
+Se consultaron las listas institucionales de [OTAN](https://nato.int/en/about-us/organization/nato-member-countries), [ASEAN](https://asean.org/) y [Mercosur](https://www.mercosur.int/acerca-del-mercosur/paises). Cada registro identifica su referencia. Se incluyen hechos y enlaces, sin redistribuir textos ni asumir licencia abierta. La cobertura de asociados es parcial.
+
+## Comparación multidimensional
+
+El registro conserva las ediciones WDI de población y PIB de 2026-02-24 y de esperanza de vida y comercio de 2026-11-11. Comercio de mercancías procede de la OMC vía WDI. Se conservan las atribuciones y condiciones de las series locales. Los totales bilaterales de INDEC permanecen separados de las series en dólares corrientes del Banco Mundial.
+
+En el piloto canadiense, la [descripción institucional de las fuerzas](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/transition-materials/defence-101/2021/05/dma-transition-march-2021/intro-caf.html) da un valor aproximado de 68.000 en la fuerza regular. La coincidencia con la cifra local no documenta su fecha de observación. El [informe de resultados](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/departmental-results-report/2024-25-index.html) distingue la dotación autorizada futura. Se mantiene la fecha desconocida.
+
+## Composición regional
+
+Se distinguen los continentes del índice de GeoRisk, una selección geográfica de doce países y la clasificación estadística [UNSD M49, América del Sur 005](https://unstats.un.org/unsd/methodology/m49/) consultada el 29 de diciembre de 2026. Se registran identificadores y atribución. No se redistribuye la base de Naciones Unidas. El corte incluye dieciséis países o áreas, entre ellos BVT y SGS sin ficha. No constituye una declaración de soberanía.
+
+UE, OTAN, ASEAN y Mercosur reutilizan las fuentes y fechas de cada registro institucional de la red. Se agregan solo observaciones WDI y OMC vía WDI ya distribuidas con atribución CC BY 4.0. La evidencia bilateral INDEC conserva alcance, licencia, unidades y denominadores independientes.

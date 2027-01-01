@@ -16,5 +16,11 @@ export function parseCriticalShard(value) {
 
 export function criticalShardFlows(index) {
   if (index !== 1 && index !== 2) throw new Error("Invalid critical shard index.");
-  return CRITICAL_BROWSER_FLOWS.filter((_name, position) => position % 2 === index - 1);
+  // Balance the long Pages matrix against first activation. Keep the canonical
+  // order within each shard and the two full journeys on separate runners.
+  return CRITICAL_BROWSER_FLOWS.filter((name, position) => {
+    if (name === "testPagesBuild") return index === 2;
+    if (name === "testFirstWorkerActivation") return index === 1;
+    return position % 2 === index - 1;
+  });
 }

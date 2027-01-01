@@ -378,18 +378,7 @@ export function mountReport(root, { project, saved, language, countries, appVers
 
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 8 });
   const rendered = (value, year = false) => formatReportCell(value, number, l("Sin dato", "Missing"), year);
-  function renderTable(rows, columns, yearColumn) {
-    const wrapper = el("div"); wrapper.className = "series-comparison-table"; wrapper.tabIndex = 0;
-    const tableNode = el("table");
-    const head = tableNode.createTHead().insertRow();
-    for (const name of columns) { const cell = el("th", name); cell.scope = "col"; head.append(cell); }
-    const body = tableNode.createTBody();
-    for (const values of rows) {
-      const row = body.insertRow();
-      values.forEach((value, index) => { row.insertCell().textContent = rendered(value, index === yearColumn); });
-    }
-    wrapper.append(tableNode); return wrapper;
-  }
+  const renderTable = (rows, columns, yearColumn) => reportTable(rows, columns, yearColumn, rendered);
   async function generate() {
     const selected = config();
     if (!validReport(selected)) { fail(); return; }
@@ -479,3 +468,16 @@ export function mountReport(root, { project, saved, language, countries, appVers
 }
 
 if (typeof window !== "undefined") window.GeoRiskResearchReport = { mountReport, loadReportData, createResearchStore };
+
+export function reportTable(rows, columns, yearColumn, rendered) {
+    const wrapper = el("div"); wrapper.className = "series-comparison-table"; wrapper.tabIndex = 0;
+    const tableNode = el("table");
+    const head = tableNode.createTHead().insertRow();
+    for (const name of columns) { const cell = el("th", name); cell.scope = "col"; head.append(cell); }
+    const body = tableNode.createTBody();
+    for (const values of rows) {
+      const row = body.insertRow();
+      values.forEach((value, index) => { row.insertCell().textContent = rendered(value, index === yearColumn); });
+    }
+    wrapper.append(tableNode); return wrapper;
+  }

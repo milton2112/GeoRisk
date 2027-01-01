@@ -554,3 +554,79 @@ Cierre de 9C incorporado en 80ecf98. Base estable 253a5e77. Preparación oficial
 La medición inicial no resolvió cesium.com en el entorno restringido. Con red se completó la preparación sin cambiar versión ni presupuestos. En ec7e9b1e la verificación estricta rechazó el lockfile por procedencia. Sólo cambiaron las dos versiones raíz de 2.1.0 a 2.2.0. Dos inventarios aislados coincidieron con la salida de 9C, las 1.408 huellas de campos y todos los demás insumos. Se sustituye únicamente el identificador Git del lockfile bd8b2cf7 por ec226de1. Conservar el intento inicial de [Replay](https://github.com/milton2112/GeoRisk/actions/runs/52046038202) y [Gate](https://github.com/milton2112/GeoRisk/actions/runs/52046038130) por separado.
 
 Las migraciones de 2.1.0 a esta compilación pasaron en raíz y en /GeoRisk/ con dos pestañas, con datos educativos y de investigación. Equivalencia de agrupación en 183 perfiles, búsqueda y zoom al 200 % comprobados. Diez rondas en mapas y datos acabaron sin solicitudes pendientes en la última muestra. No se midió memoria GPU. El perfil de prueba de Pages quedó preparado sobre 2.1.0. UX-01 y QA-01 siguen abiertos.
+
+## GeoRisk 2.2.0 · cierre posterior a la publicación
+
+El 27 de diciembre de 2026 a las 03:54:28 UTC se publicó [v2.2.0](https://github.com/milton2112/GeoRisk/releases/tag/v2.2.0) desde [main e5d3a181](https://github.com/milton2112/GeoRisk/commit/e5d3a18193824acce04492f333d36c3f1c2a18e9). Este registro es posterior y no forma parte de la etiqueta. [Pages](https://milton2112.github.io/GeoRisk/) verificado con el identificador 2026-12-26-release-1.
+
+- [PR #57](https://github.com/milton2112/GeoRisk/pull/57) integrado con ambos padres. #55 y #56 quedaron incluidos por ascendencia, sin integraciones independientes ni eliminación de ramas. Candidata b580c7d07f810a255fc38ea10f77e54bf8df4903. Checkout temporal 5667f538df21f264fb982c0b37be79575e4f36c9. Árbol compartido ebdddf3899860d7021f8f6acd648eb46e26159b6. Huella pública 85b314fa2bb3869225e32ad6414b95f0bbc705df75c91aa627c8738a570ecb62.
+- [Release Gate del PR](https://github.com/milton2112/GeoRisk/actions/runs/52046350568), [Replay](https://github.com/milton2112/GeoRisk/actions/runs/52046350594) y [gate y despliegue de main](https://github.com/milton2112/GeoRisk/actions/runs/52049781811) aprobados. Windows, Chromium Linux del PR y Linux de main pasaron 27/27 recorridos y 10/10 controles cada uno. Windows 423.109 ms de recorridos. Linux 777.070 y 831.224 ms combinados. Cero vulnerabilidades reportadas. Ocho ZIP definitivos comprobados por SHA-256.
+- Dos reconstrucciones estrictas de la candidata, Replay de CI y reconstrucción del SHA integrado concordaron en 1.761 archivos, 22 con 1.408 diferencias conocidas, sin novedades. Salida 565f335feba2d7e8ced97b53fe1bdc082a2f81de9538b39e96fc0c8053cdb8a2.
+- Manifiesto completo de 1.887 activos y 15.992.647 bytes, 31 recursos públicos cotejados directamente. Migración real desde Pages 2.1.0 con espera y activación del controlador, eliminación de cachés anteriores y conservación de preferencias, investigación, evaluación, clase y material. Reapertura verificada después de publicar. Los detalles consultados funcionan sin red en los dos prefijos mientras permanezcan almacenados.
+- Gitleaks faltaba en el worktree limpio. El hook bloqueó la primera subida de la etiqueta. Se instaló 8.30.1 con verificación de SHA-256, se comprobó la misma etiqueta con release:tag y se completaron todos los controles. Las etiquetas anteriores se conservaron.
+- Siguen abiertas DATA-01, CONFLICT-01, RISK-01, MAP-01, MAP-02, PERF-01, UX-01 y QA-01. Evidencia e intentos conservados localmente en .cache/release-220. Fin de 9.5.
+
+## Ciclo 10A · rama codex/evolucion-ciclo-10a
+
+Base v2.2.0 e5d3a181. Cierre documental separado aca4d253. Modelo y activos 06363c72. Procedencia de bibliotecas 4f2bdbb9 tras dos inventarios equivalentes. La matriz y los pilotos se describen en [RELATIONS_10A.md](RELATIONS_10A.md). Pruebas específicas locales de contratos, Chrome en ambos prefijos y catálogo educativo idéntico en ambos idiomas. Validación definitiva sujeta al SHA y los artefactos del PR acumulativo en borrador. Sin publicación.
+
+### Cierre local de 10A tras la validación
+
+[PR #58](https://github.com/milton2112/GeoRisk/pull/58) abierto en borrador. Candidata 0a30bb851aa1cf7820a2102d52d7534e5be45680, checkout CI b49c5cc6ae12aefc5ba45c795dac3cae3cce9f4c, árbol común d3cd9cd4391392d4e5da17c3836446893c88f2ac y huella pública 6b702673156febdda4e9e47f2cd14ee53ab36c51183e6b6e60b99ddc8246973c. Esta anotación local es posterior a la revisión validada.
+
+- [Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/52417279284) aprobado. Windows y Linux 27/27 y 10/10, pruebas de red en ambos prefijos, Pages 1.890 activos. Linux 512.137/1.200.000 ms, observación por 6,78/1,81 FPS y máximos de 250/597 ms.
+- [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/52417279279) y dos reconstrucciones locales equivalentes. DATA-01 con 1.408 diferencias conocidas y cero nuevas. Cuatro ZIP verificados. Evidencia local en .cache/cycle10a/INFORME.md y hashes en el PR.
+- Sin integración ni publicación. v2.2.0 sigue en e5d3a181. Trabajo detenido al cierre de 10A.
+
+## 10B · análisis multidimensional
+
+Base del PR #58 intacta. Cierre documental ce88b59. Registro y activos diferidos 348fd546. Procedencia dad83d1d tras dos reconstrucciones sin novedades. Rama codex/evolucion-ciclo-10b. Ver [método y pilotos](ANALYTICS_10B.md). Pruebas locales de matemáticas, consulta, restauración y CSV offline en los dos prefijos. Se conserva la separación entre referencia y experimento. Estado definitivo sujeto a los artefactos de la revisión acumulativa.
+
+### Cierre local posterior a la validación de 10B
+
+[PR acumulativo #59](https://github.com/milton2112/GeoRisk/pull/59) abierto en borrador. Incluye #58 sin alterar su revisión. Candidata 146be31ef6de263e77aedad68213ee72c790b613, checkout CI 26d6a5f60b198a6c5a0d221b35d066dcc32df5ad, árbol común 97cd1fb94d9db589bbe4c394385080c41a2fa639 y huella pública c994081cfad085574a7692d6f9f47f362f2a7b2d0d2e1e91802c331d8894a2df. Esta anotación queda separada del commit validado.
+
+- [Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/52427637026) aprobado. Windows y Linux 27/27 recorridos y 10/10 controles, análisis y red en ambos prefijos, cero paquetes vulnerables. Linux 885.607/1.200.000 ms. Pages verificó 1.893 activos sin desplegar.
+- [Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/52427636984) y dos reconstrucciones aisladas iguales. DATA-01 sin divergencias inesperadas. Cuatro ZIP verificados. Informe local .cache/cycle10b/INFORME.md y hashes en el PR.
+- Rendimiento en observación. Tarea móvil Windows de 368 ms. Linux 5,62 y 1,66 FPS con máximos de 293 y 624 ms. PERF-01 permanece abierto. Sin integración, publicación ni inicio de 10C. Se conserva v2.2.0.
+
+## Ciclo 10C · rama codex/evolucion-ciclo-10c
+
+Base acumulativa 146be31e. Cierre documental de 10B en 7ac431f. Motor y activos en ca5df606. Cambio exclusivo de procedencia de bibliotecas en ec81429b tras dos inventarios equivalentes. [Método y pilotos](REGIONAL_STUDIES_10C.md). Sin alteración de los PR #58 y #59 ni de la etiqueta estable. La validación final se vincula a la revisión exacta del nuevo PR.
+
+Primer gate Windows de 885933d6 con 27 recorridos aprobados y fallo posterior al recargar el estudio sin red. Registro local en .cache/cycle10c/windows1.log. La cantidad de descargas completadas al cancelar la selección mundial dependía del equipo. En el diagnóstico con 77 entradas se restauró la comparación bajo ambos prefijos. Bajo presión se reprodujo la expulsión de un módulo de investigación con 80 entradas, sin identificar el archivo exacto del primer fallo. El servidor de prueba retiene el primer lote hasta cambiar la selección y se comprueba la señal de aborto. Se añade comparación de resultados, contexto y huella al restaurar sin conexión. Sin cambios del producto, de plazos ni de capacidad. MAP-02 sigue abierto para recursos expulsados o nunca consultados.
+
+### Resultado local de la candidata 10C
+
+Windows con Node v22.21.0 y Chrome 159.0.8154.113 aprobó npm run release:check sobre e36766e240bdc7ea52440868c21918b20e0e513b, árbol 0aff6fa91cbd11fce72bd54f405f28b3b07427b0 y huella pública ea0f01a3dd26f8fac0c4540104899957d2b0bdad826f0370de14ee6efd182154. 27/27 recorridos en 414.538 ms y 10/10 controles de artefactos. Relaciones, análisis, regiones y service worker verificados en / y /GeoRisk/. Escaneo de historial completo, cero paquetes vulnerables. Pages local con 1.896 activos y 16.087.624 B. Dos reconstrucciones finales con huella 565f335feba2d7e8ced97b53fe1bdc082a2f81de9538b39e96fc0c8053cdb8a2 y cero diferencias inesperadas.
+
+Escritorio 33,66 FPS y tarea máxima de 176 ms. Móvil emulado 22,06 FPS y una tarea de 210 ms. HTML 32.821 B, núcleo 955.387 B, script 645.017 B y SW 6.910 B. Se conservan todos los límites. El primer gate de 885933d6 falló en la prueba regional offline tras los 27 recorridos. Se controló la respuesta en vuelo y se reforzó la comprobación de aborto y restauración. La expulsión de recursos de la caché limitada sigue abierta en MAP-02.
+
+### Validación remota de 10C · 31 de diciembre de 2026
+
+[PR #60](https://github.com/milton2112/GeoRisk/pull/60) acumulativo en borrador hacia main. GitHub probó el checkout `e714f26787eb17625bfdb4c10b3ebf0d08f90505` con padres `e5d3a18193824acce04492f333d36c3f1c2a18e9` y `e36766e240bdc7ea52440868c21918b20e0e513b`. Árbol común `0aff6fa91cbd11fce72bd54f405f28b3b07427b0`. Diff vacío. La huella pública de Windows coincide con la de ambos shards y el informe de rendimiento Linux.
+
+[Release Gate](https://github.com/milton2112/GeoRisk/actions/runs/53020384978) aprobado en el intento 1, Node 22.24.0 y Chromium Linux 151.0.7922.34. [Shard 1](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/job/164171870241) con 14 recorridos en 782.347 ms y [shard 2](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/job/164171869665) con 13 en 526.875 ms. [Agregado](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/job/164182569843) con 27/27 y 10/10. Seguridad e historial, cero paquetes vulnerables, relaciones, análisis, regiones y service worker en ambos prefijos. Pages verificó 1.896 activos y 16.087.624 B. Núcleo de 955.387 B. Sin despliegue.
+
+**Margen de pruebas de solo 1.485 ms**. Intervalo crítico 1.076.782 ms, incluido desfase inicial de 294.435 ms, más 121.733 ms de pruebas nativas. Total 1.198.515 / 1.200.000 ms. Control global de 45 min aprobado. Frente a 10B el incremento de 312.908 ms se reparte entre intervalo crítico (+273.598 ms) y tramo nativo (+39.310 ms). Las diferencias de entorno impiden aislar el coste del producto.
+
+El estado técnico del informe es de observación. Linux escritorio registró arranque en 5.779,8 ms, 3,83 FPS y 76 tareas mayores de 200 ms con máxima de 462 ms. Móvil emulado registró 4.728,3 ms, 0,97 FPS y 13 tareas mayores de 200 ms con máxima de 1.041 ms. Ambos quedaron por debajo de los umbrales de aviso de 20,8 y 17,6 FPS. No se deduce causalidad de comparaciones entre runners. Siguen abiertos PERF-01 y MAP-01/02.
+
+[Data Replay](https://github.com/milton2112/GeoRisk/actions/runs/53020384995) aprobado en el intento 1, Node 22.21.0. Misma procedencia y huella de salida que las dos reconstrucciones finales en Windows. DATA-01 conserva 1.761 JSON comparados, 22 archivos con 1.408 campos divergentes conocidos, incluidas 612 causas históricas. Cero diferencias inesperadas o resueltas.
+
+| ZIP verificado | SHA-256 | Vencimiento UTC |
+|---|---|---|
+| [geo-risk-critical-e2e-2-attempt-1](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/artifacts/18354230234) | `47ce388c5a4fdec0811f81ac40e6cb910020c94ab220e999aaae08da5c87446c` | 2027-01-07 |
+| [geo-risk-release-reports](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/artifacts/18353804006) | `5faef44c7a8746643b84c14ddd52b092b1bdcca1bd733b8bbe95baf9afd4b304` | 2027-03-31 |
+| [geo-risk-critical-e2e-1-attempt-1](https://github.com/milton2112/GeoRisk/actions/runs/53020384978/artifacts/18353234968) | `fc50cb6221946a0d2f64a29a9efd155226b80467df969106057a64d19fbfebe5` | 2027-01-07 |
+| [geo-risk-data-replay-attempt-1](https://github.com/milton2112/GeoRisk/actions/runs/53020384995/artifacts/18352104039) | `66e8463a37665c1a56b3a9e14291c0012b3ee272fce3ecd742829b2794041502` | 2027-01-07 |
+
+Sin cambios adicionales de producto o pruebas tras e36766e2. La validación de 10C queda cerrada con advertencias. Antes de una futura consolidación conviene caracterizar el desfase de CI y los tiempos de renderizado sin aumentar límites. No se inició 10.5.
+
+La confirmación expresa del destino resolvió el rechazo inicial de la subida. Se conservaron la candidata exacta y la versión 2.2.0. Informe y copias de los ZIP con SHA256SUMS en .cache/cycle10c/.
+
+## Ciclo 10.5 · consolidación de 10A, 10B y 10C
+
+Cierre de 10C en 57f7c42a. Ajuste de distribución y worker en e000eb95. Se contrastaron dos reconstrucciones antes de sincronizar únicamente la procedencia de scripts/lib. Diagnóstico 41c414ba con [gate](https://github.com/milton2112/GeoRisk/actions/runs/53029174210) y [reconstrucción](https://github.com/milton2112/GeoRisk/actions/runs/53029174178) aprobados, árbol común 92b6f66234442823b3aeb983a4da1b03ed4436a2. Shards 614.317 y 742.702 ms, desfase 204.809 ms, intervalo crítico 819.126 ms y pruebas nativas 97.049 ms. Margen 283.825 ms. En 10C el desfase era de 294.435 ms. La variación de entorno impide atribuir todo el cambio al reparto.
+
+Prueba temporal posterior al checkpoint en Chromium Linux con SwiftShader. Tres aperturas por combinación de modo y dispositivo, sin módulos de análisis, investigación, relaciones, regiones ni aprendizaje al iniciar. Movimiento durante cuatro segundos con 3,88–3,92 FPS de escritorio y 1,09–1,20 en móvil. Se retira la sonda y se preservan sus resultados en .cache/release-230. Sin degradación cartográfica. Worker de 6.282 B. Recuperación tras expulsión de una serie, actualización interrumpida ensayada, PDF A4 y Carta y navegación repetida en Chrome. Los resultados definitivos se registran por revisión y entorno. No se anticipa aprobación de la versión.

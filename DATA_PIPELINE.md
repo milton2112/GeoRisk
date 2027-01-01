@@ -85,3 +85,19 @@ Consultar [metodología 9C](SCIENCE_9C.md) antes de ejecutar los diagnósticos h
 ## Consolidación 2.2.0
 
 El alcance efectivo es de 1.761 JSON tras incorporar el detalle de Pearl Harbor. Mantener la referencia de 9C de 22 archivos, 1.408 campos y 612 causas. Comparar dos reconstrucciones, con el lockfile de la nueva versión.
+
+## Inventario relacional 10A
+
+`node scripts/data-tools/relations.js --full` emite menciones originales, entidades y aristas proyectadas. Sin argumentos adicionales entrega la matriz. Lee datos locales y el comparador del repositorio. No escribe las fichas. Contrastar las proyecciones de la UE y los totales de INDEC con `npm run test:relations`. Las altas institucionales curadas requieren revisar fuente, precisión y corte en app-relations.js. Data Replay conserva los 1.761 JSON y sus diferencias. El cambio en scripts/lib/public-assets.js requiere comprobar por separado la procedencia de la biblioteca.
+
+## Registro analítico 10B
+
+La inspección de scripts/data-tools/analytics.js abre las instantáneas locales de series y comercio usando los mismos validadores del navegador. Cuenta observaciones por año y economía informante. No escribe datos ni modifica ediciones. El saldo y el intercambio de mercancías se calculan solo para pares completos del mismo año. Las entradas de Data Replay conservan los datos de 10A. La lista de recursos públicos cambia la procedencia de bibliotecas y requiere comparación aislada antes de actualizar ese campo.
+
+## Derivados regionales
+
+El motor de agrupaciones opera en memoria. Los pilotos leen las series y el comercio de las fichas locales sin modificar el pipeline. La composición institucional se obtiene de registros 10A. Los agregados no se escriben en los JSON distribuidos. Al incorporar activos se controló por separado la procedencia de scripts/lib/public-assets.js frente a la reconstrucción de 10B.
+
+## Procedencia de 10.5
+
+El intercambio de recorridos modifica el objeto Git scripts/lib por critical-browser-plan.js, aunque no interviene en el cálculo científico. La preparación de versión también modifica el lockfile en sus dos campos de versión. Verificar ambos mediante inventarios aislados y comparación estructural antes de sincronizar la procedencia. Mantener fijos datos originales y curados, activos, etapas, comparador, ejecutor, huellas de diferencias y salida de 10C. No se adoptan propuestas de WDI o UCDP.

@@ -122,9 +122,13 @@ export function mountResearch(root, api, pending) {
     indicator: l("Indicador", "Indicator"), statistical: l("Comparación estadística", "Statistical comparison"),
     historical: l("Series históricas", "Historical series"), trade: l("Comercio", "Trade"),
     bilateral: l("Comparación bilateral", "Bilateral comparison"), radar: l("Escenario del radar", "Radar scenario"),
-    atlas: l("Contexto del Atlas", "Atlas context")
+    analytics: l("Análisis multidimensional","Multidimensional analysis"),
+    network: l("Red de vínculos", "Relationship network"), atlas: l("Contexto del Atlas", "Atlas context")
   };
   function contextLabel(context) {
+    if(context.kind==="regional")return [l("Estudio regional","Regional study"),context.groups.map(g=>g.name||g.id).join(" / ").slice(0,60),context.year].join(" · ");
+    if(context.kind==="analytics")return [kindNames.analytics,context.codes.join(" + "),context.year,context.mode].join(" · ");
+    if(context.kind==="network") return [kindNames.network,context.codes.join(" + "),context.type,context.status,context.year].filter(Boolean).join(" · ").slice(0,100);
     if (context.kind === "atlas") return [kindNames.atlas, context.country, context.first?.start, context.route].filter(Boolean).join(" · ");
     return [kindNames[context.kind], context.indicator, context.codes.map(code => countryRef(code)?.label || code).join(" · ")]
       .filter(Boolean).join(" · ").slice(0, 100);
