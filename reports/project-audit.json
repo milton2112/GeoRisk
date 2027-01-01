@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-27T02:40:06.400Z",
+  "generatedAt": "2027-01-01T16:18:23.169Z",
   "status": "operativo",
   "startup": {
-    "critical": "923 KB",
-    "criticalBytes": 945507,
+    "critical": "933 KB",
+    "criticalBytes": 955447,
     "scope": "App shell and eager local scripts only; excludes the separately budgeted map engine.",
     "mapEngine": {
       "path": "vendor/cesium/engine.js",
@@ -11,8 +11,8 @@
       "human": "3.27 MB",
       "precached": false
     },
-    "appCoreAndEngineBytes": 4379165,
-    "deferred": "3.70 MB",
+    "appCoreAndEngineBytes": 4389105,
+    "deferred": "3.77 MB",
     "estimatedRuntimeMemory": {
       "countriesFullBytes": 13370063,
       "countriesFullHuman": "12.75 MB",
@@ -40,8 +40,8 @@
       {
         "path": "script.js",
         "exists": true,
-        "bytes": 635383,
-        "human": "620 KB",
+        "bytes": 645077,
+        "human": "630 KB",
         "startupCritical": true,
         "category": "startup-app-core"
       },
@@ -112,7 +112,7 @@
       {
         "path": "index.html",
         "exists": true,
-        "bytes": 32575,
+        "bytes": 32821,
         "human": "32 KB",
         "startupCritical": true,
         "category": "startup-app-core"
@@ -834,14 +834,14 @@
     {
       "path": "script.js",
       "exists": true,
-      "bytes": 635383,
-      "human": "620 KB"
+      "bytes": 645077,
+      "human": "630 KB"
     },
     {
       "path": "CHANGELOG.md",
       "exists": true,
-      "bytes": 511039,
-      "human": "499 KB"
+      "bytes": 512844,
+      "human": "501 KB"
     },
     {
       "path": "style.css",
@@ -852,8 +852,8 @@
     {
       "path": "TECHNICAL.md",
       "exists": true,
-      "bytes": 60799,
-      "human": "59 KB"
+      "bytes": 63111,
+      "human": "62 KB"
     },
     {
       "path": "style-polish.css",
@@ -864,13 +864,13 @@
     {
       "path": "USER_GUIDE.md",
       "exists": true,
-      "bytes": 34024,
-      "human": "33 KB"
+      "bytes": 38652,
+      "human": "38 KB"
     },
     {
       "path": "index.html",
       "exists": true,
-      "bytes": 32575,
+      "bytes": 32821,
       "human": "32 KB"
     },
     {
@@ -888,7 +888,7 @@
     {
       "path": "app-compare-ui.js",
       "exists": true,
-      "bytes": 23229,
+      "bytes": 23413,
       "human": "23 KB"
     },
     {
@@ -924,8 +924,8 @@
     {
       "path": "package.json",
       "exists": true,
-      "bytes": 7407,
-      "human": "7 KB"
+      "bytes": 7933,
+      "human": "8 KB"
     },
     {
       "path": "app-ui-polish.js",
@@ -983,8 +983,8 @@
     }
   ],
   "scriptMetrics": {
-    "functions": 570,
-    "asyncFunctions": 68,
+    "functions": 574,
+    "asyncFunctions": 71,
     "consoleWarnings": 23,
     "consoleErrors": 11
   },
@@ -1011,6 +1011,7 @@
     }
   },
   "scripts": [
+    "audit:analytics",
     "audit:conflicts",
     "audit:conflicts:provisional",
     "audit:data",
@@ -1019,6 +1020,7 @@
     "audit:doctor",
     "audit:features",
     "audit:project",
+    "audit:relations",
     "audit:release-artifacts",
     "audit:security:history",
     "build:data",
@@ -1054,6 +1056,7 @@
     "security:setup",
     "smoke:server",
     "test",
+    "test:analytics",
     "test:browser-visual",
     "test:compare-quiz",
     "test:conflict-audit",
@@ -1076,6 +1079,8 @@
     "test:performance-metrics",
     "test:provisional-candidates",
     "test:rankings",
+    "test:regions",
+    "test:relations",
     "test:release-gates",
     "test:search",
     "test:security",

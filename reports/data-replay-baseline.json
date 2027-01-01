@@ -6,7 +6,7 @@
     "curatedTree": "ff2fed272e4be1fa02f669dd4ab24cc6ab6891f9",
     "rawTree": "237c667ff0083ba6600e8566463dceef9eaff378",
     "assetsTree": "90282bf41329fa5fffe0a33a8bfd3b7ba58dd8a0",
-    "lockfile": "ec226de125a8311b0cecf1999b2c104a821f933e",
+    "lockfile": "87f0e6da90e79a7c7c5c55e5af3eb497180d5269",
     "pipeline": [
       {
         "file": "scripts/buildDataset.js",
