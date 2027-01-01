@@ -87,7 +87,7 @@ const mapInteractionCore = window.GeoRiskMapInteractions || {};
 const globeQuality = mapInteractionCore.createGlobeQualityController();
 const appStore = window.GeoRiskStore?.store || null;
 let uiPolish = window.GeoRiskUiPolish || {};
-const APP_VERSION = "2026-12-26-release-1";
+const APP_VERSION = "2027-01-01-release-1";
 window.GeoRiskAppVersion = APP_VERSION;
 function createFallbackCache() {
   return { isFallback: true, get(key, revision, build) { return build(); }, invalidate() {}, size() { return 0; } };
@@ -1502,7 +1502,7 @@ async function openRegions(initial){
       }});
   }catch{
     if(owner.signal.aborted)return;
-    root.textContent=en?"Study unavailable":"Estudio no disponible";
+    root.textContent=en?"Study unavailable. Reconnect and retry.":"Estudio no disponible. Recuperá la conexión y reintentá.";
     addResearchAction(root,()=>openRegions(initial),en?"Retry":"Reintentar");
   }
 }

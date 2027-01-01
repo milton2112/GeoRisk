@@ -624,3 +624,9 @@ El estado técnico del informe es de observación. Linux escritorio registró ar
 Sin cambios adicionales de producto o pruebas tras e36766e2. La validación de 10C queda cerrada con advertencias. Antes de una futura consolidación conviene caracterizar el desfase de CI y los tiempos de renderizado sin aumentar límites. No se inició 10.5.
 
 La confirmación expresa del destino resolvió el rechazo inicial de la subida. Se conservaron la candidata exacta y la versión 2.2.0. Informe y copias de los ZIP con SHA256SUMS en .cache/cycle10c/.
+
+## Ciclo 10.5 · consolidación de 10A, 10B y 10C
+
+Cierre de 10C en 57f7c42a. Ajuste de distribución y worker en e000eb95. Se contrastaron dos reconstrucciones antes de sincronizar únicamente la procedencia de scripts/lib. Diagnóstico 41c414ba con [gate](https://github.com/milton2112/GeoRisk/actions/runs/53029174210) y [reconstrucción](https://github.com/milton2112/GeoRisk/actions/runs/53029174178) aprobados, árbol común 92b6f66234442823b3aeb983a4da1b03ed4436a2. Shards 614.317 y 742.702 ms, desfase 204.809 ms, intervalo crítico 819.126 ms y pruebas nativas 97.049 ms. Margen 283.825 ms. En 10C el desfase era de 294.435 ms. La variación de entorno impide atribuir todo el cambio al reparto.
+
+Prueba temporal posterior al checkpoint en Chromium Linux con SwiftShader. Tres aperturas por combinación de modo y dispositivo, sin módulos de análisis, investigación, relaciones, regiones ni aprendizaje al iniciar. Movimiento durante cuatro segundos con 3,88–3,92 FPS de escritorio y 1,09–1,20 en móvil. Se retira la sonda y se preservan sus resultados en .cache/release-230. Sin degradación cartográfica. Worker de 6.282 B. Recuperación tras expulsión de una serie, actualización interrumpida ensayada, PDF A4 y Carta y navegación repetida en Chrome. Los resultados definitivos se registran por revisión y entorno. No se anticipa aprobación de la versión.

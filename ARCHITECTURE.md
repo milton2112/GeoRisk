@@ -216,3 +216,7 @@ script.js abre un modal compartido desde Herramientas o Comparación. Importa ap
 ## Estudios regionales · 10C
 
 Herramientas abre openRegions. El controlador carga bajo demanda el registro analítico, el índice de relaciones y los módulos app-regions.js y app-regions-ui.js con su hoja de estilo. model.study consume las observaciones nacionales de table en modo original. Se solicitan solo las familias elegidas, con cuatro lecturas simultáneas, una caché local de hasta 64 recursos y cancelación al editar o salir. El historial contextual proviene del atlas y de la red. Los dossiers usan reportTable, el formato de celdas y la impresión del constructor de investigaciones.
+
+## Consolidación 10.5
+
+El worker normaliza cada ruta una vez y consulta un conjunto de rutas derivado del shell. Las recargas explícitas de países, historia y conflictos mantienen su política de red. La escritura y el recorte usan la misma caché abierta. La selección regional anuncia fallos de lectura en la región de estado existente y conserva el desglose por miembro. No se almacenan nuevas copias de series, ni se cambia el esquema local.

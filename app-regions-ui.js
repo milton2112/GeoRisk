@@ -226,6 +226,7 @@ export function mount(root,api){
     const queue=[...profilesByCode.values()].flatMap(p=>needed.map(group=>[p,group]));
     controller=new AbortController();
     const request=controller.signal;
+    let missingResources=false;
     status.textContent=t("Cargando perfiles · ","Loading profiles · ")+union.length;
     async function worker(){
       while(queue.length&&!request.aborted){
@@ -236,7 +237,7 @@ export function mount(root,api){
         if(result){
           if(cache.size>=64&&!cache.has(key))cache.delete(cache.keys().next().value);
           cache.set(key,result);profile[group]=result;
-        }
+        }else missingResources=true;
       }
     }
     try{
@@ -254,6 +255,8 @@ export function mount(root,api){
       draw(out,data);
       actions.hidden=false;
       status.textContent=t("Perfiles únicos · ","Unique profiles · ")+union.length+
+        (missingResources?t(" · Faltan recursos. Con conexión, volvé a aplicar la selección para recuperar los datos.",
+          " · Resources unavailable. Reapply the selection when online to retrieve the data."):"")+
         (initial&&initial.fingerprint!==selection.fingerprint?t(" · Cambiaron los datos o la configuración."," · Data or settings changed."):"");
     }catch(e){
       if(!request.aborted){status.textContent="";fail(f.g0,t("No se pudo calcular el estudio.","Could not calculate study."));}

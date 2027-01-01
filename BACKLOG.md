@@ -199,3 +199,10 @@ MAP-02 mejora para detalles de conflictos consultados, con caché compartida y d
 - Extender composiciones históricas únicamente tras verificar altas, bajas, cambios de categoría y suspensiones por fecha. Mantener separados los flujos internos y externos pendientes de evidencia bilateral.
 - Revisar solapamientos territoriales por fuente y período. Conservar DATA-01, RISK-01 y CONFLICT-01 según sus comprobaciones de campo.
 - PERF-01, MAP-01/02, UX-01 y QA-01 continúan abiertos. Investigar retención prolongada, tareas móviles y coste de grandes documentos. Pendientes lector de pantalla, teclado virtual real y migración de versión.
+
+## Seguimiento de consolidación 10.5
+
+- DATA-01 conserva las 22 divergencias de archivo conocidas. Conciliar por causa y edición. CONFLICT-01 mantiene 103 asociaciones por revisar. RISK-01 requiere más cobertura antes de revisar ponderaciones.
+- PERF-01 sigue abierto por las tareas largas y la memoria tras navegación mixta. Comparar perfiles de retención y tiempos de preparación de CI en equipos equivalentes.
+- MAP-01 requiere caracterizar el coste de renderizado por software. MAP-02 mantiene expulsiones y primera consulta sin red. La nueva prueba recupera una serie tras reconectar, sin garantizar retención permanente.
+- UX-01 requiere lector de pantalla y teclado táctil reales. QA-01 conserva el timeout histórico hasta aislar su causa, incluso si pasan los escenarios de actualización actuales.

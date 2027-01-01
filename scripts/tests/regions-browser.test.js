@@ -136,7 +136,28 @@ try{
         assert.deepEqual(restored.context,data.context);
         assert.equal(restored.selection.fingerprint,data.selection.fingerprint);
       }
+      // Evict just one consulted series in the isolated test origin.
+      assert.ok(await p.evaluate(async()=>{
+        const cache=await caches.open((await caches.keys()).find(k=>k.startsWith("geo-risk-runtime-")));
+        const entry=(await cache.keys()).find(r=>new URL(r.url).pathname.endsWith("/countries/series/ARG.json"));
+        return !!entry && cache.delete(entry);
+      }));
+      await p.reload();await open();
+      if(!en){
+        await press("save");
+        await p.locator('[data-research-action="restore"]').first().click();
+        await ready();
+      }
+      const notice=panel.locator("[role=status]").first();
+      await expect(notice).toContainText(en?"Resources unavailable":"Faltan recursos");
+      const incomplete=JSON.parse(await download("json"));
+      assert.ok(incomplete.results[0].series[0].last.rows.some(row=>row.code==="ARG"&&row.reason==="resource"));
       await ctx.setOffline(false);
+      await apply();await ready();
+      await expect(notice).not.toContainText(en?"Resources unavailable":"Faltan recursos");
+      const recovered=JSON.parse(await download("json"));
+      assert.ok(recovered.results[0].series[0].last.rows.some(row=>row.code==="ARG"&&Number.isFinite(row.value)));
+      if(!en)assert.equal(recovered.selection.fingerprint,data.selection.fingerprint);
       await p.locator("#product-modal-close").press("Enter");
       assert.ok(!requests.some(r=>r.includes("/vendor/cesium/")));
       assert.deepEqual(errors,[]);

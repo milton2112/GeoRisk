@@ -8,13 +8,19 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Estudios regionales. Comparación de agrupaciones, cohortes y dossiers con fuentes y exclusiones. Las pruebas cubren solapamientos, cocientes con la misma población, impresión y recuperación offline tras consulta. Los tres recursos propios suman 29.573 B diferidos. Los estudios amplios pueden solicitar dos archivos por perfil y el corte de miembros permanece fijo.
+- Se documentaran aca los cambios posteriores a v2.3.0 antes de cerrar la siguiente version.
+
+## v2.3.0 - 2027-01-01
+
+- El service worker reutiliza rutas normalizadas y la caché abierta para escribir y limitar entradas. Baja de 6.910 a 6.282 B con el mismo shell. Las pruebas de navegador verifican la actualización y los fallos HTTP en ambas rutas. El estudio avisa cuando faltan recursos y permite recuperar la selección con conexión. Las pruebas reproducen la pérdida de una serie y cotejan la huella al recuperarla.
+- Se intercambian las pruebas de Pages y primera activación entre los dos grupos de CI para repartir la carga. Se mantienen los 27 recorridos y los presupuestos. El resultado depende también del tiempo de preparación de cada runner.
+
+- Estudios regionales. Comparación de agrupaciones, cohortes y dossiers con fuentes y exclusiones. Las pruebas cubren solapamientos, cocientes con la misma población, impresión y recuperación offline tras consulta. Los tres recursos propios suman 29.857 B diferidos. Los estudios amplios pueden solicitar dos archivos por perfil y el corte de miembros permanece fijo.
 
 - Análisis multidimensional en Comparación y Herramientas. Ocho indicadores anuales, cobertura, percentiles de la selección y sensibilidad del radar con guardado y exportación. Las pruebas verifican fórmulas, exclusiones y uso offline tras consulta. Los tres archivos propios suman 19.023 B diferidos. Las series siguen sujetas a fechas y cobertura desiguales.
 
 - Red de vínculos ES/EN con fuentes, comparación de hasta cinco países, consultas guardadas y exportación local. Las pruebas cubren teclado y recuperación offline en ambos prefijos. La lista paginada se carga a pedido con 26.310 B propios. La cobertura es parcial y los flujos comerciales proceden de un solo informante.
-
-- Se documentaran aca los cambios posteriores a v2.2.0 antes de cerrar la siguiente version.
+- Actualiza `APP_VERSION` y `CACHE_VERSION` a `2027-01-01-release-1`.
 
 ## v2.2.0 - 2026-12-26
 

@@ -104,3 +104,7 @@ Se amplió Comparación con año común, disponibilidad, transformaciones y sens
 ## 10C · estudios regionales
 
 Se conectaron la red e indicadores de 10A y 10B con agrupaciones geográficas, institucionales y personales. Se pueden contrastar dos grupos, evaluar cobertura y preparar dossiers locales. La consolidación de la etapa 10 queda sujeta a revisión y autorización independiente.
+
+## Consolidación 10.5
+
+La entrega acumulativa del PR #60 agrupa relaciones, análisis y estudios regionales. La integración requiere evidencia de migración desde 2.2.0, margen de CI, reconstrucciones equivalentes y validación completa de la revisión congelada. El seguimiento de incidencias permanece en BACKLOG.md y la evidencia por revisión en DEVELOPMENT_PROGRESS.md.

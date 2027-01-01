@@ -97,3 +97,7 @@ La inspección de scripts/data-tools/analytics.js abre las instantáneas locales
 ## Derivados regionales
 
 El motor de agrupaciones opera en memoria. Los pilotos leen las series y el comercio de las fichas locales sin modificar el pipeline. La composición institucional se obtiene de registros 10A. Los agregados no se escriben en los JSON distribuidos. Al incorporar activos se controló por separado la procedencia de scripts/lib/public-assets.js frente a la reconstrucción de 10B.
+
+## Procedencia de 10.5
+
+El intercambio de recorridos modifica el objeto Git scripts/lib por critical-browser-plan.js, aunque no interviene en el cálculo científico. La preparación de versión también modifica el lockfile en sus dos campos de versión. Verificar ambos mediante inventarios aislados y comparación estructural antes de sincronizar la procedencia. Mantener fijos datos originales y curados, activos, etapas, comparador, ejecutor, huellas de diferencias y salida de 10C. No se adoptan propuestas de WDI o UCDP.

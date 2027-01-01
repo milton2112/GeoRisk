@@ -49,7 +49,7 @@ Los porcentajes cuentan respuestas correctas sobre intentos registrados. Un tema
 
 GeoRisk es un atlas geopolitico interactivo para explorar paises, conflictos, historia, relaciones internacionales y comparaciones globales.
 
-Esta guía cubre GeoRisk 2.2.0. Antes de actualizar, guardá tus cambios. Aplicá el aviso con conexión, recargá las demás pestañas y volvé a consultar los detalles históricos que necesites sin red. Se guardan bajo demanda y pueden salir de la caché limitada. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.0.0 se conservan en el mismo navegador, perfil y dirección del sitio.
+Esta guía cubre GeoRisk 2.3.0. Antes de actualizar, guardá tus cambios. Aplicá el aviso con conexión, recargá las demás pestañas y volvé a consultar los detalles históricos que necesites sin red. Se guardan bajo demanda y pueden salir de la caché limitada. Podés comparar series históricas o de mercancías, guardar la selección en **Investigación** y reutilizarla en un informe. Las investigaciones, las notas y las preferencias de 2.2.0 se conservan en el mismo navegador, perfil y dirección del sitio.
 
 ### Navegación del bloque 7A
 
@@ -465,3 +465,7 @@ Consultá la composición, los miembros compartidos y el detalle por país antes
 Marcá las secciones que necesites y elegí **Generar dossier** para imprimir o guardar como PDF. JSON conserva el estudio completo. CSV organiza las filas por país, indicador y año. La consulta guardada se recalcula al abrirse. Para trabajar sin conexión consultá previamente los grupos, fuentes e indicadores necesarios.
 
 Actividad sugerida en clase · compará los doce países sudamericanos con el grupo estadístico M49 005 en 2024. Explicá por qué la población observada puede coincidir aun con distinta cobertura. Después contrastá la UE y la OTAN e identificá qué miembros se duplicarían al sumar ambos bloques.
+
+### Si faltan datos al volver a abrir un estudio
+
+Una consulta guardada conserva la selección y su huella. El navegador puede expulsar archivos consultados anteriormente. Si aparece **Faltan recursos**, recuperá la conexión y pulsá **Calcular estudio**. Si la herramienta no abre, reconectate y elegí **Reintentar**. Revisá las exclusiones y la cobertura antes de exportar. Si el aviso persiste con conexión, verificá la disponibilidad de la fuente. No borres el almacenamiento del sitio para actualizar.

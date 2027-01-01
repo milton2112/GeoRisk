@@ -67,10 +67,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Diagnose regional release rendering after checkpoint
-        if: github.event_name == 'pull_request' && github.event.number == 60 && matrix.shard == 2
-        run: node scripts/tests/consolidation-profile.js
-
   release-gate:
     needs: critical-browser
     if: always() && github.event_name != 'schedule'

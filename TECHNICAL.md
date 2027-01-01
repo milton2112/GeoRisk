@@ -480,3 +480,9 @@ Ejecutar `npm run audit:analytics` para reproducir cobertura anual, pilotos y as
 ## Verificar estudios regionales
 
 Ejecutar `npm run test:regions` para las fórmulas, los pilotos y los recorridos en los dos prefijos. `node scripts/tests/regions.test.js informe-nuevo.json` conserva las filas y los tiempos locales. Guardar en investigación conserva la definición de la consulta y su huella SHA-256 v1. Al reabrir se vuelve a calcular. Para conservar los valores utilizados se requiere la exportación JSON.
+
+## Consolidación 2.3.0
+
+El shell conserva 16 recursos y no incluye los módulos de investigación, educación, relaciones, análisis ni regiones. La caché de ejecución admite hasta 80 respuestas y la de teselas hasta 140. La caché se renueva por versión. La instalación requiere los recursos del shell salvo los iconos opcionales. Las consultas anteriores, el motor y los servicios externos no tienen garantía universal de disponibilidad. Ante 502, 503 o 504 el shell puede responder con la copia instalada. Un 404 permanece visible.
+
+El plan de pruebas intercambia testPagesBuild y testFirstWorkerActivation. Conserva el orden relativo de cada subconjunto y una jornada completa por grupo. El intervalo crítico incluye el desfase de arranque. Se suman las pruebas nativas y se conservan los límites de 20 minutos de pruebas y 45 minutos globales. Comparar desde el primer inicio hasta el último cierre. Las mediciones de CPU, red y FPS no son medidas de energía.
