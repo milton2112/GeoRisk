@@ -848,7 +848,7 @@ function renderMapLabels() {
   if (!viewer) {
     return;
   }
-  if (labelMode === "none" || currentMapMode !== "3d" || cancelPendingMapTransition) {
+  if (historicalMap || labelMode === "none" || currentMapMode !== "3d" || cancelPendingMapTransition) {
     if (clearMapLabels()) viewer.scene.requestRender();
     return;
   }
@@ -1247,9 +1247,10 @@ function setupIntroModalControls(modal = document.getElementById("intro-modal"))
   });
 }
 
-let cancelProductWork;
+let cancelProductWork, historicalMap;
 
 function openProductModal(title, bodyHtml) {
+  historicalMap?.close();
   const modal = document.getElementById("product-modal");
   const body = document.getElementById("product-modal-body");
   if (!modal || !body) {
@@ -1263,6 +1264,7 @@ function openProductModal(title, bodyHtml) {
 }
 
 function closeProductModal() {
+  historicalMap?.close();
   const modal = document.getElementById("product-modal");
   if (!modal) {
     return;
@@ -1429,6 +1431,7 @@ async function openHistoricalAtlas(argument) {
     atlas.mountHistoryAtlas(root, rows, {
       countries: countriesData, escapeHtml, year: formatHistoricalYear, continentLabel: translateContinentName, language: currentLanguage,
       initialCountry, reference, filters: argument?.filters, catalogue, safeUrl: getSafeConflictSourceUrl, retryCatalogue: () => openHistoricalAtlas(argument),
+      evolution: openEvolution,
       saveReference: item => openResearch({ reference: item }),
       saveFilters: filters => openResearch({ context: filters }),
       shareFilters: filters => showPublicContext(filters, root),
@@ -1456,6 +1459,68 @@ async function openHistoricalAtlas(argument) {
     root.innerHTML = `<p role="status">${en ? "The timeline could not load. Check your connection." : "No se pudo cargar la cronología. Revisá la conexión."}</p>
       <button class="panel-action-button" type="button">${en ? "Retry" : "Reintentar"}</button>`;
     root.querySelector("button").addEventListener("click", () => openHistoricalAtlas(initialCountry), { once: true });
+  }
+}
+
+let historyWorkspaceCached=false;
+async function retainHistoryWorkspace(signal){
+  // The first lite navigation imports both dependencies before the worker takes control.
+  if(historyWorkspaceCached||!navigator.serviceWorker?.controller||!navigator.onLine)return;
+  const responses=await Promise.all(["text","uiPolish"].map(name=>
+    fetch(DEFERRED_UI_MODULES[name],{signal,cache:"force-cache"})));
+  historyWorkspaceCached=responses.every(r=>r.ok);
+}
+
+async function openEvolution(initial={}){
+  const en=currentLanguage==="en",owner=new AbortController();
+  openProductModal(en?"States and territories over time":"Evolución de Estados y territorios",
+    '<section id="evolution"><p role="status">'+(en?"Loading…":"Cargando…")+'</p></section>');
+  const root=document.getElementById("evolution");
+  const css=document.createElement("link");
+  css.rel="stylesheet";css.href="./app-evolution.css?v="+APP_VERSION;
+  document.head.append(css);
+  cancelProductWork=()=>{owner.abort();root.remove();css.remove();};
+  try{
+    const [module,loaded,compare]=await Promise.all([import(`./app-evolution.js?v=${APP_VERSION}`),ensureDeferredUiModule("historyAtlas"),ensureDeferredUiModule("compare")]);
+    if(owner.signal.aborted)return;
+    if(!loaded||!compare)throw Error("Atlas");
+    const atlas=window.GeoRiskHistoryAtlas;
+    const read=(id,valid)=>fetchCountryDataJson(`./data/history/${id}.json?v=${APP_VERSION}`,valid,20000,owner.signal);
+    const [catalogue,extension]=await Promise.all([
+      historicalCatalogueRequest||read("catalog",atlas.validHistoryCatalogue),read("evolution",v=>v?.version===1)]);
+    if(owner.signal.aborted)return;
+    const details=new Map(await Promise.all(catalogue.entities.map(async({id})=>[id,
+      await (historicalEntityRequests.get(id)||read(id,d=>atlas.validHistoryEntity(d,id,catalogue)))])));
+    if(owner.signal.aborted)return;
+    const model=module.compile(atlas,catalogue,details,extension,countriesData);
+    if(document.body.classList.contains("workspace-lite")){
+      await retainHistoryWorkspace(owner.signal).catch(()=>{});
+      if(owner.signal.aborted)return;
+    }
+    module.mount(root,model,{atlas,initial,en,escapeHtml,year:formatHistoricalYear,safe:getSafeConflictSourceUrl,
+      signal:owner.signal, reopen:openEvolution, exit:closeProductModal,
+      map:()=>viewer && activeGeoJsonDataSource && !document.body.classList.contains("workspace-lite") &&
+        !document.body.classList.contains("globe-loading") && !viewer.isDestroyed() ? {
+          viewer,Cesium,wait:mapCore.waitForDataSourceFrame,
+          toggle:layer=>{
+            historicalMap=layer;
+            activeGeoJsonDataSource.show=!layer;
+            document.getElementById("product-modal").hidden=!!layer;
+            document.body.classList.toggle("historical-map",!!layer);
+            syncModalOpenState();
+            renderMapLabels();
+            viewer.scene.requestRender();
+          }
+        }:null,
+      country:code=>countriesData[code]?.name||code,csv:compareUi.serializeComparisonCsv,
+      save:context=>openResearch({context}),openAtlas:openHistoricalAtlas,
+      profile:code=>{closeProductModal();void openCountryByCode(code);}});
+  }catch(error){
+    if(owner.signal.aborted)return;
+    console.warn("History",error);
+    root.innerHTML='<p role="status">'+(en?"History unavailable. Check the connection.":"Historia no disponible. Revisá la conexión.")+
+      '</p><button type="button" class="panel-action-button">'+(en?"Retry":"Reintentar")+'</button>';
+    root.querySelector("button").onclick=()=>openEvolution(initial);
   }
 }
 
@@ -1748,6 +1813,7 @@ function addResearchAction(root, run, label = currentLanguage === "en" ? "Save t
 }
 
 async function restoreResearchContext(context, current) {
+  if(context.kind==="evolution"||context.kind==="cartography"){await openEvolution(context);return true;}
   if(context.kind==="regional"){
     if(context.groups.some(g=>g.members.some(code=>!Object.hasOwn(countriesData,code))))return false;
     await openRegions(context);
@@ -2084,7 +2150,7 @@ function handleMapMotionPreferenceChange() {
 }
 
 function handleAutoRotateTick() {
-  if (!viewer) return;
+  if (!viewer || historicalMap) return;
   const angle = autoRotation.step({
     now: Date.now(), enabled: autoRotateEnabled, mode: currentMapMode,
     camera: viewer.camera,
@@ -2307,6 +2373,7 @@ function applyImageryForMode(boot = false) {
   }
   const previousLayer = activeBaseImageryLayer;
   activeBaseImageryLayer = nextLayer;
+  if(historicalMap) nextLayer.show=false;
   activeImagerySignature = nextSignature;
   if (previousLayer) viewer.imageryLayers.remove(previousLayer, true);
 }
@@ -13269,6 +13336,8 @@ async function searchMap() {
   const requestId = ++searchRequestId;
   const input = document.getElementById("map-search-input");
   const rawQuery = input?.value || "";
+  const historical=rawQuery.match(/^\s*(?:historia|history)\s*:\s*(.*)$/i);
+  if(historical){dismissSearchInput();return openEvolution({query:historical[1].slice(0,120)});}
   const query = normalizeText(rawQuery);
   if (!query || document.visibilityState === "hidden") return;
   const countryCode = countryAliases.get(query);
@@ -14248,7 +14317,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     if (continentBoundsLayer) continentBoundsLayer = createLayerGroup(selectedLayers);
     lastStyleRefreshSignature = "";
     refreshCountryStyles();
-    dataSource.show = true;
+    dataSource.show = !historicalMap;
     if (previousSource) viewer.dataSources.remove(previousSource, true);
     let hoveredLayer = null;
     let hoverFramePending = false;
@@ -14267,6 +14336,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     }
 
     clickHandler.setInputAction(async movement => {
+    if(historicalMap)return historicalMap.pick(movement.position);
     if (document.body.classList.contains("globe-loading")) return;
     emitMapEvent("click");
     const pickedEntity = getPickedCountryEntityAt(movement.position);
@@ -14313,6 +14383,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
     clickHandler.setInputAction(movement => {
+    if(historicalMap)return;
     if (!shouldUseHoverHighlights()) {
       if (restoreHover()) requestSceneRender();
       return;

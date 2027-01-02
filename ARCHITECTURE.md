@@ -1,5 +1,9 @@
 # GeoRisk Architecture
 
+## Capas históricas
+
+`app-evolution.js` conserva la ficha y delega en [el atlas diferido](HISTORICAL_ATLAS_11B.md). `script.js` entrega acceso al visor y gestiona la exclusión de referencias contemporáneas. `app-map.js` admite cancelación de la espera de dibujo. Investigación valida dos referencias anuales, edición y capa activa. La cámara se encuadra desde el índice. No se serializan entidades Cesium.
+
 ## Learning materials (8C)
 
 The teacher hub imports `app-materials.js` on explicit entry. Its scoped controller uses the existing modal, focus manager, native JSON download and report print layout. Leaving for a profile, series, atlas, radar or map preserves the draft in tab memory until return or reload. The controller removes its event handlers on exit. A material keeps selected references, authored fields and an ordered section list. It resolves current data locally and flags unavailable or changed references. The date exercises extend the same learning generator. The text itinerary uses the vetted history catalogue and the atlas date schema. It never constructs historical polygons or paths.
@@ -220,3 +224,7 @@ Herramientas abre openRegions. El controlador carga bajo demanda el registro ana
 ## Consolidación 10.5
 
 El worker normaliza cada ruta una vez y consulta un conjunto de rutas derivado del shell. Las recargas explícitas de países, historia y conflictos mantienen su política de red. La escritura y el recorte usan la misma caché abierta. La selección regional anuncia fallos de lectura en la región de estado existente y conserva el desglose por miembro. No se almacenan nuevas copias de series, ni se cambia el esquema local.
+
+## 11A · Evolución de Estados y territorios
+
+El atlas abre app-evolution.js y app-evolution.css mediante el modal existente. El compilador deriva las aristas de las fichas del atlas y asocia sus hitos sin modificar el grafo contemporáneo. Investigación valida contextos evolution v1. Ver [contrato y límites](HISTORICAL_INFRASTRUCTURE_11A.md).

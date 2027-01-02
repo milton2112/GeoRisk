@@ -1,5 +1,14 @@
 # GeoRisk User Guide
 
+## Comparar mapas históricos
+
+1. Abrí el explorador de evolución histórica desde el atlas. También podés buscar `historia: 1960`. Aplicá los filtros y elegí **Cartografía histórica · comparar años**.
+2. En A y B elegí un corte de la colección o indicá territorio y año. Probá Checoslovaquia en 1930 y 1960. La tabla funciona al iniciar sin mapa. Los registros de 1994 de la República Checa y Eslovaquia son de Estados sucesores. Namibia en 1994 es posterior a UNTAG.
+3. Activá A o B y elegí **Ver en el mapa**. Usá los saltos disponibles, **Alternar** o la ficha. El contorno aproximado sustituye visualmente las referencias actuales mientras lo consultás. **Esc** vuelve a la tabla. **Mapa actual** cierra la consulta. Guardala en Investigación para recuperarla más tarde.
+4. CSV y JSON incluyen metadatos públicos. Una consulta guardada contiene referencias, sin polígonos ni notas privadas. Si falta el recurso, recuperá la conexión y volvé a abrirlo. Una edición distinta requiere revisar la selección.
+
+La serie continental de Historical Basemaps ofrece años aislados. Un espacio sin dibujo indica falta de cobertura. No significa territorio vacío. El mapa no acredita cambios de soberanía ni permite medir áreas de manera fiable.
+
 ## Crear materiales educativos · 8C
 
 Entrá en **Herramientas → Aprender → Espacio docente → Materiales educativos**. Elegí una plantilla, creá un documento o usá una clase guardada. Los minutos son estimados y las plantillas son ejemplos editables sin certificación curricular.
@@ -469,3 +478,9 @@ Actividad sugerida en clase · compará los doce países sudamericanos con el gr
 ### Si faltan datos al volver a abrir un estudio
 
 Una consulta guardada conserva la selección y su huella. El navegador puede expulsar archivos consultados anteriormente. Si aparece **Faltan recursos**, recuperá la conexión y pulsá **Calcular estudio**. Si la herramienta no abre, reconectate y elegí **Reintentar**. Revisá las exclusiones y la cobertura antes de exportar. Si el aviso persiste con conexión, verificá la disponibilidad de la fuente. No borres el almacenamiento del sitio para actualizar.
+
+## 11A · Evolución de Estados y territorios
+
+En Atlas, abrí Evolución de Estados y territorios. También podés buscar historia: RDA o historia: 1990. Elegí hasta dos fichas, período y tipo de hecho y pulsá Aplicar. Los valores negativos indican años antes de la era común. No hay año cero. Guardá la consulta o un hito en Investigación. CSV y JSON exportan la última selección aplicada sin notas privadas. Los países actuales son referencias y no hay límites históricos dibujados. Si falta un archivo, reconectate y pulsá Reintentar.
+
+In Atlas, open States and territories over time or search for history: GDR. Choose up to two profiles, a period and an event type, then select Apply. Save a query or milestone to Research. CSV and JSON exclude private notes. Modern profiles are references only. Historical boundaries are unavailable. Reconnect and retry if a cached resource is missing.

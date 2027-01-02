@@ -84,7 +84,7 @@
 
   const dataSourceFrameWaits = new WeakMap();
 
-  function waitForDataSourceFrame({ viewer, source, isCurrent = () => true, timeoutMs = 20000 }) {
+  function waitForDataSourceFrame({ viewer, source, isCurrent = () => true, timeoutMs = 20000, signal }) {
     const scene = viewer?.scene;
     const display = viewer?.dataSourceDisplay;
     if (!source || typeof display?.update !== "function" || !scene?.postRender ||
@@ -110,9 +110,11 @@
           throw error;
         }
       }
+      const abort = () => finish(signal.reason);
       function finish(error) {
         if (settled) return;
         settled = true;
+        signal?.removeEventListener("abort", abort);
         clearTimeout(timer);
         scene.postRender.removeEventListener(onFrame);
         scene.renderError?.removeEventListener(onError);
@@ -142,6 +144,8 @@
       display.update = trackUpdate;
       scene.postRender.addEventListener(onFrame);
       scene.renderError?.addEventListener(onError);
+      if (signal?.aborted) return abort();
+      signal?.addEventListener("abort", abort, {once:true});
       timer = setTimeout(() => finish(new Error("Country rendering timed out.")), timeoutMs);
       try { scene.requestRender(); } catch (error) { finish(error); }
     });

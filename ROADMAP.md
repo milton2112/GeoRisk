@@ -1,5 +1,9 @@
 # GeoRisk Roadmap
 
+## 11B · Piloto cartográfico
+
+Evolución histórica incorpora cortes anuales verificables, comparación documental y una capa a demanda. La cobertura mundial, las métricas espaciales y los dossiers históricos quedan fuera. Condicionar cualquier ampliación a validación, trazabilidad y una directiva posterior.
+
 ## Ciclo 8 · aprendizaje
 
 8A establece el centro bilingüe, reglas reproducibles y seguimiento local. 8B suma clases, evaluación, presentación e impresión. La candidata acumulativa de 8C incorpora materiales estructurados y dos itinerarios curados. Para una eventual 2.1.0 revisar el conjunto acumulativo, evitar integraciones duplicadas, completar las pruebas manuales disponibles y ejecutar nuevamente los controles tras cualquier preparación de versión. Requiere una directiva posterior.
@@ -108,3 +112,7 @@ Se conectaron la red e indicadores de 10A y 10B con agrupaciones geográficas, i
 ## Consolidación 10.5
 
 La entrega acumulativa del PR #60 agrupa relaciones, análisis y estudios regionales. La integración requiere evidencia de migración desde 2.2.0, margen de CI, reconstrucciones equivalentes y validación completa de la revisión congelada. El seguimiento de incidencias permanece en BACKLOG.md y la evidencia por revisión en DEVELOPMENT_PROGRESS.md.
+
+## 11A · Evolución de Estados y territorios
+
+La consulta textual de entidades, procesos y transiciones precede a la cartografía histórica. El paso a geometrías queda condicionado a procedencia y revisión individual. El ciclo no inicia 11B ni la preparación de una versión.

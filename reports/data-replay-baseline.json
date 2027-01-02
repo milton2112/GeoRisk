@@ -3,7 +3,7 @@
   "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
   "provenance": {
     "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
-    "curatedTree": "ff2fed272e4be1fa02f669dd4ab24cc6ab6891f9",
+    "curatedTree": "e88e5bdc70d027434d1709e20b6006ab451f1581",
     "rawTree": "237c667ff0083ba6600e8566463dceef9eaff378",
     "assetsTree": "90282bf41329fa5fffe0a33a8bfd3b7ba58dd8a0",
     "lockfile": "87f0e6da90e79a7c7c5c55e5af3eb497180d5269",
@@ -29,12 +29,12 @@
         "blob": "965b68f8ee98d5e1d0bad698c0b31e6f6128cbff"
       }
     ],
-    "libraries": "b38b8ab4f36219561c984dd3956cdca9451ca13b",
+    "libraries": "df4987a4d3c7ece3604ff2583b14ae47ea9b5fa2",
     "comparator": "0abd23c33f8b0a89aa49026c2eb31d476a4c079b",
     "runner": "553225a2c5db989befa4c6409f6103b428d0bb28",
     "node": "v22.21.0"
   },
-  "referenceOutputHash": "565f335feba2d7e8ced97b53fe1bdc082a2f81de9538b39e96fc0c8053cdb8a2",
+  "referenceOutputHash": "4eb26930f7c73c27737ddb98df238ef2c8b44f0adceb65b489668ec92350a94a",
   "priorReference": {
     "revision": "d4b595a581d1877b537d59808541353e76038278",
     "version": 2,
@@ -56,7 +56,7 @@
       "índice": 15
     }
   },
-  "filesCompared": 1761,
+  "filesCompared": 1768,
   "counts": {
     "before": {
       "files": 22,
@@ -68,7 +68,7 @@
     }
   },
   "scope": "JSON bajo data/ sin raw/. Se conserva el conjunto comparable de 7.6A. Cada ejecución reconstruye una copia de data y assets extraída del commit.",
-  "rationale": "9C: 1 detalle de Pearl Harbor incorporado, 10 causas obsoletas de Joybar y Khaz Oruzgan retiradas. 13 métricas preexistentes cambian de tamaño por los textos y el fragmento USA, sin campos divergentes nuevos. Dos inventarios equivalentes. Ver SCIENCE_9C.md.",
+  "rationale": "9C: 1 detalle de Pearl Harbor incorporado, 10 causas obsoletas de Joybar y Khaz Oruzgan retiradas. 13 métricas preexistentes cambian de tamaño por los textos y el fragmento USA, sin campos divergentes nuevos. Dos inventarios equivalentes. Ver SCIENCE_9C.md. 11A agrega history/evolution.json y dos entradas de distribución. El nuevo hash de salida se cotejó en dos copias aisladas y en Actions 53224306923. Se preservan los 1408 campos y sus huellas.",
   "byLayer": {
     "agregado": 1140,
     "detalle": 68,

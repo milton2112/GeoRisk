@@ -1,5 +1,9 @@
 # GeoRisk · backlog
 
+## 11B · Seguimiento
+
+La [matriz del piloto](HISTORICAL_ATLAS_11B.md) cubre cinco cortes. Antes de ampliar la cobertura, verificar derechos, enclaves, límites compartidos y fecha de cada fuente. Mantener MAP-01 (SwiftShader), MAP-02 (expulsión offline), QA-01 (timeout intermitente), PERF-01 (retención), UX-01 (lector y teclado reales), DATA-01, CONFLICT-01 y RISK-01. Ninguna de estas incidencias queda cerrada por aprobar una muestra.
+
 El backlog es el registro operativo de tareas abiertas. La visión está en la [directiva maestra](DEVELOPMENT_MASTER_PLAN.md), el orden general en la [hoja de ruta](ROADMAP.md) y el estado de cada objetivo en el [registro de progreso](DEVELOPMENT_PROGRESS.md#matriz-de-seguimiento).
 
 ## Tareas
@@ -206,3 +210,7 @@ MAP-02 mejora para detalles de conflictos consultados, con caché compartida y d
 - PERF-01 sigue abierto por las tareas largas y la memoria tras navegación mixta. Comparar perfiles de retención y tiempos de preparación de CI en equipos equivalentes.
 - MAP-01 requiere caracterizar el coste de renderizado por software. MAP-02 mantiene expulsiones y primera consulta sin red. La nueva prueba recupera una serie tras reconectar, sin garantizar retención permanente.
 - UX-01 requiere lector de pantalla y teclado táctil reales. QA-01 conserva el timeout histórico hasta aislar su causa, incluso si pasan los escenarios de actualización actuales.
+
+## 11A · Evolución de Estados y territorios
+
+Mantener las ocho incidencias de 10.5. Para historia quedan pendientes la revisión de fuentes alternativas, fechas de retiro de misiones, calendarios no gregorianos, mayor cobertura fuera de los pilotos y control de crecimiento de la vista. No incorporar geometrías antes de verificar edición, licencia, vigencia y precisión. UX-01 requiere pruebas asistivas manuales. PERF-01 requiere estudios de retención con series más largas.

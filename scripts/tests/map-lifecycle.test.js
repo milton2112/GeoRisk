@@ -39,7 +39,7 @@ function createHarness() {
     currentMapMode: "3d", zoom: "near", mobile: false, currentTheme: "default", currentLanguage: "es",
     isMobileLayout: () => state.mobile, get3DZoomBucket: () => state.zoom,
     getCurrentOverlayBucket: () => state.currentMapMode === "2d" ? "2d" : `3d-${state.zoom}`,
-    activeGeoJsonDataSource: old, activeGeoJsonPath: SIMPLE, activeGeoJsonMode: "3d",
+    historicalMap: null, activeGeoJsonDataSource: old, activeGeoJsonPath: SIMPLE, activeGeoJsonMode: "3d",
     activeClickHandler: new Handler(), countryLayers: new Map([["ARG", oldLayer]]),
     countryClickTargets: new Map(), selectedLayers: [oldLayer], selectedLayer: oldLayer,
     selectionMode: "country", continentBoundsLayer: null, createLayerGroup: layers => ({ layers }),
@@ -471,7 +471,7 @@ function createImageryHarness() {
   const layers = [];
   const removed = [];
   const state = {
-    console: { error() {} }, currentMapMode: "3d", activeImagerySignature: "", activeBaseImageryLayer: null,
+    historicalMap: null, console: { error() {} }, currentMapMode: "3d", activeImagerySignature: "", activeBaseImageryLayer: null,
     createSatelliteImageryProvider: maximumLevel => ({ kind: "satellite", maximumLevel }),
     createOsmImageryProvider: () => ({ kind: "osm" }),
     viewer: { imageryLayers: {

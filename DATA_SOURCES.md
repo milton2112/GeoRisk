@@ -1,5 +1,9 @@
 # GeoRisk Data Sources
 
+## Contornos históricos
+
+[Historical Basemaps de A. Ourednik](https://github.com/aourednik/historical-basemaps/tree/2bc211ee968eef5706857a171e68c199ae47c80f), consulta 2027-01-02 UTC. GeoJSON separado bajo [GPL-3.0](data/history/maps/LICENSE.txt). Autor, URL original, posición, cambio y SHA-256 en cada Feature. [Matriz de aceptación y exclusiones](HISTORICAL_ATLAS_11B.md).
+
 ## Materiales de 8C
 
 - El catálogo local de historia documenta tres paradas de la independencia argentina (1810–1816) y cuatro de la reunificación alemana (1949–1990). Se conservan fuentes y entidades por parada. La Asamblea del Año XIII es un intervalo y la reunificación un proceso. El atlas atlántico incluye conflictos y entradas heredadas. Solo el Tratado de París aparece en este catálogo curado para esa secuencia, insuficiente para reproducir el itinerario estadounidense completo con estas garantías. Se conserva el recorrido original del atlas.
@@ -167,3 +171,7 @@ En el piloto canadiense, la [descripción institucional de las fuerzas](https://
 Se distinguen los continentes del índice de GeoRisk, una selección geográfica de doce países y la clasificación estadística [UNSD M49, América del Sur 005](https://unstats.un.org/unsd/methodology/m49/) consultada el 29 de diciembre de 2026. Se registran identificadores y atribución. No se redistribuye la base de Naciones Unidas. El corte incluye dieciséis países o áreas, entre ellos BVT y SGS sin ficha. No constituye una declaración de soberanía.
 
 UE, OTAN, ASEAN y Mercosur reutilizan las fuentes y fechas de cada registro institucional de la red. Se agregan solo observaciones WDI y OMC vía WDI ya distribuidas con atribución CC BY 4.0. La evidencia bilateral INDEC conserva alcance, licencia, unidades y denominadores independientes.
+
+## 11A · Evolución de Estados y territorios
+
+La ampliación usa referencias bibliográficas de ONU sobre UNTAET y UNTAG. Se preservan las fuentes de las cuatro entidades originales. Ver [alcance, consulta, derechos y procedencia](HISTORICAL_INFRASTRUCTURE_11A.md).

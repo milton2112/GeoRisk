@@ -33,6 +33,7 @@ const radius = Ellipsoid.WGS84.maximumRadius;
 const point = (lon, lat = 0) => Cartesian3.fromDegrees(lon, lat);
 const collection = new EntityCollection();
 const state = {
+  historicalMap: null,
   window: {},
   Cesium: { Cartesian3, Cartesian2, Ellipsoid, Rectangle, Math: CesiumMath, NearFarScalar, DistanceDisplayCondition,
     LabelStyle: { FILL_AND_OUTLINE: 2 }, HorizontalOrigin: { CENTER: 0 }, VerticalOrigin: { CENTER: 0 } },
@@ -128,8 +129,8 @@ state.MAP_LABEL_SETS.oceans = [{ id: "ocean-back", text: "Oceano", lon: 180, lat
 state.labelMode = "full";
 state.renderMapLabels();
 assert.equal(state.labelEntities.length, 1, "el horizonte tambien filtra etiquetas de contexto");
-for (const guard of [{ labelMode: "none" }, { currentMapMode: "2d" }, { isCameraNavigating: true }, { cancelPendingMapTransition: () => {} }]) {
-  Object.assign(state, { labelMode: "full", currentMapMode: "3d", isCameraNavigating: false, cancelPendingMapTransition: null }, guard);
+for (const guard of [{ historicalMap: {} }, { labelMode: "none" }, { currentMapMode: "2d" }, { isCameraNavigating: true }, { cancelPendingMapTransition: () => {} }]) {
+  Object.assign(state, { historicalMap: null, labelMode: "full", currentMapMode: "3d", isCameraNavigating: false, cancelPendingMapTransition: null }, guard);
   const count = state.created.length;
   state.renderMapLabels();
   assert.equal(state.labelEntities.length, 0);

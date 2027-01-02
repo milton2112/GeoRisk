@@ -1,5 +1,9 @@
 # GeoRisk Technical Notes
 
+## Atlas por año · 11B
+
+El explorador importa `app-historical-map.js` y su validador al pedir cartografía. El índice autenticado por la huella integrada en el módulo aporta tamaño y SHA-256 de cada GeoJSON local. Un solo visor, una capa temporal y renderizado bajo demanda. Cada cambio cancela la lectura y la espera del fotograma, descarta resultados tardíos y retira la capa anterior. La decodificación ya iniciada en Cesium no admite interrupción interna. Se conserva la tabla al fallar el mapa. La aplicación usa la caché de ejecución compartida y no requiere conexiones al proveedor de datos. Los archivos bajo `data/history/maps` se distribuyen separadamente bajo GPL-3.0, con licencia íntegra y procedencia por registro. Pruebas mediante `npm run test:historical-map`.
+
 ## Materiales · 8C
 
 El registro `geo-risk-materials` usa `{version:1,materials:[...]}`. Límite de 12 materiales, 36 referencias por documento, hasta 20 de actividad y 10 secciones sin duplicar. Esto permite reutilizar una clase de 20 actividades y 12 países dejando espacio para otros recursos sin superar la cuota compartida del validador de 384 KiB. No se guardan imágenes ni series completas. La biblioteca comienza vacía y conserva las claves previas. Campos de texto acotados por limits en app-materials-model.js. La descripción se edita como introducción. La lengua se fija al crear.
@@ -486,3 +490,7 @@ Ejecutar `npm run test:regions` para las fórmulas, los pilotos y los recorridos
 El shell conserva 16 recursos y no incluye los módulos de investigación, educación, relaciones, análisis ni regiones. La caché de ejecución admite hasta 80 respuestas y la de teselas hasta 140. La caché se renueva por versión. La instalación requiere los recursos del shell salvo los iconos opcionales. Las consultas anteriores, el motor y los servicios externos no tienen garantía universal de disponibilidad. Ante 502, 503 o 504 el shell puede responder con la copia instalada. Un 404 permanece visible.
 
 El plan de pruebas intercambia testPagesBuild y testFirstWorkerActivation. Conserva el orden relativo de cada subconjunto y una jornada completa por grupo. El intervalo crítico incluye el desfase de arranque. Se suman las pruebas nativas y se conservan los límites de 20 minutos de pruebas y 45 minutos globales. Comparar desde el primer inicio hasta el último cierre. Las mediciones de CPU, red y FPS no son medidas de energía.
+
+## 11A · Evolución de Estados y territorios
+
+La exploración histórica se carga bajo demanda desde Atlas, sin Cesium. El recurso data/history/evolution.json amplía el catálogo. Para reproducir el inventario se usa node scripts/data-tools/history-inventory.js --evolution. npm run test:evolution verifica fechas, referencias, descargas, cancelación, persistencia y offline. No se modificó el service worker.

@@ -8,7 +8,11 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Se documentaran aca los cambios posteriores a v2.3.0 antes de cerrar la siguiente version.
+### 11B · Cartografía histórica
+
+El explorador permite comparar años, alternar contornos y recuperar la selección desde Investigación. Cinco cortes regionales de Historical Basemaps (GPL-3.0) se consultan por separado. Índice de 2.371 B y una geometría de 4.521 a 6.669 B por selección, sin ampliar el precaché. Se comprobaron la comparación sin mapa y la recuperación offline tras consulta en ambos prefijos. No hay continuidad entre cortes, mediciones oficiales ni garantía de permanencia offline. El primer dibujo sigue siendo lento con renderizado por software.
+
+- Atlas permite comparar hitos y guardar consultas históricas. Se verificaron seis fichas y catorce hechos en pruebas de modelo. El explorador carga módulo, estilos y datos al abrirlo. Conserva las dependencias necesarias para la reapertura sin conexión en la caché limitada. No hay cartografía histórica ni garantía tras expulsión. El service worker mantiene sus 6.282 bytes.
 
 ## v2.3.0 - 2027-01-01
 
