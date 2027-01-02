@@ -28,6 +28,15 @@ export function validReference(value) {
 }
 
 export function validContext(value) {
+  if(value?.kind==="cartography"){
+    const ref=r=>strict(r,["entity","year","map","hash"])&&id(r.entity)&&
+      Number.isInteger(r.year)&&r.year!==0&&Math.abs(r.year)<=9999&&
+      ((r.map===null&&r.hash===null)||(id(r.map)&&typeof r.hash==="string"&&/^[a-f0-9]{64}$/.test(r.hash)));
+    return strict(value,["kind","version","edition","source","type","warning","active","a","b"])&&
+      value.version===1&&typeof value.edition==="string"&&/^[a-f0-9]{40}$/.test(value.edition)&&
+      value.source==="historical-basemaps"&&value.type==="approximate-outline"&&value.warning==="annual-only"&&
+      ["a","b"].includes(value.active)&&ref(value.a)&&ref(value.b);
+  }
   if(value?.kind==="evolution"){
     const validYear=n=>Number.isInteger(n)&&n!==0&&Math.abs(n)<=9999;
     return strict(value,["kind","version","ids","query","category","unit","start","end","target"]) &&

@@ -19,6 +19,8 @@ export const PUBLIC_FILES = [
   "app-timeline-conflicts.js",
   "app-history-atlas.js",
   "app-evolution.js",
+  "app-history-geometry.js",
+  "app-historical-map.js",
   "app-evolution.css",
   "app-search.js",
   "app-search-worker.js",

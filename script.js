@@ -848,7 +848,7 @@ function renderMapLabels() {
   if (!viewer) {
     return;
   }
-  if (labelMode === "none" || currentMapMode !== "3d" || cancelPendingMapTransition) {
+  if (historicalMap || labelMode === "none" || currentMapMode !== "3d" || cancelPendingMapTransition) {
     if (clearMapLabels()) viewer.scene.requestRender();
     return;
   }
@@ -1247,9 +1247,10 @@ function setupIntroModalControls(modal = document.getElementById("intro-modal"))
   });
 }
 
-let cancelProductWork;
+let cancelProductWork, historicalMap;
 
 function openProductModal(title, bodyHtml) {
+  historicalMap?.close();
   const modal = document.getElementById("product-modal");
   const body = document.getElementById("product-modal-body");
   if (!modal || !body) {
@@ -1263,6 +1264,7 @@ function openProductModal(title, bodyHtml) {
 }
 
 function closeProductModal() {
+  historicalMap?.close();
   const modal = document.getElementById("product-modal");
   if (!modal) {
     return;
@@ -1496,6 +1498,20 @@ async function openEvolution(initial={}){
       if(owner.signal.aborted)return;
     }
     module.mount(root,model,{atlas,initial,en,escapeHtml,year:formatHistoricalYear,safe:getSafeConflictSourceUrl,
+      signal:owner.signal, reopen:openEvolution, exit:closeProductModal,
+      map:()=>viewer && activeGeoJsonDataSource && !document.body.classList.contains("workspace-lite") &&
+        !document.body.classList.contains("globe-loading") && !viewer.isDestroyed() ? {
+          viewer,Cesium,wait:mapCore.waitForDataSourceFrame,
+          toggle:layer=>{
+            historicalMap=layer;
+            activeGeoJsonDataSource.show=!layer;
+            document.getElementById("product-modal").hidden=!!layer;
+            document.body.classList.toggle("historical-map",!!layer);
+            syncModalOpenState();
+            renderMapLabels();
+            viewer.scene.requestRender();
+          }
+        }:null,
       country:code=>countriesData[code]?.name||code,csv:compareUi.serializeComparisonCsv,
       save:context=>openResearch({context}),openAtlas:openHistoricalAtlas,
       profile:code=>{closeProductModal();void openCountryByCode(code);}});
@@ -1797,7 +1813,7 @@ function addResearchAction(root, run, label = currentLanguage === "en" ? "Save t
 }
 
 async function restoreResearchContext(context, current) {
-  if(context.kind==="evolution"){await openEvolution(context);return true;}
+  if(context.kind==="evolution"||context.kind==="cartography"){await openEvolution(context);return true;}
   if(context.kind==="regional"){
     if(context.groups.some(g=>g.members.some(code=>!Object.hasOwn(countriesData,code))))return false;
     await openRegions(context);
@@ -2134,7 +2150,7 @@ function handleMapMotionPreferenceChange() {
 }
 
 function handleAutoRotateTick() {
-  if (!viewer) return;
+  if (!viewer || historicalMap) return;
   const angle = autoRotation.step({
     now: Date.now(), enabled: autoRotateEnabled, mode: currentMapMode,
     camera: viewer.camera,
@@ -2357,6 +2373,7 @@ function applyImageryForMode(boot = false) {
   }
   const previousLayer = activeBaseImageryLayer;
   activeBaseImageryLayer = nextLayer;
+  if(historicalMap) nextLayer.show=false;
   activeImagerySignature = nextSignature;
   if (previousLayer) viewer.imageryLayers.remove(previousLayer, true);
 }
@@ -14300,7 +14317,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     if (continentBoundsLayer) continentBoundsLayer = createLayerGroup(selectedLayers);
     lastStyleRefreshSignature = "";
     refreshCountryStyles();
-    dataSource.show = true;
+    dataSource.show = !historicalMap;
     if (previousSource) viewer.dataSources.remove(previousSource, true);
     let hoveredLayer = null;
     let hoverFramePending = false;
@@ -14319,6 +14336,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     }
 
     clickHandler.setInputAction(async movement => {
+    if(historicalMap)return historicalMap.pick(movement.position);
     if (document.body.classList.contains("globe-loading")) return;
     emitMapEvent("click");
     const pickedEntity = getPickedCountryEntityAt(movement.position);
@@ -14365,6 +14383,7 @@ async function loadMap(bootPhase = false, { preserveView = false, resetView = !p
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
     clickHandler.setInputAction(movement => {
+    if(historicalMap)return;
     if (!shouldUseHoverHighlights()) {
       if (restoreHover()) requestSceneRender();
       return;

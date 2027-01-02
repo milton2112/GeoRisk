@@ -212,9 +212,27 @@ export function mount(root,m,api){
     ${input("end",t("Fin del intervalo","Range end"))}
     <button type="submit" class="panel-action-button">${t("Aplicar","Apply")}</button></form>
     ${button("clear",t("Limpiar","Clear"))}${button("atlas",t("Atlas e itinerarios","Atlas and routes"))}
-    <p role="status" tabindex="-1"></p><div data-output></div>`;
+    ${button("maps",t("Cartografía histórica · comparar años","Historical maps · compare years"))}
+    <div data-maps></div><p role="status" tabindex="-1"></p><div data-output></div>`;
   const form=root.querySelector("form"),f=form.elements,status=root.querySelector("[role=status]"),output=root.querySelector("[data-output]");
   let selection,view;
+  const maps=root.querySelector("[data-maps]");
+  let pending,reloadIndex=false;
+  async function showMaps(event){
+    pending?.abort();
+    pending=new AbortController();
+    const signal=AbortSignal.any([api.signal,pending.signal]);
+    maps.textContent=t("Cargando índice…","Loading index…");
+    try{
+      const module=await import("./app-historical-map.js");
+      if(!signal.aborted)await module.mountMaps(maps,m,{...api,signal,reloadIndex},selection,view,event);
+    }catch(error){
+      if(!signal.aborted){
+        reloadIndex=true;
+        maps.textContent=t("Índice no disponible. Reintentá con conexión. ","Index unavailable. Retry online. ")+error.message;
+      }
+    }
+  }
   function fill(s){
     form.reset();
     f.first.value=s.ids?.[0]||"";f.second.value=s.ids?.[1]||"";
@@ -223,6 +241,7 @@ export function mount(root,m,api){
   }
   f.unit.onchange=()=>{f.end.disabled=f.unit.value!=="range";};
   function apply(target=""){
+    pending?.abort();maps.replaceChildren();
     const ids=[...new Set([f.first.value,f.second.value].filter(Boolean))];
     const unit=f.unit.value,start=f.start.value?Number(f.start.value):null,end=!f.end.disabled&&f.end.value?Number(f.end.value):null;
     const bounds=atlas.periodBounds(unit,start,end);
@@ -248,7 +267,7 @@ export function mount(root,m,api){
     const list=view.events.map(e=>`<tr><th scope="row">${h(date(e.date))}</th><td>
       ${record("event",e.id,`<strong>${h(loc(e.title))}</strong> · ${h(label(e.type))} ${e.stage?h(label(e.stage)):""}
       <p>${h(loc(e.context))}</p>${e.entities.map(jump).join("")}${e.countries.map(jump).join("")}
-      <p>${refs(e.sources)}</p>${alternatives(e)}`)}</td></tr>`).join("");
+      <p>${refs(e.sources)}</p>${alternatives(e)}${button("map-event",t("Cobertura cartográfica","Map coverage"),e.id)}`)}</td></tr>`).join("");
     const section=(es,eng,body)=>body?`<h3>${t(es,eng)}</h3>${body}`:"";
     output.innerHTML=`${button("save",t("Guardar consulta en investigación","Save query to research"))}${button("csv","CSV") + button("json","JSON")}
       ${m.warnings.length?`<p>${t("Revisar fechas","Check dates")}: ${h(m.warnings.join(", "))}</p>`:""}
@@ -270,6 +289,7 @@ export function mount(root,m,api){
     const b=event.target.closest("[data-evo]");
     if(!b)return;
     const a=b.dataset.evo,v=b.value;
+    if(a==="maps"||a==="map-event")void showMaps(a==="map-event"?m.events.get(v):null);
     if(a==="entity"||a==="clear"){fill(a==="entity"?{ids:[v]}:{});apply();}
     if(a==="country")api.profile(v);
     if(a==="atlas")api.openAtlas();
@@ -287,4 +307,5 @@ export function mount(root,m,api){
   if(!initial.version&&/^-?[1-9]\d{0,3}$/.test(initial.query||""))fill({start:Number(initial.query)});
   else fill(initial);
   apply(initial.target);
+  if(initial.kind==="cartography")void showMaps();
 }

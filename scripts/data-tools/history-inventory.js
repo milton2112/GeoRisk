@@ -44,4 +44,12 @@ if(process.argv.includes("--evolution")){
     territorial:model.territories.size,withoutGeometry:[...model.territories.values()].filter(t=>t.geometry===null).length,
     provisional:[...model.territories.values()].filter(t=>t.review!=="documented").length,warnings:model.warnings};
 }
+if(process.argv.includes("--maps")){
+  const index=await history("maps/index");
+  const {records,...series}=index;
+  summary.maps={series,records,unrepresented:summary.extended?.entities.filter(e=>!records.some(r=>r.subject===e.id)).map(e=>e.id),
+    rejected:["GDR 1960: West Berlin","Namibia 1960: retrospective name","CShapes: NC","OHM: per-object rights"],
+    comparisons:records.flatMap((a,i)=>records.slice(i+1).map(b=>({a:a.id,b:b.id,
+      scope:a.subject===b.subject&&a.year!==b.year?"visual":"documentary"})))};
+}
 console.log(JSON.stringify(summary,null,2));
