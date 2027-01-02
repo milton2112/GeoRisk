@@ -18,6 +18,7 @@ export const PUBLIC_FILES = [
   "app-series-compare.js",
   "app-timeline-conflicts.js",
   "app-history-atlas.js",
+  "app-evolution.js",
   "app-search.js",
   "app-search-worker.js",
   "app-rankings.js",

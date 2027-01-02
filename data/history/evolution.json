@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "sources": {
+    "un-untaet": {
+      "url": "https://peacekeeping.un.org/sites/default/files/past/etimor/etimor.htm",
+      "label": "UN Peacekeeping · UNTAET",
+      "institution": "United Nations",
+      "edition": "Past operations · UNTAET",
+      "accessed": "2027-01-01",
+      "published": null,
+      "license": "reference-only",
+      "kind": "institutional",
+      "scope": {
+        "es": "La ONU ejerció funciones legislativas y ejecutivas durante la transición.",
+        "en": "The UN exercised legislative and executive functions during the transition."
+      }
+    },
+    "un-untag": {
+      "url": "https://peacekeeping.un.org/sites/default/files/past/untagFT.htm",
+      "label": "UN Peacekeeping · UNTAG",
+      "institution": "United Nations",
+      "edition": "Past operations · UNTAG",
+      "accessed": "2027-01-01",
+      "published": null,
+      "license": "reference-only",
+      "kind": "institutional",
+      "scope": {
+        "es": "La misión ayudó a supervisar el proceso electoral previo a la independencia de Namibia.",
+        "en": "The mission assisted with electoral supervision before Namibian independence."
+      }
+    }
+  },
+  "entities": [
+    {
+      "id": "untaet",
+      "name": {
+        "es": "Administración de Transición de las Naciones Unidas en Timor Oriental",
+        "en": "United Nations Transitional Administration in East Timor"
+      },
+      "aliases": [
+        "UNTAET"
+      ],
+      "type": "administration",
+      "period": {
+        "kind": "interval",
+        "start": {
+          "year": 1999,
+          "month": 10,
+          "day": 25
+        },
+        "end": {
+          "year": 2002,
+          "month": 5,
+          "day": 20
+        }
+      },
+      "summary": {
+        "es": "La ONU ejerció funciones legislativas y ejecutivas durante la transición.",
+        "en": "The UN exercised legislative and executive functions during the transition."
+      },
+      "limits": {
+        "es": "El fin de la administración coincidió con la independencia. La misión de apoyo posterior tenía otras funciones.",
+        "en": "The administration ended at independence. The subsequent support mission had different functions."
+      },
+      "sources": [
+        "un-untaet"
+      ],
+      "territories": [
+        {
+          "country": "TLS",
+          "kind": "geographic",
+          "source": "un-untaet"
+        }
+      ],
+      "successors": [],
+      "predecessors": []
+    },
+    {
+      "id": "untag",
+      "name": {
+        "es": "Grupo de Asistencia de las Naciones Unidas para el Período de Transición",
+        "en": "United Nations Transition Assistance Group"
+      },
+      "aliases": [
+        "UNTAG",
+        "GANUPT"
+      ],
+      "type": "mission",
+      "period": {
+        "kind": "interval",
+        "start": {
+          "year": 1989,
+          "month": 2,
+          "day": 16
+        },
+        "end": {
+          "year": 1990,
+          "month": 3,
+          "day": 21
+        }
+      },
+      "summary": {
+        "es": "La misión ayudó a supervisar el proceso electoral previo a la independencia de Namibia.",
+        "en": "The mission assisted with electoral supervision before Namibian independence."
+      },
+      "limits": {
+        "es": "El período delimita el proceso estudiado desde la decisión del Consejo hasta la independencia. No fecha el retiro del último integrante.",
+        "en": "The study period runs from the Council decision to independence. It does not date the last withdrawal."
+      },
+      "sources": [
+        "un-untag"
+      ],
+      "territories": [
+        {
+          "country": "NAM",
+          "kind": "geographic",
+          "source": "un-untag"
+        }
+      ],
+      "successors": [],
+      "predecessors": []
+    }
+  ],
+  "events": [
+    {
+      "id": "untaet-mandate",
+      "title": {
+        "es": "Creación de UNTAET",
+        "en": "Establishment of UNTAET"
+      },
+      "context": {
+        "es": "La ONU ejerció funciones legislativas y ejecutivas durante la transición.",
+        "en": "The UN exercised legislative and executive functions during the transition."
+      },
+      "place": {
+        "es": "Timor Oriental",
+        "en": "East Timor"
+      },
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1999,
+          "month": 10,
+          "day": 25
+        }
+      },
+      "entities": [
+        "untaet"
+      ],
+      "countries": [
+        "TLS"
+      ],
+      "sources": [
+        "un-untaet"
+      ]
+    },
+    {
+      "id": "untaet-independence",
+      "title": {
+        "es": "Independencia de Timor Oriental",
+        "en": "East Timor independence"
+      },
+      "context": {
+        "es": "El fin de la administración coincidió con la independencia. La misión de apoyo posterior tenía otras funciones.",
+        "en": "The administration ended at independence. The subsequent support mission had different functions."
+      },
+      "place": {
+        "es": "Timor Oriental",
+        "en": "East Timor"
+      },
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 2002,
+          "month": 5,
+          "day": 20
+        }
+      },
+      "entities": [
+        "untaet"
+      ],
+      "countries": [
+        "TLS"
+      ],
+      "sources": [
+        "un-untaet"
+      ]
+    },
+    {
+      "id": "untag-mandate",
+      "title": {
+        "es": "Decisión del Consejo de Seguridad sobre Namibia",
+        "en": "Security Council decision on Namibia"
+      },
+      "context": {
+        "es": "La misión ayudó a supervisar el proceso electoral previo a la independencia de Namibia.",
+        "en": "The mission assisted with electoral supervision before Namibian independence."
+      },
+      "place": {
+        "es": "Namibia",
+        "en": "Namibia"
+      },
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1989,
+          "month": 2,
+          "day": 16
+        }
+      },
+      "entities": [
+        "untag"
+      ],
+      "countries": [
+        "NAM"
+      ],
+      "sources": [
+        "un-untag"
+      ]
+    },
+    {
+      "id": "untag-independence",
+      "title": {
+        "es": "Independencia de Namibia",
+        "en": "Namibia independence"
+      },
+      "context": {
+        "es": "El período delimita el proceso estudiado desde la decisión del Consejo hasta la independencia. No fecha el retiro del último integrante.",
+        "en": "The study period runs from the Council decision to independence. It does not date the last withdrawal."
+      },
+      "place": {
+        "es": "Namibia",
+        "en": "Namibia"
+      },
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1990,
+          "month": 3,
+          "day": 21
+        }
+      },
+      "entities": [
+        "untag"
+      ],
+      "countries": [
+        "NAM"
+      ],
+      "sources": [
+        "un-untag"
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "id": "plata",
+      "title": {
+        "es": "Gobierno e independencia en el Río de la Plata",
+        "en": "Government and independence in the Río de la Plata"
+      },
+      "events": [
+        "may-revolution",
+        "assembly-1813",
+        "tucuman-declaration"
+      ]
+    },
+    {
+      "id": "germany",
+      "title": {
+        "es": "Apertura y unificación alemana",
+        "en": "Opening and German unification"
+      },
+      "events": [
+        "berlin-wall-opening",
+        "volkskammer-election",
+        "german-reunification"
+      ]
+    },
+    {
+      "id": "federation",
+      "title": {
+        "es": "Formación y disolución de Checoslovaquia",
+        "en": "Formation and dissolution of Czechoslovakia"
+      },
+      "events": [
+        "czechoslovak-foundation",
+        "czechoslovak-dissolution"
+      ]
+    },
+    {
+      "id": "timor",
+      "title": {
+        "es": "Transición en Timor Oriental",
+        "en": "Transition in East Timor"
+      },
+      "events": [
+        "untaet-mandate",
+        "untaet-independence"
+      ]
+    },
+    {
+      "id": "namibia",
+      "title": {
+        "es": "Transición en Namibia",
+        "en": "Transition in Namibia"
+      },
+      "events": [
+        "untag-mandate",
+        "untag-independence"
+      ]
+    },
+    {
+      "id": "paris",
+      "title": {
+        "es": "Acuerdo de París",
+        "en": "Paris agreement"
+      },
+      "events": [
+        "treaty-paris-1783"
+      ]
+    }
+  ],
+  "territories": [
+    {
+      "id": "east-timor",
+      "entity": "untaet",
+      "event": "untaet-mandate",
+      "date": {
+        "kind": "interval",
+        "start": {
+          "year": 1999,
+          "month": 10,
+          "day": 25
+        },
+        "end": {
+          "year": 2002,
+          "month": 5,
+          "day": 20
+        }
+      },
+      "kind": "administration",
+      "place": {
+        "es": "Timor Oriental",
+        "en": "East Timor"
+      },
+      "source": "un-untaet",
+      "note": {
+        "es": "La ONU ejerció funciones legislativas y ejecutivas durante la transición.",
+        "en": "The UN exercised legislative and executive functions during the transition."
+      },
+      "geometry": null,
+      "review": "documented",
+      "perspective": "institutional"
+    },
+    {
+      "id": "buenos-aires",
+      "entity": "viceroyalty-rio-de-la-plata",
+      "event": "may-revolution",
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1810,
+          "month": 5,
+          "day": 25
+        }
+      },
+      "kind": "administration",
+      "place": {
+        "es": "Buenos Aires",
+        "en": "Buenos Aires"
+      },
+      "source": "may-junta",
+      "note": {
+        "es": "Cambio de gobierno en Buenos Aires. No acredita control sobre todo el virreinato.",
+        "en": "Change of government in Buenos Aires. Control over the entire viceroyalty is not established."
+      },
+      "geometry": null,
+      "review": "documented",
+      "perspective": "institutional"
+    },
+    {
+      "id": "montevideo",
+      "entity": "viceroyalty-rio-de-la-plata",
+      "event": "may-revolution",
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1810,
+          "month": 5,
+          "day": 25
+        }
+      },
+      "kind": "control",
+      "place": {
+        "es": "Montevideo",
+        "en": "Montevideo"
+      },
+      "source": "montevideo",
+      "note": {
+        "es": "Continuaron las autoridades realistas en Montevideo.",
+        "en": "Royalist authorities remained in Montevideo."
+      },
+      "geometry": null,
+      "review": "documented",
+      "perspective": "institutional"
+    },
+    {
+      "id": "german-accession",
+      "entity": "german-democratic-republic",
+      "event": "german-reunification",
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1990,
+          "month": 10,
+          "day": 3
+        }
+      },
+      "kind": "accession",
+      "place": {
+        "es": "RDA",
+        "en": "GDR"
+      },
+      "source": "un-treaties",
+      "note": {
+        "es": "Incorporación a la República Federal de Alemania.",
+        "en": "Accession to the Federal Republic of Germany."
+      },
+      "geometry": null,
+      "review": "documented",
+      "perspective": "institutional"
+    }
+  ],
+  "transitions": [
+    {
+      "entity": "viceroyalty-rio-de-la-plata",
+      "event": "may-revolution",
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1810,
+          "month": 5,
+          "day": 25
+        }
+      }
+    },
+    {
+      "entity": "german-democratic-republic",
+      "event": "german-reunification",
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1990,
+          "month": 10,
+          "day": 3
+        }
+      }
+    },
+    {
+      "entity": "czechoslovakia",
+      "event": "czechoslovak-dissolution",
+      "date": {
+        "kind": "point",
+        "start": {
+          "year": 1992,
+          "month": 12,
+          "day": 31
+        }
+      }
+    }
+  ],
+  "categories": {
+    "treaty-paris-1783": "agreement",
+    "may-revolution": "government",
+    "volkskammer-election": "government",
+    "assembly-1813": "institution",
+    "untaet-mandate": "institution",
+    "untag-mandate": "institution",
+    "tucuman-declaration": "independence",
+    "untaet-independence": "independence",
+    "untag-independence": "independence",
+    "gdr-foundation": "foundation",
+    "czechoslovak-foundation": "foundation",
+    "berlin-wall-opening": "territorial",
+    "german-reunification": "territorial",
+    "czechoslovak-dissolution": "dissolution"
+  },
+  "regions": {
+    "viceroyalty-rio-de-la-plata": "South America",
+    "united-provinces-rio-de-la-plata": "South America",
+    "german-democratic-republic": "Europe",
+    "czechoslovakia": "Europe",
+    "untaet": "Asia",
+    "untag": "Africa"
+  },
+  "stages": {
+    "treaty-paris-1783": "signature",
+    "german-reunification": "process",
+    "tucuman-declaration": "declaration",
+    "untaet-independence": "effective",
+    "untag-independence": "effective"
+  }
+}

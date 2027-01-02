@@ -2936,6 +2936,16 @@ body[data-app-mode="encyclopedia"] #country-modal #country-panel {
   gap: 0.6rem;
 }
 .history-atlas-filters label { display: grid; gap: 0.25rem; }
+#evolution { overflow-wrap: anywhere; min-width: 0; }
+#evolution form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+#evolution label { display:grid; gap:.35rem; min-width:0; }
+#evolution :is(input,select,button) { min-width:0; max-width:100%; white-space:normal; font:inherit; padding:.5rem; }
+#evolution table { table-layout:fixed; width:100%; border-collapse:collapse; }
+#evolution th, #evolution td { padding:.5rem .25rem; text-align:start; vertical-align:top; border-bottom:1px solid currentColor; white-space:normal; }
+#evolution :focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+#evolution article { padding-block:.75rem; border-block-start:1px solid currentColor; }
+#evolution button { margin:.2rem 0; width:auto; overflow-wrap:anywhere; }
+#evolution summary { cursor:pointer; padding-block:.45rem; }
 .history-atlas-filters select,
 .history-atlas-filters input[type="number"] { width: 100%; min-width: 0; }
 #atlas-period-help { grid-column: 1 / -1; }
