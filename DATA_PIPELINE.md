@@ -105,3 +105,7 @@ El intercambio de recorridos modifica el objeto Git scripts/lib por critical-bro
 ## 11A · Evolución de Estados y territorios
 
 El inventario de 1.762 JSON añade solo data/history/evolution.json. Cambio de árbol de scripts/lib limitado a la lista pública del módulo y su CSS. No se editaron las huellas de discrepancias conocidas. La inspección local acotada y la matriz se reproducen con node scripts/data-tools/history-inventory.js --evolution. Ver [metodología](HISTORICAL_INFRASTRUCTURE_11A.md).
+
+### Clasificación de la salida de 11A
+
+El primer Replay remoto (53224306923) reconstruyó 1.762 JSON sin divergencias nuevas, pero falló el clasificador por conservar la huella de salida anterior. Con 1411ec50, dos reconstrucciones locales aisladas y la remota produjeron 08481b66e198f5a1daa79ab909e0f896e24fe2a71ac4b4a9f75649c09723b7b2. Antes de aceptar el cambio se compararon las huellas de diferencias con el informe integrado de v2.3.0. Siguen 22 archivos con 1.408 campos, 612 de causas, más un archivo con diferencia solo de formato. No se ajustaron reglas ni se incorporaron excepciones.
