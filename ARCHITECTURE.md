@@ -1,5 +1,9 @@
 # GeoRisk Architecture
 
+## Capas históricas
+
+`app-evolution.js` conserva la ficha y delega en [el atlas diferido](HISTORICAL_ATLAS_11B.md). `script.js` entrega acceso al visor y gestiona la exclusión de referencias contemporáneas. `app-map.js` admite cancelación de la espera de dibujo. Investigación valida dos referencias anuales, edición y capa activa. La cámara se encuadra desde el índice. No se serializan entidades Cesium.
+
 ## Learning materials (8C)
 
 The teacher hub imports `app-materials.js` on explicit entry. Its scoped controller uses the existing modal, focus manager, native JSON download and report print layout. Leaving for a profile, series, atlas, radar or map preserves the draft in tab memory until return or reload. The controller removes its event handlers on exit. A material keeps selected references, authored fields and an ordered section list. It resolves current data locally and flags unavailable or changed references. The date exercises extend the same learning generator. The text itinerary uses the vetted history catalogue and the atlas date schema. It never constructs historical polygons or paths.

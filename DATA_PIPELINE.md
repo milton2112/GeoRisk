@@ -1,5 +1,9 @@
 # Datos de GeoRisk · auditoría de la base 2.1.0
 
+## 11B · Serie independiente
+
+Seguir el [procedimiento cartográfico](HISTORICAL_ATLAS_11B.md). La verificación offline de derivados se ejecuta en `npm run test:historical-map`. El replay de datos generales compara también los seis JSON curados nuevos. No descarga los originales ni regenera sus geometrías. El control geométrico desde originales se realiza por separado.
+
 Antes de 9A, la rama estable 253a5e77 ya reconstruía sin red desde Git. La adquisición de CSV WDI y los extractos editoriales se hacía por separado. Los importadores de Wikipedia y del suplemento diádico no forman parte de build:data. Que un archivo esté bajo raw no prueba que sea una descarga íntegra. Algunos insumos contienen decisiones editoriales y applyVisibleDataCorrections también normaliza copias de seis archivos raw.
 
 | Capa | Dependencias y función | Conservación |

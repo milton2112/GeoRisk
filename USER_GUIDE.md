@@ -1,5 +1,14 @@
 # GeoRisk User Guide
 
+## Comparar mapas históricos
+
+1. Abrí el explorador de evolución histórica desde el atlas. También podés buscar `historia: 1960`. Aplicá los filtros y elegí **Cartografía histórica · comparar años**.
+2. En A y B elegí un corte de la colección o indicá territorio y año. Probá Checoslovaquia en 1930 y 1960. La tabla funciona al iniciar sin mapa. Los registros de 1994 de la República Checa y Eslovaquia son de Estados sucesores. Namibia en 1994 es posterior a UNTAG.
+3. Activá A o B y elegí **Ver en el mapa**. Usá los saltos disponibles, **Alternar** o la ficha. El contorno aproximado sustituye visualmente las referencias actuales mientras lo consultás. **Esc** vuelve a la tabla. **Mapa actual** cierra la consulta. Guardala en Investigación para recuperarla más tarde.
+4. CSV y JSON incluyen metadatos públicos. Una consulta guardada contiene referencias, sin polígonos ni notas privadas. Si falta el recurso, recuperá la conexión y volvé a abrirlo. Una edición distinta requiere revisar la selección.
+
+La serie continental de Historical Basemaps ofrece años aislados. Un espacio sin dibujo indica falta de cobertura. No significa territorio vacío. El mapa no acredita cambios de soberanía ni permite medir áreas de manera fiable.
+
 ## Crear materiales educativos · 8C
 
 Entrá en **Herramientas → Aprender → Espacio docente → Materiales educativos**. Elegí una plantilla, creá un documento o usá una clase guardada. Los minutos son estimados y las plantillas son ejemplos editables sin certificación curricular.

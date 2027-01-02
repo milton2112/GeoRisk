@@ -1,5 +1,9 @@
 # GeoRisk · registro de desarrollo
 
+## 11B · Atlas histórico dinámico
+
+Rama acumulativa `codex/evolucion-ciclo-11b` sobre `43ab8a10`. Cierre de 11A en `d1023fd` y atlas en `44c1a747`. [Matriz, métodos y límites](HISTORICAL_ATLAS_11B.md). Implementados y probados localmente el visor, la comparación, recuperación, exportación y acceso sin Cesium. Preflight de 1.768 archivos con las mismas 1.408 diferencias, 38 actividades por idioma y radar sin cambios. La verificación de la candidata completa se registra por separado. Sin publicación.
+
 **Corte de desarrollo** · 29 de noviembre de 2026. Rama `codex/evolucion-ciclo-3`, iniciada en `65fe533f`, con `78012381` como cierre de producto del ciclo 2.
 
 GeoRisk evoluciona desde su aplicación estática hacia un atlas, una enciclopedia geopolítica y una herramienta de investigación y enseñanza. La [directiva íntegra](DEVELOPMENT_MASTER_PLAN.md) fija los objetivos. La [hoja de ruta](ROADMAP.md) marca el orden general, el [backlog](BACKLOG.md#tareas) contiene las tareas activas con sus dependencias y el [changelog](CHANGELOG.md#sin-publicar) registra los cambios de producto. [CONTRIBUTING_INTERNAL.md](CONTRIBUTING_INTERNAL.md) conserva la metodología y la evidencia técnica de cada ciclo. [HANDOFF.md](HANDOFF.md) es el traspaso previo a los ciclos y conserva su fecha de corte.

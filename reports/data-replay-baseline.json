@@ -3,7 +3,7 @@
   "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
   "provenance": {
     "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
-    "curatedTree": "1cd8a0787426d6d53684459562c901d8245ed7f8",
+    "curatedTree": "e88e5bdc70d027434d1709e20b6006ab451f1581",
     "rawTree": "237c667ff0083ba6600e8566463dceef9eaff378",
     "assetsTree": "90282bf41329fa5fffe0a33a8bfd3b7ba58dd8a0",
     "lockfile": "87f0e6da90e79a7c7c5c55e5af3eb497180d5269",
@@ -29,12 +29,12 @@
         "blob": "965b68f8ee98d5e1d0bad698c0b31e6f6128cbff"
       }
     ],
-    "libraries": "69bde945c4100ce86258a3ce9739e2f9df28ba13",
+    "libraries": "df4987a4d3c7ece3604ff2583b14ae47ea9b5fa2",
     "comparator": "0abd23c33f8b0a89aa49026c2eb31d476a4c079b",
     "runner": "553225a2c5db989befa4c6409f6103b428d0bb28",
     "node": "v22.21.0"
   },
-  "referenceOutputHash": "08481b66e198f5a1daa79ab909e0f896e24fe2a71ac4b4a9f75649c09723b7b2",
+  "referenceOutputHash": "4eb26930f7c73c27737ddb98df238ef2c8b44f0adceb65b489668ec92350a94a",
   "priorReference": {
     "revision": "d4b595a581d1877b537d59808541353e76038278",
     "version": 2,
@@ -56,7 +56,7 @@
       "índice": 15
     }
   },
-  "filesCompared": 1762,
+  "filesCompared": 1768,
   "counts": {
     "before": {
       "files": 22,

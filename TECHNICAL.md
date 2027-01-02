@@ -1,5 +1,9 @@
 # GeoRisk Technical Notes
 
+## Atlas por año · 11B
+
+El explorador importa `app-historical-map.js` y su validador al pedir cartografía. El índice autenticado por la huella integrada en el módulo aporta tamaño y SHA-256 de cada GeoJSON local. Un solo visor, una capa temporal y renderizado bajo demanda. Cada cambio cancela la lectura y la espera del fotograma, descarta resultados tardíos y retira la capa anterior. La decodificación ya iniciada en Cesium no admite interrupción interna. Se conserva la tabla al fallar el mapa. La aplicación usa la caché de ejecución compartida y no requiere conexiones al proveedor de datos. Los archivos bajo `data/history/maps` se distribuyen separadamente bajo GPL-3.0, con licencia íntegra y procedencia por registro. Pruebas mediante `npm run test:historical-map`.
+
 ## Materiales · 8C
 
 El registro `geo-risk-materials` usa `{version:1,materials:[...]}`. Límite de 12 materiales, 36 referencias por documento, hasta 20 de actividad y 10 secciones sin duplicar. Esto permite reutilizar una clase de 20 actividades y 12 países dejando espacio para otros recursos sin superar la cuota compartida del validador de 384 KiB. No se guardan imágenes ni series completas. La biblioteca comienza vacía y conserva las claves previas. Campos de texto acotados por limits en app-materials-model.js. La descripción se edita como introducción. La lengua se fija al crear.
