@@ -469,3 +469,9 @@ Actividad sugerida en clase · compará los doce países sudamericanos con el gr
 ### Si faltan datos al volver a abrir un estudio
 
 Una consulta guardada conserva la selección y su huella. El navegador puede expulsar archivos consultados anteriormente. Si aparece **Faltan recursos**, recuperá la conexión y pulsá **Calcular estudio**. Si la herramienta no abre, reconectate y elegí **Reintentar**. Revisá las exclusiones y la cobertura antes de exportar. Si el aviso persiste con conexión, verificá la disponibilidad de la fuente. No borres el almacenamiento del sitio para actualizar.
+
+## 11A · Evolución de Estados y territorios
+
+En Atlas, abrí Evolución de Estados y territorios. También podés buscar historia: RDA o historia: 1990. Elegí hasta dos fichas, período y tipo de hecho y pulsá Aplicar. Los valores negativos indican años antes de la era común. No hay año cero. Guardá la consulta o un hito en Investigación. CSV y JSON exportan la última selección aplicada sin notas privadas. Los países actuales son referencias y no hay límites históricos dibujados. Si falta un archivo, reconectate y pulsá Reintentar.
+
+In Atlas, open States and territories over time or search for history: GDR. Choose up to two profiles, a period and an event type, then select Apply. Save a query or milestone to Research. CSV and JSON exclude private notes. Modern profiles are references only. Historical boundaries are unavailable. Reconnect and retry if a cached resource is missing.

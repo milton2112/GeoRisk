@@ -28,6 +28,18 @@ export function validReference(value) {
 }
 
 export function validContext(value) {
+  if(value?.kind==="evolution"){
+    const validYear=n=>Number.isInteger(n)&&n!==0&&Math.abs(n)<=9999;
+    return strict(value,["kind","version","ids","query","category","unit","start","end","target"]) &&
+      value.version===1 && list(value.ids,2,id) && unique(value.ids,x=>x) &&
+      text(value.query,120) && !/[\u0000-\u001f]/.test(value.query) &&
+      ["","agreement","government","institution","independence","foundation","territorial","dissolution"].includes(value.category) &&
+      ["year","decade","century","range"].includes(value.unit) &&
+      (value.start===null ? value.end===null : validYear(value.start) &&
+        (value.unit!=="century"||Math.abs(value.start)<=100) &&
+        (value.unit==="range"?validYear(value.end)&&value.end>=value.start:value.end===null)) &&
+      text(value.target,150) && (!value.target||/^(event|source|process|territory|link):[a-z][a-z0-9-]+$/.test(value.target));
+  }
   if(value?.kind==="regional"){
     const group=g=>strict(g,["id","name","members"]) && (g.id==="custom" ?
       text(g.name,64,true) && list(g.members,183,isCode) && g.members.length>0 && unique(g.members,x=>x) :

@@ -220,3 +220,7 @@ Herramientas abre openRegions. El controlador carga bajo demanda el registro ana
 ## Consolidación 10.5
 
 El worker normaliza cada ruta una vez y consulta un conjunto de rutas derivado del shell. Las recargas explícitas de países, historia y conflictos mantienen su política de red. La escritura y el recorte usan la misma caché abierta. La selección regional anuncia fallos de lectura en la región de estado existente y conserva el desglose por miembro. No se almacenan nuevas copias de series, ni se cambia el esquema local.
+
+## 11A · Evolución de Estados y territorios
+
+El atlas abre app-evolution.js y app-evolution.css mediante el modal existente. El compilador deriva las aristas de las fichas del atlas y asocia sus hitos sin modificar el grafo contemporáneo. Investigación valida contextos evolution v1. Ver [contrato y límites](HISTORICAL_INFRASTRUCTURE_11A.md).

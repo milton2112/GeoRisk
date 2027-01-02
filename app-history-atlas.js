@@ -203,6 +203,7 @@ export function mountHistoryAtlas(root, rows, options) {
   const yearInput = name => `<input name="${name}" type="number" min="-9999" max="9999" step="1">`;
   const periodLabels = { first: label("Solo A", "Only A"), second: label("Solo B", "Only B"), both: label("En ambos", "In both") };
   root.innerHTML = `
+    ${options.evolution ? `<button type="button" class="panel-action-button" data-evolution>${label("Evolución de Estados y territorios","States and territories over time")}</button>` : ""}
     <p>${label("Las fichas y el mapa usan referencias geográficas actuales. Las fechas conservan la precisión del índice.", "Country links and the map use modern geographic references. Dates retain the precision of the index.")}</p>
     ${catalogue ? `<details data-atlas-entities>
       <summary>${label("Buscar entidades históricas", "Search historical entities")}</summary>
@@ -269,6 +270,7 @@ export function mountHistoryAtlas(root, rows, options) {
   let lastEntity = "";
   let entityReturn = null;
   let eventReturn = null;
+  root.querySelector("[data-evolution]")?.addEventListener("click",()=>options.evolution({query:initialCountry||""}));
   let monthFormatter;
   const point = date => {
     let value = year(date.year);
@@ -611,5 +613,5 @@ export function mountHistoryAtlas(root, rows, options) {
   }
 }
 
-if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity,
+if (typeof window !== "undefined") window.GeoRiskHistoryAtlas = { mountHistoryAtlas, validHistoryCatalogue, validHistoryEntity, validAtlasDate,
   buildAtlasEvents, atlasResearchReference, periodBounds, filterAtlasEvents, compareAtlasPeriods, atlanticIndependenceEvents };

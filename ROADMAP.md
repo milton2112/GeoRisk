@@ -108,3 +108,7 @@ Se conectaron la red e indicadores de 10A y 10B con agrupaciones geográficas, i
 ## Consolidación 10.5
 
 La entrega acumulativa del PR #60 agrupa relaciones, análisis y estudios regionales. La integración requiere evidencia de migración desde 2.2.0, margen de CI, reconstrucciones equivalentes y validación completa de la revisión congelada. El seguimiento de incidencias permanece en BACKLOG.md y la evidencia por revisión en DEVELOPMENT_PROGRESS.md.
+
+## 11A · Evolución de Estados y territorios
+
+La consulta textual de entidades, procesos y transiciones precede a la cartografía histórica. El paso a geometrías queda condicionado a procedencia y revisión individual. El ciclo no inicia 11B ni la preparación de una versión.

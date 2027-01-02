@@ -126,6 +126,7 @@ export function mountResearch(root, api, pending) {
     network: l("Red de vínculos", "Relationship network"), atlas: l("Contexto del Atlas", "Atlas context")
   };
   function contextLabel(context) {
+    if(context.kind==="evolution")return [l("Evolución histórica","Historical change"),context.target||context.ids.join(" / ")||context.query,context.start].filter(Boolean).join(" · ").slice(0,90);
     if(context.kind==="regional")return [l("Estudio regional","Regional study"),context.groups.map(g=>g.name||g.id).join(" / ").slice(0,60),context.year].join(" · ");
     if(context.kind==="analytics")return [kindNames.analytics,context.codes.join(" + "),context.year,context.mode].join(" · ");
     if(context.kind==="network") return [kindNames.network,context.codes.join(" + "),context.type,context.status,context.year].filter(Boolean).join(" · ").slice(0,100);
