@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as atlas from "../../app-history-atlas.js";
-import {compile,orderLinks,validTime,overlaps,select,rows,snapshot} from "../../app-evolution.js";
+import {compile,orderLinks,validTime,overlaps,select,rows,snapshot,geometryMetadata} from "../../app-evolution.js";
 import {validContext} from "../../app-research-store.js";
 const read=k=>JSON.parse(readFileSync("data/"+k+".json"));
 const base=read("history/catalog"),countries=read("countries_index"),add=read("history/evolution");
@@ -13,6 +13,13 @@ const build=(change=()=>{})=>{
 const m=build();
 assert.equal(m.entities.size,6);
 assert.equal(m.events.size,14);
+assert.ok(geometryMetadata(null,atlas,m.sources));
+assert.ok(!geometryMetadata({id:"modern",source:"un-untaet"},atlas,m.sources));
+assert.throws(()=>build(a=>a.events[0].alternatives=[{source:"absent"}]));
+assert.throws(()=>build(a=>a.transitions[2].date.start.day=30));
+assert.throws(()=>build(a=>a.entities[0].denominations=[{name:"ISO",usage:"official"}]));
+assert.ok(build(a=>a.territories[0].alternatives=[{date:{kind:"unknown"},interpretation:{es:"A",en:"A"},
+  reason:{es:"B",en:"B"},source:"un-untaet",review:"provisional"}]).territories.get("east-timor").alternatives.length);
 assert.deepEqual(m.warnings,[]);
 assert.equal(m.terms.get("ceskoslovensko").size,1);
 assert.equal(build(a=>a.entities.forEach(e=>e.aliases.push("shared"))).terms.get("shared").size,2);

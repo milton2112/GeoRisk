@@ -1474,7 +1474,10 @@ async function openEvolution(initial={}){
   openProductModal(en?"States and territories over time":"Evolución de Estados y territorios",
     '<section id="evolution"><p role="status">'+(en?"Loading…":"Cargando…")+'</p></section>');
   const root=document.getElementById("evolution");
-  cancelProductWork=()=>{owner.abort();root.remove();};
+  const css=document.createElement("link");
+  css.rel="stylesheet";css.href="./app-evolution.css?v="+APP_VERSION;
+  document.head.append(css);
+  cancelProductWork=()=>{owner.abort();root.remove();css.remove();};
   try{
     const [module,loaded,compare]=await Promise.all([import(`./app-evolution.js?v=${APP_VERSION}`),ensureDeferredUiModule("historyAtlas"),ensureDeferredUiModule("compare")]);
     if(owner.signal.aborted)return;

@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { bounded, digest } from "./inspect.js";
 import { buildAtlasEvents,validHistoryCatalogue,validHistoryEntity } from "../../app-history-atlas.js";
 import assert from "node:assert/strict";
+import * as atlas from "../../app-history-atlas.js";
+import {compile} from "../../app-evolution.js";
 
 const hashes={};
 async function history(id){
@@ -13,9 +15,10 @@ const catalogue=await history("catalog");
 assert(validHistoryCatalogue(catalogue));
 const timeline=JSON.parse(readFileSync("data/timeline_index.json"));
 const events=buildAtlasEvents(timeline,catalogue.events);
-const names=new Map(),entities=[];
+const names=new Map(),entities=[],details=new Map();
 for(const e of catalogue.entities){
   const d=await history(e.id);
+  details.set(e.id,d);
   assert(validHistoryEntity(d,e.id,catalogue));
   for(const name of [...Object.values(e.name),...e.aliases]){
     const key=name.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
@@ -31,4 +34,14 @@ const summary={hashes,entities,ambiguous:[...names].filter(([,s])=>s.size>1).map
   unknown:events.filter(e=>e.year===null).length,conflictRows:count(r=>r.type==="conflicto"),
   preCommonEra:count(r=>r.year<0),geometry:0,
   incomplete:catalogue.events.filter(e=>!e.date.start?.day).map(e=>e.id)};
+if(process.argv.includes("--evolution")){
+  const model=compile(atlas,catalogue,details,await history("evolution"),JSON.parse(readFileSync("data/countries_index.json")));
+  summary.extended={
+    entities:[...model.entities.values()].map(e=>({id:e.id,region:e.region,period:e.period,sourceCount:e.sources.length,
+      transitions:model.links.filter(l=>l.from===e.id||l.to===e.id).length,events:e.timeline.length})),
+    events:[...model.events.values()].map(e=>({id:e.id,date:e.date,sources:e.sources})),
+    processes:model.processes.size,transitions:model.links.length,sources:Object.keys(model.sources).length,
+    territorial:model.territories.size,withoutGeometry:[...model.territories.values()].filter(t=>t.geometry===null).length,
+    provisional:[...model.territories.values()].filter(t=>t.review!=="documented").length,warnings:model.warnings};
+}
 console.log(JSON.stringify(summary,null,2));
