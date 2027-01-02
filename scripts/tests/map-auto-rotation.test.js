@@ -104,6 +104,7 @@ assert.match(nativeInput, /event\?\.type === "pointerdown"\) emitMapEvent\("drag
 assert.match(nativeInput, /event\?\.type === "wheel" \|\| event\?\.type === "keydown"/);
 const tick = script.slice(script.indexOf("function handleAutoRotateTick("), script.indexOf("function getInitialGlobeDistance("));
 const runtime = {
+  historicalMap: null,
   autoRotation: createAutoRotationController(), autoRotateEnabled: true, currentMapMode: "3d",
   isCameraNavigating: false, lastInteractionAt: 0, cancelPendingMapTransition: null, loadMapPromise: null,
   Date: { now: () => runtime.now }, now: 10000,
@@ -114,6 +115,10 @@ const runtime = {
 };
 vm.createContext(runtime);
 vm.runInContext(tick, runtime);
+runtime.historicalMap = {};
+runtime.handleAutoRotateTick();
+assert.equal(runtime.renders, 0, "el atlas histórico no activa rotación");
+runtime.historicalMap = null;
 runtime.handleAutoRotateTick();
 runtime.now += 30;
 runtime.handleAutoRotateTick();
