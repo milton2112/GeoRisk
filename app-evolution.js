@@ -284,5 +284,7 @@ export function mount(root,m,api){
   if(initial.ids?.some(k=>!m.entities.has(k))){
     status.textContent=t("Entidad no disponible. Elegí otra ficha.","Entity unavailable. Choose another profile.");status.focus();return;
   }
-  fill(initial);apply(initial.target);
+  if(!initial.version&&/^-?[1-9]\d{0,3}$/.test(initial.query||""))fill({start:Number(initial.query)});
+  else fill(initial);
+  apply(initial.target);
 }

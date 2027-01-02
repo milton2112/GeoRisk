@@ -45,11 +45,20 @@ try{
         return fs.readFile(await (await file).path(),"utf8");
       };
       await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+      await p.evaluate(()=>{
+        const read=window.fetch;
+        window.fetch=(url,op)=>{
+          if(String(url).includes("/history/evolution.json"))window.evolutionSignal=op.signal;
+          return read(url,op);
+        };
+      });
       assert.ok(!requests.some(r=>r.includes("evolution")));
       hold=true;
       await open();
       await expect.poll(()=>typeof release).toBe("function");
-      await close();hold=false;release();release=null;
+      await close();
+      assert.ok(await p.evaluate(()=>window.evolutionSignal.aborted));
+      hold=false;release();release=null;
       await expect(panel).toHaveCount(0);
       await open();
       await expect(panel.locator("tbody tr")).toHaveCount(14);
@@ -83,6 +92,18 @@ try{
       await expect(panel.locator("tbody tr")).toHaveCount(2);
       await close();
       await ctx.setOffline(true);await p.reload();await open();
+      await expect(panel.locator("tbody tr")).toHaveCount(14);
+      await close();
+      await p.evaluate(async()=>{
+        for(const name of await caches.keys()){
+          const cache=await caches.open(name);
+          for(const req of await cache.keys())if(req.url.includes("/history/evolution.json"))await cache.delete(req);
+        }
+      });
+      await open();
+      await expect(panel.locator("[role=status]")).toContainText(en?"unavailable":"no disponible");
+      await ctx.setOffline(false);
+      await panel.locator("button").press("Enter");
       await expect(panel.locator("tbody tr")).toHaveCount(14);
       assert.ok(!requests.some(r=>r.includes("/vendor/cesium/")));
       assert.deepEqual(errors,[]);

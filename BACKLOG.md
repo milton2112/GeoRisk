@@ -206,3 +206,7 @@ MAP-02 mejora para detalles de conflictos consultados, con caché compartida y d
 - PERF-01 sigue abierto por las tareas largas y la memoria tras navegación mixta. Comparar perfiles de retención y tiempos de preparación de CI en equipos equivalentes.
 - MAP-01 requiere caracterizar el coste de renderizado por software. MAP-02 mantiene expulsiones y primera consulta sin red. La nueva prueba recupera una serie tras reconectar, sin garantizar retención permanente.
 - UX-01 requiere lector de pantalla y teclado táctil reales. QA-01 conserva el timeout histórico hasta aislar su causa, incluso si pasan los escenarios de actualización actuales.
+
+## 11A · Evolución de Estados y territorios
+
+Mantener las ocho incidencias de 10.5. Para historia quedan pendientes la revisión de fuentes alternativas, fechas de retiro de misiones, calendarios no gregorianos, mayor cobertura fuera de los pilotos y control de crecimiento de la vista. No incorporar geometrías antes de verificar edición, licencia, vigencia y precisión. UX-01 requiere pruebas asistivas manuales. PERF-01 requiere estudios de retención con series más largas.

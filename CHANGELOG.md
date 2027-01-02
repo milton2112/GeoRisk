@@ -8,7 +8,7 @@ Este proyecto usa versionado semantico:
 
 ## Sin publicar
 
-- Se documentaran aca los cambios posteriores a v2.3.0 antes de cerrar la siguiente version.
+- Atlas permite comparar hitos y guardar consultas históricas. Se verificaron seis fichas y catorce hechos en pruebas de modelo. El explorador carga módulo, estilos y datos al abrirlo. Conserva las dependencias necesarias para la reapertura sin conexión en la caché limitada. No hay cartografía histórica ni garantía tras expulsión. El service worker mantiene sus 6.282 bytes.
 
 ## v2.3.0 - 2027-01-01
 

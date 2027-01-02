@@ -3,7 +3,7 @@
   "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
   "provenance": {
     "curatedBase": "8c36e1ae30554a5943230a8e5ca89e02a811d499",
-    "curatedTree": "ff2fed272e4be1fa02f669dd4ab24cc6ab6891f9",
+    "curatedTree": "1cd8a0787426d6d53684459562c901d8245ed7f8",
     "rawTree": "237c667ff0083ba6600e8566463dceef9eaff378",
     "assetsTree": "90282bf41329fa5fffe0a33a8bfd3b7ba58dd8a0",
     "lockfile": "87f0e6da90e79a7c7c5c55e5af3eb497180d5269",
@@ -29,7 +29,7 @@
         "blob": "965b68f8ee98d5e1d0bad698c0b31e6f6128cbff"
       }
     ],
-    "libraries": "b38b8ab4f36219561c984dd3956cdca9451ca13b",
+    "libraries": "69bde945c4100ce86258a3ce9739e2f9df28ba13",
     "comparator": "0abd23c33f8b0a89aa49026c2eb31d476a4c079b",
     "runner": "553225a2c5db989befa4c6409f6103b428d0bb28",
     "node": "v22.21.0"
@@ -56,7 +56,7 @@
       "índice": 15
     }
   },
-  "filesCompared": 1761,
+  "filesCompared": 1762,
   "counts": {
     "before": {
       "files": 22,

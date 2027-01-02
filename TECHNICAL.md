@@ -486,3 +486,7 @@ Ejecutar `npm run test:regions` para las fórmulas, los pilotos y los recorridos
 El shell conserva 16 recursos y no incluye los módulos de investigación, educación, relaciones, análisis ni regiones. La caché de ejecución admite hasta 80 respuestas y la de teselas hasta 140. La caché se renueva por versión. La instalación requiere los recursos del shell salvo los iconos opcionales. Las consultas anteriores, el motor y los servicios externos no tienen garantía universal de disponibilidad. Ante 502, 503 o 504 el shell puede responder con la copia instalada. Un 404 permanece visible.
 
 El plan de pruebas intercambia testPagesBuild y testFirstWorkerActivation. Conserva el orden relativo de cada subconjunto y una jornada completa por grupo. El intervalo crítico incluye el desfase de arranque. Se suman las pruebas nativas y se conservan los límites de 20 minutos de pruebas y 45 minutos globales. Comparar desde el primer inicio hasta el último cierre. Las mediciones de CPU, red y FPS no son medidas de energía.
+
+## 11A · Evolución de Estados y territorios
+
+La exploración histórica se carga bajo demanda desde Atlas, sin Cesium. El recurso data/history/evolution.json amplía el catálogo. Para reproducir el inventario se usa node scripts/data-tools/history-inventory.js --evolution. npm run test:evolution verifica fechas, referencias, descargas, cancelación, persistencia y offline. No se modificó el service worker.

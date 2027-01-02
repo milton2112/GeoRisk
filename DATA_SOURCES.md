@@ -167,3 +167,7 @@ En el piloto canadiense, la [descripción institucional de las fuerzas](https://
 Se distinguen los continentes del índice de GeoRisk, una selección geográfica de doce países y la clasificación estadística [UNSD M49, América del Sur 005](https://unstats.un.org/unsd/methodology/m49/) consultada el 29 de diciembre de 2026. Se registran identificadores y atribución. No se redistribuye la base de Naciones Unidas. El corte incluye dieciséis países o áreas, entre ellos BVT y SGS sin ficha. No constituye una declaración de soberanía.
 
 UE, OTAN, ASEAN y Mercosur reutilizan las fuentes y fechas de cada registro institucional de la red. Se agregan solo observaciones WDI y OMC vía WDI ya distribuidas con atribución CC BY 4.0. La evidencia bilateral INDEC conserva alcance, licencia, unidades y denominadores independientes.
+
+## 11A · Evolución de Estados y territorios
+
+La ampliación usa referencias bibliográficas de ONU sobre UNTAET y UNTAG. Se preservan las fuentes de las cuatro entidades originales. Ver [alcance, consulta, derechos y procedencia](HISTORICAL_INFRASTRUCTURE_11A.md).

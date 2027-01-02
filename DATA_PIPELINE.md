@@ -101,3 +101,7 @@ El motor de agrupaciones opera en memoria. Los pilotos leen las series y el come
 ## Procedencia de 10.5
 
 El intercambio de recorridos modifica el objeto Git scripts/lib por critical-browser-plan.js, aunque no interviene en el cálculo científico. La preparación de versión también modifica el lockfile en sus dos campos de versión. Verificar ambos mediante inventarios aislados y comparación estructural antes de sincronizar la procedencia. Mantener fijos datos originales y curados, activos, etapas, comparador, ejecutor, huellas de diferencias y salida de 10C. No se adoptan propuestas de WDI o UCDP.
+
+## 11A · Evolución de Estados y territorios
+
+El inventario de 1.762 JSON añade solo data/history/evolution.json. Cambio de árbol de scripts/lib limitado a la lista pública del módulo y su CSS. No se editaron las huellas de discrepancias conocidas. La inspección local acotada y la matriz se reproducen con node scripts/data-tools/history-inventory.js --evolution. Ver [metodología](HISTORICAL_INFRASTRUCTURE_11A.md).
